@@ -28,6 +28,8 @@ const normalizeView = (target) => {
   if (['customers', 'clients', 'case-studies', 'customer'].includes(clean)) return 'customers';
   if (['about', 'about-us', 'company', 'history'].includes(clean)) return 'about';
   if (['contact', 'contact-us', 'help', 'helpdesk', 'inquiry'].includes(clean)) return 'contact';
+  if (['privacy', 'privacy-policy'].includes(clean)) return 'privacy';
+  if (['terms', 'terms-and-conditions', 'terms-of-service'].includes(clean)) return 'terms';
   return 'home';
 };
 

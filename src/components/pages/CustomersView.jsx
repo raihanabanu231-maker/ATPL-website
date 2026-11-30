@@ -9,7 +9,7 @@ export const CustomersView = () => {
   const [selectedCaseStudy, setSelectedCaseStudy] = useState(null);
 
   return (
-    <div style={{ backgroundColor: '#060b14', color: '#ffffff', minHeight: '100vh', overflowX: 'clip' }}>
+    <div style={{ backgroundColor: '#ffffff', color: '#0f172a', minHeight: '100vh', overflowX: 'clip' }}>
       
       {/* =========================================================================
           1. FULL-SCREEN HANDSHAKE VIDEO HERO & 100% CLIENT MARQUEE (Salesforce-Style)
@@ -52,8 +52,8 @@ export const CustomersView = () => {
             style={{
               position: 'fixed',
               inset: 0,
-              backgroundColor: 'rgba(0, 0, 0, 0.85)',
-              backdropFilter: 'blur(10px)',
+              backgroundColor: 'rgba(15, 23, 42, 0.65)',
+              backdropFilter: 'blur(8px)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -71,60 +71,61 @@ export const CustomersView = () => {
               style={{
                 maxWidth: '650px',
                 width: '100%',
-                backgroundColor: '#0c1428',
-                border: '2px solid #00f0ff',
-                borderRadius: '20px',
+                backgroundColor: '#ffffff',
+                border: '1.5px solid #e2e8f0',
+                borderRadius: '24px',
                 padding: '2.2rem',
-                boxShadow: '0 25px 60px rgba(0, 0, 0, 0.9), 0 0 35px rgba(0, 240, 255, 0.3)',
+                boxShadow: '0 25px 60px rgba(0, 50, 100, 0.15)',
                 maxHeight: '90vh',
-                overflowY: 'auto'
+                overflowY: 'auto',
+                color: '#0f172a'
               }}
             >
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '1.25rem' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
                   {selectedCaseStudy.logoUrl && (
-                    <div style={{ backgroundColor: '#ffffff', borderRadius: '10px', padding: '6px 12px', height: '42px', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 4px 12px rgba(0,0,0,0.4)', flexShrink: 0 }}>
+                    <div style={{ backgroundColor: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '10px', padding: '6px 12px', height: '42px', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 2px 6px rgba(0,0,0,0.05)', flexShrink: 0 }}>
                       <img src={selectedCaseStudy.logoUrl} alt={selectedCaseStudy.client} style={{ maxHeight: '30px', maxWidth: '100px', objectFit: 'contain' }} />
                     </div>
                   )}
                   <div>
-                    <span style={{ fontFamily: 'monospace', fontSize: '0.7rem', color: '#00f0ff', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.08em' }}>
+                    <span style={{ fontFamily: 'monospace', fontSize: '0.7rem', color: '#0071ba', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.08em' }}>
                       {selectedCaseStudy.category}
                     </span>
-                    <h2 style={{ fontSize: '1.8rem', color: '#ffffff', fontWeight: 800, margin: '0.25rem 0' }}>
+                    <h2 style={{ fontSize: '1.8rem', color: '#0f172a', fontWeight: 800, margin: '0.25rem 0' }}>
                       {selectedCaseStudy.client}
                     </h2>
-                    <div style={{ fontSize: '0.85rem', color: '#94a3b8' }}>{selectedCaseStudy.sub}</div>
+                    <div style={{ fontSize: '0.85rem', color: '#64748b' }}>{selectedCaseStudy.sub}</div>
                   </div>
                 </div>
                 <button
                   onClick={() => setSelectedCaseStudy(null)}
-                  style={{ background: 'rgba(255, 255, 255, 0.1)', border: 'none', color: '#ffffff', borderRadius: '50%', width: '32px', height: '32px', cursor: 'pointer', fontSize: '1.1rem' }}
+                  style={{ background: '#f1f5f9', border: 'none', color: '#0f172a', borderRadius: '50%', width: '32px', height: '32px', cursor: 'pointer', fontSize: '1.1rem' }}
                 >
                   ✕
                 </button>
               </div>
 
-              <div style={{ backgroundColor: 'rgba(0, 240, 255, 0.08)', border: '1px solid rgba(0, 240, 255, 0.25)', borderRadius: '12px', padding: '1rem', marginBottom: '1.25rem' }}>
-                <div style={{ fontSize: '0.74rem', color: '#00f0ff', fontWeight: 800, textTransform: 'uppercase' }}>Audited Outcome</div>
-                <div style={{ fontSize: '1.25rem', color: '#ffffff', fontWeight: 800, marginTop: '2px' }}>{selectedCaseStudy.headline}</div>
+              <div style={{ backgroundColor: '#eff6ff', border: '1px solid #bfdbfe', borderRadius: '12px', padding: '1rem', marginBottom: '1.25rem' }}>
+                <div style={{ fontSize: '0.74rem', color: '#0071ba', fontWeight: 800, textTransform: 'uppercase' }}>Audited Outcome</div>
+                <div style={{ fontSize: '1.25rem', color: '#0f172a', fontWeight: 800, marginTop: '2px' }}>{selectedCaseStudy.headline}</div>
               </div>
 
               {selectedCaseStudy.software && (
-                <div style={{ marginBottom: '1.25rem', backgroundColor: 'rgba(56, 189, 248, 0.08)', border: '1px solid rgba(56, 189, 248, 0.25)', borderRadius: '10px', padding: '0.65rem 0.95rem', display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
-                  <span style={{ fontSize: '0.72rem', color: '#38bdf8', fontWeight: 800, textTransform: 'uppercase', fontFamily: 'monospace' }}>Core Software Architecture:</span>
-                  <span style={{ fontSize: '0.84rem', color: '#ffffff', fontWeight: 700 }}>{selectedCaseStudy.software}</span>
+                <div style={{ marginBottom: '1.25rem', backgroundColor: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '10px', padding: '0.65rem 0.95rem', display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+                  <span style={{ fontSize: '0.72rem', color: '#0071ba', fontWeight: 800, textTransform: 'uppercase', fontFamily: 'monospace' }}>Core Software Architecture:</span>
+                  <span style={{ fontSize: '0.84rem', color: '#0f172a', fontWeight: 700 }}>{selectedCaseStudy.software}</span>
                 </div>
               )}
 
               <div style={{ marginBottom: '1.25rem' }}>
-                <h4 style={{ color: '#ffffff', fontSize: '0.92rem', marginBottom: '0.35rem' }}>The Challenge:</h4>
-                <p style={{ color: '#cbd5e1', fontSize: '0.88rem', lineHeight: 1.6, margin: 0 }}>{selectedCaseStudy.challenge}</p>
+                <h4 style={{ color: '#0f172a', fontSize: '0.92rem', marginBottom: '0.35rem' }}>The Challenge:</h4>
+                <p style={{ color: '#475569', fontSize: '0.88rem', lineHeight: 1.6, margin: 0 }}>{selectedCaseStudy.challenge}</p>
               </div>
 
               <div style={{ marginBottom: '1.25rem' }}>
-                <h4 style={{ color: '#ffffff', fontSize: '0.92rem', marginBottom: '0.35rem' }}>ATPL Engineered Solution:</h4>
-                <p style={{ color: '#cbd5e1', fontSize: '0.88rem', lineHeight: 1.6, margin: 0 }}>{selectedCaseStudy.solution}</p>
+                <h4 style={{ color: '#0f172a', fontSize: '0.92rem', marginBottom: '0.35rem' }}>ATPL Engineered Solution:</h4>
+                <p style={{ color: '#475569', fontSize: '0.88rem', lineHeight: 1.6, margin: 0 }}>{selectedCaseStudy.solution}</p>
               </div>
 
               <div style={{ marginBottom: '1.75rem' }}>

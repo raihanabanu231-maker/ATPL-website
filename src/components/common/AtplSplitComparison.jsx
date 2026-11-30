@@ -79,13 +79,11 @@ const StatCard = memo(({ label, targetValue, prefix = '', suffix = '', subtext, 
     <div
       style={{
         flex: '1 1 240px',
-        background: 'rgba(5, 14, 30, 0.85)',
-        border: `1.5px solid ${color}40`,
+        background: '#ffffff',
+        border: '1.5px solid #e2e8f0',
         borderRadius: '16px',
-        padding: '1.25rem 1.4rem',
-        backdropFilter: 'blur(16px)',
-        WebkitBackdropFilter: 'blur(16px)',
-        boxShadow: `0 10px 30px rgba(0, 0, 0, 0.5), 0 0 20px ${color}20`,
+        padding: '1.35rem 1.45rem',
+        boxShadow: '0 4px 18px rgba(0, 0, 0, 0.04)',
         display: 'flex',
         flexDirection: 'column',
         gap: '0.4rem',
@@ -94,17 +92,17 @@ const StatCard = memo(({ label, targetValue, prefix = '', suffix = '', subtext, 
       }}
     >
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-        <span style={{ fontSize: '0.78rem', fontWeight: 800, color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+        <span style={{ fontSize: '0.78rem', fontWeight: 800, color: '#475569', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
           {label}
         </span>
-        <Icon size={18} color={color} />
+        <Icon size={18} color="#0071ba" />
       </div>
-      <div style={{ fontSize: 'clamp(1.75rem, 2.5vw, 2.2rem)', fontWeight: 900, color: '#ffffff', fontFamily: 'monospace', letterSpacing: '-0.02em' }}>
-        <span style={{ color }}>{prefix}</span>
+      <div style={{ fontSize: 'clamp(1.75rem, 2.5vw, 2.2rem)', fontWeight: 900, color: '#0071ba', fontFamily: 'var(--font-mono, monospace)', letterSpacing: '-0.02em' }}>
+        <span>{prefix}</span>
         {val}
-        <span style={{ color }}>{suffix}</span>
+        <span>{suffix}</span>
       </div>
-      <div style={{ fontSize: '0.76rem', color: '#cbd5e1', lineHeight: 1.4 }}>
+      <div style={{ fontSize: '0.78rem', color: '#64748b', lineHeight: 1.4, fontWeight: 500 }}>
         {subtext}
       </div>
     </div>
@@ -423,11 +421,11 @@ export const AtplSplitComparison = memo(() => {
         maxWidth: '1240px',
         margin: '0 auto',
         padding: 'clamp(2rem, 4vw, 3.5rem) clamp(1rem, 2.5vw, 2rem)',
-        backgroundColor: '#030813',
-        backgroundImage: 'radial-gradient(ellipse at 50% 20%, rgba(0, 113, 186, 0.12) 0%, transparent 75%)',
+        backgroundColor: '#ffffff',
+        backgroundImage: 'linear-gradient(180deg, #ffffff 0%, #f8fafc 100%)',
         borderRadius: '24px',
-        border: '1px solid rgba(0, 240, 255, 0.18)',
-        boxShadow: '0 25px 70px rgba(0, 0, 0, 0.8), 0 0 35px rgba(0, 240, 255, 0.08)',
+        border: '1.5px solid #e2e8f0',
+        boxShadow: '0 20px 45px -15px rgba(0, 50, 100, 0.08)',
         perspective: `${ANIM_CONFIG.perspective}px`,
         overflow: 'hidden',
         userSelect: 'none'
@@ -507,12 +505,12 @@ export const AtplSplitComparison = memo(() => {
           100% { background-position: 200% 50%; }
         }
         .shimmer-text {
-          background: linear-gradient(90deg, #00f0ff 0%, #ffffff 35%, #0071ba 70%, #00f0ff 100%);
+          background: linear-gradient(90deg, #0071ba 0%, #29A6E8 35%, #0071ba 70%, #29A6E8 100%);
           background-size: 200% auto;
           -webkit-background-clip: text;
           -webkit-text-fill-color: transparent;
           animation: shimmerCyan 3.5s linear infinite;
-          filter: drop-shadow(0 0 20px rgba(0, 240, 255, 0.45));
+          filter: drop-shadow(0 0 16px rgba(41, 166, 232, 0.3));
         }
 
         /* 3. Panel Conic-Gradient Border Light Sweep (CSS @property --a) */
@@ -529,16 +527,16 @@ export const AtplSplitComparison = memo(() => {
           --a: 0deg;
           animation: rotateConicSweep 7s linear infinite;
           background: 
-            linear-gradient(#050f22, #040c1b) padding-box,
-            conic-gradient(from var(--a), #00f0ff 0%, transparent 30%, #0071ba 65%, #00f0ff 100%) border-box;
+            linear-gradient(#f8fafc, #ffffff) padding-box,
+            conic-gradient(from var(--a), #0071ba 0%, transparent 30%, #0284c7 65%, #0071ba 100%) border-box;
           border: 1.5px solid transparent;
         }
         .conic-border-right {
           --a: 0deg;
           animation: rotateConicSweep 7s linear infinite;
           background: 
-            linear-gradient(#16060e, #0e0409) padding-box,
-            conic-gradient(from var(--a), #ef4444 0%, transparent 30%, #991b1b 65%, #ef4444 100%) border-box;
+            linear-gradient(#fff5f5, #ffffff) padding-box,
+            conic-gradient(from var(--a), #E85874 0%, transparent 30%, #be123c 65%, #E85874 100%) border-box;
           border: 1.5px solid transparent;
         }
 
@@ -702,16 +700,17 @@ export const AtplSplitComparison = memo(() => {
               gap: '8px',
               padding: '5px 14px',
               borderRadius: '999px',
-              backgroundColor: 'rgba(0, 240, 255, 0.1)',
-              border: '1px solid rgba(0, 240, 255, 0.35)',
+              backgroundColor: '#eff6ff',
+              border: '1px solid #bfdbfe',
               fontSize: '11px',
               fontWeight: 800,
               letterSpacing: '0.08em',
               textTransform: 'uppercase',
-              color: '#00f0ff'
+              color: '#0071ba',
+              boxShadow: '0 1px 3px rgba(0, 113, 186, 0.08)'
             }}
           >
-            <span style={{ width: '7px', height: '7px', borderRadius: '50%', backgroundColor: '#00f0ff', boxShadow: '0 0 8px #00f0ff' }} />
+            <span style={{ width: '7px', height: '7px', borderRadius: '50%', backgroundColor: '#E85874', boxShadow: '0 0 6px rgba(232, 88, 116, 0.8)' }} />
             <span>OPERATIONAL BENCHMARK // 250+ CONNECTED MEGA-PLANTS</span>
           </div>
 
@@ -722,20 +721,20 @@ export const AtplSplitComparison = memo(() => {
               display: 'inline-flex',
               alignItems: 'center',
               gap: '0.45rem',
-              backgroundColor: 'rgba(0, 240, 255, 0.12)',
-              border: '1px solid rgba(0, 240, 255, 0.45)',
-              color: '#ffffff',
+              backgroundColor: '#ffffff',
+              border: '1.5px solid #cbd5e1',
+              color: '#0071ba',
               padding: '0.45rem 1.15rem',
               borderRadius: '999px',
               fontSize: '0.8rem',
               fontWeight: 800,
               cursor: 'pointer',
-              boxShadow: '0 0 15px rgba(0, 240, 255, 0.25)',
+              boxShadow: '0 2px 6px rgba(0, 0, 0, 0.04)',
               transition: 'all 0.2s ease'
             }}
             title="Restart the continuous chip fall loop"
           >
-            <RotateCcw size={13} color="#00f0ff" />
+            <RotateCcw size={13} color="#0071ba" />
             <span>Replay Animation</span>
           </button>
         </div>
@@ -747,7 +746,7 @@ export const AtplSplitComparison = memo(() => {
             fontWeight: 900,
             lineHeight: 1.15,
             letterSpacing: '-0.03em',
-            color: '#ffffff',
+            color: '#0f172a',
             margin: '0 0 0.5rem 0'
           }}
         >
@@ -758,7 +757,7 @@ export const AtplSplitComparison = memo(() => {
           style={{
             fontSize: 'clamp(0.92rem, 1.15vw, 1.05rem)',
             lineHeight: 1.55,
-            color: '#94a3b8',
+            color: '#475569',
             margin: '0',
             maxWidth: '820px'
           }}
@@ -801,7 +800,7 @@ export const AtplSplitComparison = memo(() => {
             padding: '1.25rem 1.25rem 1.4rem 1.25rem',
             position: 'relative',
             overflow: 'hidden', // REQUIRED: Clips chips falling in from top and lifting out
-            boxShadow: '0 20px 50px rgba(0, 0, 0, 0.6), 0 0 25px rgba(0, 113, 186, 0.25)',
+            boxShadow: '0 15px 40px rgba(0, 113, 186, 0.08)',
             backdropFilter: 'blur(16px)',
             WebkitBackdropFilter: 'blur(16px)',
             transformOrigin: '50% 100%'
@@ -811,8 +810,8 @@ export const AtplSplitComparison = memo(() => {
           <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '1.25rem', position: 'relative', zIndex: 10 }}>
             <div
               style={{
-                backgroundColor: 'rgba(0, 240, 255, 0.12)',
-                border: '1.2px solid rgba(0, 240, 255, 0.45)',
+                backgroundColor: '#eff6ff',
+                border: '1.5px solid #0071ba',
                 borderRadius: '999px',
                 padding: '0.38rem 1.25rem',
                 display: 'inline-flex',
@@ -820,13 +819,13 @@ export const AtplSplitComparison = memo(() => {
                 gap: '0.5rem',
                 fontSize: '0.84rem',
                 fontWeight: 800,
-                color: '#ffffff',
-                boxShadow: '0 0 16px rgba(0, 240, 255, 0.3)'
+                color: '#0071ba',
+                boxShadow: '0 2px 8px rgba(0, 113, 186, 0.12)'
               }}
             >
-              <span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#00f0ff', boxShadow: '0 0 8px #00f0ff' }} />
+              <span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#0071ba', boxShadow: '0 0 8px rgba(0, 113, 186, 0.6)' }} />
               <span>The</span>
-              <span style={{ color: '#00f0ff' }}>ATPL</span>
+              <span style={{ color: '#0284c7' }}>ATPL</span>
               <span>way</span>
             </div>
           </div>
@@ -857,9 +856,9 @@ export const AtplSplitComparison = memo(() => {
                     className="chip-item"
                     style={{
                       transformOrigin: '50% 100%',
-                      backgroundColor: isHovered ? '#ffffff' : 'rgba(4, 22, 48, 0.85)',
-                      color: isHovered ? '#031527' : '#ffffff',
-                      border: isHovered ? '1.5px solid #00f0ff' : '1px solid rgba(0, 240, 255, 0.45)',
+                      backgroundColor: isHovered ? '#0071ba' : '#ffffff',
+                      color: isHovered ? '#ffffff' : '#0f172a',
+                      border: isHovered ? '1.5px solid #005a96' : '1.5px solid #cbd5e1',
                       borderRadius: '9999px',
                       padding: '0.38rem 0.95rem 0.38rem 0.55rem',
                       fontSize: '0.8rem',
@@ -875,8 +874,8 @@ export const AtplSplitComparison = memo(() => {
                       backdropFilter: 'blur(10px)',
                       WebkitBackdropFilter: 'blur(10px)',
                       boxShadow: isHovered
-                        ? '0 0 0 2px #00f0ff, 0 0 32px rgba(0, 240, 255, 0.95)'
-                        : '0 4px 18px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.15)',
+                        ? '0 6px 20px rgba(0, 113, 186, 0.35)'
+                        : '0 2px 8px rgba(0, 0, 0, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.8)',
                       transition: 'background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease'
                     }}
                   >
@@ -889,15 +888,15 @@ export const AtplSplitComparison = memo(() => {
                         width: '24px',
                         height: '24px',
                         borderRadius: '50%',
-                        backgroundColor: isHovered ? 'rgba(0, 113, 186, 0.15)' : 'rgba(0, 240, 255, 0.15)',
-                        border: `1.2px solid ${isHovered ? '#0071ba' : '#00f0ff'}`,
+                        backgroundColor: isHovered ? 'rgba(255, 255, 255, 0.2)' : '#eff6ff',
+                        border: `1.2px solid ${isHovered ? '#ffffff' : '#0071ba'}`,
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
                         flexShrink: 0
                       }}
                     >
-                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke={isHovered ? "#0071ba" : "#00f0ff"} strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke={isHovered ? "#ffffff" : "#0071ba"} strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round">
                         <path className="draw-check-path" d="M4 12l5 5L20 6" />
                       </svg>
                     </div>
@@ -921,7 +920,7 @@ export const AtplSplitComparison = memo(() => {
             padding: '1.25rem 1.25rem 1.4rem 1.25rem',
             position: 'relative',
             overflow: 'hidden', // REQUIRED: Clips chips falling in from top and lifting out
-            boxShadow: '0 20px 50px rgba(0, 0, 0, 0.6), 0 0 25px rgba(239, 68, 68, 0.22)',
+            boxShadow: '0 15px 40px rgba(225, 29, 72, 0.08)',
             backdropFilter: 'blur(16px)',
             WebkitBackdropFilter: 'blur(16px)',
             transformOrigin: '50% 100%'
@@ -931,8 +930,8 @@ export const AtplSplitComparison = memo(() => {
           <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '1.25rem', position: 'relative', zIndex: 10 }}>
             <div
               style={{
-                backgroundColor: 'rgba(239, 68, 68, 0.15)',
-                border: '1.2px solid rgba(239, 68, 68, 0.45)',
+                backgroundColor: '#fff1f2',
+                border: '1.5px solid #e11d48',
                 borderRadius: '999px',
                 padding: '0.38rem 1.25rem',
                 display: 'inline-flex',
@@ -940,11 +939,11 @@ export const AtplSplitComparison = memo(() => {
                 gap: '0.5rem',
                 fontSize: '0.84rem',
                 fontWeight: 800,
-                color: '#fecaca',
-                boxShadow: '0 0 16px rgba(239, 68, 68, 0.3)'
+                color: '#e11d48',
+                boxShadow: '0 2px 8px rgba(225, 29, 72, 0.12)'
               }}
             >
-              <span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#ef4444', boxShadow: '0 0 8px #ef4444' }} />
+              <span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#e11d48', boxShadow: '0 0 8px rgba(225, 29, 72, 0.6)' }} />
               <span>Without ATPL</span>
             </div>
           </div>
@@ -975,9 +974,9 @@ export const AtplSplitComparison = memo(() => {
                     className="chip-item red-chip-glitch"
                     style={{
                       transformOrigin: '50% 100%',
-                      backgroundColor: isHovered ? 'rgba(78, 12, 24, 0.98)' : 'rgba(38, 10, 20, 0.85)',
-                      color: isHovered ? '#ffffff' : '#fecaca',
-                      border: isHovered ? '1.5px solid #ef4444' : '1px solid rgba(239, 68, 68, 0.45)',
+                      backgroundColor: isHovered ? '#e11d48' : '#ffffff',
+                      color: isHovered ? '#ffffff' : '#991b1b',
+                      border: isHovered ? '1.5px solid #be123c' : '1.5px solid #fecdd3',
                       borderRadius: '9999px',
                       padding: '0.38rem 0.95rem 0.38rem 0.55rem',
                       fontSize: '0.8rem',
@@ -993,8 +992,8 @@ export const AtplSplitComparison = memo(() => {
                       backdropFilter: 'blur(10px)',
                       WebkitBackdropFilter: 'blur(10px)',
                       boxShadow: isHovered
-                        ? '0 0 0 2px #ef4444, 0 0 32px rgba(239, 68, 68, 0.95)'
-                        : '0 4px 18px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.12)',
+                        ? '0 6px 20px rgba(225, 29, 72, 0.35)'
+                        : '0 2px 8px rgba(0, 0, 0, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.8)',
                       transition: 'background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease'
                     }}
                   >
@@ -1007,15 +1006,15 @@ export const AtplSplitComparison = memo(() => {
                         width: '24px',
                         height: '24px',
                         borderRadius: '50%',
-                        backgroundColor: 'rgba(239, 68, 68, 0.15)',
-                        border: '1.2px solid #ef4444',
+                        backgroundColor: isHovered ? 'rgba(255, 255, 255, 0.2)' : '#fff1f2',
+                        border: `1.2px solid ${isHovered ? '#ffffff' : '#e11d48'}`,
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
                         flexShrink: 0
                       }}
                     >
-                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#ff4d63" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke={isHovered ? "#ffffff" : "#e11d48"} strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round">
                         <line x1="5" y1="5" x2="19" y2="19" />
                         <line x1="19" y1="5" x2="5" y2="19" />
                       </svg>
@@ -1050,7 +1049,7 @@ export const AtplSplitComparison = memo(() => {
               position: 'absolute',
               inset: '-10px',
               borderRadius: '50%',
-              border: '1.5px dashed rgba(0, 240, 255, 0.7)',
+              border: '1.5px dashed #29A6E8',
               pointerEvents: 'none'
             }}
           />
@@ -1060,7 +1059,7 @@ export const AtplSplitComparison = memo(() => {
               position: 'absolute',
               inset: '-6px',
               borderRadius: '50%',
-              border: '1px solid rgba(239, 68, 68, 0.65)',
+              border: '1px solid #E85874',
               pointerEvents: 'none'
             }}
           />
@@ -1072,16 +1071,16 @@ export const AtplSplitComparison = memo(() => {
               width: '46px',
               height: '46px',
               borderRadius: '50%',
-              backgroundColor: '#030a16',
-              border: '2px solid #00f0ff',
+              backgroundColor: '#ffffff',
+              border: '2px solid #0071ba',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              color: '#00f0ff',
+              color: '#0071ba',
               fontSize: '13px',
               fontWeight: 900,
               letterSpacing: '0.06em',
-              boxShadow: '0 0 24px rgba(0, 240, 255, 0.55), inset 0 0 12px rgba(0, 240, 255, 0.3)'
+              boxShadow: '0 0 20px rgba(0, 113, 186, 0.25), 0 4px 12px rgba(0, 0, 0, 0.08)'
             }}
           >
             VS
@@ -1097,7 +1096,7 @@ export const AtplSplitComparison = memo(() => {
           style={{
             marginTop: '2.5rem',
             paddingTop: '2rem',
-            borderTop: '1px solid rgba(0, 240, 255, 0.2)',
+            borderTop: '1px solid rgba(0, 113, 186, 0.15)',
             display: 'flex',
             flexWrap: 'wrap',
             gap: '1.25rem',

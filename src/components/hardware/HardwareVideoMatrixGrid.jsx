@@ -877,11 +877,11 @@ export const HardwareVideoMatrixGrid = ({
         />
 
         <div style={{ position: 'relative', zIndex: 1 }}>
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '6px 16px', borderRadius: '999px', backgroundColor: 'rgba(0, 240, 255, 0.08)', backdropFilter: 'blur(10px)', border: '1px solid rgba(0, 240, 255, 0.35)', marginBottom: '1rem' }}>
-            <span style={{ width: '7px', height: '7px', borderRadius: '50%', backgroundColor: '#00f0ff', boxShadow: '0 0 10px #00f0ff' }} />
-            <RotateCw size={13} color="#00f0ff" style={{ animation: 'spin 12s linear infinite' }} />
-            <span style={{ fontSize: '11px', fontWeight: 800, letterSpacing: '0.08em', color: '#00f0ff', textTransform: 'uppercase' }}>
-              AUTHENTIC 360° HARDWARE VIDEO MATRIX // 60 FPS ULTRA SLOW-MO
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '6px 16px', borderRadius: '999px', backgroundColor: '#eff6ff', border: '1.5px solid #bfdbfe', marginBottom: '1rem' }}>
+            <span style={{ width: '7px', height: '7px', borderRadius: '50%', backgroundColor: '#0071ba', boxShadow: '0 0 8px rgba(0, 113, 186, 0.6)' }} />
+            <RotateCw size={13} color="#0071ba" style={{ animation: 'spin 12s linear infinite' }} />
+            <span style={{ fontSize: '11px', fontWeight: 800, letterSpacing: '0.08em', color: '#0071ba', textTransform: 'uppercase' }}>
+              AUTHENTIC 360° HARDWARE VIDEO MATRIX // 60 FPS SLOW-MO
             </span>
           </div>
 
@@ -889,19 +889,17 @@ export const HardwareVideoMatrixGrid = ({
             fontSize: 'clamp(2.1rem, 4vw, 3.2rem)', 
             fontWeight: 900, 
             letterSpacing: '-0.03em', 
-            color: '#ffffff',
+            color: '#0f172a',
             lineHeight: 1.15,
             margin: '0 0 0.85rem 0'
           }}>
             Every Industrial Rig. <span style={{ 
-              background: 'linear-gradient(135deg, #00f0ff 0%, #38bdf8 50%, #c084fc 100%)',
-              WebkitBackgroundClip: 'text',
-              WebkitTextFillColor: 'transparent'
+              color: '#0071ba'
             }}>Full 360° Studio Showcase.</span>
           </h2>
 
           <p style={{ 
-            color: '#94a3b8', 
+            color: '#475569', 
             fontSize: 'clamp(0.95rem, 1.2vw, 1.08rem)', 
             maxWidth: '820px', 
             margin: '0 auto 1.5rem auto',
@@ -923,10 +921,10 @@ export const HardwareVideoMatrixGrid = ({
                 style={{
                   fontSize: '11.5px',
                   fontWeight: 700,
-                  color: 'rgba(255, 255, 255, 0.85)',
-                  backgroundColor: 'rgba(255, 255, 255, 0.05)',
-                  backdropFilter: 'blur(8px)',
-                  border: '1px solid rgba(255, 255, 255, 0.1)',
+                  color: '#0f172a',
+                  backgroundColor: '#ffffff',
+                  border: '1.5px solid #e2e8f0',
+                  boxShadow: '0 1px 3px rgba(0, 0, 0, 0.04)',
                   padding: '4px 12px',
                   borderRadius: '999px',
                   display: 'inline-flex',
@@ -934,7 +932,7 @@ export const HardwareVideoMatrixGrid = ({
                   gap: '6px'
                 }}
               >
-                <span style={{ width: '5px', height: '5px', borderRadius: '50%', backgroundColor: '#00f0ff' }} />
+                <span style={{ width: '5px', height: '5px', borderRadius: '50%', backgroundColor: '#0071ba' }} />
                 <span>{chip}</span>
               </span>
             ))}
@@ -950,10 +948,9 @@ export const HardwareVideoMatrixGrid = ({
         marginBottom: '2.5rem',
         padding: '1.25rem 1.5rem',
         borderRadius: '20px',
-        background: 'linear-gradient(145deg, rgba(12, 22, 46, 0.85) 0%, rgba(6, 12, 28, 0.95) 100%)',
-        backdropFilter: 'blur(20px)',
-        border: '1.5px solid rgba(0, 240, 255, 0.22)',
-        boxShadow: '0 20px 45px rgba(0, 0, 0, 0.5), 0 0 35px rgba(0, 113, 186, 0.12)'
+        background: '#ffffff',
+        border: '1.5px solid #e2e8f0',
+        boxShadow: '0 4px 20px rgba(0, 50, 100, 0.05)'
       }}>
         {/* Category Pills Row */}
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem', alignItems: 'center' }}>
@@ -974,25 +971,25 @@ export const HardwareVideoMatrixGrid = ({
                   fontWeight: 700,
                   cursor: 'pointer',
                   transition: 'all 0.22s cubic-bezier(0.16, 1, 0.3, 1)',
-                  border: isSelected ? '1px solid #00f0ff' : '1px solid rgba(255, 255, 255, 0.1)',
+                  border: isSelected ? '1.5px solid #005a96' : '1px solid #e2e8f0',
                   background: isSelected 
-                    ? 'linear-gradient(135deg, rgba(0, 240, 255, 0.25) 0%, rgba(2, 132, 199, 0.4) 100%)' 
-                    : 'rgba(255, 255, 255, 0.04)',
-                  color: isSelected ? '#00f0ff' : '#94a3b8',
-                  boxShadow: isSelected ? '0 0 18px rgba(0, 240, 255, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.25)' : 'none'
+                    ? '#0071ba' 
+                    : '#ffffff',
+                  color: isSelected ? '#ffffff' : '#0f172a',
+                  boxShadow: isSelected ? '0 4px 12px rgba(0, 113, 186, 0.25)' : '0 1px 3px rgba(0, 0, 0, 0.03)'
                 }}
                 onMouseEnter={(e) => {
                   if (!isSelected) {
-                    e.currentTarget.style.color = '#ffffff';
-                    e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.25)';
-                    e.currentTarget.style.background = 'rgba(255, 255, 255, 0.08)';
+                    e.currentTarget.style.color = '#0071ba';
+                    e.currentTarget.style.borderColor = '#bfdbfe';
+                    e.currentTarget.style.background = '#eff6ff';
                   }
                 }}
                 onMouseLeave={(e) => {
                   if (!isSelected) {
-                    e.currentTarget.style.color = '#94a3b8';
-                    e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.1)';
-                    e.currentTarget.style.background = 'rgba(255, 255, 255, 0.04)';
+                    e.currentTarget.style.color = '#0f172a';
+                    e.currentTarget.style.borderColor = '#e2e8f0';
+                    e.currentTarget.style.background = '#ffffff';
                   }
                 }}
               >
@@ -1003,7 +1000,7 @@ export const HardwareVideoMatrixGrid = ({
         </div>
 
         {/* Search, Turntable Global Speed Controller & Count Bar */}
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '1rem', flexWrap: 'wrap', paddingTop: '0.75rem', borderTop: '1px solid rgba(255, 255, 255, 0.07)' }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '1rem', flexWrap: 'wrap', paddingTop: '0.75rem', borderTop: '1px solid #e2e8f0' }}>
           {/* Search Input */}
           <div style={{ position: 'relative', display: 'flex', alignItems: 'center', flex: '1 1 240px', maxWidth: '380px' }}>
             <Search size={14} style={{ position: 'absolute', left: '12px', color: '#64748b' }} />
@@ -1016,15 +1013,15 @@ export const HardwareVideoMatrixGrid = ({
                 width: '100%',
                 padding: '0.45rem 2rem 0.45rem 2.25rem',
                 borderRadius: '10px',
-                background: 'rgba(0, 0, 0, 0.45)',
-                border: '1px solid rgba(255, 255, 255, 0.12)',
-                color: '#ffffff',
+                background: '#f8fafc',
+                border: '1px solid #cbd5e1',
+                color: '#0f172a',
                 fontSize: '0.82rem',
                 outline: 'none',
                 transition: 'all 0.2s ease'
               }}
-              onFocus={(e) => { e.target.style.borderColor = '#00f0ff'; e.target.style.boxShadow = '0 0 12px rgba(0, 240, 255, 0.3)'; }}
-              onBlur={(e) => { e.target.style.borderColor = 'rgba(255, 255, 255, 0.12)'; e.target.style.boxShadow = 'none'; }}
+              onFocus={(e) => { e.target.style.borderColor = '#0071ba'; e.target.style.boxShadow = '0 0 8px rgba(0, 113, 186, 0.25)'; }}
+              onBlur={(e) => { e.target.style.borderColor = '#cbd5e1'; e.target.style.boxShadow = 'none'; }}
             />
             {searchQuery && (
               <button
@@ -1117,19 +1114,20 @@ export const HardwareVideoMatrixGrid = ({
                   overflow: 'hidden',
                   padding: '1.35rem',
                   position: 'relative',
-                  background: 'linear-gradient(165deg, rgba(13, 23, 48, 0.9) 0%, rgba(6, 12, 26, 0.96) 100%)',
-                  backdropFilter: 'blur(20px)',
-                  border: '1.5px solid rgba(255, 255, 255, 0.12)',
-                  boxShadow: '0 20px 45px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.15)',
-                  transition: 'border-color 0.25s ease, box-shadow 0.25s ease'
+                  background: '#ffffff',
+                  border: '1.5px solid #e2e8f0',
+                  boxShadow: '0 4px 18px rgba(0, 50, 100, 0.04)',
+                  transition: 'border-color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease'
                 }}
                 onMouseEnter={(e) => {
-                  e.currentTarget.style.borderColor = product.accentColor || '#00f0ff';
-                  e.currentTarget.style.boxShadow = `0 25px 60px rgba(0, 0, 0, 0.65), 0 0 30px ${product.accentColor ? `${product.accentColor}35` : 'rgba(0, 240, 255, 0.25)'}`;
+                  e.currentTarget.style.borderColor = '#0071ba';
+                  e.currentTarget.style.boxShadow = '0 16px 36px rgba(0, 113, 186, 0.12)';
+                  e.currentTarget.style.transform = 'translateY(-3px)';
                 }}
                 onMouseLeave={(e) => {
-                  e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.12)';
-                  e.currentTarget.style.boxShadow = '0 20px 45px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.15)';
+                  e.currentTarget.style.borderColor = '#e2e8f0';
+                  e.currentTarget.style.boxShadow = '0 4px 18px rgba(0, 50, 100, 0.04)';
+                  e.currentTarget.style.transform = 'translateY(0)';
                 }}
               >
                 {/* Ambient Corner Accent Glow */}
@@ -1253,7 +1251,7 @@ export const HardwareVideoMatrixGrid = ({
                 <h3 style={{
                   fontSize: '1.18rem',
                   fontWeight: 900,
-                  color: '#ffffff',
+                  color: '#0f172a',
                   marginBottom: '0.35rem',
                   lineHeight: 1.25,
                   letterSpacing: '-0.015em'
@@ -1262,7 +1260,7 @@ export const HardwareVideoMatrixGrid = ({
                 </h3>
                 <p style={{
                   fontSize: '0.84rem',
-                  color: '#94a3b8',
+                  color: '#475569',
                   lineHeight: 1.5,
                   marginBottom: '0.85rem',
                   minHeight: '2.5rem'
@@ -1280,9 +1278,9 @@ export const HardwareVideoMatrixGrid = ({
                         fontWeight: 600,
                         padding: '3px 8px',
                         borderRadius: '6px',
-                        background: 'rgba(255, 255, 255, 0.06)',
-                        border: '1px solid rgba(255, 255, 255, 0.1)',
-                        color: '#cbd5e1'
+                        background: '#eff6ff',
+                        border: '1px solid #bfdbfe',
+                        color: '#0071ba'
                       }}
                     >
                       {tag}
@@ -1297,8 +1295,8 @@ export const HardwareVideoMatrixGrid = ({
                   gap: '0.6rem',
                   padding: '0.85rem',
                   borderRadius: '12px',
-                  background: 'rgba(0, 0, 0, 0.45)',
-                  border: '1px solid rgba(255, 255, 255, 0.08)',
+                  background: '#f8fafc',
+                  border: '1px solid #e2e8f0',
                   marginBottom: '1.25rem'
                 }}>
                   {product.specs.slice(0, 4).map((spec, sIdx) => (
@@ -1306,10 +1304,10 @@ export const HardwareVideoMatrixGrid = ({
                       <div style={{ fontSize: '0.68rem', color: '#64748b', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                         {spec.label}
                       </div>
-                      <div style={{ fontSize: '0.90rem', fontWeight: 900, color: '#f1f5f9', display: 'flex', alignItems: 'baseline', gap: '2px', marginTop: '2px' }}>
+                      <div style={{ fontSize: '0.90rem', fontWeight: 900, color: '#0f172a', display: 'flex', alignItems: 'baseline', gap: '2px', marginTop: '2px' }}>
                         <span>{spec.prefix || ''}</span>
                         <NumberTicker value={spec.val} decimalPlaces={typeof spec.val === 'number' && spec.val % 1 !== 0 ? 1 : 0} />
-                        <span style={{ fontSize: '0.75rem', color: '#00f0ff', fontWeight: 700 }}>{spec.suffix}</span>
+                        <span style={{ fontSize: '0.75rem', color: '#0071ba', fontWeight: 700 }}>{spec.suffix}</span>
                       </div>
                     </div>
                   ))}
@@ -1330,55 +1328,56 @@ export const HardwareVideoMatrixGrid = ({
                       gap: '0.45rem',
                       cursor: 'pointer',
                       borderRadius: '10px',
-                      background: 'rgba(255, 255, 255, 0.07)',
-                      border: '1px solid rgba(255, 255, 255, 0.16)',
-                      color: '#ffffff',
+                      background: '#ffffff',
+                      border: '1.5px solid #cbd5e1',
+                      color: '#0f172a',
+                      boxShadow: '0 1px 3px rgba(0, 0, 0, 0.04)',
                       transition: 'all 0.18s ease'
                     }}
                     onMouseEnter={(e) => {
-                      e.currentTarget.style.background = 'rgba(255, 255, 255, 0.14)';
-                      e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.35)';
+                      e.currentTarget.style.borderColor = '#0071ba';
+                      e.currentTarget.style.color = '#0071ba';
                     }}
                     onMouseLeave={(e) => {
-                      e.currentTarget.style.background = 'rgba(255, 255, 255, 0.07)';
-                      e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.16)';
+                      e.currentTarget.style.borderColor = '#cbd5e1';
+                      e.currentTarget.style.color = '#0f172a';
                     }}
                   >
-                    <span>Inspect 360°</span>
+                    <span>Inspect 360° Rig</span>
                     <Maximize2 size={13} />
                   </button>
 
                   <button
                     onClick={() => openDemoModal({ 
                       solution: `${product.title} (${product.oem})`, 
-                      notes: `Inquiry for ${product.title}. Model: ${product.id}. OEM: ${product.oem}.` 
+                      notes: `Direct inquiry from 360 Video Matrix. Requested unit: ${product.title}` 
                     })}
                     style={{
                       padding: '0.6rem 1.15rem',
                       fontSize: '0.82rem',
                       fontWeight: 800,
-                      whiteSpace: 'nowrap',
                       display: 'flex',
                       alignItems: 'center',
-                      gap: '0.4rem',
+                      justifyContent: 'center',
+                      gap: '0.45rem',
                       cursor: 'pointer',
                       borderRadius: '10px',
-                      background: 'linear-gradient(135deg, #0071ba 0%, #00b4d8 100%)',
-                      border: 'none',
+                      background: '#0071ba',
+                      border: '1px solid #005a96',
                       color: '#ffffff',
-                      boxShadow: '0 4px 15px rgba(0, 113, 186, 0.4)',
+                      boxShadow: '0 4px 12px rgba(0, 113, 186, 0.25)',
                       transition: 'all 0.18s ease'
                     }}
                     onMouseEnter={(e) => {
+                      e.currentTarget.style.backgroundColor = '#005a96';
                       e.currentTarget.style.transform = 'translateY(-1px)';
-                      e.currentTarget.style.boxShadow = '0 6px 20px rgba(0, 180, 216, 0.5)';
                     }}
                     onMouseLeave={(e) => {
+                      e.currentTarget.style.backgroundColor = '#0071ba';
                       e.currentTarget.style.transform = 'translateY(0)';
-                      e.currentTarget.style.boxShadow = '0 4px 15px rgba(0, 113, 186, 0.4)';
                     }}
                   >
-                    <span>Get RFQ</span>
+                    <span>RFQ</span>
                     <ArrowRight size={13} />
                   </button>
                 </div>

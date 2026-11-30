@@ -270,13 +270,13 @@ export const SolutionsView = () => {
   const activeData = industries.find(i => i.id === selectedIndustry) || industries[0];
 
   return (
-    <div style={{ backgroundColor: '#060b14', color: '#ffffff', minHeight: '100vh', paddingBottom: '6rem' }}>
+    <div style={{ backgroundColor: '#ffffff', color: '#0f172a', minHeight: '100vh', paddingBottom: '6rem' }}>
       
       {/* Hero Header Section */}
       <section style={{
         padding: '5.5rem 0 3.5rem 0',
-        background: 'radial-gradient(circle at 50% 20%, rgba(0, 113, 186, 0.28) 0%, rgba(6, 11, 20, 1) 75%)',
-        borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
+        background: 'linear-gradient(180deg, #f8fafc 0%, #ffffff 100%)',
+        borderBottom: '1px solid #e2e8f0',
         textAlign: 'center',
         position: 'relative',
         overflow: 'hidden'
@@ -291,7 +291,7 @@ export const SolutionsView = () => {
             transform: 'translateX(-50%)',
             width: '600px',
             height: '400px',
-            background: 'radial-gradient(ellipse at center, rgba(0, 240, 255, 0.12) 0%, transparent 70%)',
+            background: 'radial-gradient(ellipse at center, rgba(0, 113, 186, 0.08) 0%, transparent 70%)',
             filter: 'blur(50px)',
             pointerEvents: 'none'
           }}
@@ -310,13 +310,14 @@ export const SolutionsView = () => {
             letterSpacing: '-0.03em',
             marginBottom: '1.25rem',
             lineHeight: 1.15,
+            color: '#0f172a',
             fontFamily: 'var(--font-display, Inter, sans-serif)'
           }}>
-            Engineered for <span className="gradient-text">High-Throughput Manufacturing</span>
+            Engineered for <span style={{ color: '#0071ba' }}>High-Throughput Manufacturing</span>
           </h1>
 
           <p style={{
-            color: '#94a3b8',
+            color: '#475569',
             fontSize: 'clamp(1.05rem, 2vw, 1.25rem)',
             maxWidth: '820px',
             margin: '0 auto 2.75rem auto',
@@ -334,10 +335,10 @@ export const SolutionsView = () => {
             maxWidth: '1050px',
             margin: '0 auto',
             padding: '0.35rem',
-            backgroundColor: 'rgba(11, 19, 41, 0.6)',
+            backgroundColor: '#f8fafc',
             borderRadius: '16px',
-            border: '1px solid rgba(255, 255, 255, 0.1)',
-            boxShadow: '0 8px 32px rgba(0, 0, 0, 0.3)'
+            border: '1.5px solid #e2e8f0',
+            boxShadow: '0 2px 8px rgba(0, 0, 0, 0.04)'
           }}>
             {industries.map((ind) => {
               const IconComp = ind.icon;
@@ -350,7 +351,7 @@ export const SolutionsView = () => {
                     position: 'relative',
                     backgroundColor: 'transparent',
                     border: 'none',
-                    color: isSelected ? '#ffffff' : '#94a3b8',
+                    color: isSelected ? '#ffffff' : '#475569',
                     padding: '0.75rem 1.35rem',
                     borderRadius: '12px',
                     fontSize: '0.92rem',
@@ -371,10 +372,10 @@ export const SolutionsView = () => {
                       style={{
                         position: 'absolute',
                         inset: 0,
-                        backgroundColor: ind.color,
+                        backgroundColor: '#0071ba',
                         borderRadius: '12px',
-                        boxShadow: `0 8px 25px ${ind.color}60, inset 0 1px 1px rgba(255, 255, 255, 0.3)`,
-                        zIndex: -1
+                        zIndex: -1,
+                        boxShadow: '0 4px 14px rgba(0, 113, 186, 0.25)'
                       }}
                     />
                   )}

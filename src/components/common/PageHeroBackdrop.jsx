@@ -37,25 +37,25 @@ export function HeroFilterPill({
         fontWeight: active ? 700 : 500,
         letterSpacing: '0.01em',
         cursor: 'pointer',
-        // Glassmorphism styling
+        // Light Enterprise styling
         background: active
-          ? `linear-gradient(135deg, ${accentColor} 0%, rgba(0, 113, 186, 0.95) 100%)`
+          ? '#0071ba'
           : hovered
-          ? 'rgba(255, 255, 255, 0.08)'
-          : 'rgba(15, 23, 42, 0.72)',
-        color: active ? '#ffffff' : hovered ? '#ffffff' : '#cbd5e1',
+          ? '#eff6ff'
+          : '#ffffff',
+        color: active ? '#ffffff' : hovered ? '#0071ba' : '#0f172a',
         border: active
-          ? `1.5px solid ${accentColor}`
+          ? '1.5px solid #005a96'
           : hovered
-          ? `1px solid ${accentColor}80`
-          : '1px solid rgba(255, 255, 255, 0.12)',
+          ? '1.5px solid #bfdbfe'
+          : '1.5px solid #e2e8f0',
         backdropFilter: 'blur(12px)',
         WebkitBackdropFilter: 'blur(12px)',
         boxShadow: active
-          ? `0 0 24px ${accentColor}75, 0 8px 20px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.35)`
+          ? '0 4px 14px rgba(0, 113, 186, 0.25)'
           : hovered
-          ? `0 0 16px ${accentColor}40, 0 4px 12px rgba(0, 0, 0, 0.3)`
-          : '0 4px 12px rgba(0, 0, 0, 0.25)',
+          ? '0 4px 12px rgba(0, 113, 186, 0.12)'
+          : '0 2px 6px rgba(0, 0, 0, 0.04)',
         outline: 'none',
         userSelect: 'none'
       }}
@@ -126,9 +126,9 @@ export function PageHeroBackdrop({
         padding: '3rem 2rem 2.25rem 2rem',
         borderRadius: '24px',
         overflow: 'hidden',
-        background: 'linear-gradient(180deg, rgba(14, 26, 49, 0.65) 0%, rgba(6, 11, 20, 0.45) 100%)',
-        border: '1px solid rgba(0, 240, 255, 0.15)',
-        boxShadow: `0 20px 50px rgba(0, 0, 0, 0.6), 0 0 35px ${accentColor}25, inset 0 1px 0 rgba(255, 255, 255, 0.12)`,
+        background: 'linear-gradient(180deg, #ffffff 0%, #f8fafc 100%)',
+        border: '1.5px solid #e2e8f0',
+        boxShadow: `0 12px 35px rgba(0, 50, 100, 0.06), 0 0 20px ${accentColor}10`,
         backdropFilter: 'blur(16px)',
         WebkitBackdropFilter: 'blur(16px)',
         textAlign: 'center'
@@ -260,12 +260,11 @@ export function PageHeroBackdrop({
         {/* Main Page Title */}
         <h1 style={{
           fontSize: 'clamp(2.2rem, 4.4vw, 3.4rem)',
-          color: '#ffffff',
+          color: '#0f172a',
           marginBottom: '1.15rem',
           fontWeight: 800,
           letterSpacing: '-0.025em',
-          lineHeight: 1.16,
-          textShadow: '0 4px 25px rgba(0, 0, 0, 0.9), 0 0 35px rgba(0, 113, 186, 0.35)'
+          lineHeight: 1.16
         }}>
           {title} {highlightText && <span className="gradient-text">{highlightText}</span>}
         </h1>
@@ -273,12 +272,11 @@ export function PageHeroBackdrop({
         {/* Description */}
         {description && (
           <p style={{
-            color: '#cbd5e1',
+            color: '#475569',
             fontSize: 'clamp(0.98rem, 1.4vw, 1.12rem)',
             lineHeight: 1.68,
             maxWidth: '820px',
-            margin: '0 auto 2.25rem auto',
-            textShadow: '0 2px 10px rgba(0, 0, 0, 0.8)'
+            margin: '0 auto 2.25rem auto'
           }}>
             {description}
           </p>

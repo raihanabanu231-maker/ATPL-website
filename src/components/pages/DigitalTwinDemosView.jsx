@@ -334,8 +334,8 @@ export const DigitalTwinDemosView = memo(() => {
 
   return (
     <div style={{
-      backgroundColor: '#060b14',
-      color: '#f8fafc',
+      backgroundColor: '#ffffff',
+      color: '#0f172a',
       minHeight: '100vh',
       position: 'relative',
       overflowX: 'clip',

@@ -84,13 +84,13 @@ const InteractiveValueCard = ({ item, index }) => {
       style={{
         position: 'relative',
         borderRadius: '20px',
-        backgroundColor: 'rgba(6, 18, 38, 0.88)',
+        backgroundColor: '#ffffff',
         border: isHovered 
           ? `1.5px solid ${item.color}` 
-          : '1px solid rgba(0, 240, 255, 0.18)',
+          : '1px solid #e2e8f0',
         boxShadow: isHovered 
-          ? `0 20px 40px -15px ${item.accentGlow}, 0 0 25px rgba(0, 240, 255, 0.2)` 
-          : '0 8px 24px rgba(0, 0, 0, 0.45)',
+          ? `0 16px 36px -10px ${item.accentGlow}, 0 4px 12px rgba(0, 0, 0, 0.05)` 
+          : '0 4px 18px rgba(0, 0, 0, 0.04)',
         padding: '2.25rem 2rem',
         overflow: 'hidden',
         transition: 'border 0.25s ease, box-shadow 0.3s ease',
@@ -190,7 +190,7 @@ const InteractiveValueCard = ({ item, index }) => {
         <h3 style={{
           fontSize: '1.28rem',
           fontWeight: 800,
-          color: '#ffffff',
+          color: '#0f172a',
           lineHeight: 1.3,
           margin: '0 0 0.75rem 0',
           letterSpacing: '-0.015em'
@@ -201,7 +201,7 @@ const InteractiveValueCard = ({ item, index }) => {
         {/* Detailed Copywriting */}
         <p style={{
           fontSize: '0.96rem',
-          color: '#94a3b8',
+          color: '#475569',
           lineHeight: 1.68,
           margin: '0 0 1.5rem 0'
         }}>
@@ -214,9 +214,9 @@ const InteractiveValueCard = ({ item, index }) => {
           alignItems: 'center',
           gap: '0.5rem',
           paddingTop: '0.95rem',
-          borderTop: '1px solid rgba(0, 240, 255, 0.15)',
+          borderTop: '1px solid #e2e8f0',
           fontSize: '0.8rem',
-          color: '#cbd5e1',
+          color: '#64748b',
           fontWeight: 600
         }}>
           <CheckCircle2 size={15} color={item.color} style={{ flexShrink: 0 }} />
@@ -452,19 +452,14 @@ export const CoreValuesSection = () => {
       style={{
         position: 'relative',
         padding: '6rem 1.5rem 6.5rem 1.5rem',
-        backgroundColor: '#040914',
-        backgroundImage: `
-          radial-gradient(ellipse at 50% 10%, rgba(0, 113, 186, 0.18) 0%, transparent 65%),
-          linear-gradient(to right, rgba(0, 240, 255, 0.05) 1px, transparent 1px),
-          linear-gradient(to bottom, rgba(0, 240, 255, 0.05) 1px, transparent 1px)
-        `,
-        backgroundSize: '100% 100%, 48px 48px, 48px 48px',
-        borderTop: '1px solid rgba(0, 240, 255, 0.15)',
-        borderBottom: '1px solid rgba(0, 240, 255, 0.15)',
+        backgroundColor: '#ffffff',
+        backgroundImage: 'linear-gradient(180deg, #f8fafc 0%, #ffffff 100%)',
+        borderTop: '1px solid #e2e8f0',
+        borderBottom: '1px solid #e2e8f0',
         overflow: 'hidden'
       }}
     >
-      {/* Ambient Radial Depth Lighting */}
+      {/* Ambient Depth Lighting */}
       <div style={{
         position: 'absolute',
         top: '10%',
@@ -472,7 +467,7 @@ export const CoreValuesSection = () => {
         transform: 'translateX(-50%)',
         width: '800px',
         height: '400px',
-        background: 'radial-gradient(circle, rgba(0, 240, 255, 0.1) 0%, transparent 70%)',
+        background: 'radial-gradient(circle, rgba(0, 113, 186, 0.06) 0%, transparent 70%)',
         pointerEvents: 'none',
         zIndex: 0
       }} />
@@ -487,16 +482,17 @@ export const CoreValuesSection = () => {
             <span style={{
               fontSize: '0.8rem',
               fontWeight: 700,
-              color: '#00f0ff',
-              backgroundColor: 'rgba(0, 240, 255, 0.08)',
-              border: '1px solid rgba(0, 240, 255, 0.28)',
+              color: '#0071ba',
+              backgroundColor: '#eff6ff',
+              border: '1px solid #bfdbfe',
               padding: '0.35rem 0.95rem',
               borderRadius: '999px',
               display: 'inline-flex',
               alignItems: 'center',
-              gap: '0.45rem'
+              gap: '0.45rem',
+              boxShadow: '0 1px 3px rgba(0, 113, 186, 0.08)'
             }}>
-              <Sparkles size={14} color="#00f0ff" />
+              <Sparkles size={14} color="#0071ba" />
               ATPL Industrial Pillars, Shopfloor Verified
             </span>
           </div>
@@ -504,7 +500,7 @@ export const CoreValuesSection = () => {
           <h2 style={{
             fontSize: 'clamp(2.1rem, 3.8vw, 3.1rem)',
             fontWeight: 800,
-            color: '#ffffff',
+            color: '#0f172a',
             lineHeight: 1.2,
             letterSpacing: '-0.025em',
             margin: '0 0 1.25rem 0',
@@ -512,12 +508,12 @@ export const CoreValuesSection = () => {
             caretColor: 'transparent'
           }}>
             The core values and principles<br />
-            that <span style={{ color: '#00f0ff', textShadow: '0 0 25px rgba(0, 240, 255, 0.4)' }}>drive us</span>
+            that <span style={{ color: '#0071ba' }}>drive us</span>
           </h2>
 
           <p style={{
             fontSize: '1.05rem',
-            color: '#94a3b8',
+            color: '#475569',
             lineHeight: 1.65,
             maxWidth: '640px',
             margin: '0 auto 1.5rem auto'
@@ -623,9 +619,9 @@ export const CoreValuesSection = () => {
             marginTop: '4rem',
             padding: '1.5rem 2rem',
             borderRadius: '16px',
-            backgroundColor: 'rgba(6, 18, 38, 0.88)',
-            border: '1px solid rgba(0, 240, 255, 0.25)',
-            boxShadow: '0 10px 30px rgba(0, 0, 0, 0.45)',
+            backgroundColor: '#f8fafc',
+            border: '1.5px solid #e2e8f0',
+            boxShadow: '0 4px 18px rgba(0, 0, 0, 0.04)',
             display: 'flex',
             flexWrap: 'wrap',
             alignItems: 'center',
@@ -639,21 +635,21 @@ export const CoreValuesSection = () => {
               width: '42px',
               height: '42px',
               borderRadius: '10px',
-              backgroundColor: 'rgba(0, 240, 255, 0.12)',
-              border: '1px solid rgba(0, 240, 255, 0.25)',
-              color: '#00f0ff',
+              backgroundColor: '#eff6ff',
+              border: '1px solid #bfdbfe',
+              color: '#0071ba',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
               flexShrink: 0
             }}>
-              <Activity size={22} color="#00f0ff" />
+              <Activity size={22} color="#0071ba" />
             </div>
             <div>
-              <div style={{ fontSize: '0.78rem', color: '#94a3b8', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+              <div style={{ fontSize: '0.78rem', color: '#64748b', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
                 Engineering Core Status
               </div>
-              <div ref={progressTextRef} style={{ fontSize: '0.98rem', fontWeight: 800, color: '#ffffff' }}>
+              <div ref={progressTextRef} style={{ fontSize: '0.98rem', fontWeight: 800, color: '#0f172a' }}>
                 6/6 Pillars Active, 0% Section Explored
               </div>
             </div>

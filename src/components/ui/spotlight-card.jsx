@@ -4,9 +4,9 @@ import { motion } from 'framer-motion';
 export function SpotlightCard({
   children,
   className = '',
-  spotlightColor = 'rgba(0, 240, 255, 0.22)',
-  borderColor = 'rgba(0, 240, 255, 0.3)',
-  backgroundColor = '#0b1329',
+  spotlightColor = 'rgba(0, 113, 186, 0.08)',
+  borderColor = '#e2e8f0',
+  backgroundColor = '#ffffff',
   style = {},
   onClick,
   ...props
@@ -53,11 +53,11 @@ export function SpotlightCard({
       style={{
         position: 'relative',
         borderRadius: '16px',
-        border: `1px solid ${borderColor}`,
+        border: `1.5px solid ${borderColor}`,
         backgroundColor: backgroundColor,
         overflow: 'hidden',
         cursor: onClick ? 'pointer' : 'default',
-        boxShadow: '0 12px 35px rgba(0, 0, 0, 0.45)',
+        boxShadow: '0 4px 18px rgba(0, 0, 0, 0.04)',
         ...style
       }}
       className={className}

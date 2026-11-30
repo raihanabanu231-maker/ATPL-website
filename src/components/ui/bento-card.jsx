@@ -12,10 +12,10 @@ import { motion } from 'framer-motion';
 export const BentoCard = ({
   children,
   className = "",
-  spotlightColor = "rgba(0, 240, 255, 0.12)",
-  borderColor = "rgba(255, 255, 255, 0.12)",
-  glowBorderColor = "rgba(0, 240, 255, 0.35)",
-  bgGradient = "linear-gradient(165deg, rgba(15, 23, 42, 0.95) 0%, rgba(6, 11, 20, 0.95) 100%)",
+  spotlightColor = "rgba(0, 113, 186, 0.08)",
+  borderColor = "#e2e8f0",
+  glowBorderColor = "rgba(0, 113, 186, 0.45)",
+  bgGradient = "linear-gradient(180deg, #ffffff 0%, #f8fafc 100%)",
   style = {},
   onClick
 }) => {
@@ -60,12 +60,12 @@ export const BentoCard = ({
       style={{
         position: 'relative',
         borderRadius: '16px',
-        border: `1px solid ${opacity > 0 ? glowBorderColor : borderColor}`,
+        border: `1.5px solid ${opacity > 0 ? glowBorderColor : borderColor}`,
         background: bgGradient,
         overflow: 'hidden',
         boxShadow: opacity > 0 
-          ? '0 16px 36px -10px rgba(0, 0, 0, 0.5), 0 0 20px rgba(0, 240, 255, 0.08)' 
-          : '0 8px 24px -10px rgba(0, 0, 0, 0.35)',
+          ? '0 16px 36px -10px rgba(0, 50, 100, 0.1), 0 0 20px rgba(0, 113, 186, 0.06)' 
+          : '0 4px 18px rgba(0, 0, 0, 0.04)',
         cursor: onClick ? 'pointer' : 'default',
         transition: 'border-color 0.3s ease, box-shadow 0.3s ease',
         ...style

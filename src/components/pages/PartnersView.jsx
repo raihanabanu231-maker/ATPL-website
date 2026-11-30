@@ -339,7 +339,7 @@ export const PartnersView = () => {
   }, [filteredPartners.length]);
 
   return (
-    <div style={{ backgroundColor: '#050b18', color: '#eaf1fb', minHeight: '100vh', overflowX: 'clip', fontFamily: 'Inter, system-ui, sans-serif' }}>
+    <div style={{ backgroundColor: '#ffffff', color: '#0f172a', minHeight: '100vh', overflowX: 'clip', fontFamily: 'Inter, system-ui, sans-serif' }}>
       
       <style>{`
         .partner-marquee-track {
@@ -369,7 +369,7 @@ export const PartnersView = () => {
           transition: box-shadow 0.25s ease, transform 0.25s ease;
         }
         .ring-3d-tile:hover {
-          box-shadow: 0 10px 30px rgba(34, 211, 238, 0.4), 0 0 0 2px #22d3ee !important;
+          box-shadow: 0 10px 30px rgba(0, 113, 186, 0.25), 0 0 0 2px #0071ba !important;
         }
         @media (max-width: 768px) {
           .ring-3d-stage {
@@ -392,7 +392,8 @@ export const PartnersView = () => {
         justifyContent: 'center',
         padding: '5.5rem 1.5rem 3rem 1.5rem',
         overflow: 'hidden',
-        background: 'radial-gradient(ellipse 90% 60% at 50% -10%, rgba(34, 211, 238, 0.12) 0%, rgba(5, 11, 24, 0.98) 70%, #050b18 100%)'
+        background: 'linear-gradient(180deg, #f8fafc 0%, #ffffff 100%)',
+        borderBottom: '1px solid #e2e8f0'
       }}>
 
         <div style={{ position: 'relative', zIndex: 2, textAlign: 'center', maxWidth: '960px', margin: '0 auto' }}>
@@ -403,16 +404,16 @@ export const PartnersView = () => {
             alignItems: 'center',
             gap: '8px',
             padding: '6px 18px',
-            backgroundColor: 'rgba(34, 211, 238, 0.1)',
-            border: '1px solid rgba(34, 211, 238, 0.28)',
+            backgroundColor: '#eff6ff',
+            border: '1.5px solid #bfdbfe',
             borderRadius: '999px',
-            color: '#22d3ee',
+            color: '#0071ba',
             fontSize: '12px',
             fontWeight: 800,
             letterSpacing: '0.08em',
             marginBottom: '1.5rem'
           }}>
-            <span style={{ width: '7px', height: '7px', borderRadius: '50%', backgroundColor: '#22d3ee', boxShadow: '0 0 8px #22d3ee' }} />
+            <span style={{ width: '7px', height: '7px', borderRadius: '50%', backgroundColor: '#0071ba', boxShadow: '0 0 8px rgba(0, 113, 186, 0.6)' }} />
             <span>CERTIFIED INDUSTRIAL ALLIANCES &amp; OEM NETWORK</span>
           </div>
 
@@ -422,13 +423,12 @@ export const PartnersView = () => {
             fontWeight: 900,
             lineHeight: 1.15,
             letterSpacing: '-0.03em',
-            color: '#ffffff',
+            color: '#0f172a',
             margin: '0 0 1.25rem 0'
           }}>
             Technology Partners for Industrial<br />
             <span style={{
-              color: '#22d3ee',
-              textShadow: '0 0 30px rgba(34, 211, 238, 0.45)',
+              color: '#0071ba',
               display: 'inline-block',
               minWidth: '220px'
             }}>
@@ -438,7 +438,7 @@ export const PartnersView = () => {
 
           <p style={{
             fontSize: 'clamp(1rem, 1.25vw, 1.15rem)',
-            color: '#94a3b8',
+            color: '#475569',
             lineHeight: 1.65,
             maxWidth: '740px',
             margin: '0 auto 2.5rem auto'
@@ -454,17 +454,17 @@ export const PartnersView = () => {
             maxWidth: '760px',
             margin: '0 auto'
           }}>
-            <div style={{ backgroundColor: 'rgba(8, 20, 42, 0.75)', border: '1px solid rgba(255, 255, 255, 0.08)', borderRadius: '16px', padding: '1.25rem', backdropFilter: 'blur(12px)' }}>
-              <div style={{ fontSize: 'clamp(2rem, 3.2vw, 2.6rem)', fontWeight: 900, color: '#22d3ee', lineHeight: 1, marginBottom: '6px' }}>17+</div>
-              <div style={{ fontSize: '12px', fontWeight: 700, color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.06em' }}>Certified Global Partners</div>
+            <div style={{ backgroundColor: '#ffffff', border: '1.5px solid #e2e8f0', borderRadius: '16px', padding: '1.25rem', boxShadow: '0 4px 18px rgba(0, 0, 0, 0.04)' }}>
+              <div style={{ fontSize: 'clamp(2rem, 3.2vw, 2.6rem)', fontWeight: 900, color: '#0071ba', lineHeight: 1, marginBottom: '6px' }}>17+</div>
+              <div style={{ fontSize: '12px', fontWeight: 700, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.06em' }}>Certified Global Partners</div>
             </div>
-            <div style={{ backgroundColor: 'rgba(8, 20, 42, 0.75)', border: '1px solid rgba(255, 255, 255, 0.08)', borderRadius: '16px', padding: '1.25rem', backdropFilter: 'blur(12px)' }}>
-              <div style={{ fontSize: 'clamp(2rem, 3.2vw, 2.6rem)', fontWeight: 900, color: '#22d3ee', lineHeight: 1, marginBottom: '6px' }}>15+</div>
-              <div style={{ fontSize: '12px', fontWeight: 700, color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.06em' }}>Key Industry Sectors</div>
+            <div style={{ backgroundColor: '#ffffff', border: '1.5px solid #e2e8f0', borderRadius: '16px', padding: '1.25rem', boxShadow: '0 4px 18px rgba(0, 0, 0, 0.04)' }}>
+              <div style={{ fontSize: 'clamp(2rem, 3.2vw, 2.6rem)', fontWeight: 900, color: '#0071ba', lineHeight: 1, marginBottom: '6px' }}>15+</div>
+              <div style={{ fontSize: '12px', fontWeight: 700, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.06em' }}>Key Industry Sectors</div>
             </div>
-            <div style={{ backgroundColor: 'rgba(8, 20, 42, 0.75)', border: '1px solid rgba(255, 255, 255, 0.08)', borderRadius: '16px', padding: '1.25rem', backdropFilter: 'blur(12px)' }}>
-              <div style={{ fontSize: 'clamp(2rem, 3.2vw, 2.6rem)', fontWeight: 900, color: '#22d3ee', lineHeight: 1, marginBottom: '6px' }}>64+</div>
-              <div style={{ fontSize: '12px', fontWeight: 700, color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.06em' }}>Supported Product Lines</div>
+            <div style={{ backgroundColor: '#ffffff', border: '1.5px solid #e2e8f0', borderRadius: '16px', padding: '1.25rem', boxShadow: '0 4px 18px rgba(0, 0, 0, 0.04)' }}>
+              <div style={{ fontSize: 'clamp(2rem, 3.2vw, 2.6rem)', fontWeight: 900, color: '#0071ba', lineHeight: 1, marginBottom: '6px' }}>64+</div>
+              <div style={{ fontSize: '12px', fontWeight: 700, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.06em' }}>Supported Product Lines</div>
             </div>
           </div>
         </div>
@@ -477,9 +477,9 @@ export const PartnersView = () => {
         position: 'relative',
         width: '100%',
         overflow: 'hidden',
-        backgroundColor: 'rgba(4, 12, 28, 0.9)',
-        borderTop: '1px solid rgba(255, 255, 255, 0.08)',
-        borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
+        backgroundColor: '#f8fafc',
+        borderTop: '1px solid #e2e8f0',
+        borderBottom: '1px solid #e2e8f0',
         padding: '14px 0',
         marginBottom: '3rem'
       }}>

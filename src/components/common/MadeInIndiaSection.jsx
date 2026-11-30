@@ -51,13 +51,13 @@ export const MadeInIndiaSection = () => {
     <section 
       style={{
         position: 'relative',
-        backgroundColor: '#050b16',
-        background: 'radial-gradient(ellipse at 50% 20%, #0d1e38 0%, #071020 60%, #030711 100%)',
-        color: '#ffffff',
+        backgroundColor: '#ffffff',
+        background: 'linear-gradient(180deg, #f8fafc 0%, #ffffff 100%)',
+        color: '#0f172a',
         padding: '5.5rem 1.5rem',
         overflow: 'hidden',
-        borderTop: '1px solid rgba(0, 240, 255, 0.15)',
-        borderBottom: '1px solid rgba(0, 240, 255, 0.15)'
+        borderTop: '1px solid #e2e8f0',
+        borderBottom: '1px solid #e2e8f0'
       }}
     >
       {/* Background Volumetric Glows */}
@@ -70,7 +70,7 @@ export const MadeInIndiaSection = () => {
           transform: 'translateX(-50%)',
           width: '75%',
           height: '450px',
-          background: 'radial-gradient(ellipse at center, rgba(0, 113, 186, 0.18) 0%, rgba(0, 240, 255, 0.06) 45%, transparent 70%)',
+          background: 'radial-gradient(ellipse at center, rgba(0, 113, 186, 0.08) 0%, rgba(2, 132, 199, 0.03) 45%, transparent 70%)',
           filter: 'blur(50px)',
           pointerEvents: 'none',
           zIndex: 0
@@ -83,11 +83,11 @@ export const MadeInIndiaSection = () => {
           position: 'absolute',
           inset: 0,
           pointerEvents: 'none',
-          opacity: 0.12,
+          opacity: 0.06,
           zIndex: 0,
           backgroundImage: `
-            linear-gradient(to right, rgba(0, 240, 255, 0.15) 1px, transparent 1px),
-            linear-gradient(to bottom, rgba(0, 240, 255, 0.15) 1px, transparent 1px)
+            linear-gradient(to right, rgba(0, 113, 186, 0.3) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(0, 113, 186, 0.3) 1px, transparent 1px)
           `,
           backgroundSize: '48px 48px',
           maskImage: 'radial-gradient(ellipse at center, black 40%, transparent 80%)',
@@ -107,15 +107,16 @@ export const MadeInIndiaSection = () => {
               display: 'inline-flex',
               alignItems: 'center',
               gap: '0.45rem',
-              backgroundColor: 'rgba(0, 240, 255, 0.08)',
-              border: '1px solid rgba(0, 240, 255, 0.28)',
+              backgroundColor: '#eff6ff',
+              border: '1px solid #bfdbfe',
               padding: '0.35rem 0.95rem',
               borderRadius: '999px',
               fontSize: '0.8rem',
               fontWeight: 700,
-              color: 'var(--color-brand-cyan, #00f0ff)'
+              color: '#0071ba',
+              boxShadow: '0 1px 3px rgba(0, 113, 186, 0.08)'
             }}>
-              <Globe2 size={13} color="#00f0ff" />
+              <Globe2 size={13} color="#0071ba" />
               <span>ATPL Industrial Platform, Domestic R&amp;D, Global Execution</span>
             </span>
           </div>
@@ -125,27 +126,26 @@ export const MadeInIndiaSection = () => {
             fontWeight: 900,
             lineHeight: 1.15,
             letterSpacing: '-0.03em',
-            color: '#ffffff',
+            color: '#0f172a',
             margin: '0 0 1.25rem 0',
             fontFamily: 'var(--font-display, Inter, sans-serif)'
           }}>
             Made in India.<br />
-            <span className="gradient-text">Engineered for the World.</span>
+            <span style={{ color: '#0071ba', background: 'linear-gradient(135deg, #0071ba 0%, #0284c7 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>Engineered for the World.</span>
           </h2>
 
           {/* Electric Cyan & Royal Accent Sheen Line */}
           <div style={{
             width: '64px',
             height: '3.5px',
-            background: 'linear-gradient(90deg, #00f0ff 0%, #0071ba 100%)',
+            background: 'linear-gradient(90deg, #0071ba 0%, #0284c7 100%)',
             borderRadius: '999px',
-            margin: '0 auto 1.5rem auto',
-            boxShadow: '0 0 12px rgba(0, 240, 255, 0.5)'
+            margin: '0 auto 1.5rem auto'
           }} />
 
           <p style={{
             fontSize: 'clamp(1rem, 1.2vw, 1.12rem)',
-            color: '#94a3b8',
+            color: '#475569',
             lineHeight: 1.65,
             maxWidth: '680px',
             margin: '0 auto'
@@ -164,12 +164,11 @@ export const MadeInIndiaSection = () => {
           gap: '2rem 1rem',
           alignItems: 'center',
           marginBottom: '3.75rem',
-          padding: '2rem 1.5rem',
-          backgroundColor: 'rgba(15, 23, 42, 0.55)',
-          backdropFilter: 'blur(12px)',
-          border: '1px solid rgba(255, 255, 255, 0.08)',
+          padding: '2.5rem 1.75rem',
+          backgroundColor: '#ffffff',
           borderRadius: '20px',
-          boxShadow: '0 20px 45px rgba(0, 0, 0, 0.4)'
+          boxShadow: '0 20px 45px -15px rgba(0, 50, 100, 0.08)',
+          border: '1.5px solid #e2e8f0'
         }}>
           {metrics.map((item, index) => (
             <div 
@@ -177,7 +176,7 @@ export const MadeInIndiaSection = () => {
               style={{
                 textAlign: 'center',
                 padding: '0.75rem 1rem',
-                borderRight: index < metrics.length - 1 ? '1px solid rgba(255, 255, 255, 0.08)' : 'none',
+                borderRight: index < metrics.length - 1 ? '1px solid #e2e8f0' : 'none',
                 position: 'relative'
               }}
             >
@@ -186,7 +185,7 @@ export const MadeInIndiaSection = () => {
                 fontWeight: 900,
                 lineHeight: 1.1,
                 letterSpacing: '-0.03em',
-                color: '#ffffff',
+                color: '#0071ba',
                 marginBottom: '0.45rem',
                 fontFamily: 'var(--font-display, Inter, sans-serif)'
               }}>
@@ -200,7 +199,7 @@ export const MadeInIndiaSection = () => {
               <div style={{
                 fontSize: '0.94rem',
                 fontWeight: 800,
-                color: '#e2e8f0',
+                color: '#0f172a',
                 lineHeight: 1.35,
                 marginBottom: '0.25rem'
               }}>
@@ -209,7 +208,7 @@ export const MadeInIndiaSection = () => {
 
               <div style={{
                 fontSize: '0.78rem',
-                color: '#94a3b8',
+                color: '#64748b',
                 fontWeight: 500
               }}>
                 {item.subtext}
@@ -223,13 +222,13 @@ export const MadeInIndiaSection = () => {
            ========================================================================= */}
         <div style={{ textAlign: 'center', position: 'relative' }}>
           <div style={{ position: 'relative', display: 'inline-flex' }}>
-            <GlowEffect colors={['#00f0ff', '#0071ba', '#38bdf8']} mode="breathe" blur="soft" duration={4} scale={1.12} />
+            <GlowEffect colors={['#29A6E8', '#0071ba', '#38bdf8']} mode="breathe" blur="soft" duration={4} scale={1.12} />
             <MagneticButton
               onClick={handleLearnMore}
               style={{
-                backgroundColor: 'rgba(0, 113, 186, 0.25)',
+                backgroundColor: '#0071ba',
                 color: '#ffffff',
-                border: '1.5px solid rgba(0, 240, 255, 0.5)',
+                border: '1.5px solid #005a96',
                 padding: '0.95rem 2.4rem',
                 fontSize: '0.88rem',
                 fontWeight: 800,
@@ -240,7 +239,7 @@ export const MadeInIndiaSection = () => {
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '0.65rem',
-                boxShadow: '0 8px 30px rgba(0, 113, 186, 0.35)',
+                boxShadow: '0 8px 24px rgba(0, 113, 186, 0.35)',
                 position: 'relative',
                 zIndex: 1,
                 minHeight: '48px'

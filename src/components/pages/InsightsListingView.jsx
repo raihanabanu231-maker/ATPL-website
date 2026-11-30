@@ -79,31 +79,18 @@ export const InsightsListingView = () => {
   return (
     <div style={{
       minHeight: '100vh',
-      background: 'linear-gradient(180deg, #040812 0%, #060b14 100%)',
-      color: '#f8fafc',
+      background: '#ffffff',
+      color: '#0f172a',
       paddingBottom: '6rem'
     }}>
       {/* 1. HERO SECTION */}
       <section style={{
         position: 'relative',
         padding: '5rem 1.5rem 3.5rem',
-        borderBottom: '1px solid rgba(0, 240, 255, 0.12)',
-        overflow: 'hidden'
+        borderBottom: '1px solid #e2e8f0',
+        overflow: 'hidden',
+        background: 'linear-gradient(180deg, #f8fafc 0%, #ffffff 100%)'
       }}>
-        {/* Glow ambient background aura */}
-        <div style={{
-          position: 'absolute',
-          top: '-20%',
-          left: '50%',
-          transform: 'translateX(-50%)',
-          width: '750px',
-          height: '420px',
-          background: 'radial-gradient(circle, rgba(0, 240, 255, 0.12) 0%, rgba(232, 88, 116, 0.08) 50%, transparent 70%)',
-          filter: 'blur(70px)',
-          pointerEvents: 'none',
-          zIndex: 0
-        }} />
-
         <div style={{ maxWidth: '1240px', margin: '0 auto', position: 'relative', zIndex: 1, textAlign: 'center' }}>
           
           {/* Engineering Badge */}
@@ -111,40 +98,38 @@ export const InsightsListingView = () => {
             display: 'inline-flex',
             alignItems: 'center',
             gap: '0.5rem',
-            background: 'rgba(0, 240, 255, 0.08)',
-            border: '1px solid rgba(0, 240, 255, 0.3)',
+            background: '#eff6ff',
+            border: '1.5px solid #bfdbfe',
             borderRadius: '999px',
             padding: '0.4rem 1.1rem',
             marginBottom: '1.5rem',
             fontSize: '0.78rem',
-            fontFamily: 'var(--font-mono, monospace)',
+            fontWeight: 800,
             letterSpacing: '0.08em',
-            color: '#00f0ff',
+            color: '#0071ba',
             textTransform: 'uppercase'
           }}>
-            <Sparkles size={14} color="#00f0ff" />
+            <Sparkles size={14} color="#0071ba" />
             <span>Field Deployment Notes &amp; Teardowns</span>
           </div>
 
           {/* Hero Title */}
           <h1 style={{
             fontSize: 'clamp(2.5rem, 5.5vw, 4.2rem)',
-            fontWeight: 800,
+            fontWeight: 900,
             lineHeight: 1.1,
             letterSpacing: '-0.025em',
             margin: '0 0 1.25rem',
-            background: 'linear-gradient(135deg, #ffffff 30%, #94a3b8 70%, #00f0ff 100%)',
-            WebkitBackgroundClip: 'text',
-            WebkitTextFillColor: 'transparent',
+            color: '#0f172a',
             fontFamily: 'var(--font-display, sans-serif)'
           }}>
-            Insights
+            Technical <span style={{ color: '#0071ba' }}>Insights</span>
           </h1>
 
           {/* Required Subtitle */}
           <p style={{
             fontSize: 'clamp(1rem, 1.8vw, 1.25rem)',
-            color: '#94a3b8',
+            color: '#475569',
             maxWidth: '820px',
             margin: '0 auto 2.5rem',
             lineHeight: 1.6
@@ -162,14 +147,13 @@ export const InsightsListingView = () => {
               position: 'relative',
               display: 'flex',
               alignItems: 'center',
-              background: 'rgba(15, 23, 42, 0.75)',
-              border: '1px solid rgba(0, 240, 255, 0.25)',
+              background: '#ffffff',
+              border: '1.5px solid #cbd5e1',
               borderRadius: '14px',
               padding: '0.35rem 0.6rem 0.35rem 1.25rem',
-              boxShadow: '0 8px 32px rgba(0, 0, 0, 0.4), inset 0 0 12px rgba(0, 240, 255, 0.05)',
-              backdropFilter: 'blur(12px)'
+              boxShadow: '0 4px 18px rgba(0, 0, 0, 0.04)'
             }}>
-              <Search size={20} color="#00f0ff" style={{ flexShrink: 0, marginRight: '0.85rem' }} />
+              <Search size={20} color="#0071ba" style={{ flexShrink: 0, marginRight: '0.85rem' }} />
               <input
                 type="text"
                 placeholder="Search by title, technology, client (Ola, Sundram, Proconnect) or author..."
@@ -179,7 +163,7 @@ export const InsightsListingView = () => {
                   flex: 1,
                   background: 'transparent',
                   border: 'none',
-                  color: '#ffffff',
+                  color: '#0f172a',
                   fontSize: '0.96rem',
                   outline: 'none',
                   fontFamily: 'inherit'
@@ -189,12 +173,13 @@ export const InsightsListingView = () => {
                 <button
                   onClick={() => setSearchQuery('')}
                   style={{
-                    background: 'rgba(255, 255, 255, 0.1)',
-                    border: 'none',
-                    color: '#94a3b8',
+                    background: '#eff6ff',
+                    border: '1px solid #bfdbfe',
+                    color: '#0071ba',
                     borderRadius: '8px',
                     padding: '0.3rem 0.6rem',
                     fontSize: '0.78rem',
+                    fontWeight: 700,
                     cursor: 'pointer',
                     marginRight: '0.5rem'
                   }}
@@ -222,37 +207,39 @@ export const InsightsListingView = () => {
                   onClick={() => setSelectedCategory(category)}
                   style={{
                     background: active 
-                      ? 'linear-gradient(135deg, rgba(0, 240, 255, 0.22) 0%, rgba(0, 113, 186, 0.3) 100%)' 
-                      : 'rgba(15, 23, 42, 0.65)',
+                      ? '#0071ba' 
+                      : '#ffffff',
                     border: active 
-                      ? '1px solid #00f0ff' 
-                      : '1px solid rgba(255, 255, 255, 0.08)',
-                    color: active ? '#ffffff' : '#94a3b8',
+                      ? '1.5px solid #005a96' 
+                      : '1.5px solid #e2e8f0',
+                    color: active ? '#ffffff' : '#0f172a',
                     padding: '0.55rem 1.15rem',
                     borderRadius: '999px',
                     fontSize: '0.85rem',
-                    fontWeight: active ? 700 : 500,
+                    fontWeight: active ? 800 : 600,
                     cursor: 'pointer',
                     transition: 'all 0.2s cubic-bezier(0.16, 1, 0.3, 1)',
-                    boxShadow: active ? '0 0 15px rgba(0, 240, 255, 0.3)' : 'none',
+                    boxShadow: active ? '0 4px 14px rgba(0, 113, 186, 0.25)' : '0 1px 3px rgba(0, 0, 0, 0.03)',
                     display: 'flex',
                     alignItems: 'center',
                     gap: '0.45rem'
                   }}
                   onMouseEnter={(e) => {
                     if (!active) {
-                      e.currentTarget.style.borderColor = 'rgba(0, 240, 255, 0.35)';
-                      e.currentTarget.style.color = '#ffffff';
+                      e.currentTarget.style.borderColor = '#0071ba';
+                      e.currentTarget.style.color = '#0071ba';
+                      e.currentTarget.style.background = '#eff6ff';
                     }
                   }}
                   onMouseLeave={(e) => {
                     if (!active) {
-                      e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.08)';
-                      e.currentTarget.style.color = '#94a3b8';
+                      e.currentTarget.style.borderColor = '#e2e8f0';
+                      e.currentTarget.style.color = '#0f172a';
+                      e.currentTarget.style.background = '#ffffff';
                     }
                   }}
                 >
-                  {active && <CheckCircle2 size={13} color="#00f0ff" />}
+                  {active && <CheckCircle2 size={13} color="#ffffff" />}
                   <span>{category}</span>
                 </button>
               );
@@ -345,26 +332,26 @@ export const InsightsListingView = () => {
             <div
               onClick={() => navigateToInsight(featuredPost.slug)}
               style={{
-                background: 'linear-gradient(135deg, rgba(15, 23, 42, 0.9) 0%, rgba(9, 14, 26, 0.95) 100%)',
-                border: '1px solid rgba(0, 240, 255, 0.25)',
+                background: '#ffffff',
+                border: '1.5px solid #e2e8f0',
                 borderRadius: '24px',
                 overflow: 'hidden',
                 cursor: 'pointer',
                 display: 'grid',
                 gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))',
-                boxShadow: '0 20px 50px rgba(0, 0, 0, 0.5), 0 0 30px rgba(0, 240, 255, 0.1)',
+                boxShadow: '0 4px 20px rgba(0, 50, 100, 0.05)',
                 transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
                 position: 'relative'
               }}
               onMouseEnter={(e) => {
-                e.currentTarget.style.borderColor = '#00f0ff';
+                e.currentTarget.style.borderColor = '#0071ba';
                 e.currentTarget.style.transform = 'translateY(-3px)';
-                e.currentTarget.style.boxShadow = '0 25px 60px rgba(0, 0, 0, 0.6), 0 0 40px rgba(0, 240, 255, 0.2)';
+                e.currentTarget.style.boxShadow = '0 16px 36px rgba(0, 113, 186, 0.12)';
               }}
               onMouseLeave={(e) => {
-                e.currentTarget.style.borderColor = 'rgba(0, 240, 255, 0.25)';
+                e.currentTarget.style.borderColor = '#e2e8f0';
                 e.currentTarget.style.transform = 'translateY(0)';
-                e.currentTarget.style.boxShadow = '0 20px 50px rgba(0, 0, 0, 0.5), 0 0 30px rgba(0, 240, 255, 0.1)';
+                e.currentTarget.style.boxShadow = '0 4px 20px rgba(0, 50, 100, 0.05)';
               }}
             >
               {/* Cover Image */}
@@ -382,22 +369,17 @@ export const InsightsListingView = () => {
                 />
                 <div style={{
                   position: 'absolute',
-                  inset: 0,
-                  background: 'linear-gradient(to right, transparent 60%, rgba(15, 23, 42, 0.95) 100%)'
-                }} />
-                <div style={{
-                  position: 'absolute',
                   top: '1.25rem',
                   left: '1.25rem',
-                  background: 'rgba(4, 9, 20, 0.85)',
-                  border: '1px solid rgba(0, 240, 255, 0.4)',
-                  backdropFilter: 'blur(8px)',
-                  color: '#00f0ff',
+                  background: '#ffffff',
+                  border: '1px solid #bfdbfe',
+                  color: '#0071ba',
                   padding: '0.35rem 0.85rem',
                   borderRadius: '999px',
                   fontSize: '0.75rem',
-                  fontWeight: 700,
-                  letterSpacing: '0.04em'
+                  fontWeight: 800,
+                  letterSpacing: '0.04em',
+                  boxShadow: '0 2px 8px rgba(0, 0, 0, 0.08)'
                 }}>
                   {featuredPost.category}
                 </div>
@@ -408,12 +390,13 @@ export const InsightsListingView = () => {
                 padding: '2.5rem',
                 display: 'flex',
                 flexDirection: 'column',
-                justifyContent: 'space-between'
+                justifyContent: 'space-between',
+                background: '#ffffff'
               }}>
                 <div>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', color: '#94a3b8', fontSize: '0.82rem', marginBottom: '1rem' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', color: '#64748b', fontSize: '0.82rem', marginBottom: '1rem' }}>
                     <span style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
-                      <Calendar size={14} color="#00f0ff" />
+                      <Calendar size={14} color="#0071ba" />
                       {formatDate(featuredPost.publishedAt)}
                     </span>
                     <span>•</span>
@@ -427,7 +410,7 @@ export const InsightsListingView = () => {
                     fontSize: 'clamp(1.5rem, 2.4vw, 2.1rem)',
                     fontWeight: 800,
                     lineHeight: 1.25,
-                    color: '#ffffff',
+                    color: '#0f172a',
                     margin: '0 0 1rem',
                     fontFamily: 'var(--font-display, sans-serif)'
                   }}>
@@ -437,7 +420,7 @@ export const InsightsListingView = () => {
                   <p style={{
                     fontSize: '0.98rem',
                     lineHeight: 1.6,
-                    color: '#cbd5e1',
+                    color: '#475569',
                     margin: '0 0 1.5rem'
                   }}>
                     {featuredPost.excerpt}
@@ -448,12 +431,13 @@ export const InsightsListingView = () => {
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem', marginBottom: '2rem' }}>
                       {featuredPost.tags.slice(0, 4).map((tag, tIdx) => (
                         <span key={tIdx} style={{
-                          background: 'rgba(255, 255, 255, 0.05)',
-                          border: '1px solid rgba(255, 255, 255, 0.1)',
+                          background: '#eff6ff',
+                          border: '1px solid #bfdbfe',
                           borderRadius: '6px',
                           padding: '0.25rem 0.55rem',
                           fontSize: '0.74rem',
-                          color: '#94a3b8'
+                          color: '#0071ba',
+                          fontWeight: 600
                         }}>
                           #{tag}
                         </span>
@@ -535,25 +519,26 @@ export const InsightsListingView = () => {
                   key={post.id || post.slug}
                   onClick={() => navigateToInsight(post.slug)}
                   style={{
-                    background: 'rgba(15, 23, 42, 0.65)',
-                    border: '1px solid rgba(255, 255, 255, 0.08)',
+                    background: '#ffffff',
+                    border: '1.5px solid #e2e8f0',
                     borderRadius: '18px',
                     overflow: 'hidden',
                     cursor: 'pointer',
                     display: 'flex',
                     flexDirection: 'column',
                     transition: 'all 0.25s cubic-bezier(0.16, 1, 0.3, 1)',
-                    position: 'relative'
+                    position: 'relative',
+                    boxShadow: '0 4px 18px rgba(0, 50, 100, 0.04)'
                   }}
                   onMouseEnter={(e) => {
-                    e.currentTarget.style.borderColor = 'rgba(0, 240, 255, 0.4)';
+                    e.currentTarget.style.borderColor = '#0071ba';
                     e.currentTarget.style.transform = 'translateY(-4px)';
-                    e.currentTarget.style.boxShadow = '0 16px 36px rgba(0, 0, 0, 0.4), 0 0 20px rgba(0, 240, 255, 0.1)';
+                    e.currentTarget.style.boxShadow = '0 16px 36px rgba(0, 113, 186, 0.12)';
                   }}
                   onMouseLeave={(e) => {
-                    e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.08)';
+                    e.currentTarget.style.borderColor = '#e2e8f0';
                     e.currentTarget.style.transform = 'translateY(0)';
-                    e.currentTarget.style.boxShadow = 'none';
+                    e.currentTarget.style.boxShadow = '0 4px 18px rgba(0, 50, 100, 0.04)';
                   }}
                 >
                   {/* Cover Image */}
@@ -572,25 +557,25 @@ export const InsightsListingView = () => {
                       position: 'absolute',
                       top: '1rem',
                       left: '1rem',
-                      background: 'rgba(4, 9, 20, 0.85)',
-                      border: '1px solid rgba(0, 240, 255, 0.3)',
-                      backdropFilter: 'blur(8px)',
-                      color: '#00f0ff',
+                      background: '#ffffff',
+                      border: '1px solid #bfdbfe',
+                      color: '#0071ba',
                       padding: '0.25rem 0.75rem',
                       borderRadius: '999px',
                       fontSize: '0.72rem',
-                      fontWeight: 700
+                      fontWeight: 800,
+                      boxShadow: '0 2px 6px rgba(0, 0, 0, 0.06)'
                     }}>
                       {post.category}
                     </div>
                   </div>
 
                   {/* Body */}
-                  <div style={{ padding: '1.5rem', flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+                  <div style={{ padding: '1.5rem', flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', background: '#ffffff' }}>
                     <div>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', color: '#94a3b8', fontSize: '0.78rem', marginBottom: '0.75rem' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', color: '#64748b', fontSize: '0.78rem', marginBottom: '0.75rem' }}>
                         <span style={{ display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
-                          <Calendar size={13} color="#00f0ff" />
+                          <Calendar size={13} color="#0071ba" />
                           {formatDate(post.publishedAt)}
                         </span>
                         <span>•</span>
@@ -602,9 +587,9 @@ export const InsightsListingView = () => {
 
                       <h4 style={{
                         fontSize: '1.18rem',
-                        fontWeight: 700,
+                        fontWeight: 800,
                         lineHeight: 1.35,
-                        color: '#ffffff',
+                        color: '#0f172a',
                         margin: '0 0 0.85rem'
                       }}>
                         {post.title}
@@ -613,7 +598,7 @@ export const InsightsListingView = () => {
                       <p style={{
                         fontSize: '0.88rem',
                         lineHeight: 1.6,
-                        color: '#94a3b8',
+                        color: '#475569',
                         margin: '0 0 1.25rem',
                         display: '-webkit-box',
                         WebkitLineClamp: 3,
@@ -630,7 +615,7 @@ export const InsightsListingView = () => {
                       alignItems: 'center',
                       justifyContent: 'space-between',
                       paddingTop: '1rem',
-                      borderTop: '1px solid rgba(255, 255, 255, 0.06)'
+                      borderTop: '1px solid #e2e8f0'
                     }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
                         <img
@@ -639,10 +624,24 @@ export const InsightsListingView = () => {
                           style={{ width: '32px', height: '32px', borderRadius: '50%', objectFit: 'cover' }}
                         />
                         <div>
-                          <div style={{ fontSize: '0.82rem', fontWeight: 600, color: '#f1f5f9' }}>{post.author?.name}</div>
+                          <div style={{ fontSize: '0.82rem', fontWeight: 700, color: '#0f172a' }}>{post.author?.name}</div>
                           <div style={{ fontSize: '0.7rem', color: '#64748b' }}>{post.author?.role}</div>
                         </div>
                       </div>
+
+                      <span style={{
+                        width: '32px',
+                        height: '32px',
+                        borderRadius: '50%',
+                        background: '#eff6ff',
+                        border: '1px solid #bfdbfe',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        color: '#0071ba'
+                      }}>
+                        <ArrowRight size={14} />
+                      </span>
 
                       <span style={{
                         width: '32px',

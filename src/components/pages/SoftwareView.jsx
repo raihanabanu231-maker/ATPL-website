@@ -558,11 +558,11 @@ export const SoftwareView = () => {
         .software-card-inner {
           width: 260px;
           height: 365px;
-          background: linear-gradient(165deg, #0e172a 0%, #060b14 100%);
+          background: #ffffff;
           border-radius: 18px;
-          border: 1.5px solid rgba(255, 255, 255, 0.12);
+          border: 1.5px solid #e2e8f0;
           padding: 14px;
-          box-shadow: 0 20px 45px -10px rgba(0, 0, 0, 0.55);
+          box-shadow: 0 12px 30px rgba(0, 50, 100, 0.06);
           display: flex;
           flex-direction: column;
           justify-content: space-between;
@@ -571,11 +571,10 @@ export const SoftwareView = () => {
           transition: all 0.35s ease;
         }
         .software-card-inner.focused {
-          background: linear-gradient(165deg, #0d2347 0%, #061022 100%);
-          border-color: #38bdf8;
-          box-shadow: 0 32px 70px -10px rgba(0, 113, 186, 0.6), 
-                      0 0 35px rgba(56, 189, 248, 0.4),
-                      inset 0 1px 1px rgba(255, 255, 255, 0.3);
+          background: linear-gradient(165deg, #ffffff 0%, #eff6ff 100%);
+          border-color: #0071ba;
+          box-shadow: 0 24px 55px -10px rgba(0, 113, 186, 0.25), 
+                      0 0 25px rgba(0, 113, 186, 0.15);
         }
         .software-card-shadow {
           width: 210px;
@@ -625,7 +624,7 @@ export const SoftwareView = () => {
             lineHeight: 1.2,
             fontFamily: 'var(--font-display, Inter, sans-serif)'
           }}>
-            SOFTWARE <strong style={{ color: '#0071ba' }}>SOLUTIONS</strong>
+            Enterprise Shopfloor Software Suites: <strong style={{ color: '#0071ba' }}>WMS, MDM &amp; Serialization</strong>
           </h1>
 
           <h2 style={{
@@ -972,7 +971,7 @@ export const SoftwareView = () => {
                         fontWeight: 800,
                         letterSpacing: '0.08em',
                         textTransform: 'uppercase',
-                        color: isFocused ? '#38bdf8' : '#7dd3fc',
+                        color: '#0071ba',
                         fontFamily: 'var(--font-mono, monospace)',
                         marginBottom: '2px'
                       }}>
@@ -982,19 +981,18 @@ export const SoftwareView = () => {
                       <h4 style={{
                         fontSize: '1.2rem',
                         fontWeight: 900,
-                        color: '#ffffff',
+                        color: '#0f172a',
                         margin: '0 0 6px 0',
                         lineHeight: 1.15,
                         letterSpacing: '-0.02em',
-                        fontFamily: 'var(--font-display, Inter, sans-serif)',
-                        textShadow: isFocused ? '0 0 16px rgba(56, 189, 248, 0.5)' : 'none'
+                        fontFamily: 'var(--font-display, Inter, sans-serif)'
                       }}>
                         {app.titleSecondary || app.name.replace(/^Perfect\s*/i, '')}
                       </h4>
 
                       <p style={{
                         fontSize: '0.74rem',
-                        color: isFocused ? '#cbd5e1' : '#94a3b8',
+                        color: '#475569',
                         lineHeight: 1.35,
                         margin: 0,
                         display: '-webkit-box',

@@ -1,8 +1,38 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
+const spaFallbackPlugin = () => ({
+  name: 'spa-fallback',
+  configureServer(server) {
+    server.middlewares.use((req, res, next) => {
+      const spaRoutes = [
+        '/hardware',
+        '/software',
+        '/solutions',
+        '/partners',
+        '/why-atpl',
+        '/customers',
+        '/about',
+        '/contact',
+        '/services',
+        '/demos',
+        '/insights',
+        '/privacy',
+        '/terms',
+        '/factory-tour',
+        '/resources'
+      ];
+      const pathname = req.url ? req.url.split('?')[0].replace(/\/+$/, '') : '';
+      if (spaRoutes.includes(pathname) || pathname.startsWith('/insights/')) {
+        req.url = '/index.html';
+      }
+      next();
+    });
+  }
+});
+
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), spaFallbackPlugin()],
   server: {
     port: 5180,
     strictPort: true,

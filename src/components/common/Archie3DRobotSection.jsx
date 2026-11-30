@@ -29,23 +29,23 @@ export const Archie3DRobotSection = () => {
       id="why-atpl"
       style={{
         position: 'relative',
-        backgroundColor: '#040914',
-        backgroundImage: 'radial-gradient(ellipse at 50% 0%, rgba(0, 113, 186, 0.18) 0%, transparent 65%)',
-        color: '#ffffff',
+        backgroundColor: '#f8fafc',
+        backgroundImage: 'linear-gradient(180deg, #ffffff 0%, #f8fafc 100%)',
+        color: '#0f172a',
         padding: 'clamp(3.5rem, 5.5vw, 5.5rem) 0 clamp(3.5rem, 5vw, 5rem) 0',
         overflow: 'hidden',
-        borderTop: '1px solid rgba(0, 240, 255, 0.15)',
-        borderBottom: '1px solid rgba(0, 240, 255, 0.15)'
+        borderTop: '1px solid #e2e8f0',
+        borderBottom: '1px solid #e2e8f0'
       }}
     >
-      {/* Background Architectural Grid Pattern */}
+      {/* Background Architectural Grid Pattern in Subtle Blue */}
       <div
         style={{
           position: 'absolute',
           inset: 0,
-          backgroundImage: 'radial-gradient(rgba(0, 240, 255, 0.15) 1px, transparent 1px)',
+          backgroundImage: 'radial-gradient(rgba(0, 113, 186, 0.1) 1.2px, transparent 1.2px)',
           backgroundSize: '28px 28px',
-          opacity: 0.4,
+          opacity: 0.7,
           pointerEvents: 'none'
         }}
       />
@@ -73,7 +73,7 @@ export const Archie3DRobotSection = () => {
               flexWrap: 'wrap',
               marginTop: '1.75rem',
               paddingTop: '1.25rem',
-              borderTop: '1px solid rgba(255, 255, 255, 0.08)'
+              borderTop: '1px solid #e2e8f0'
             }}
           >
             <button
@@ -82,7 +82,7 @@ export const Archie3DRobotSection = () => {
               style={{
                 backgroundColor: '#0071ba',
                 color: '#ffffff',
-                border: '1px solid rgba(0, 240, 255, 0.45)',
+                border: '1px solid #005a96',
                 borderRadius: '999px',
                 padding: '11px 24px',
                 fontSize: '13px',
@@ -91,7 +91,7 @@ export const Archie3DRobotSection = () => {
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '8px',
-                boxShadow: '0 4px 20px rgba(0, 113, 186, 0.45), 0 0 15px rgba(0, 240, 255, 0.3)',
+                boxShadow: '0 4px 14px rgba(0, 113, 186, 0.25)',
                 transition: 'transform 0.15s ease'
               }}
               onMouseEnter={(e) => (e.currentTarget.style.transform = 'translateY(-2px)')}
@@ -109,22 +109,23 @@ export const Archie3DRobotSection = () => {
                 gap: '8px',
                 padding: '11px 20px',
                 borderRadius: '999px',
-                border: '1px solid rgba(255, 255, 255, 0.22)',
-                backgroundColor: 'rgba(255, 255, 255, 0.06)',
-                color: '#ffffff',
+                border: '1.5px solid #cbd5e1',
+                backgroundColor: '#ffffff',
+                color: '#0f172a',
                 fontSize: '13px',
                 fontWeight: 700,
                 textDecoration: 'none',
-                transition: 'background-color 0.15s ease'
+                boxShadow: '0 2px 6px rgba(0, 0, 0, 0.04)',
+                transition: 'border-color 0.15s ease'
               }}
             >
-              <PhoneCall size={14} color="#00f0ff" />
+              <PhoneCall size={14} color="#0071ba" />
               <span>Call: 044 3553 7618</span>
             </a>
 
             <div style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: '16px', flexWrap: 'wrap' }}>
-              <span style={{ fontSize: '12px', color: '#94a3b8', fontWeight: 600 }}>✓ 250+ Plants Connected</span>
-              <span style={{ fontSize: '12px', color: '#94a3b8', fontWeight: 600 }}>✓ &lt;4-Hr Emergency SLA</span>
+              <span style={{ fontSize: '12px', color: '#475569', fontWeight: 700 }}>✓ 250+ Plants Connected</span>
+              <span style={{ fontSize: '12px', color: '#475569', fontWeight: 700 }}>✓ &lt;4-Hr Emergency SLA</span>
             </div>
           </div>
 

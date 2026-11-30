@@ -11,11 +11,11 @@ export const TermsView = () => {
       
       {/* Header Banner */}
       <section style={{
-        background: 'linear-gradient(135deg, #060b14 0%, #0b1528 50%, #10203b 100%)',
-        color: '#ffffff',
-        padding: '5rem 1.5rem 4rem 1.5rem',
+        background: 'linear-gradient(180deg, #f8fafc 0%, #ffffff 100%)',
+        color: '#0f172a',
+        padding: '5rem 1.5rem 3.5rem 1.5rem',
         position: 'relative',
-        borderBottom: '1px solid rgba(0, 240, 255, 0.2)'
+        borderBottom: '1px solid #e2e8f0'
       }}>
         <motion.div 
           className="container" 
@@ -32,18 +32,19 @@ export const TermsView = () => {
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
             style={{
-              background: 'rgba(255, 255, 255, 0.08)',
-              border: '1px solid rgba(255, 255, 255, 0.2)',
-              color: '#ffffff',
+              background: '#ffffff',
+              border: '1.5px solid #cbd5e1',
+              color: '#0071ba',
               borderRadius: '8px',
               padding: '0.45rem 0.85rem',
               fontSize: '0.82rem',
-              fontWeight: 600,
+              fontWeight: 700,
               cursor: 'pointer',
               display: 'inline-flex',
               alignItems: 'center',
               gap: '0.4rem',
-              marginBottom: '2rem'
+              marginBottom: '2rem',
+              boxShadow: '0 1px 3px rgba(0, 0, 0, 0.04)'
             }}
           >
             <ArrowLeft size={14} />
@@ -52,9 +53,9 @@ export const TermsView = () => {
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.75rem' }}>
             <span style={{
-              backgroundColor: 'rgba(232, 88, 116, 0.12)',
-              color: '#E85874',
-              border: '1px solid rgba(232, 88, 116, 0.3)',
+              backgroundColor: '#fff1f2',
+              color: '#e11d48',
+              border: '1px solid #fecdd3',
               fontSize: '0.72rem',
               fontWeight: 800,
               padding: '0.2rem 0.6rem',
@@ -63,13 +64,13 @@ export const TermsView = () => {
             }}>
               ENTERPRISE TERMS
             </span>
-            <span style={{ color: '#94a3b8', fontSize: '0.8rem' }}>Effective Date: October 2026</span>
+            <span style={{ color: '#64748b', fontSize: '0.8rem' }}>Effective Date: October 2026</span>
           </div>
 
-          <h1 style={{ fontSize: 'clamp(2rem, 4vw, 3rem)', fontWeight: 800, color: '#ffffff', marginBottom: '1rem', letterSpacing: '-0.02em' }}>
+          <h1 style={{ fontSize: 'clamp(2rem, 4vw, 3rem)', fontWeight: 800, color: '#0f172a', marginBottom: '1rem', letterSpacing: '-0.02em' }}>
             Terms of Service
           </h1>
-          <p style={{ color: '#94a3b8', fontSize: '1.05rem', lineHeight: 1.6, maxWidth: '750px' }}>
+          <p style={{ color: '#475569', fontSize: '1.05rem', lineHeight: 1.6, maxWidth: '750px' }}>
             Terms and conditions governing the access, licensing, and deployment of Archery Technocrats Private Limited (ATPL Group) software suites, AIDC hardware integration, and industrial engineering services.
           </p>
         </motion.div>

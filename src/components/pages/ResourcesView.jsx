@@ -86,13 +86,13 @@ export const ResourcesView = () => {
     : downloads.filter(d => d.category === activeCategory);
 
   return (
-    <div style={{ backgroundColor: '#060b14', color: '#ffffff', minHeight: '100vh', paddingBottom: '6rem' }}>
+    <div style={{ backgroundColor: '#ffffff', color: '#0f172a', minHeight: '100vh', paddingBottom: '6rem' }}>
       
       {/* Hero Header */}
       <section style={{
         padding: '5rem 0 3.5rem 0',
-        background: 'radial-gradient(circle at 50% 20%, rgba(0, 113, 186, 0.25) 0%, rgba(6, 11, 20, 1) 75%)',
-        borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
+        background: 'linear-gradient(180deg, #f8fafc 0%, #ffffff 100%)',
+        borderBottom: '1px solid #e2e8f0',
         textAlign: 'center'
       }}>
         <div className="container">
@@ -100,17 +100,19 @@ export const ResourcesView = () => {
             display: 'inline-flex',
             alignItems: 'center',
             gap: '0.4rem',
-            backgroundColor: 'rgba(0, 113, 186, 0.2)',
-            border: '1px solid rgba(0, 113, 186, 0.5)',
-            color: '#38bdf8',
+            backgroundColor: '#eff6ff',
+            border: '1.5px solid #bfdbfe',
+            color: '#0071ba',
             padding: '0.4rem 1rem',
             borderRadius: '999px',
             fontSize: '0.82rem',
-            fontWeight: 700,
-            marginBottom: '1.25rem'
+            fontWeight: 800,
+            marginBottom: '1.25rem',
+            textTransform: 'uppercase',
+            letterSpacing: '0.06em'
           }}>
-            <BookOpen size={15} />
-            <span>KNOWLEDGE HUB & DOWNLOADS</span>
+            <BookOpen size={15} color="#0071ba" />
+            <span>KNOWLEDGE HUB &amp; DOWNLOADS</span>
           </div>
 
           <h1 style={{
@@ -118,13 +120,14 @@ export const ResourcesView = () => {
             fontWeight: 900,
             letterSpacing: '-0.03em',
             marginBottom: '1.25rem',
-            lineHeight: 1.15
+            lineHeight: 1.15,
+            color: '#0f172a'
           }}>
-            Technical Resources & <span className="gradient-text">Product Documentation</span>
+            Technical Resources &amp; <span style={{ color: '#0071ba' }}>Product Documentation</span>
           </h1>
 
           <p style={{
-            color: '#94a3b8',
+            color: '#475569',
             fontSize: 'clamp(1.05rem, 2vw, 1.25rem)',
             maxWidth: '820px',
             margin: '0 auto 2.5rem auto',

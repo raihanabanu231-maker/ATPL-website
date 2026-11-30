@@ -11,11 +11,11 @@ export const PrivacyView = () => {
       
       {/* Header Banner */}
       <section style={{
-        background: 'linear-gradient(135deg, #060b14 0%, #0b1528 50%, #10203b 100%)',
-        color: '#ffffff',
-        padding: '5rem 1.5rem 4rem 1.5rem',
+        background: 'linear-gradient(180deg, #f8fafc 0%, #ffffff 100%)',
+        color: '#0f172a',
+        padding: '5rem 1.5rem 3.5rem 1.5rem',
         position: 'relative',
-        borderBottom: '1px solid rgba(0, 240, 255, 0.2)'
+        borderBottom: '1px solid #e2e8f0'
       }}>
         <motion.div 
           className="container" 
@@ -32,18 +32,19 @@ export const PrivacyView = () => {
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
             style={{
-              background: 'rgba(255, 255, 255, 0.08)',
-              border: '1px solid rgba(255, 255, 255, 0.2)',
-              color: '#ffffff',
+              background: '#ffffff',
+              border: '1.5px solid #cbd5e1',
+              color: '#0071ba',
               borderRadius: '8px',
               padding: '0.45rem 0.85rem',
               fontSize: '0.82rem',
-              fontWeight: 600,
+              fontWeight: 700,
               cursor: 'pointer',
               display: 'inline-flex',
               alignItems: 'center',
               gap: '0.4rem',
-              marginBottom: '2rem'
+              marginBottom: '2rem',
+              boxShadow: '0 1px 3px rgba(0, 0, 0, 0.04)'
             }}
           >
             <ArrowLeft size={14} />
@@ -52,9 +53,9 @@ export const PrivacyView = () => {
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.75rem' }}>
             <span style={{
-              backgroundColor: 'rgba(0, 240, 255, 0.12)',
-              color: '#00f0ff',
-              border: '1px solid rgba(0, 240, 255, 0.3)',
+              backgroundColor: '#eff6ff',
+              color: '#0071ba',
+              border: '1px solid #bfdbfe',
               fontSize: '0.72rem',
               fontWeight: 800,
               padding: '0.2rem 0.6rem',
@@ -63,13 +64,13 @@ export const PrivacyView = () => {
             }}>
               LEGAL &amp; COMPLIANCE
             </span>
-            <span style={{ color: '#94a3b8', fontSize: '0.8rem' }}>Effective Date: October 2026</span>
+            <span style={{ color: '#64748b', fontSize: '0.8rem' }}>Effective Date: October 2026</span>
           </div>
 
-          <h1 style={{ fontSize: 'clamp(2rem, 4vw, 3rem)', fontWeight: 800, color: '#ffffff', marginBottom: '1rem', letterSpacing: '-0.02em' }}>
+          <h1 style={{ fontSize: 'clamp(2rem, 4vw, 3rem)', fontWeight: 800, color: '#0f172a', marginBottom: '1rem', letterSpacing: '-0.02em' }}>
             Privacy Policy
           </h1>
-          <p style={{ color: '#94a3b8', fontSize: '1.05rem', lineHeight: 1.6, maxWidth: '750px' }}>
+          <p style={{ color: '#475569', fontSize: '1.05rem', lineHeight: 1.6, maxWidth: '750px' }}>
             Archery Technocrats Private Limited (ATPL Group) is committed to protecting the privacy, security, and integrity of personal and enterprise client data across all our platforms, WMS software, IoT hardware, and 3D digital twin services.
           </p>
         </motion.div>
@@ -155,7 +156,7 @@ export const PrivacyView = () => {
             <p style={{ margin: '0 0 0.5rem 0', fontWeight: 700, color: '#0f172a' }}>Archery Technocrats Private Limited (ATPL Group)</p>
             <p style={{ margin: '0 0 0.4rem 0', fontSize: '0.9rem' }}><strong>Address:</strong> TIDEL Park, G11 Ground Floor, No.4, Canal Bank Rd, Taramani, Chennai, Tamil Nadu 600113, India</p>
             <p style={{ margin: '0 0 0.4rem 0', fontSize: '0.9rem' }}><strong>Email:</strong> <a href="mailto:info@atplgroup.com" style={{ color: '#0071ba', textDecoration: 'none', fontWeight: 600 }}>info@atplgroup.com</a> | <a href="mailto:sales@atplgroup.com" style={{ color: '#0071ba', textDecoration: 'none', fontWeight: 600 }}>sales@atplgroup.com</a></p>
-            <p style={{ margin: 0, fontSize: '0.9rem' }}><strong>Telephone:</strong> +91 44 2254 0000 / +91 63808 59963</p>
+            <p style={{ margin: 0, fontSize: '0.9rem' }}><strong>Telephone:</strong> 044 3553 7618 / +91 63808 59963</p>
           </div>
 
         </div>

@@ -55,9 +55,9 @@ export function LiveMetricsRibbon() {
       width: '100%',
       position: 'relative',
       padding: '2.5rem 0 3rem 0',
-      background: 'linear-gradient(180deg, #040914 0%, #081121 50%, #040914 100%)',
-      borderTop: '1px solid rgba(0, 240, 255, 0.15)',
-      borderBottom: '1px solid rgba(0, 240, 255, 0.15)',
+      background: 'linear-gradient(180deg, #ffffff 0%, #f0f7ff 50%, #ffffff 100%)',
+      borderTop: '1px solid rgba(0, 113, 186, 0.12)',
+      borderBottom: '1px solid rgba(0, 113, 186, 0.12)',
       overflow: 'hidden'
     }}>
       {/* Background Ambient Lighting */}
@@ -70,7 +70,7 @@ export function LiveMetricsRibbon() {
           transform: 'translate(-50%, -50%)',
           width: '70%',
           height: '100%',
-          background: 'radial-gradient(ellipse at center, rgba(0, 113, 186, 0.12) 0%, transparent 70%)',
+          background: 'radial-gradient(ellipse at center, rgba(41, 166, 232, 0.08) 0%, transparent 70%)',
           pointerEvents: 'none',
           zIndex: 0
         }}
@@ -106,7 +106,7 @@ export function LiveMetricsRibbon() {
               fontWeight: 800,
               letterSpacing: '0.08em',
               textTransform: 'uppercase',
-              color: '#38bdf8',
+              color: '#0071ba',
               fontFamily: 'var(--font-mono, monospace)'
             }}>
               REAL-TIME PRODUCTION TELEMETRY & AUDIT VERIFICATION
@@ -121,7 +121,7 @@ export function LiveMetricsRibbon() {
             gap: '0.4rem',
             fontFamily: 'var(--font-mono, monospace)'
           }}>
-            <Activity size={13} color="#10b981" />
+            <Activity size={13} color="#0071ba" />
             <span>Telemetry Status: Active, Sub-Millisecond Latency</span>
           </div>
         </div>
@@ -137,16 +137,17 @@ export function LiveMetricsRibbon() {
             return (
               <SpotlightCard
                 key={idx}
-                spotlightColor={m.glow}
-                borderColor="rgba(255, 255, 255, 0.08)"
-                backgroundColor="#0a1224"
+                spotlightColor="rgba(41, 166, 232, 0.15)"
+                borderColor="rgba(0, 113, 186, 0.15)"
+                backgroundColor="#ffffff"
                 style={{
                   padding: '1.65rem 1.45rem',
                   borderRadius: '16px',
                   display: 'flex',
                   flexDirection: 'column',
                   justifyContent: 'space-between',
-                  minHeight: '175px'
+                  minHeight: '175px',
+                  boxShadow: '0 8px 24px rgba(0, 113, 186, 0.06)'
                 }}
               >
                 <div>
@@ -161,7 +162,7 @@ export function LiveMetricsRibbon() {
                       alignItems: 'center',
                       justifyContent: 'center'
                     }}>
-                      <Icon size={19} color={m.color} />
+                      <Icon size={19} color={m.color === '#00f0ff' ? '#0071ba' : m.color} />
                     </div>
 
                     <div style={{
@@ -170,13 +171,13 @@ export function LiveMetricsRibbon() {
                       gap: '0.35rem',
                       fontSize: '0.72rem',
                       fontWeight: 700,
-                      color: m.color,
+                      color: m.color === '#00f0ff' ? '#0071ba' : m.color,
                       backgroundColor: `${m.color}12`,
                       padding: '0.2rem 0.55rem',
                       borderRadius: '999px',
                       border: `1px solid ${m.color}30`
                     }}>
-                      <span style={{ width: '6px', height: '6px', borderRadius: '50%', backgroundColor: m.color }} />
+                      <span style={{ width: '6px', height: '6px', borderRadius: '50%', backgroundColor: m.color === '#00f0ff' ? '#0071ba' : m.color }} />
                       <span>Live Verified</span>
                     </div>
                   </div>
@@ -185,7 +186,7 @@ export function LiveMetricsRibbon() {
                   <div style={{
                     fontSize: 'clamp(2.1rem, 3.2vw, 2.75rem)',
                     fontWeight: 900,
-                    color: '#ffffff',
+                    color: '#0f172a',
                     lineHeight: 1.1,
                     marginBottom: '0.35rem',
                     fontFamily: 'var(--font-display, Inter, sans-serif)'
@@ -202,7 +203,7 @@ export function LiveMetricsRibbon() {
                   <div style={{
                     fontSize: '0.94rem',
                     fontWeight: 800,
-                    color: '#e2e8f0',
+                    color: '#0071ba',
                     marginBottom: '0.35rem'
                   }}>
                     {m.label}
@@ -211,9 +212,9 @@ export function LiveMetricsRibbon() {
 
                 <div style={{
                   fontSize: '0.78rem',
-                  color: '#94a3b8',
+                  color: '#475569',
                   lineHeight: 1.45,
-                  borderTop: '1px solid rgba(255, 255, 255, 0.06)',
+                  borderTop: '1px solid rgba(0, 113, 186, 0.08)',
                   paddingTop: '0.65rem',
                   marginTop: '0.65rem'
                 }}>

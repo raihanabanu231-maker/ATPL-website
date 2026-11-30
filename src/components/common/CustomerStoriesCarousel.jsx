@@ -287,13 +287,14 @@ export const CustomerStoriesCarousel = () => {
     <section 
       id="customer-stories-section" 
       style={{
-        backgroundColor: '#050914',
-        color: '#ffffff',
+        backgroundColor: '#ffffff',
+        backgroundImage: 'linear-gradient(180deg, #ffffff 0%, #f8fafc 100%)',
+        color: '#0f172a',
         padding: '5.5rem 0 6.5rem 0',
         position: 'relative',
         overflow: 'hidden',
-        borderBottom: '1px solid rgba(0, 240, 255, 0.15)',
-        borderTop: '1px solid rgba(0, 240, 255, 0.15)',
+        borderBottom: '1px solid #e2e8f0',
+        borderTop: '1px solid #e2e8f0',
         fontFamily: 'Inter, system-ui, -apple-system, sans-serif'
       }}
       onMouseEnter={() => setIsPaused(true)}
@@ -308,7 +309,7 @@ export const CustomerStoriesCarousel = () => {
           transform: 'translateX(-50%)',
           width: '1200px',
           height: '500px',
-          background: 'radial-gradient(ellipse at top, rgba(1, 118, 211, 0.18) 0%, rgba(0, 240, 255, 0.05) 50%, transparent 80%)',
+          background: 'radial-gradient(ellipse at top, rgba(0, 113, 186, 0.08) 0%, rgba(2, 132, 199, 0.03) 50%, transparent 80%)',
           filter: 'blur(90px)',
           pointerEvents: 'none',
           zIndex: 0
@@ -354,17 +355,17 @@ export const CustomerStoriesCarousel = () => {
             gap: '8px',
             padding: '6px 18px',
             borderRadius: '999px',
-            backgroundColor: 'rgba(0, 240, 255, 0.08)',
-            border: '1px solid rgba(0, 240, 255, 0.3)',
-            boxShadow: '0 0 25px rgba(0, 240, 255, 0.15)',
+            backgroundColor: '#eff6ff',
+            border: '1px solid #bfdbfe',
+            boxShadow: '0 1px 3px rgba(0, 113, 186, 0.08)',
             fontSize: '11.5px',
             fontWeight: 800,
             letterSpacing: '0.08em',
-            color: '#00f0ff',
+            color: '#0071ba',
             textTransform: 'uppercase',
             marginBottom: '1.25rem'
           }}>
-            <Sparkles size={14} color="#00f0ff" />
+            <Sparkles size={14} color="#0071ba" />
             <span>ENTERPRISE CUSTOMER STORIES &amp; AUDITED ROI</span>
           </div>
 
@@ -373,13 +374,13 @@ export const CustomerStoriesCarousel = () => {
             fontSize: 'clamp(2.1rem, 4vw, 3.2rem)',
             fontWeight: 800,
             letterSpacing: '-0.025em',
-            color: '#ffffff',
+            color: '#0f172a',
             lineHeight: 1.18,
             margin: '0 0 1.15rem 0'
           }}>
             See how Trailblazers transform manufacturing with{' '}
             <span style={{
-              background: 'linear-gradient(135deg, #00f0ff 0%, #38bdf8 50%, #818cf8 100%)',
+              background: 'linear-gradient(135deg, #0071ba 0%, #0284c7 100%)',
               WebkitBackgroundClip: 'text',
               WebkitTextFillColor: 'transparent'
             }}>
@@ -390,7 +391,7 @@ export const CustomerStoriesCarousel = () => {
           {/* Description */}
           <p style={{
             fontSize: 'clamp(0.96rem, 1.3vw, 1.08rem)',
-            color: '#94a3b8',
+            color: '#475569',
             lineHeight: 1.65,
             margin: '0 auto 2rem auto',
             maxWidth: '740px'

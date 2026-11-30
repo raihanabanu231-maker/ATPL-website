@@ -687,9 +687,9 @@ export const WhyAtplView = () => {
             position: 'relative',
             borderRadius: isFullscreen ? 0 : '20px',
             overflow: 'hidden',
-            boxShadow: isFullscreen ? 'none' : '0 25px 70px rgba(15, 23, 42, 0.22), 0 0 50px rgba(0, 113, 186, 0.15)',
-            border: isFullscreen ? 'none' : '1.5px solid rgba(0, 113, 186, 0.35)',
-            backgroundColor: '#090e1a',
+            boxShadow: isFullscreen ? 'none' : '0 12px 35px rgba(0, 50, 100, 0.08)',
+            border: isFullscreen ? 'none' : '1.5px solid #e2e8f0',
+            backgroundColor: '#ffffff',
             height: isFullscreen ? '100vh' : 'auto',
             display: isFullscreen ? 'flex' : 'block',
             flexDirection: 'column'
@@ -697,15 +697,15 @@ export const WhyAtplView = () => {
         >
           {/* Top Industrial Control Ribbon */}
           <div style={{
-            background: 'rgba(6, 14, 27, 0.98)',
-            borderBottom: '1px solid rgba(0, 240, 255, 0.25)',
+            background: '#ffffff',
+            borderBottom: '1px solid #e2e8f0',
             padding: '0.85rem 1.25rem',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
             flexWrap: 'wrap',
             gap: '0.75rem',
-            color: '#ffffff'
+            color: '#0f172a'
           }}>
             {/* Left: Active Station Badge & Status */}
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
@@ -714,24 +714,24 @@ export const WhyAtplView = () => {
                 <span style={{ width: '10px', height: '10px', borderRadius: '50%', backgroundColor: '#ffc93c' }} />
                 <span style={{ width: '10px', height: '10px', borderRadius: '50%', backgroundColor: '#10b981' }} />
               </div>
-              <span style={{ color: 'rgba(255,255,255,0.2)' }}>|</span>
+              <span style={{ color: '#cbd5e1' }}>|</span>
               <div style={{
-                background: 'rgba(0, 240, 255, 0.12)',
-                border: '1px solid rgba(0, 240, 255, 0.4)',
+                background: '#eff6ff',
+                border: '1px solid #bfdbfe',
                 borderRadius: '999px',
                 padding: '0.25rem 0.75rem',
                 fontSize: '0.74rem',
                 fontWeight: 800,
-                color: '#00f0ff',
+                color: '#0071ba',
                 letterSpacing: '0.04em',
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '0.4rem'
               }}>
-                <span style={{ width: '6px', height: '6px', borderRadius: '50%', backgroundColor: '#00f0ff', boxShadow: '0 0 8px #00f0ff' }} />
+                <span style={{ width: '6px', height: '6px', borderRadius: '50%', backgroundColor: '#0071ba', boxShadow: '0 0 6px rgba(0, 113, 186, 0.6)' }} />
                 <span>{activeStation.badge}</span>
               </div>
-              <span style={{ fontSize: '0.88rem', fontWeight: 800, color: '#f8fafc' }}>
+              <span style={{ fontSize: '0.88rem', fontWeight: 800, color: '#0f172a' }}>
                 {activeStation.name}
               </span>
             </div>

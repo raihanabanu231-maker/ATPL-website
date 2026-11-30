@@ -276,8 +276,8 @@ export const FactoryBlueprintMap = ({ embedded = false }) => {
       className={`hud-blueprint-master ${embedded ? 'is-embedded' : 'is-standalone'}`}
       aria-label="ATPL Smart Factory Autonomous Robot Tour"
       style={{ 
-        backgroundColor: embedded ? 'transparent' : '#040914', 
-        color: '#ffffff',
+        backgroundColor: embedded ? 'transparent' : '#f8fafc', 
+        color: '#0f172a',
         paddingTop: embedded ? 0 : 'clamp(0.35rem, 0.8vh, 0.65rem)',
         paddingBottom: embedded ? 0 : 'clamp(0.35rem, 0.8vh, 0.65rem)',
         position: 'relative',
@@ -325,18 +325,18 @@ export const FactoryBlueprintMap = ({ embedded = false }) => {
               display: 'inline-flex',
               alignItems: 'center',
               gap: '0.35rem',
-              background: 'rgba(0, 240, 255, 0.08)',
-              border: '1px solid rgba(0, 240, 255, 0.35)',
+              background: 'rgba(0, 113, 186, 0.08)',
+              border: '1px solid rgba(0, 113, 186, 0.25)',
               borderRadius: '999px',
               padding: '0.2rem 0.65rem',
-              boxShadow: '0 0 12px rgba(0, 240, 255, 0.2)'
+              boxShadow: '0 2px 6px rgba(0, 113, 186, 0.08)'
             }}>
               <span style={{
                 width: '6px',
                 height: '6px',
                 borderRadius: '50%',
-                backgroundColor: '#00f0ff',
-                boxShadow: '0 0 6px #00f0ff',
+                backgroundColor: '#0071ba',
+                boxShadow: '0 0 6px rgba(0, 113, 186, 0.6)',
                 display: 'inline-block',
                 animation: 'sonarPingDot 1.6s infinite'
               }} />
@@ -344,7 +344,7 @@ export const FactoryBlueprintMap = ({ embedded = false }) => {
                 fontFamily: 'var(--font-mono)',
                 fontSize: '0.72rem',
                 fontWeight: 700,
-                color: 'var(--color-brand-cyan, #00f0ff)'
+                color: '#0071ba'
               }}>
                 Smart Factory Floor Tour
               </span>
@@ -354,35 +354,35 @@ export const FactoryBlueprintMap = ({ embedded = false }) => {
               fontFamily: 'var(--font-display)',
               fontSize: 'clamp(1.05rem, 1.8vw, 1.35rem)',
               fontWeight: 800,
-              color: '#ffffff',
+              color: '#0f172a',
               letterSpacing: '-0.02em',
               margin: 0,
               lineHeight: 1.2
             }}>
-              Autonomous <span className="gradient-text">Factory Flight Inspection</span>
+              Autonomous <span style={{ color: '#0071ba', background: 'linear-gradient(135deg, #0071ba 0%, #29A6E8 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>Factory Flight Inspection</span>
             </h2>
           </div>
 
           <div className="hud-header-right" style={{
             fontSize: '0.76rem',
-            color: '#94a3b8',
+            color: '#64748b',
             display: 'flex',
             alignItems: 'center',
             gap: '0.5rem',
             flexWrap: 'wrap',
             flexShrink: 0
           }}>
-            <span style={{ color: '#00f0ff', fontFamily: 'var(--font-mono)', fontSize: '0.74rem', fontWeight: 800 }}>
-              LIVE INSPECTION: <span style={{ color: '#ffffff' }}>{currentNode.name.replace('™', '')}</span>
+            <span style={{ color: '#0071ba', fontFamily: 'var(--font-mono)', fontSize: '0.74rem', fontWeight: 800 }}>
+              LIVE INSPECTION: <span style={{ color: '#0f172a' }}>{currentNode.name.replace('™', '')}</span>
             </span>
 
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
               <button
                 onClick={handlePrev}
                 style={{
-                  backgroundColor: 'rgba(255, 255, 255, 0.08)',
-                  border: '1px solid rgba(255, 255, 255, 0.2)',
-                  color: '#ffffff',
+                  backgroundColor: '#ffffff',
+                  border: '1.2px solid rgba(0, 113, 186, 0.25)',
+                  color: '#0f172a',
                   borderRadius: '6px',
                   padding: '0.22rem 0.55rem',
                   fontSize: '0.72rem',
@@ -392,19 +392,20 @@ export const FactoryBlueprintMap = ({ embedded = false }) => {
                   alignItems: 'center',
                   gap: '0.2rem',
                   minHeight: '28px',
+                  boxShadow: '0 1px 3px rgba(0,0,0,0.05)',
                   transition: 'all 0.15s ease'
                 }}
                 title="Previous station"
               >
-                <ChevronLeft size={13} />
+                <ChevronLeft size={13} color="#0071ba" />
                 <span>Prev</span>
               </button>
 
               <button
                 onClick={handleNext}
                 style={{
-                  backgroundColor: 'rgba(0, 113, 186, 0.35)',
-                  border: '1.2px solid #00f0ff',
+                  backgroundColor: '#0071ba',
+                  border: '1.2px solid #29A6E8',
                   color: '#ffffff',
                   borderRadius: '6px',
                   padding: '0.22rem 0.55rem',
@@ -415,6 +416,7 @@ export const FactoryBlueprintMap = ({ embedded = false }) => {
                   alignItems: 'center',
                   gap: '0.2rem',
                   minHeight: '28px',
+                  boxShadow: '0 2px 6px rgba(0, 113, 186, 0.25)',
                   transition: 'all 0.15s ease'
                 }}
                 title="Next station"
@@ -426,9 +428,9 @@ export const FactoryBlueprintMap = ({ embedded = false }) => {
               <button
                 onClick={() => setIsAutoTour(!isAutoTour)}
                 style={{
-                  backgroundColor: isAutoTour ? 'rgba(232, 88, 116, 0.2)' : 'rgba(0, 240, 255, 0.15)',
-                  border: isAutoTour ? '1px solid #E85874' : '1px solid #00f0ff',
-                  color: '#ffffff',
+                  backgroundColor: isAutoTour ? 'rgba(232, 88, 116, 0.12)' : 'rgba(0, 113, 186, 0.1)',
+                  border: isAutoTour ? '1px solid #E85874' : '1px solid #0071ba',
+                  color: isAutoTour ? '#be123c' : '#0071ba',
                   borderRadius: '6px',
                   padding: '0.22rem 0.6rem',
                   fontSize: '0.72rem',
@@ -442,7 +444,7 @@ export const FactoryBlueprintMap = ({ embedded = false }) => {
                 }}
                 title={isAutoTour ? "Pause automated tour" : "Resume automated tour"}
               >
-                {isAutoTour ? <Pause size={12} color="#E85874" /> : <Play size={12} color="#00f0ff" />}
+                {isAutoTour ? <Pause size={12} color="#E85874" /> : <Play size={12} color="#0071ba" />}
                 <span>{isAutoTour ? 'Pause' : 'Play'}</span>
               </button>
 
@@ -470,10 +472,10 @@ export const FactoryBlueprintMap = ({ embedded = false }) => {
               max-height: 720px;
               min-height: 280px;
               overflow: hidden;
-              background-color: #030816;
+              background-color: #0d1e38;
               border-radius: 16px;
-              border: 1.5px solid rgba(0, 240, 255, 0.4);
-              box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85), 0 0 35px rgba(0, 240, 255, 0.15);
+              border: 2px solid #cbd5e1;
+              box-shadow: 0 12px 35px rgba(0, 50, 100, 0.08);
             }
             @media (max-width: 768px) {
               .hud-factory-viewport {
@@ -1052,13 +1054,13 @@ export const FactoryBlueprintMap = ({ embedded = false }) => {
               display: 'flex',
               alignItems: 'center',
               gap: '0.5rem',
-              backgroundColor: 'rgba(3, 10, 24, 0.88)',
+              backgroundColor: 'rgba(255, 255, 255, 0.95)',
               backdropFilter: 'blur(14px)',
               WebkitBackdropFilter: 'blur(14px)',
-              border: '1.2px solid rgba(0, 240, 255, 0.4)',
+              border: '1.5px solid #cbd5e1',
               borderRadius: '999px',
               padding: '0.35rem 0.75rem',
-              boxShadow: '0 8px 32px rgba(0, 0, 0, 0.75), 0 0 20px rgba(0, 240, 255, 0.15)',
+              boxShadow: '0 8px 24px rgba(0, 50, 100, 0.12)',
               maxWidth: 'calc(100% - 24px)',
               overflowX: 'auto'
             }}>
@@ -1067,11 +1069,11 @@ export const FactoryBlueprintMap = ({ embedded = false }) => {
                 alignItems: 'center',
                 gap: '0.35rem',
                 paddingRight: '0.5rem',
-                borderRight: '1px solid rgba(255, 255, 255, 0.15)',
+                borderRight: '1px solid #cbd5e1',
                 flexShrink: 0
               }}>
                 <span style={{ fontSize: '1rem' }}>{currentNode.icon}</span>
-                <span style={{ color: '#ffffff', fontSize: '0.76rem', fontWeight: 800, whiteSpace: 'nowrap' }}>
+                <span style={{ color: '#0f172a', fontSize: '0.76rem', fontWeight: 800, whiteSpace: 'nowrap' }}>
                   {currentNode.name.replace('™', '')}
                 </span>
                 <span style={{

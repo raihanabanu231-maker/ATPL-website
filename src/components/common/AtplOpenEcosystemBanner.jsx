@@ -72,13 +72,13 @@ export const AtplOpenEcosystemBanner = () => {
       id="open-ecosystem-section"
       style={{
         position: 'relative',
-        backgroundColor: '#040914',
-        backgroundImage: 'radial-gradient(ellipse at 50% 10%, rgba(0, 113, 186, 0.22) 0%, #060e20 50%, #020712 100%)',
-        color: '#ffffff',
+        backgroundColor: '#f8fafc',
+        backgroundImage: 'linear-gradient(180deg, #f8fafc 0%, #ffffff 100%)',
+        color: '#0f172a',
         padding: 'clamp(4.5rem, 8vw, 7.5rem) 0 clamp(4rem, 6vw, 6rem) 0',
         overflow: 'hidden',
-        borderTop: '1px solid rgba(0, 240, 255, 0.15)',
-        borderBottom: '1px solid rgba(0, 240, 255, 0.15)'
+        borderTop: '1px solid #e2e8f0',
+        borderBottom: '1px solid #e2e8f0'
       }}
     >
       {/* Subtle atmospheric ambient glow */}
@@ -90,7 +90,7 @@ export const AtplOpenEcosystemBanner = () => {
           transform: 'translateX(-50%)',
           width: '1000px',
           height: '500px',
-          background: 'radial-gradient(ellipse at center, rgba(0, 113, 186, 0.25) 0%, rgba(0, 240, 255, 0.08) 45%, transparent 70%)',
+          background: 'radial-gradient(ellipse at center, rgba(0, 113, 186, 0.08) 0%, rgba(2, 132, 199, 0.03) 45%, transparent 70%)',
           pointerEvents: 'none',
           zIndex: 0
         }}
@@ -112,9 +112,9 @@ export const AtplOpenEcosystemBanner = () => {
         <div style={{ textAlign: 'center', maxWidth: '1040px', margin: '0 auto' }}>
           
           {/* Eyebrow Pill */}
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '6px 16px', borderRadius: '999px', backgroundColor: 'rgba(0, 240, 255, 0.08)', border: '1px solid rgba(0, 240, 255, 0.3)', marginBottom: '1.75rem' }}>
-            <span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#00f0ff', boxShadow: '0 0 8px #00f0ff' }} />
-            <span style={{ fontSize: '12px', fontWeight: 800, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#00f0ff' }}>
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '6px 16px', borderRadius: '999px', backgroundColor: '#eff6ff', border: '1px solid #bfdbfe', marginBottom: '1.75rem', boxShadow: '0 1px 3px rgba(0, 113, 186, 0.08)' }}>
+            <span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#0071ba' }} />
+            <span style={{ fontSize: '12px', fontWeight: 800, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#0071ba' }}>
               UNIVERSAL INDUSTRIAL ARCHITECTURE
             </span>
           </div>
@@ -126,11 +126,11 @@ export const AtplOpenEcosystemBanner = () => {
               fontWeight: 800,
               lineHeight: 1.1,
               letterSpacing: '-0.03em',
-              color: '#ffffff',
+              color: '#0f172a',
               margin: '0 0 1.5rem 0'
             }}
           >
-            ATPL is <span style={{ color: '#00f0ff', textShadow: '0 0 25px rgba(0, 240, 255, 0.4)' }}>open to every machine</span>, operator, and platform
+            ATPL is <span style={{ color: '#0071ba' }}>open to every machine</span>, operator, and platform
           </h2>
 
           {/* Punchy Subtitle */}
@@ -138,7 +138,7 @@ export const AtplOpenEcosystemBanner = () => {
             style={{
               fontSize: 'clamp(1.05rem, 1.75vw, 1.25rem)',
               lineHeight: 1.65,
-              color: '#94a3b8',
+              color: '#475569',
               maxWidth: '860px',
               margin: '0 auto 2.75rem auto',
               fontWeight: 400
@@ -156,7 +156,7 @@ export const AtplOpenEcosystemBanner = () => {
               style={{
                 backgroundColor: '#0071ba',
                 color: '#ffffff',
-                border: '1px solid rgba(0, 240, 255, 0.45)',
+                border: '1px solid #005a96',
                 padding: '14px 32px',
                 borderRadius: '999px',
                 fontSize: '15px',
@@ -165,18 +165,18 @@ export const AtplOpenEcosystemBanner = () => {
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '10px',
-                boxShadow: '0 10px 25px rgba(0, 113, 186, 0.4), 0 0 15px rgba(0, 240, 255, 0.25)',
+                boxShadow: '0 4px 18px rgba(0, 113, 186, 0.25)',
                 transition: 'all 0.2s cubic-bezier(0.22, 1, 0.36, 1)'
               }}
               onMouseEnter={(e) => {
                 e.currentTarget.style.backgroundColor = '#005a96';
                 e.currentTarget.style.transform = 'translateY(-2px)';
-                e.currentTarget.style.boxShadow = '0 14px 30px rgba(0, 240, 255, 0.45)';
+                e.currentTarget.style.boxShadow = '0 8px 24px rgba(0, 113, 186, 0.35)';
               }}
               onMouseLeave={(e) => {
                 e.currentTarget.style.backgroundColor = '#0071ba';
                 e.currentTarget.style.transform = 'translateY(0)';
-                e.currentTarget.style.boxShadow = '0 10px 25px rgba(0, 113, 186, 0.4)';
+                e.currentTarget.style.boxShadow = '0 4px 18px rgba(0, 113, 186, 0.25)';
               }}
             >
               <span>Explore Enterprise Architecture</span>
@@ -186,9 +186,9 @@ export const AtplOpenEcosystemBanner = () => {
             <button
               onClick={() => openDemoModal({ solution: 'System Integration Review', notes: 'Request ERP & hardware integration blueprint' })}
               style={{
-                backgroundColor: 'rgba(255, 255, 255, 0.06)',
-                color: '#ffffff',
-                border: '1.5px solid rgba(255, 255, 255, 0.22)',
+                backgroundColor: '#ffffff',
+                color: '#0f172a',
+                border: '1.5px solid #cbd5e1',
                 padding: '14px 28px',
                 borderRadius: '999px',
                 fontSize: '15px',
@@ -197,17 +197,19 @@ export const AtplOpenEcosystemBanner = () => {
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '8px',
-                backdropFilter: 'blur(8px)',
+                boxShadow: '0 2px 6px rgba(0, 0, 0, 0.04)',
                 transition: 'all 0.2s ease'
               }}
               onMouseEnter={(e) => {
-                e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 0.12)';
-                e.currentTarget.style.borderColor = '#00f0ff';
+                e.currentTarget.style.backgroundColor = '#f8fafc';
+                e.currentTarget.style.borderColor = '#0071ba';
+                e.currentTarget.style.color = '#0071ba';
                 e.currentTarget.style.transform = 'translateY(-2px)';
               }}
               onMouseLeave={(e) => {
-                e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 0.06)';
-                e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.22)';
+                e.currentTarget.style.backgroundColor = '#ffffff';
+                e.currentTarget.style.borderColor = '#cbd5e1';
+                e.currentTarget.style.color = '#0f172a';
                 e.currentTarget.style.transform = 'translateY(0)';
               }}
             >

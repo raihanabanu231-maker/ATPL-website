@@ -108,16 +108,12 @@ export function AtplCommunitySection() {
     <section 
       style={{
         position: 'relative',
-        backgroundColor: '#070d18',
-        backgroundImage: `
-          radial-gradient(circle at 15% 25%, rgba(0, 113, 186, 0.22) 0%, transparent 45%),
-          radial-gradient(circle at 85% 75%, rgba(232, 88, 116, 0.16) 0%, transparent 50%),
-          linear-gradient(180deg, #060b14 0%, #0a1324 50%, #060b14 100%)
-        `,
+        backgroundColor: '#ffffff',
+        backgroundImage: 'linear-gradient(180deg, #ffffff 0%, #f8fafc 100%)',
         padding: '5.5rem 0',
         overflow: 'hidden',
-        borderTop: '1px solid rgba(0, 113, 186, 0.25)',
-        borderBottom: '1px solid rgba(0, 113, 186, 0.25)'
+        borderTop: '1px solid #e2e8f0',
+        borderBottom: '1px solid #e2e8f0'
       }}
     >
       {/* Volumetric Optical Glows (Genjutsu Aura) */}
@@ -198,7 +194,7 @@ export function AtplCommunitySection() {
               style={{
                 fontSize: 'clamp(2.2rem, 4.4vw, 3.8rem)',
                 fontWeight: 900,
-                color: '#ffffff',
+                color: '#0f172a',
                 lineHeight: 1.14,
                 letterSpacing: '-0.03em',
                 marginBottom: '1.25rem',
@@ -213,7 +209,7 @@ export function AtplCommunitySection() {
               style={{
                 fontSize: 'clamp(1rem, 1.6vw, 1.22rem)',
                 lineHeight: 1.65,
-                color: '#94a3b8',
+                color: '#475569',
                 marginBottom: '2.25rem',
                 maxWidth: '520px'
               }}

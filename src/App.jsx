@@ -193,7 +193,7 @@ const MainAppContent = () => {
           minHeight: '100vh',
           display: 'flex',
           flexDirection: 'column',
-          backgroundColor: currentView === 'home' || currentView === 'why-atpl' ? '#ffffff' : '#060b14',
+          backgroundColor: '#ffffff',
           position: 'relative',
           overflowX: 'clip',
           overflowY: 'visible',

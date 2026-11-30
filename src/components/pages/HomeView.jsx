@@ -64,7 +64,7 @@ export const HomeView = () => {
   };
 
   return (
-    <div style={{ backgroundColor: '#040914', color: '#ffffff', overflowX: 'clip', overflowY: 'visible', transform: 'none', filter: 'none' }}>
+    <div style={{ backgroundColor: '#ffffff', color: '#0f172a', overflowX: 'clip', overflowY: 'visible', transform: 'none', filter: 'none' }}>
 
       {/* =========================================================================
           1. SPLIT HERO SECTION: HERO HEADLINE & CTAS (LEFT) + 3D FACTORY BLUEPRINT TOUR (RIGHT)
@@ -74,32 +74,35 @@ export const HomeView = () => {
         aria-label="Archery Technocrats Smart Factory Automation and Interactive Shopfloor Tour"
         style={{
           position: 'relative',
-          backgroundColor: '#040914',
-          color: '#ffffff',
+          backgroundColor: '#ffffff',
+          backgroundImage: 'linear-gradient(180deg, #ffffff 0%, #f8fafc 100%)',
+          color: '#0f172a',
           paddingTop: 'clamp(2rem, 3.5vh, 3.25rem)',
           paddingBottom: 'clamp(2rem, 3.5vh, 3.25rem)',
-          borderBottom: '1px solid rgba(0, 240, 255, 0.15)',
+          borderBottom: '1px solid #e2e8f0',
           overflow: 'hidden'
         }}
       >
-        {/* Cockpit Ambient Lighting Glows */}
+        {/* Soft Industrial Blueprint Ambient Lighting */}
         <div style={{
           position: 'absolute',
-          top: '20%',
+          top: '15%',
           left: '5%',
           width: '650px',
           height: '450px',
-          background: 'radial-gradient(ellipse at center, rgba(0, 113, 186, 0.18) 0%, transparent 70%)',
+          background: 'radial-gradient(ellipse at center, rgba(0, 113, 186, 0.08) 0%, rgba(2, 132, 199, 0.03) 50%, transparent 70%)',
+          filter: 'blur(50px)',
           pointerEvents: 'none',
           zIndex: 0
         }} />
         <div style={{
           position: 'absolute',
-          top: '30%',
+          top: '25%',
           right: '5%',
           width: '750px',
           height: '500px',
-          background: 'radial-gradient(ellipse at center, rgba(0, 240, 255, 0.12) 0%, rgba(232, 88, 116, 0.05) 50%, transparent 70%)',
+          background: 'radial-gradient(ellipse at center, rgba(232, 88, 116, 0.05) 0%, transparent 70%)',
+          filter: 'blur(60px)',
           pointerEvents: 'none',
           zIndex: 0
         }} />
@@ -121,7 +124,7 @@ export const HomeView = () => {
             .hero-cta-btn-primary {
               background-color: #0071ba;
               color: #ffffff;
-              border: 1px solid rgba(0, 240, 255, 0.4);
+              border: 1px solid #005a96;
               padding: 0.85rem 1.65rem;
               font-size: 0.96rem;
               font-weight: 700;
@@ -132,18 +135,18 @@ export const HomeView = () => {
               justify-content: center;
               gap: 0.5rem;
               min-height: 48px;
-              box-shadow: 0 4px 20px rgba(0, 113, 186, 0.45);
+              box-shadow: 0 4px 14px rgba(0, 113, 186, 0.25);
               transition: all 0.15s ease;
             }
             .hero-cta-btn-primary:hover {
               background-color: #005a96;
-              box-shadow: 0 6px 24px rgba(0, 240, 255, 0.4);
+              box-shadow: 0 6px 20px rgba(0, 113, 186, 0.35);
               transform: translateY(-1px);
             }
             .hero-cta-btn-secondary {
-              background-color: rgba(255, 255, 255, 0.05);
-              color: #ffffff;
-              border: 1.5px solid rgba(255, 255, 255, 0.22);
+              background-color: #ffffff;
+              color: #0f172a;
+              border: 1.5px solid #cbd5e1;
               padding: 0.85rem 1.45rem;
               font-size: 0.96rem;
               font-weight: 700;
@@ -154,23 +157,23 @@ export const HomeView = () => {
               justify-content: center;
               gap: 0.5rem;
               min-height: 48px;
+              box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
               transition: all 0.15s ease;
             }
             .hero-cta-btn-secondary:hover {
-              border-color: #00f0ff;
-              color: #00f0ff;
-              background-color: rgba(0, 240, 255, 0.08);
+              border-color: #0071ba;
+              color: #0071ba;
+              background-color: #f8fafc;
+              box-shadow: 0 4px 12px rgba(0, 113, 186, 0.12);
               transform: translateY(-1px);
             }
             .hero-cta-btn-download {
-              background-color: rgba(232, 88, 116, 0.12);
-              color: #ff758f;
-              border: 1px solid rgba(232, 88, 116, 0.35);
+              background-color: #fff1f2;
+              color: #E85874;
+              border: 1px solid #fecdd3;
               padding: 0.85rem 1.25rem;
               font-size: 0.92rem;
               font-weight: 700;
-
-
               border-radius: 8px;
               cursor: pointer;
               display: inline-flex;
@@ -181,13 +184,15 @@ export const HomeView = () => {
               transition: all 0.15s ease;
             }
             .hero-cta-btn-download:hover {
-              background-color: rgba(232, 88, 116, 0.22);
+              background-color: #ffe4e6;
+              border-color: #E85874;
+              box-shadow: 0 2px 8px rgba(232, 88, 116, 0.15);
               transform: translateY(-1px);
             }
             .hero-cta-btn-video {
-              background-color: rgba(239, 68, 68, 0.15);
-              color: #f87171;
-              border: 1px solid rgba(239, 68, 68, 0.35);
+              background-color: #f0f9ff;
+              color: #0071ba;
+              border: 1px solid #bae6fd;
               padding: 0.85rem 1.25rem;
               font-size: 0.92rem;
               font-weight: 700;
@@ -201,7 +206,10 @@ export const HomeView = () => {
               transition: all 0.15s ease;
             }
             .hero-cta-btn-video:hover {
-              background-color: rgba(239, 68, 68, 0.25);
+              background-color: #e0f2fe;
+              color: #005a96;
+              border-color: #7dd3fc;
+              box-shadow: 0 2px 8px rgba(0, 113, 186, 0.12);
               transform: translateY(-1px);
             }
           `}</style>
@@ -222,14 +230,15 @@ export const HomeView = () => {
                   gap: '0.45rem',
                   fontSize: '0.82rem',
                   fontWeight: 700,
-                  color: '#00f0ff',
-                  backgroundColor: 'rgba(0, 240, 255, 0.08)',
-                  border: '1px solid rgba(0, 240, 255, 0.28)',
+                  color: '#0071ba',
+                  backgroundColor: '#eff6ff',
+                  border: '1px solid #bfdbfe',
                   padding: '0.35rem 0.95rem',
                   borderRadius: '999px',
-                  letterSpacing: '0.03em'
+                  letterSpacing: '0.03em',
+                  boxShadow: '0 1px 3px rgba(0, 113, 186, 0.08)'
                 }}>
-                  <span style={{ width: '7px', height: '7px', borderRadius: '50%', backgroundColor: '#00f0ff', boxShadow: '0 0 8px #00f0ff' }} />
+                  <span style={{ width: '7px', height: '7px', borderRadius: '50%', backgroundColor: '#E85874', boxShadow: '0 0 6px rgba(232, 88, 116, 0.8)' }} />
                   <span>35+ Years Combined Industrial Experience • ISO 9001:2015</span>
                 </span>
               </div>
@@ -244,7 +253,7 @@ export const HomeView = () => {
                   fontWeight: 900,
                   lineHeight: 1.15,
                   letterSpacing: '-0.025em',
-                  color: 'var(--color-white, #ffffff)',
+                  color: '#0f172a',
                   marginBottom: '1.25rem',
                   fontFamily: 'var(--font-display)'
                 }}
@@ -253,13 +262,12 @@ export const HomeView = () => {
                   display: 'block',
                   fontSize: 'clamp(1rem, 1.4vw, 1.25rem)',
                   fontWeight: 800,
-                  color: 'var(--color-brand-cyan, #00f0ff)',
-                  textShadow: '0 0 20px rgba(0, 240, 255, 0.35)',
+                  color: '#0071ba',
                   marginBottom: '0.35rem'
                 }}>
                   Archery Technocrats
                 </span>
-                Factory Automation That <span style={{ color: '#00f0ff', textShadow: '0 0 25px rgba(0, 240, 255, 0.45)' }}>Actually Works</span> on the Shop Floor.
+                Factory Automation That <span style={{ color: '#0071ba', background: 'linear-gradient(135deg, #0071ba 0%, #0284c7 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>Actually Works</span> on the Shop Floor.
               </motion.h1>
 
               {/* Sub-headline */}
@@ -269,7 +277,7 @@ export const HomeView = () => {
                 transition={{ duration: 0.4, delay: 0.18 }}
                 style={{
                   fontSize: 'clamp(0.92rem, 1.15vw, 1.08rem)',
-                  color: '#94a3b8',
+                  color: '#475569',
                   lineHeight: 1.62,
                   maxWidth: '680px',
                   marginBottom: '1.75rem'
@@ -287,7 +295,7 @@ export const HomeView = () => {
               >
                 {/* Primary CTA with 21st.dev GlowEffect aura & Magnetic pull */}
                 <div style={{ position: 'relative', display: 'inline-flex' }}>
-                  <GlowEffect colors={['#00f0ff', '#0071ba', '#38bdf8', '#0284c7']} mode="breathe" blur="soft" duration={4} scale={1.12} />
+                  <GlowEffect colors={['#29A6E8', '#0071ba', '#38bdf8', '#0284c7']} mode="breathe" blur="soft" duration={4} scale={1.12} />
                   <MagneticButton
                     onClick={() => openDemoModal({ mode: 'engineer', solution: 'Plant Engineering Consultation', notes: 'Initiated from Homepage Hero' })}
                     className="hero-cta-btn-primary"
@@ -337,22 +345,22 @@ export const HomeView = () => {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ duration: 0.4, delay: 0.35 }}
-                style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '1.35rem', fontSize: '0.84rem', color: '#cbd5e1' }}
+                style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '1.35rem', fontSize: '0.84rem', color: '#475569' }}
               >
                 <span style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
-                  <CheckCircle2 size={16} color="#00f0ff" /> Live Two-Way SAP & Oracle Sync
+                  <CheckCircle2 size={16} color="#0071ba" /> Live Two-Way SAP & Oracle Sync
                 </span>
                 <span style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
-                  <CheckCircle2 size={16} color="#00f0ff" /> Rollouts in 2 to 4 Weeks
+                  <CheckCircle2 size={16} color="#0071ba" /> Rollouts in 2 to 4 Weeks
                 </span>
                 <span style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
-                  <CheckCircle2 size={16} color="#00f0ff" /> 4-Hour On-Site Support SLA in South India
+                  <CheckCircle2 size={16} color="#0071ba" /> 4-Hour On-Site Support SLA in South India
                 </span>
               </motion.div>
             </motion.div>
 
             {/* Right Column: Interactive Factory Blueprint Tour */}
-            <div className="hero-split-right-panel" style={{ width: '100%', minWidth: 0 }}>
+            <div className="hero-split-right-panel" style={{ width: '100%', minWidth: 0, aspectRatio: '16 / 10', minHeight: '380px' }}>
               <FactoryBlueprintMap embedded={true} />
             </div>
           </div>
@@ -367,23 +375,24 @@ export const HomeView = () => {
       {/* =========================================================================
           3. AUTHENTIC ENTERPRISE CLIENT LOGOS STRIP
          ========================================================================= */}
-      <section style={{ backgroundColor: '#050a16', padding: '2.5rem 0', borderTop: '1px solid rgba(0, 240, 255, 0.15)', borderBottom: '1px solid rgba(0, 240, 255, 0.15)' }}>
+      <section style={{ backgroundColor: '#f8fafc', padding: '2.5rem 0', borderTop: '1px solid #e2e8f0', borderBottom: '1px solid #e2e8f0' }}>
         <div className="container" style={{ textAlign: 'center', marginBottom: '1.25rem' }}>
           <span style={{
             fontSize: '0.76rem',
             fontWeight: 800,
             textTransform: 'uppercase',
             letterSpacing: '0.08em',
-            color: '#00f0ff',
-            backgroundColor: 'rgba(0, 240, 255, 0.08)',
-            border: '1px solid rgba(0, 240, 255, 0.28)',
+            color: '#0071ba',
+            backgroundColor: '#ffffff',
+            border: '1px solid #e2e8f0',
             padding: '0.35rem 1rem',
             borderRadius: '999px',
             display: 'inline-flex',
             alignItems: 'center',
-            gap: '0.45rem'
+            gap: '0.45rem',
+            boxShadow: '0 1px 3px rgba(0, 0, 0, 0.05)'
           }}>
-            <span style={{ width: '6px', height: '6px', borderRadius: '50%', backgroundColor: '#00f0ff', boxShadow: '0 0 8px #00f0ff' }} />
+            <span style={{ width: '6px', height: '6px', borderRadius: '50%', backgroundColor: '#E85874', boxShadow: '0 0 6px rgba(232, 88, 116, 0.8)' }} />
             TRUSTED BY 250+ ENTERPRISE MANUFACTURING PLANTS &amp; SUPPLY CHAIN HUBS
           </span>
         </div>
@@ -429,10 +438,11 @@ export const HomeView = () => {
         id="atpl-industries-section"
         style={{
           padding: '5.5rem 0 5rem 0',
-          backgroundColor: '#070d18',
-          borderTop: '1px solid rgba(0, 240, 255, 0.2)',
-          borderBottom: '1px solid rgba(0, 240, 255, 0.15)',
-          color: '#ffffff',
+          backgroundColor: '#f8fafc',
+          backgroundImage: 'linear-gradient(180deg, #f8fafc 0%, #ffffff 100%)',
+          borderTop: '1px solid #e2e8f0',
+          borderBottom: '1px solid #e2e8f0',
+          color: '#0f172a',
           position: 'relative',
           overflow: 'hidden'
         }}
@@ -444,13 +454,14 @@ export const HomeView = () => {
               fontWeight: 800,
               textTransform: 'uppercase',
               letterSpacing: '0.08em',
-              color: '#00f0ff',
-              backgroundColor: 'rgba(0, 240, 255, 0.12)',
-              border: '1px solid rgba(0, 240, 255, 0.35)',
+              color: '#0071ba',
+              backgroundColor: '#eff6ff',
+              border: '1px solid #bfdbfe',
               padding: '0.3rem 0.9rem',
               borderRadius: '999px',
               display: 'inline-block',
-              marginBottom: '1rem'
+              marginBottom: '1rem',
+              boxShadow: '0 1px 3px rgba(0, 113, 186, 0.08)'
             }}>
               TRANSITION TO DIGITAL TRANSFORMATION
             </span>
@@ -458,14 +469,14 @@ export const HomeView = () => {
               fontSize: 'clamp(2rem, 3.8vw, 3.1rem)',
               fontWeight: 800,
               letterSpacing: '-0.025em',
-              color: '#ffffff',
+              color: '#0f172a',
               margin: '0 0 1rem 0'
             }}>
-              Our <span className="gradient-text">Industries</span>
+              Our <span style={{ color: '#0071ba', background: 'linear-gradient(135deg, #0071ba 0%, #0284c7 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>Industries</span>
             </h2>
             <p style={{
               fontSize: 'clamp(0.98rem, 1.2vw, 1.12rem)',
-              color: '#94a3b8',
+              color: '#475569',
               lineHeight: 1.65,
               margin: 0
             }}>
@@ -480,29 +491,29 @@ export const HomeView = () => {
               gap: '1.25rem'
             }}>
               {[
-                { name: 'Automation', icon: Cpu, desc: 'Robotic assembly & PLC line synchronization', color: '#00f0ff' },
-                { name: 'Consumer Durable', icon: Layers, desc: 'Traceability & assembly line QC', color: '#38bdf8' },
-                { name: 'Consumer Electronics', icon: Smartphone, desc: 'Component serialization & PCB tracking', color: '#818cf8' },
+                { name: 'Automation', icon: Cpu, desc: 'Robotic assembly & PLC line synchronization', color: '#0071ba' },
+                { name: 'Consumer Durable', icon: Layers, desc: 'Traceability & assembly line QC', color: '#0284c7' },
+                { name: 'Consumer Electronics', icon: Smartphone, desc: 'Component serialization & PCB tracking', color: '#6366f1' },
                 { name: 'E-Commerce', icon: ShoppingCart, desc: 'High-speed sortation & 3D bin WMS', color: '#f59e0b' },
                 { name: 'Electricals', icon: Zap, desc: 'Switchgear & motor manufacturing tracking', color: '#eab308' },
                 { name: 'FMCG', icon: Package, desc: 'High-speed packaging aggregation & labeling', color: '#10b981' },
-                { name: 'Government', icon: Landmark, desc: 'Asset tagging, tracking & public logistics', color: '#6366f1' },
-                { name: 'Healthcare', icon: HeartPulse, desc: 'Medical devices & specimen traceability', color: '#ec4899' },
+                { name: 'Government', icon: Landmark, desc: 'Asset tagging, tracking & public logistics', color: '#0284c7' },
+                { name: 'Healthcare', icon: HeartPulse, desc: 'Medical devices & specimen traceability', color: '#E85874' },
                 { name: 'Infrastructure', icon: Building2, desc: 'Heavy asset RFID & fleet dispatch', color: '#f97316' },
-                { name: 'Manufacturing', icon: Factory, desc: 'End-to-end MES & shopfloor automation', color: '#06b6d4' },
+                { name: 'Manufacturing', icon: Factory, desc: 'End-to-end MES & shopfloor automation', color: '#0071ba' },
                 { name: 'Oil & Gas', icon: Flame, desc: 'Hazardous area rugged barcode tracking', color: '#ef4444' },
                 { name: 'Pharma', icon: Pill, desc: '21 CFR Part 11 & DGFT serial aggregation', color: '#22c55e' },
-                { name: 'Postal & Courier', icon: Truck, desc: 'Last-mile handhelds & parcel sortation', color: '#3b82f6' },
+                { name: 'Postal & Courier', icon: Truck, desc: 'Last-mile handhelds & parcel sortation', color: '#0284c7' },
                 { name: 'Power', icon: Lightbulb, desc: 'Grid asset tracking & substation audits', color: '#fbbf24' },
-                { name: 'Retail', icon: Store, desc: 'Inventory counts & RFID stock visibility', color: '#a855f7' }
+                { name: 'Retail', icon: Store, desc: 'Inventory counts & RFID stock visibility', color: '#8b5cf6' }
               ].map((ind, i) => {
                 const IconComp = ind.icon;
                 return (
                   <SpotlightCard
                     key={i}
-                    spotlightColor={`${ind.color}30`}
-                    borderColor="rgba(255, 255, 255, 0.08)"
-                    backgroundColor="#0b1329"
+                    spotlightColor={`${ind.color}25`}
+                    borderColor="#e2e8f0"
+                    backgroundColor="#ffffff"
                     onClick={() => openDemoModal({ solution: `${ind.name} Automation`, notes: `Inquiry regarding ${ind.name} industry solutions.` })}
                     style={{
                       padding: '1.4rem 1.25rem',
@@ -510,7 +521,10 @@ export const HomeView = () => {
                       flexDirection: 'column',
                       gap: '0.75rem',
                       height: '100%',
-                      boxSizing: 'border-box'
+                      boxSizing: 'border-box',
+                      boxShadow: '0 4px 14px rgba(0, 0, 0, 0.04)',
+                      borderRadius: '14px',
+                      border: '1px solid #e2e8f0'
                     }}
                   >
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
@@ -527,11 +541,11 @@ export const HomeView = () => {
                       }}>
                         <IconComp size={19} color={ind.color} />
                       </div>
-                      <h3 style={{ color: '#ffffff', fontSize: '1.02rem', fontWeight: 800, margin: 0 }}>
+                      <h3 style={{ color: '#0f172a', fontSize: '1.02rem', fontWeight: 800, margin: 0 }}>
                         {ind.name}
                       </h3>
                     </div>
-                    <p style={{ color: '#94a3b8', fontSize: '0.82rem', lineHeight: 1.5, margin: 0 }}>
+                    <p style={{ color: '#64748b', fontSize: '0.82rem', lineHeight: 1.5, margin: 0 }}>
                       {ind.desc}
                     </p>
                   </SpotlightCard>
@@ -548,24 +562,24 @@ export const HomeView = () => {
         id="client-testimonials-section"
         style={{
           padding: '5.5rem 0',
-          backgroundColor: '#0a0f1d',
-          borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
-          color: '#ffffff',
+          backgroundColor: '#ffffff',
+          borderBottom: '1px solid #e2e8f0',
+          color: '#0f172a',
           position: 'relative',
           overflow: 'hidden'
         }}
       >
         <div className="container" style={{ maxWidth: '980px', margin: '0 auto', padding: '0 clamp(1rem, 2vw, 2.5rem)', textAlign: 'center' }}>
-          <h2 style={{ fontSize: 'clamp(2rem, 3.6vw, 2.8rem)', fontWeight: 800, color: 'var(--color-white, #ffffff)', marginBottom: '2.5rem' }}>
-            Client Testimonials & Production Proof
+          <h2 style={{ fontSize: 'clamp(2rem, 3.6vw, 2.8rem)', fontWeight: 800, color: '#0f172a', marginBottom: '2.5rem' }}>
+            Client Testimonials &amp; Production Proof
           </h2>
 
           <div style={{
-            background: 'linear-gradient(180deg, rgba(15, 23, 42, 0.95) 0%, rgba(10, 16, 30, 0.95) 100%)',
-            border: '1px solid rgba(0, 240, 255, 0.25)',
+            background: '#ffffff',
+            border: '1.5px solid #e2e8f0',
             borderRadius: '20px',
             padding: '3rem 2.5rem',
-            boxShadow: '0 25px 50px rgba(0, 0, 0, 0.55)',
+            boxShadow: '0 20px 45px -15px rgba(0, 50, 100, 0.08)',
             position: 'relative'
           }}>
             {/* Sector Badge & Rating */}
@@ -573,18 +587,15 @@ export const HomeView = () => {
               <span style={{
                 fontSize: '0.74rem',
                 fontWeight: 800,
-                color: [
-                  '#00f0ff',
-                  '#38bdf8',
-                  '#10b981'
-                ][activeTestimonialIdx],
-                backgroundColor: 'rgba(255, 255, 255, 0.05)',
-                border: '1px solid rgba(255, 255, 255, 0.1)',
+                color: '#0071ba',
+                backgroundColor: '#eff6ff',
+                border: '1px solid #bfdbfe',
                 padding: '0.3rem 0.85rem',
                 borderRadius: '999px',
                 fontFamily: 'var(--font-mono, monospace)',
                 textTransform: 'uppercase',
-                letterSpacing: '0.06em'
+                letterSpacing: '0.06em',
+                boxShadow: '0 1px 3px rgba(0, 113, 186, 0.08)'
               }}>
                 {[
                   'General Manufacturing & RFID',
@@ -593,9 +604,9 @@ export const HomeView = () => {
                 ][activeTestimonialIdx]}
               </span>
 
-              <div style={{ display: 'flex', gap: '0.25rem', color: '#fbbf24' }}>
+              <div style={{ display: 'flex', gap: '0.25rem', color: '#f59e0b' }}>
                 {[...Array(5)].map((_, i) => (
-                  <Star key={i} size={15} fill="#fbbf24" stroke="none" />
+                  <Star key={i} size={15} fill="#f59e0b" stroke="none" />
                 ))}
               </div>
             </div>
@@ -609,11 +620,11 @@ export const HomeView = () => {
                 exit={{ opacity: 0, y: -12 }}
                 transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
               >
-                <div style={{ fontSize: '2.5rem', color: '#00f0ff', lineHeight: 1, marginBottom: '0.75rem', fontFamily: 'serif' }}>
+                <div style={{ fontSize: '2.5rem', color: '#0071ba', lineHeight: 1, marginBottom: '0.75rem', fontFamily: 'serif' }}>
                   “
                 </div>
                 <blockquote style={{
-                  color: '#f1f5f9',
+                  color: '#334155',
                   fontSize: 'clamp(1.05rem, 1.4vw, 1.25rem)',
                   lineHeight: 1.8,
                   fontStyle: 'italic',
@@ -633,26 +644,26 @@ export const HomeView = () => {
                     width: '52px',
                     height: '52px',
                     borderRadius: '50%',
-                    backgroundColor: 'rgba(0, 240, 255, 0.15)',
-                    border: '2px solid #00f0ff',
+                    backgroundColor: '#eff6ff',
+                    border: '2px solid #bfdbfe',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    color: '#00f0ff',
+                    color: '#0071ba',
                     fontWeight: 900,
                     fontSize: '1.05rem'
                   }}>
                     {['MV', 'OE', 'RC'][activeTestimonialIdx]}
                   </div>
                   <div style={{ textAlign: 'left' }}>
-                    <div style={{ color: '#ffffff', fontWeight: 800, fontSize: '1.1rem' }}>
+                    <div style={{ color: '#0f172a', fontWeight: 800, fontSize: '1.1rem' }}>
                       {[
                         'Mr. Vinayagam',
                         'Operations & QA Lead',
                         'VP Regulatory Compliance'
                       ][activeTestimonialIdx]}
                     </div>
-                    <div style={{ color: '#38bdf8', fontSize: '0.85rem', fontWeight: 600 }}>
+                    <div style={{ color: '#0071ba', fontSize: '0.85rem', fontWeight: 600 }}>
                       {[
                         'Senior Consultant, Industrial Manufacturing & RFID',
                         'Tier-1 Supplier to Leading EV 2-Wheeler Gigafactory',
@@ -665,7 +676,7 @@ export const HomeView = () => {
             </AnimatePresence>
 
             {/* Interactive Carousel Nav Buttons & Dots */}
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '1rem', borderTop: '1px solid rgba(255, 255, 255, 0.08)', paddingTop: '1.5rem' }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '1rem', borderTop: '1px solid #e2e8f0', paddingTop: '1.5rem' }}>
               <button
                 onClick={() => setActiveTestimonialIdx(prev => (prev === 0 ? 2 : prev - 1))}
                 aria-label="Previous testimonial"
@@ -673,13 +684,14 @@ export const HomeView = () => {
                   width: '40px',
                   height: '40px',
                   borderRadius: '50%',
-                  backgroundColor: 'rgba(255, 255, 255, 0.05)',
-                  border: '1px solid rgba(255, 255, 255, 0.15)',
-                  color: '#ffffff',
+                  backgroundColor: '#ffffff',
+                  border: '1.5px solid #cbd5e1',
+                  color: '#0071ba',
                   cursor: 'pointer',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
+                  boxShadow: '0 2px 6px rgba(0, 0, 0, 0.05)',
                   transition: 'all 0.15s ease'
                 }}
               >
@@ -696,7 +708,7 @@ export const HomeView = () => {
                       width: activeTestimonialIdx === idx ? '28px' : '10px',
                       height: '10px',
                       borderRadius: '999px',
-                      backgroundColor: activeTestimonialIdx === idx ? '#00f0ff' : 'rgba(255, 255, 255, 0.2)',
+                      backgroundColor: activeTestimonialIdx === idx ? '#0071ba' : '#cbd5e1',
                       border: 'none',
                       cursor: 'pointer',
                       transition: 'all 0.25s ease'
@@ -712,13 +724,14 @@ export const HomeView = () => {
                   width: '40px',
                   height: '40px',
                   borderRadius: '50%',
-                  backgroundColor: 'rgba(255, 255, 255, 0.05)',
-                  border: '1px solid rgba(255, 255, 255, 0.15)',
-                  color: '#ffffff',
+                  backgroundColor: '#ffffff',
+                  border: '1.5px solid #cbd5e1',
+                  color: '#0071ba',
                   cursor: 'pointer',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
+                  boxShadow: '0 2px 6px rgba(0, 0, 0, 0.05)',
                   transition: 'all 0.15s ease'
                 }}
               >
@@ -732,7 +745,7 @@ export const HomeView = () => {
       {/* =========================================================================
           11. STRATEGIC OEM HARDWARE PARTNERS SHOWCASE
          ========================================================================= */}
-      <section id="partner-section" style={{ backgroundColor: '#ffffff', borderBottom: '1px solid #e2e8f0', position: 'relative' }}>
+      <section id="partner-section" style={{ backgroundColor: '#f8fafc', borderBottom: '1px solid #e2e8f0', position: 'relative' }}>
         {/* Joining Hands for Smarter Factories Dot-Matrix Canvas Engine */}
         <DotMatrixHandsSection 
           headline1="Joining Hands for"
@@ -750,31 +763,32 @@ export const HomeView = () => {
           12. FINAL CALL TO ACTION (21st.dev GlowEffect & Magnetic Button)
          ========================================================================= */}
       <section style={{
-        backgroundColor: '#0f172a',
+        backgroundColor: '#ffffff',
         padding: '5rem 0',
-        color: '#ffffff',
+        color: '#0f172a',
         textAlign: 'center',
         position: 'relative',
-        overflow: 'hidden'
+        overflow: 'hidden',
+        borderTop: '1px solid #e2e8f0'
       }}>
         <div className="container" style={{ maxWidth: '820px', margin: '0 auto', position: 'relative', zIndex: 1 }}>
-          <h2 style={{ fontSize: 'clamp(2rem, 4vw, 3rem)', fontWeight: 800, color: 'var(--color-white, #ffffff)', letterSpacing: '-0.025em', marginBottom: '1.25rem', lineHeight: 1.2 }}>
+          <h2 style={{ fontSize: 'clamp(2rem, 4vw, 3rem)', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.025em', marginBottom: '1.25rem', lineHeight: 1.2 }}>
             Have a Bottleneck on Your Line? Let’s Walk Your Floor.
           </h2>
 
-          <p style={{ color: 'var(--color-slate-400, #94a3b8)', fontSize: '1.1rem', lineHeight: 1.65, marginBottom: '2.5rem' }}>
+          <p style={{ color: '#475569', fontSize: '1.1rem', lineHeight: 1.65, marginBottom: '2.5rem' }}>
             Invite an ATPL systems engineer to review your dispatch dock, packing line, or warehouse layout. We will give you a practical assessment of where automation makes sense — and where it doesn't.
           </p>
 
           <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center', gap: '1.25rem', marginBottom: '3rem' }}>
             {/* Luminous Magnetic Button */}
             <div style={{ position: 'relative', display: 'inline-flex' }}>
-              <GlowEffect colors={['#00f0ff', '#0071ba', '#38bdf8', '#0284c7']} mode="breathe" blur="soft" duration={4} scale={1.15} />
+              <GlowEffect colors={['#29A6E8', '#0071ba', '#38bdf8', '#0284c7']} mode="breathe" blur="soft" duration={4} scale={1.15} />
               <MagneticButton
                 onClick={() => openDemoModal({ mode: 'engineer', solution: 'Plant Walkthrough Audit', notes: 'Initiated from Final CTA' })}
                 style={{
-                  backgroundColor: 'var(--color-brand-blue, #0071ba)',
-                  color: 'var(--color-white, #ffffff)',
+                  backgroundColor: '#0071ba',
+                  color: '#ffffff',
                   border: 'none',
                   padding: '1rem 2.2rem',
                   fontSize: '1rem',
@@ -784,7 +798,7 @@ export const HomeView = () => {
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: '0.5rem',
-                  boxShadow: '0 6px 25px rgba(0, 113, 186, 0.45)',
+                  boxShadow: '0 6px 20px rgba(0, 113, 186, 0.35)',
                   position: 'relative',
                   zIndex: 1
                 }}
@@ -796,9 +810,9 @@ export const HomeView = () => {
             <MagneticButton
               onClick={() => window.location.href = 'tel:04435537618'}
               style={{
-                backgroundColor: 'rgba(255, 255, 255, 0.08)',
-                color: '#ffffff',
-                border: '1px solid rgba(255, 255, 255, 0.25)',
+                backgroundColor: '#ffffff',
+                color: '#0f172a',
+                border: '1.5px solid #cbd5e1',
                 padding: '1rem 2rem',
                 fontSize: '1rem',
                 fontWeight: 600,
@@ -806,31 +820,32 @@ export const HomeView = () => {
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '0.5rem',
+                boxShadow: '0 2px 6px rgba(0, 0, 0, 0.04)',
                 textDecoration: 'none'
               }}
             >
-              <PhoneCall size={17} />
+              <PhoneCall size={17} color="#0071ba" />
               <span>Call Chennai HQ: 044 3553 7618</span>
             </MagneticButton>
           </div>
 
           {/* Plant & Contact Information Grid */}
           <div style={{
-            borderTop: '1px solid rgba(255, 255, 255, 0.1)',
+            borderTop: '1px solid #e2e8f0',
             paddingTop: '2.5rem',
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
             gap: '1.5rem',
             textAlign: 'left',
             fontSize: '0.85rem',
-            color: '#94a3b8'
+            color: '#64748b'
           }}>
             <address
               itemScope
               itemType="https://schema.org/PostalAddress"
               style={{ fontStyle: 'normal' }}
             >
-              <strong style={{ color: '#ffffff', display: 'block', marginBottom: '0.35rem' }}>Chennai Head Office</strong>
+              <strong style={{ color: '#0f172a', display: 'block', marginBottom: '0.35rem' }}>Chennai Head Office</strong>
               <div itemProp="streetAddress">TIDEL Park, G11 Ground Floor, No. 4 Canal Bank Rd, Taramani</div>
               <div>
                 <span itemProp="addressLocality">Chennai</span>,{' '}
@@ -845,21 +860,21 @@ export const HomeView = () => {
               itemType="https://schema.org/PostalAddress"
               style={{ fontStyle: 'normal' }}
             >
-              <strong style={{ color: '#ffffff', display: 'block', marginBottom: '0.35rem' }}>Madurai R&D Labs</strong>
+              <strong style={{ color: '#0f172a', display: 'block', marginBottom: '0.35rem' }}>Madurai R&amp;D Labs</strong>
               <div itemProp="streetAddress">TCE-TBI, Thiagarajar College of Engineering Campus</div>
               <div>
                 <span itemProp="addressLocality">Madurai</span>,{' '}
                 <span itemProp="addressRegion">Tamil Nadu</span> –{' '}
                 <span itemProp="postalCode">625015</span>
               </div>
-              <div style={{ marginTop: '0.25rem', color: '#38bdf8' }}>Regional Hub: Hosur &amp; Bengaluru</div>
+              <div style={{ marginTop: '0.25rem', color: '#0071ba', fontWeight: 600 }}>Regional Hub: Hosur &amp; Bengaluru</div>
             </address>
 
             <div>
-              <strong style={{ color: '#ffffff', display: 'block', marginBottom: '0.35rem' }}>Direct Helplines</strong>
-              <div>Sales: <a href="tel:+916380859963" style={{ color: '#cbd5e1', textDecoration: 'none' }}>+91 63808 59963</a></div>
-              <div>Support: <a href="tel:+917200157626" style={{ color: '#cbd5e1', textDecoration: 'none' }}>+91 72001 57626</a></div>
-              <div>Toll-Free: <a href="tel:1800120774777" style={{ color: '#38bdf8', textDecoration: 'none', fontWeight: 600 }}>1800-120-774777</a></div>
+              <strong style={{ color: '#0f172a', display: 'block', marginBottom: '0.35rem' }}>Direct Helplines</strong>
+              <div>Sales: <a href="tel:+916380859963" style={{ color: '#0071ba', textDecoration: 'none', fontWeight: 600 }}>+91 63808 59963</a></div>
+              <div>Support: <a href="tel:+917200157626" style={{ color: '#0071ba', textDecoration: 'none', fontWeight: 600 }}>+91 72001 57626</a></div>
+              <div>Toll-Free: <a href="tel:1800120774777" style={{ color: '#0071ba', textDecoration: 'none', fontWeight: 700 }}>1800-120-774777</a></div>
             </div>
           </div>
 
