@@ -10,6 +10,7 @@ const spaFallbackPlugin = () => ({
         '/software',
         '/solutions',
         '/partners',
+        '/customers',
         '/why-atpl',
         '/customers',
         '/about',
@@ -70,9 +71,8 @@ export default defineConfig({
         manualChunks: {
           'vendor-react': ['react', 'react-dom'],
           'vendor-icons': ['lucide-react'],
-          'vendor-charts': ['recharts'],
           'vendor-motion': ['framer-motion'],
-          'vendor-three': ['three', '@react-three/fiber', '@react-three/drei']
+          'vendor-three': ['three']
         }
       }
     }

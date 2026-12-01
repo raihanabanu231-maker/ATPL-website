@@ -6,6 +6,7 @@ const routes = [
   'hardware',
   'solutions',
   'partners',
+  'customers',
   'factory-tour',
   'services',
   'resources',

@@ -6,7 +6,6 @@ import { ToastContainer } from './components/common/ToastContainer';
 import { ErrorBoundary } from './components/common/ErrorBoundary';
 import { HomeView } from './components/pages/HomeView';
 import { DynamicMovingBackground } from './components/common/DynamicMovingBackground';
-import { ThreeSpatialBackground } from './components/common/ThreeSpatialBackground';
 import { GenjutsuCursorAura } from './components/ui/genjutsu-cursor-aura';
 import { CookieConsent } from './components/common/CookieConsent';
 import { GlobalScrollProgress } from './components/ui/global-scroll-progress';
@@ -15,10 +14,10 @@ import { SmoothScrollProvider } from './components/common/SmoothScrollProvider';
 import { Toaster } from 'sonner';
 import { motion, AnimatePresence } from 'framer-motion';
 
-// Code-split interactive modals and CoPilot to keep initial mobile bundle ultra-lean
+// Code-split Three.js ambient background and interactive modals to keep initial bundle lean
+const ThreeSpatialBackground = lazy(() => import('./components/common/ThreeSpatialBackground').then(m => ({ default: m.ThreeSpatialBackground })));
 const LeadModal = lazy(() => import('./components/common/LeadModal').then(m => ({ default: m.LeadModal })));
 const SearchModal = lazy(() => import('./components/common/SearchModal').then(m => ({ default: m.SearchModal })));
-const AtplCoPilot = lazy(() => import('./components/common/AtplCoPilot').then(m => ({ default: m.AtplCoPilot })));
 
 // Code-split heavy non-home views and admin portal for sub-second LCP & TBT
 const SoftwareView = lazy(() => import('./components/pages/SoftwareView').then(m => ({ default: m.SoftwareView })));
@@ -64,7 +63,7 @@ const ViewLoadingFallback = () => (
 );
 
 const MainAppContent = () => {
-  const { currentView, setCurrentView } = useApp();
+  const { currentView, setCurrentView, authSession } = useApp();
   const [searchOpen, setSearchOpen] = useState(false);
 
   // Synchronize URL path on initial load & popstate (supporting /privacy, /terms, /admin, etc.)
@@ -121,8 +120,8 @@ const MainAppContent = () => {
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   }, [currentView]);
 
-  // If in CRM Login View
-  if (currentView === 'login') {
+  // If in CRM Login View or unauthenticated Admin route
+  if (currentView === 'login' || (currentView === 'admin' && !authSession?.token)) {
     return (
       <ErrorBoundary>
         <Suspense fallback={<ViewLoadingFallback />}>
@@ -133,7 +132,7 @@ const MainAppContent = () => {
     );
   }
 
-  // If in Admin CMS & CRM Dashboard View
+  // If in Admin CMS & CRM Dashboard View (authenticated)
   if (currentView === 'admin') {
     return (
       <ErrorBoundary>
@@ -204,8 +203,10 @@ const MainAppContent = () => {
           {/* Global Hardware-Accelerated Scroll Progress Laser Line */}
           <GlobalScrollProgress />
 
-          {/* 1. Three.js 3D Spatial Particle Constellation Layer (Deferred on Idle) */}
-          <ThreeSpatialBackground currentView={currentView} />
+          {/* 1. Three.js 3D Spatial Particle Constellation Layer (Lazy-loaded) */}
+          <Suspense fallback={null}>
+            <ThreeSpatialBackground currentView={currentView} />
+          </Suspense>
 
           {/* 2. Genjutsu Holographic Interactive Cursor Aura */}
           <GenjutsuCursorAura />

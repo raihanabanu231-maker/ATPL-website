@@ -1,5 +1,6 @@
 import express from 'express';
 import cors from 'cors';
+import crypto from 'crypto';
 import dotenv from 'dotenv';
 import { neon } from '@neondatabase/serverless';
 import { INITIAL_INSIGHTS_POSTS } from '../src/data/seedInsightsPosts.js';
@@ -8,8 +9,10 @@ dotenv.config();
 
 const app = express();
 const PORT = process.env.PORT || 5000;
-const DB_URL = process.env.VITE_NEON_DATABASE_URL || 
-  'postgresql://neondb_owner:npg_0NIyXRSJCuY9@ep-cool-art-b42s6xk4-pooler.c-6.us-east-2.aws.neon.tech/neondb?sslmode=require&channel_binding=require';
+const DB_URL = process.env.DATABASE_URL || process.env.VITE_NEON_DATABASE_URL || '';
+const ADMIN_EMAIL = (process.env.ADMIN_EMAIL || 'admin@atplgroup.com').trim().toLowerCase();
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || '';
+const ADMIN_TOKEN = process.env.ADMIN_TOKEN || (ADMIN_PASSWORD ? crypto.createHash('sha256').update(`${ADMIN_EMAIL}:${ADMIN_PASSWORD}`).digest('hex') : '');
 
 app.use(cors());
 app.use(express.json({ limit: '10mb' }));
@@ -52,7 +55,40 @@ const initDatabase = async () => {
         updated_at TIMESTAMPTZ DEFAULT NOW()
       );
     `;
-    console.log('✅ PostgreSQL table insights_posts verified.');
+    await sql`
+      CREATE TABLE IF NOT EXISTS leads (
+        id SERIAL PRIMARY KEY,
+        name TEXT,
+        company TEXT,
+        email TEXT,
+        phone TEXT,
+        solution TEXT,
+        industry TEXT,
+        notes TEXT,
+        status VARCHAR(50) DEFAULT 'New',
+        source TEXT,
+        created_at TIMESTAMPTZ DEFAULT NOW()
+      );
+    `;
+    await sql`
+      CREATE TABLE IF NOT EXISTS inquiries (
+        id SERIAL PRIMARY KEY,
+        full_name TEXT,
+        email TEXT,
+        phone TEXT,
+        subject TEXT,
+        message TEXT,
+        created_at TIMESTAMPTZ DEFAULT NOW()
+      );
+    `;
+    await sql`
+      CREATE TABLE IF NOT EXISTS newsletter_subscribers (
+        id SERIAL PRIMARY KEY,
+        email TEXT UNIQUE NOT NULL,
+        created_at TIMESTAMPTZ DEFAULT NOW()
+      );
+    `;
+    console.log('✅ PostgreSQL tables verified.');
 
     // Check count and seed if empty
     const countResult = await sql`SELECT COUNT(*) FROM insights_posts`;
@@ -92,14 +128,105 @@ const initDatabase = async () => {
   }
 };
 
+const safeCompare = (a, b) => {
+  if (!a || !b) return false;
+  const bufA = Buffer.from(String(a));
+  const bufB = Buffer.from(String(b));
+  if (bufA.length !== bufB.length) return false;
+  return crypto.timingSafeEqual(bufA, bufB);
+};
+
+// Admin Login Endpoint
+app.post('/api/admin/login', (req, res) => {
+  if (!ADMIN_PASSWORD || !ADMIN_TOKEN) {
+    return res.status(503).json({
+      success: false,
+      error: 'Admin authentication is not configured on the server (set ADMIN_PASSWORD).'
+    });
+  }
+  const email = String(req.body?.email || '').trim().toLowerCase();
+  const password = String(req.body?.password || '');
+  if (!safeCompare(email, ADMIN_EMAIL) || !safeCompare(password, ADMIN_PASSWORD)) {
+    return res.status(401).json({ success: false, error: 'Invalid admin email or password.' });
+  }
+  return res.json({
+    success: true,
+    user: {
+      name: 'ATPL Admin',
+      email: ADMIN_EMAIL,
+      role: 'Administrator',
+      permissions: ['all_access', 'projects_publish', 'crm_manage', 'catalog_edit'],
+      token: ADMIN_TOKEN
+    }
+  });
+});
+
+// Public Lead, Inquiry, and Newsletter Endpoints (Server-Side DB Access)
+app.post('/api/leads', async (req, res) => {
+  const lead = req.body || {};
+  if (!sql) return res.json({ success: false, fallback: true });
+  try {
+    const result = await sql`
+      INSERT INTO leads (name, company, email, phone, solution, industry, notes, status, source)
+      VALUES (
+        ${lead.name || 'Anonymous'}, ${lead.company || ''}, ${lead.email || ''},
+        ${lead.phone || ''}, ${lead.solution || ''}, ${lead.industry || ''},
+        ${lead.notes || ''}, 'New', ${lead.source || 'Website Modal'}
+      )
+      RETURNING id, created_at;
+    `;
+    return res.status(201).json({ success: true, id: result[0]?.id });
+  } catch (err) {
+    return res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+app.post('/api/inquiries', async (req, res) => {
+  const inq = req.body || {};
+  if (!sql) return res.json({ success: false, fallback: true });
+  try {
+    const result = await sql`
+      INSERT INTO inquiries (full_name, email, phone, subject, message)
+      VALUES (
+        ${inq.fullName || inq.name || ''}, ${inq.email || ''}, ${inq.phone || ''},
+        ${inq.subject || ''}, ${inq.message || ''}
+      )
+      RETURNING id, created_at;
+    `;
+    return res.status(201).json({ success: true, id: result[0]?.id });
+  } catch (err) {
+    return res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+app.post('/api/newsletter', async (req, res) => {
+  const email = String(req.body?.email || '').trim().toLowerCase();
+  if (!email) return res.status(400).json({ success: false, error: 'Email is required' });
+  if (!sql) return res.json({ success: false, fallback: true });
+  try {
+    await sql`
+      INSERT INTO newsletter_subscribers (email)
+      VALUES (${email})
+      ON CONFLICT (email) DO NOTHING;
+    `;
+    return res.status(201).json({ success: true });
+  } catch (err) {
+    return res.status(500).json({ success: false, error: err.message });
+  }
+});
+
 // Admin Protection Middleware
 const verifyAdminAuth = (req, res, next) => {
-  const authHeader = req.headers.authorization || req.headers['x-admin-token'] || req.headers['x-admin-role'];
-  // Accept Bearer tokens, admin header, or basic verification
-  if (authHeader || req.query.admin === 'true') {
+  if (!ADMIN_TOKEN) {
+    return res.status(503).json({ success: false, error: 'Admin authentication is not configured on the server.' });
+  }
+  const rawAuth = req.headers.authorization || '';
+  const bearer = rawAuth.startsWith('Bearer ') ? rawAuth.slice(7).trim() : '';
+  const token = bearer || String(req.headers['x-admin-token'] || '').trim();
+  if (safeCompare(token, ADMIN_TOKEN)) {
     return next();
   }
-  return res.status(401).json({ success: false, error: 'Unauthorized: Admin authentication required.' });
+  return res.status(401).json({ success: false, error: 'Unauthorized: Valid admin token required.' });
 };
 
 // 1. GET /api/insights - List posts with search, category filter, and pagination

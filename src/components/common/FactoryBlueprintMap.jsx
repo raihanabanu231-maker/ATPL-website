@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import blueprintImg from '../../../assets/images/atpl_isometric_factory.webp';
+const blueprintImg = '/assets/images/atpl_isometric_factory.webp';
 import { AtplRobotAvatar } from './AtplRobotAvatar';
 import { AtplLogo } from './AtplLogo';
 import confetti from 'canvas-confetti';

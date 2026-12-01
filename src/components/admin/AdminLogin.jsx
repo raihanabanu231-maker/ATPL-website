@@ -17,55 +17,40 @@ import {
 export const AdminLogin = () => {
   const { loginAdmin, setCurrentView } = useApp();
   
-  const [email, setEmail] = useState('admin@atplgroup.com');
-  const [password, setPassword] = useState('admin123');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(true);
   const [isLoading, setIsLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     if (e && e.preventDefault) e.preventDefault();
     setErrorMsg('');
 
-    if (!email.trim() || password.length < 4) {
-      setErrorMsg('Please enter a valid email and password (min 4 characters).');
+    if (!email.trim() || !password) {
+      setErrorMsg('Please enter your admin email and password.');
       return;
     }
 
     setIsLoading(true);
-
-    setTimeout(() => {
+    try {
+      const res = await fetch('/api/admin/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: email.trim(), password })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data?.success || !data?.user?.token) {
+        setErrorMsg(data?.error || 'Authentication failed. Check your credentials or server configuration.');
+        return;
+      }
+      loginAdmin(data.user, rememberMe, 'dashboard', false);
+    } catch (err) {
+      setErrorMsg('Unable to reach authentication server. Start the backend API to sign in.');
+    } finally {
       setIsLoading(false);
-      // Authenticate and open internal Admin CMS
-      loginAdmin({
-        name: 'Amarnath P. (Admin)',
-        email: email.trim(),
-        role: 'Managing Director & Superadmin',
-        avatar: '👨‍💼',
-        permissions: ['all_access', 'projects_publish', 'crm_manage', 'catalog_edit'],
-        token: `ATPL-AUTH-${Date.now()}`
-      }, rememberMe, 'dashboard', false);
-    }, 350);
-  };
-
-  const handleQuickDemoAdmin = () => {
-    setEmail('admin@atplgroup.com');
-    setPassword('admin123');
-    setErrorMsg('');
-    setIsLoading(true);
-
-    setTimeout(() => {
-      setIsLoading(false);
-      loginAdmin({
-        name: 'Amarnath P. (Admin)',
-        email: 'admin@atplgroup.com',
-        role: 'Managing Director & Superadmin',
-        avatar: '👨‍💼',
-        permissions: ['all_access', 'projects_publish', 'crm_manage', 'catalog_edit'],
-        token: `ATPL-AUTH-${Date.now()}`
-      }, true, 'dashboard', false);
-    }, 250);
+    }
   };
 
   return (
@@ -233,9 +218,6 @@ export const AdminLogin = () => {
               <label style={{ fontSize: '0.82rem', fontWeight: 600, color: '#cbd5e1' }}>
                 Password
               </label>
-              <span style={{ fontSize: '0.75rem', color: '#64748b' }}>
-                Default: admin123
-              </span>
             </div>
             <div style={{ position: 'relative' }}>
               <div style={{ position: 'absolute', left: '0.9rem', top: '50%', transform: 'translateY(-50%)', color: '#64748b' }}>
