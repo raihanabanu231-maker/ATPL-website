@@ -2,52 +2,25 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useApp } from '../../context/AppContext';
 import { FactoryBlueprintMap } from '../common/FactoryBlueprintMap';
-import { OfficialPartnersShowcase } from '../common/PartnerLogos';
-import { DotMatrixHandsSection } from '../common/DotMatrixHandsSection';
 import { AuthenticClientsMarquee } from '../common/ClientBrandLogos';
 import { MadeInIndiaSection } from '../common/MadeInIndiaSection';
-import { CustomerStoriesCarousel } from '../common/CustomerStoriesCarousel';
-import { AtplOpenEcosystemBanner } from '../common/AtplOpenEcosystemBanner';
-import { CoreValuesSection } from '../common/CoreValuesSection';
-import { AtplCommunitySection } from '../common/AtplCommunitySection';
 import { Archie3DRobotSection } from '../common/Archie3DRobotSection';
-import { ParallaxTiltCard } from '../ui/parallax-tilt-card';
-import { ShineBadge } from '../ui/shine-badge';
-import { BentoCard } from '../ui/bento-card';
 import { GlowEffect } from '../ui/glow-effect';
 import { MagneticButton } from '../ui/magnetic-button';
 import { SpotlightCard } from '../ui/spotlight-card';
 import { LiveMetricsRibbon } from '../ui/live-metrics-ribbon';
-import { AnimatedTabs } from '../ui/animated-tabs';
-import { 
-  ShieldCheck, 
-  PhoneCall, 
-  ArrowRight, 
-  Download, 
+import {
+  PhoneCall,
+  ArrowRight,
+  Download,
   CheckCircle2,
-  Boxes,
-  Radio,
-  Eye,
-  Smartphone,
-  Sparkles,
   Cpu,
   Layers,
-  ShoppingCart,
-  Zap,
-  Package,
-  Landmark,
-  HeartPulse,
-  Building2,
   Factory,
-  Flame,
-  Pill,
-  Truck,
-  Lightbulb,
-  Store,
+  Handshake,
   ChevronLeft,
   ChevronRight,
-  Star,
-  Quote
+  Star
 } from 'lucide-react';
 
 export const HomeView = () => {
@@ -402,53 +375,28 @@ export const HomeView = () => {
       </section>
 
       {/* =========================================================================
-          4. MADE IN INDIA. ENGINEERED FOR THE WORLD. (ATPL Domestic R&D & Global Execution)
+          4. MADE IN INDIA. ENGINEERED FOR THE WORLD.
          ========================================================================= */}
       <MadeInIndiaSection />
 
       {/* =========================================================================
-          5. ARCHIE 3D, THINKING MACHINES FOR INDUSTRY 4.0 (Interactive Autonomous Robot Agent)
+          5. ARCHIE 3D, THINKING MACHINES FOR INDUSTRY 4.0
          ========================================================================= */}
       <Archie3DRobotSection />
 
       {/* =========================================================================
-          6. ATPL COMMUNITY & ENGINEERING FORCE (Team & Leadership Section)
+          6. CORE PLATFORM OVERVIEW (Links to Dedicated Pages)
          ========================================================================= */}
-      <AtplCommunitySection />
-
-      {/* =========================================================================
-          7. REAL CUSTOMER STORIES (Cinematic Carousel Banner)
-         ========================================================================= */}
-      <CustomerStoriesCarousel />
-
-      {/* =========================================================================
-          7b. ATPL OPEN ECOSYSTEM MANIFESTO & INTEROPERABILITY (Salesforce-Style)
-         ========================================================================= */}
-      <AtplOpenEcosystemBanner />
-
-      {/* =========================================================================
-          8. CORE VALUES & PRINCIPLES (Editorial Principles Section)
-         ========================================================================= */}
-      <CoreValuesSection />
-
-      {/* =========================================================================
-          9. OUR INDUSTRIES (15 Official Sectors from atplgroup.com)
-         ========================================================================= */}
-      <section 
-        id="atpl-industries-section"
+      <section
+        id="home-platform-overview"
         style={{
-          padding: '5.5rem 0 5rem 0',
-          backgroundColor: '#f8fafc',
-          backgroundImage: 'linear-gradient(180deg, #f8fafc 0%, #ffffff 100%)',
-          borderTop: '1px solid #e2e8f0',
-          borderBottom: '1px solid #e2e8f0',
-          color: '#0f172a',
-          position: 'relative',
-          overflow: 'hidden'
+          padding: '4.5rem 0',
+          backgroundColor: '#ffffff',
+          borderBottom: '1px solid #e2e8f0'
         }}
       >
-        <div className="container" style={{ maxWidth: '1300px', margin: '0 auto', padding: '0 clamp(1rem, 2vw, 2.5rem)', position: 'relative', zIndex: 2 }}>
-          <div style={{ textAlign: 'center', maxWidth: '820px', margin: '0 auto 3.5rem auto' }}>
+        <div className="container" style={{ maxWidth: '1320px', margin: '0 auto', padding: '0 clamp(1rem, 2vw, 2.5rem)' }}>
+          <div style={{ textAlign: 'center', maxWidth: '760px', margin: '0 auto 3rem auto' }}>
             <span style={{
               fontSize: '0.76rem',
               fontWeight: 800,
@@ -460,100 +408,116 @@ export const HomeView = () => {
               padding: '0.3rem 0.9rem',
               borderRadius: '999px',
               display: 'inline-block',
-              marginBottom: '1rem',
-              boxShadow: '0 1px 3px rgba(0, 113, 186, 0.08)'
+              marginBottom: '0.85rem'
             }}>
-              TRANSITION TO DIGITAL TRANSFORMATION
+              END-TO-END SMART FACTORY STACK
             </span>
             <h2 style={{
-              fontSize: 'clamp(2rem, 3.8vw, 3.1rem)',
+              fontSize: 'clamp(1.9rem, 3.4vw, 2.75rem)',
               fontWeight: 800,
               letterSpacing: '-0.025em',
               color: '#0f172a',
-              margin: '0 0 1rem 0'
+              margin: '0 0 0.85rem 0'
             }}>
-              Our <span style={{ color: '#0071ba', background: 'linear-gradient(135deg, #0071ba 0%, #0284c7 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>Industries</span>
+              Built for <span style={{ color: '#0071ba' }}>Shopfloor Reliability</span>
             </h2>
-            <p style={{
-              fontSize: 'clamp(0.98rem, 1.2vw, 1.12rem)',
-              color: '#475569',
-              lineHeight: 1.65,
-              margin: 0
-            }}>
-              We integrate our products and services across various industries where automation is essential, catering to those seeking to transition from traditional methods to digital transformation.
+            <p style={{ color: '#475569', fontSize: '1.02rem', lineHeight: 1.65, margin: 0 }}>
+              Explore our specialized software suites, rugged AIDC hardware, industry blueprints, and OEM technology alliances.
             </p>
           </div>
 
-            {/* 15 Industries Responsive Grid with 21st.dev Spotlight & Lucide Vector Icons */}
-            <div style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fill, minmax(225px, 1fr))',
-              gap: '1.25rem'
-            }}>
-              {[
-                { name: 'Automation', icon: Cpu, desc: 'Robotic assembly & PLC line synchronization', color: '#0071ba' },
-                { name: 'Consumer Durable', icon: Layers, desc: 'Traceability & assembly line QC', color: '#0284c7' },
-                { name: 'Consumer Electronics', icon: Smartphone, desc: 'Component serialization & PCB tracking', color: '#6366f1' },
-                { name: 'E-Commerce', icon: ShoppingCart, desc: 'High-speed sortation & 3D bin WMS', color: '#f59e0b' },
-                { name: 'Electricals', icon: Zap, desc: 'Switchgear & motor manufacturing tracking', color: '#eab308' },
-                { name: 'FMCG', icon: Package, desc: 'High-speed packaging aggregation & labeling', color: '#10b981' },
-                { name: 'Government', icon: Landmark, desc: 'Asset tagging, tracking & public logistics', color: '#0284c7' },
-                { name: 'Healthcare', icon: HeartPulse, desc: 'Medical devices & specimen traceability', color: '#E85874' },
-                { name: 'Infrastructure', icon: Building2, desc: 'Heavy asset RFID & fleet dispatch', color: '#f97316' },
-                { name: 'Manufacturing', icon: Factory, desc: 'End-to-end MES & shopfloor automation', color: '#0071ba' },
-                { name: 'Oil & Gas', icon: Flame, desc: 'Hazardous area rugged barcode tracking', color: '#ef4444' },
-                { name: 'Pharma', icon: Pill, desc: '21 CFR Part 11 & DGFT serial aggregation', color: '#22c55e' },
-                { name: 'Postal & Courier', icon: Truck, desc: 'Last-mile handhelds & parcel sortation', color: '#0284c7' },
-                { name: 'Power', icon: Lightbulb, desc: 'Grid asset tracking & substation audits', color: '#fbbf24' },
-                { name: 'Retail', icon: Store, desc: 'Inventory counts & RFID stock visibility', color: '#8b5cf6' }
-              ].map((ind, i) => {
-                const IconComp = ind.icon;
-                return (
-                  <SpotlightCard
-                    key={i}
-                    spotlightColor={`${ind.color}25`}
-                    borderColor="#e2e8f0"
-                    backgroundColor="#ffffff"
-                    onClick={() => openDemoModal({ solution: `${ind.name} Automation`, notes: `Inquiry regarding ${ind.name} industry solutions.` })}
-                    style={{
-                      padding: '1.4rem 1.25rem',
+          <div style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
+            gap: '1.35rem'
+          }}>
+            {[
+              {
+                title: 'Enterprise Software',
+                desc: 'Perfect Store™ WMS, Perfect Trace™ GS1 serialization, Vision AI, and MDM with bi-directional SAP & Oracle sync.',
+                cta: 'Explore Software',
+                view: 'software',
+                icon: Layers,
+                color: '#0071ba'
+              },
+              {
+                title: 'Industrial Hardware',
+                desc: 'Fixed UHF RFID portals, DPM barcode imagers, rugged handhelds, and high-speed industrial thermal printers.',
+                cta: 'Explore Hardware',
+                view: 'hardware',
+                icon: Cpu,
+                color: '#0284c7'
+              },
+              {
+                title: 'Industry Solutions',
+                desc: 'Tailored automation architectures for Automotive & EV, Pharma, FMCG, Electronics, and Mega Warehouses.',
+                cta: 'View Industries',
+                view: 'solutions',
+                icon: Factory,
+                color: '#059669'
+              },
+              {
+                title: 'OEM Partner Ecosystem',
+                desc: 'Authorized integration with Honeywell, Zebra, TSC Printronix, Datalogic, SOTI, and Advantech.',
+                cta: 'View Partners',
+                view: 'partners',
+                icon: Handshake,
+                color: '#E85874'
+              }
+            ].map((item) => {
+              const IconComp = item.icon;
+              return (
+                <SpotlightCard
+                  key={item.view}
+                  spotlightColor={`${item.color}20`}
+                  borderColor="#e2e8f0"
+                  backgroundColor="#ffffff"
+                  onClick={() => setCurrentView(item.view)}
+                  style={{
+                    padding: '1.6rem',
+                    borderRadius: '16px',
+                    border: '1px solid #e2e8f0',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    justifyContent: 'space-between',
+                    gap: '1rem',
+                    cursor: 'pointer',
+                    height: '100%',
+                    boxSizing: 'border-box',
+                    boxShadow: '0 4px 14px rgba(0, 0, 0, 0.04)'
+                  }}
+                >
+                  <div>
+                    <div style={{
+                      width: '44px',
+                      height: '44px',
+                      borderRadius: '12px',
+                      backgroundColor: `${item.color}15`,
+                      border: `1px solid ${item.color}30`,
                       display: 'flex',
-                      flexDirection: 'column',
-                      gap: '0.75rem',
-                      height: '100%',
-                      boxSizing: 'border-box',
-                      boxShadow: '0 4px 14px rgba(0, 0, 0, 0.04)',
-                      borderRadius: '14px',
-                      border: '1px solid #e2e8f0'
-                    }}
-                  >
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                      <div style={{
-                        width: '38px',
-                        height: '38px',
-                        borderRadius: '10px',
-                        backgroundColor: `${ind.color}15`,
-                        border: `1px solid ${ind.color}35`,
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        flexShrink: 0
-                      }}>
-                        <IconComp size={19} color={ind.color} />
-                      </div>
-                      <h3 style={{ color: '#0f172a', fontSize: '1.02rem', fontWeight: 800, margin: 0 }}>
-                        {ind.name}
-                      </h3>
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      marginBottom: '1rem'
+                    }}>
+                      <IconComp size={22} color={item.color} />
                     </div>
-                    <p style={{ color: '#64748b', fontSize: '0.82rem', lineHeight: 1.5, margin: 0 }}>
-                      {ind.desc}
+                    <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: '#0f172a', margin: '0 0 0.5rem 0' }}>
+                      {item.title}
+                    </h3>
+                    <p style={{ fontSize: '0.9rem', color: '#475569', lineHeight: 1.6, margin: 0 }}>
+                      {item.desc}
                     </p>
-                  </SpotlightCard>
-                );
-              })}
-            </div>
+                  </div>
+                  <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.88rem', fontWeight: 700, color: item.color }}>
+                    <span>{item.cta}</span>
+                    <ArrowRight size={16} />
+                  </div>
+                </SpotlightCard>
+              );
+            })}
           </div>
-        </section>
+        </div>
+      </section>
 
       {/* =========================================================================
           10. CLIENT TESTIMONIALS (21st.dev Interactive Animated Slider)
@@ -739,48 +703,52 @@ export const HomeView = () => {
               </button>
             </div>
           </div>
+          <div style={{ marginTop: '2rem' }}>
+            <button
+              type="button"
+              onClick={() => setCurrentView('customers')}
+              style={{
+                background: 'none',
+                border: '1.5px solid #cbd5e1',
+                borderRadius: '999px',
+                padding: '0.6rem 1.4rem',
+                color: '#0071ba',
+                fontWeight: 700,
+                fontSize: '0.88rem',
+                cursor: 'pointer',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.4rem'
+              }}
+            >
+              <span>View All Customer Case Studies</span>
+              <ArrowRight size={15} />
+            </button>
+          </div>
         </div>
       </section>
 
       {/* =========================================================================
-          11. STRATEGIC OEM HARDWARE PARTNERS SHOWCASE
-         ========================================================================= */}
-      <section id="partner-section" style={{ backgroundColor: '#f8fafc', borderBottom: '1px solid #e2e8f0', position: 'relative' }}>
-        {/* Joining Hands for Smarter Factories Dot-Matrix Canvas Engine */}
-        <DotMatrixHandsSection 
-          headline1="Joining Hands for"
-          headline2="Smarter Factories."
-          subline="When Tier-1 OEM hardware joins hands with in-house automation software, shopfloors eliminate bottlenecks and achieve zero-defect manufacturing."
-          ctaText="Partner With ATPL"
-        />
-
-        <div className="container" style={{ padding: '3.5rem 0' }}>
-          <OfficialPartnersShowcase theme="light" />
-        </div>
-      </section>
-
-      {/* =========================================================================
-          12. FINAL CALL TO ACTION (21st.dev GlowEffect & Magnetic Button)
+          6. FINAL CALL TO ACTION (21st.dev GlowEffect & Magnetic Button)
          ========================================================================= */}
       <section style={{
-        backgroundColor: '#ffffff',
-        padding: '5rem 0',
+        backgroundColor: '#f8fafc',
+        padding: '4.5rem 0',
         color: '#0f172a',
         textAlign: 'center',
         position: 'relative',
-        overflow: 'hidden',
-        borderTop: '1px solid #e2e8f0'
+        overflow: 'hidden'
       }}>
         <div className="container" style={{ maxWidth: '820px', margin: '0 auto', position: 'relative', zIndex: 1 }}>
-          <h2 style={{ fontSize: 'clamp(2rem, 4vw, 3rem)', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.025em', marginBottom: '1.25rem', lineHeight: 1.2 }}>
+          <h2 style={{ fontSize: 'clamp(1.9rem, 3.8vw, 2.75rem)', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.025em', marginBottom: '1rem', lineHeight: 1.2 }}>
             Have a Bottleneck on Your Line? Let’s Walk Your Floor.
           </h2>
 
-          <p style={{ color: '#475569', fontSize: '1.1rem', lineHeight: 1.65, marginBottom: '2.5rem' }}>
+          <p style={{ color: '#475569', fontSize: '1.05rem', lineHeight: 1.65, marginBottom: '2.25rem' }}>
             Invite an ATPL systems engineer to review your dispatch dock, packing line, or warehouse layout. We will give you a practical assessment of where automation makes sense — and where it doesn't.
           </p>
 
-          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center', gap: '1.25rem', marginBottom: '3rem' }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center', gap: '1.25rem' }}>
             {/* Luminous Magnetic Button */}
             <div style={{ position: 'relative', display: 'inline-flex' }}>
               <GlowEffect colors={['#29A6E8', '#0071ba', '#38bdf8', '#0284c7']} mode="breathe" blur="soft" duration={4} scale={1.15} />
@@ -808,7 +776,7 @@ export const HomeView = () => {
             </div>
 
             <MagneticButton
-              onClick={() => window.location.href = 'tel:04435537618'}
+              onClick={() => setCurrentView('contact')}
               style={{
                 backgroundColor: '#ffffff',
                 color: '#0f172a',
@@ -825,59 +793,9 @@ export const HomeView = () => {
               }}
             >
               <PhoneCall size={17} color="#0071ba" />
-              <span>Call Chennai HQ: 044 3553 7618</span>
+              <span>Contact Chennai HQ</span>
             </MagneticButton>
           </div>
-
-          {/* Plant & Contact Information Grid */}
-          <div style={{
-            borderTop: '1px solid #e2e8f0',
-            paddingTop: '2.5rem',
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
-            gap: '1.5rem',
-            textAlign: 'left',
-            fontSize: '0.85rem',
-            color: '#64748b'
-          }}>
-            <address
-              itemScope
-              itemType="https://schema.org/PostalAddress"
-              style={{ fontStyle: 'normal' }}
-            >
-              <strong style={{ color: '#0f172a', display: 'block', marginBottom: '0.35rem' }}>Chennai Head Office</strong>
-              <div itemProp="streetAddress">TIDEL Park, G11 Ground Floor, No. 4 Canal Bank Rd, Taramani</div>
-              <div>
-                <span itemProp="addressLocality">Chennai</span>,{' '}
-                <span itemProp="addressRegion">Tamil Nadu</span> –{' '}
-                <span itemProp="postalCode">600113</span>
-              </div>
-              <div itemProp="addressCountry">India</div>
-            </address>
-
-            <address
-              itemScope
-              itemType="https://schema.org/PostalAddress"
-              style={{ fontStyle: 'normal' }}
-            >
-              <strong style={{ color: '#0f172a', display: 'block', marginBottom: '0.35rem' }}>Madurai R&amp;D Labs</strong>
-              <div itemProp="streetAddress">TCE-TBI, Thiagarajar College of Engineering Campus</div>
-              <div>
-                <span itemProp="addressLocality">Madurai</span>,{' '}
-                <span itemProp="addressRegion">Tamil Nadu</span> –{' '}
-                <span itemProp="postalCode">625015</span>
-              </div>
-              <div style={{ marginTop: '0.25rem', color: '#0071ba', fontWeight: 600 }}>Regional Hub: Hosur &amp; Bengaluru</div>
-            </address>
-
-            <div>
-              <strong style={{ color: '#0f172a', display: 'block', marginBottom: '0.35rem' }}>Direct Helplines</strong>
-              <div>Sales: <a href="tel:+916380859963" style={{ color: '#0071ba', textDecoration: 'none', fontWeight: 600 }}>+91 63808 59963</a></div>
-              <div>Support: <a href="tel:+917200157626" style={{ color: '#0071ba', textDecoration: 'none', fontWeight: 600 }}>+91 72001 57626</a></div>
-              <div>Toll-Free: <a href="tel:1800120774777" style={{ color: '#0071ba', textDecoration: 'none', fontWeight: 700 }}>1800-120-774777</a></div>
-            </div>
-          </div>
-
         </div>
       </section>
 
