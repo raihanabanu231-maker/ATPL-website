@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState, useMemo } from 'react';
 import gsap from 'gsap';
+import { useApp } from '../../context/AppContext';
 import {
   Sparkles,
   ShieldCheck,
@@ -239,6 +240,7 @@ export const ProximityScaleGrid = ({
   subtitle = 'Explore premier manufacturing and logistics deployments across India. Highlighting audited ROI keywords and live production metrics.',
   items = ATPL_VALUES_ITEMS
 }) => {
+  const { setCurrentView } = useApp();
   const containerRef = useRef(null);
   const cardRefs = useRef([]);
   const [activeCategory, setActiveCategory] = useState('All');
@@ -337,11 +339,11 @@ export const ProximityScaleGrid = ({
         position: 'relative',
         display: 'flex',
         flexDirection: 'column',
-        background: 'linear-gradient(180deg, rgba(8, 14, 28, 0.96) 0%, rgba(11, 20, 38, 0.98) 100%)',
-        border: '1px solid rgba(0, 240, 255, 0.18)',
+        background: '#f8fafc',
+        border: '1.5px solid #e2e8f0',
         borderRadius: '24px',
         padding: '3rem 2rem 3.5rem 2rem',
-        boxShadow: '0 25px 60px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.1)',
+        boxShadow: '0 20px 45px -15px rgba(15, 23, 42, 0.06)',
         overflow: 'hidden'
       }}
     >
@@ -353,7 +355,7 @@ export const ProximityScaleGrid = ({
           left: '25%',
           width: '550px',
           height: '280px',
-          background: 'radial-gradient(circle, rgba(0, 240, 255, 0.12) 0%, transparent 70%)',
+          background: 'radial-gradient(circle, rgba(0, 113, 186, 0.06) 0%, transparent 70%)',
           filter: 'blur(80px)',
           pointerEvents: 'none',
           zIndex: 0
@@ -366,7 +368,7 @@ export const ProximityScaleGrid = ({
           right: '20%',
           width: '500px',
           height: '260px',
-          background: 'radial-gradient(circle, rgba(16, 185, 129, 0.09) 0%, transparent 70%)',
+          background: 'radial-gradient(circle, rgba(5, 150, 105, 0.05) 0%, transparent 70%)',
           filter: 'blur(80px)',
           pointerEvents: 'none',
           zIndex: 0
@@ -382,13 +384,13 @@ export const ProximityScaleGrid = ({
             gap: '0.5rem',
             padding: '0.35rem 1rem',
             borderRadius: '999px',
-            backgroundColor: 'rgba(0, 240, 255, 0.1)',
-            border: '1px solid rgba(0, 240, 255, 0.35)',
+            backgroundColor: '#eff6ff',
+            border: '1px solid #bfdbfe',
             fontSize: '0.72rem',
             fontWeight: 800,
             letterSpacing: '0.12em',
             textTransform: 'uppercase',
-            color: '#00f0ff',
+            color: '#0071ba',
             marginBottom: '0.85rem'
           }}
         >
@@ -399,7 +401,7 @@ export const ProximityScaleGrid = ({
         <h2
           style={{
             fontSize: 'clamp(1.85rem, 3.2vw, 2.5rem)',
-            color: '#ffffff',
+            color: '#0f172a',
             fontWeight: 800,
             letterSpacing: '-0.02em',
             margin: '0 0 0.65rem 0'
@@ -408,7 +410,7 @@ export const ProximityScaleGrid = ({
           {title}
         </h2>
 
-        <p style={{ color: '#94a3b8', fontSize: '0.95rem', lineHeight: 1.6, margin: 0 }}>
+        <p style={{ color: '#475569', fontSize: '0.95rem', lineHeight: 1.6, margin: 0 }}>
           {subtitle}
         </p>
       </div>
@@ -425,7 +427,7 @@ export const ProximityScaleGrid = ({
           maxWidth: '1240px',
           margin: '0 auto 2rem auto',
           paddingBottom: '1.25rem',
-          borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
+          borderBottom: '1px solid #e2e8f0',
           zIndex: 2
         }}
       >
@@ -438,16 +440,16 @@ export const ProximityScaleGrid = ({
                 key={cat}
                 onClick={() => setActiveCategory(cat)}
                 style={{
-                  background: isSelected ? 'rgba(0, 240, 255, 0.16)' : 'rgba(255, 255, 255, 0.04)',
-                  border: `1px solid ${isSelected ? '#00f0ff' : 'rgba(255, 255, 255, 0.12)'}`,
-                  color: isSelected ? '#00f0ff' : '#94a3b8',
+                  background: isSelected ? '#0071ba' : '#ffffff',
+                  border: `1px solid ${isSelected ? '#0071ba' : '#cbd5e1'}`,
+                  color: isSelected ? '#ffffff' : '#334155',
                   padding: '0.4rem 0.95rem',
                   borderRadius: '999px',
-                  fontSize: '0.74rem',
-                  fontWeight: isSelected ? 800 : 600,
+                  fontSize: '0.76rem',
+                  fontWeight: isSelected ? 700 : 600,
                   cursor: 'pointer',
                   transition: 'all 0.2s ease',
-                  boxShadow: isSelected ? '0 0 14px rgba(0, 240, 255, 0.3)' : 'none'
+                  boxShadow: isSelected ? '0 4px 12px rgba(0, 113, 186, 0.22)' : 'none'
                 }}
               >
                 {cat === 'All' ? `All Clients (${items.length})` : cat}
@@ -461,9 +463,9 @@ export const ProximityScaleGrid = ({
           <button
             onClick={() => setRadarActive(!radarActive)}
             style={{
-              background: radarActive ? 'rgba(16, 185, 129, 0.12)' : 'rgba(255, 255, 255, 0.05)',
-              border: `1px solid ${radarActive ? '#10b981' : 'rgba(255, 255, 255, 0.15)'}`,
-              color: radarActive ? '#10b981' : '#94a3b8',
+              background: radarActive ? '#ecfdf5' : '#ffffff',
+              border: `1px solid ${radarActive ? '#6ee7b7' : '#cbd5e1'}`,
+              color: radarActive ? '#047857' : '#475569',
               padding: '0.38rem 0.9rem',
               borderRadius: '999px',
               fontSize: '0.72rem',
@@ -480,8 +482,7 @@ export const ProximityScaleGrid = ({
                 width: '7px',
                 height: '7px',
                 borderRadius: '50%',
-                backgroundColor: radarActive ? '#10b981' : '#64748b',
-                boxShadow: radarActive ? '0 0 8px #10b981' : 'none'
+                backgroundColor: radarActive ? '#059669' : '#64748b'
               }}
             />
             <span>{radarActive ? 'Radar Sweep: LIVE' : 'Radar Sweep: PAUSED'}</span>
@@ -489,14 +490,14 @@ export const ProximityScaleGrid = ({
         </div>
       </div>
 
-      {/* Structured Glassmorphic Bento Grid */}
+      {/* Structured Enterprise Bento Grid */}
       <div
         ref={containerRef}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
         style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fill, minmax(295px, 1fr))',
+          gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 280px), 1fr))',
           gap: '1.35rem',
           width: '100%',
           maxWidth: '1240px',
@@ -514,27 +515,24 @@ export const ProximityScaleGrid = ({
               onClick={() => setSelectedItem(item)}
               style={{
                 position: 'relative',
-                background: isSpotlight
-                  ? 'linear-gradient(145deg, rgba(16, 28, 54, 0.95) 0%, rgba(20, 36, 70, 0.9) 100%)'
-                  : 'linear-gradient(145deg, rgba(13, 22, 42, 0.85) 0%, rgba(17, 28, 54, 0.75) 100%)',
+                background: '#ffffff',
                 border: isSpotlight
-                  ? `1.5px solid ${item.color}`
-                  : '1px solid rgba(255, 255, 255, 0.08)',
+                  ? '1.5px solid #0071ba'
+                  : '1px solid #e2e8f0',
                 borderRadius: '18px',
                 padding: '1.4rem',
-                backdropFilter: 'blur(16px)',
                 boxShadow: isSpotlight
-                  ? `0 14px 40px rgba(0, 0, 0, 0.65), 0 0 28px ${item.color}35`
-                  : '0 8px 24px rgba(0, 0, 0, 0.4)',
+                  ? '0 14px 32px rgba(0, 113, 186, 0.14)'
+                  : '0 4px 14px rgba(15, 23, 42, 0.04)',
                 cursor: 'pointer',
                 display: 'flex',
                 flexDirection: 'column',
                 justifyContent: 'space-between',
-                transition: 'border 0.3s ease, box-shadow 0.3s ease, background 0.3s ease',
+                transition: 'border 0.3s ease, box-shadow 0.3s ease',
                 overflow: 'hidden'
               }}
             >
-              {/* Dynamic top ambient glow on spotlight */}
+              {/* Dynamic top accent on spotlight */}
               {isSpotlight && (
                 <div
                   style={{
@@ -542,8 +540,8 @@ export const ProximityScaleGrid = ({
                     top: 0,
                     left: 0,
                     right: 0,
-                    height: '2px',
-                    background: `linear-gradient(90deg, transparent, ${item.color}, transparent)`
+                    height: '3px',
+                    background: 'linear-gradient(90deg, transparent, #0071ba, transparent)'
                   }}
                 />
               )}
@@ -563,15 +561,14 @@ export const ProximityScaleGrid = ({
                     style={{
                       width: '68px',
                       height: '44px',
-                      backgroundColor: '#ffffff',
+                      backgroundColor: '#f8fafc',
                       borderRadius: '10px',
                       padding: '5px 8px',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
                       flexShrink: 0,
-                      boxShadow: '0 4px 14px rgba(0, 0, 0, 0.35)',
-                      border: '1px solid rgba(255, 255, 255, 0.85)'
+                      border: '1px solid #e2e8f0'
                     }}
                   >
                     <img
@@ -591,17 +588,17 @@ export const ProximityScaleGrid = ({
                   <span
                     style={{
                       fontFamily: 'monospace',
-                      fontSize: '0.62rem',
+                      fontSize: '0.66rem',
                       fontWeight: 800,
-                      letterSpacing: '0.08em',
-                      color: item.color,
-                      backgroundColor: `${item.color}15`,
-                      border: `1px solid ${item.color}35`,
+                      letterSpacing: '0.06em',
+                      color: '#0071ba',
+                      backgroundColor: '#eff6ff',
+                      border: '1px solid #bfdbfe',
                       padding: '0.22rem 0.55rem',
                       borderRadius: '6px'
                     }}
                   >
-                    {item.categoryTag}
+                    {item.category}
                   </span>
                 </div>
 
@@ -610,7 +607,7 @@ export const ProximityScaleGrid = ({
                   style={{
                     fontSize: '1.18rem',
                     fontWeight: 800,
-                    color: '#ffffff',
+                    color: '#0f172a',
                     margin: '0 0 0.25rem 0',
                     letterSpacing: '-0.01em'
                   }}
@@ -622,7 +619,7 @@ export const ProximityScaleGrid = ({
                 <div
                   style={{
                     fontSize: '0.78rem',
-                    color: '#94a3b8',
+                    color: '#64748b',
                     fontWeight: 500,
                     marginBottom: '0.85rem'
                   }}
@@ -635,16 +632,15 @@ export const ProximityScaleGrid = ({
                   <span
                     style={{
                       display: 'inline-block',
-                      fontSize: '0.66rem',
-                      fontWeight: 900,
-                      letterSpacing: '0.08em',
+                      fontSize: '0.68rem',
+                      fontWeight: 800,
+                      letterSpacing: '0.07em',
                       textTransform: 'uppercase',
-                      padding: '0.3rem 0.75rem',
+                      padding: '0.28rem 0.75rem',
                       borderRadius: '999px',
-                      backgroundColor: `${item.color}1c`,
-                      color: item.color,
-                      border: `1.5px solid ${item.color}66`,
-                      boxShadow: isSpotlight ? `0 0 16px ${item.color}45` : `0 0 8px ${item.color}20`
+                      backgroundColor: '#ecfdf5',
+                      color: '#047857',
+                      border: '1px solid #a7f3d0'
                     }}
                   >
                     {item.keyword}
@@ -654,8 +650,8 @@ export const ProximityScaleGrid = ({
                 {/* Deployment Description */}
                 <p
                   style={{
-                    color: '#cbd5e1',
-                    fontSize: '0.82rem',
+                    color: '#475569',
+                    fontSize: '0.84rem',
                     lineHeight: 1.55,
                     margin: '0 0 1.15rem 0'
                   }}
@@ -668,7 +664,7 @@ export const ProximityScaleGrid = ({
               <div
                 style={{
                   paddingTop: '0.75rem',
-                  borderTop: '1px solid rgba(255, 255, 255, 0.07)',
+                  borderTop: '1px solid #e2e8f0',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'space-between'
@@ -676,15 +672,15 @@ export const ProximityScaleGrid = ({
               >
                 <span
                   style={{
-                    fontSize: '0.7rem',
-                    color: '#94a3b8',
+                    fontSize: '0.72rem',
+                    color: '#64748b',
                     fontFamily: 'monospace',
                     display: 'flex',
                     alignItems: 'center',
                     gap: '0.35rem'
                   }}
                 >
-                  <Cpu size={12} color={item.color} />
+                  <Cpu size={12} color="#0071ba" />
                   <span>Deployment Architecture</span>
                 </span>
 
@@ -693,9 +689,9 @@ export const ProximityScaleGrid = ({
                     display: 'flex',
                     alignItems: 'center',
                     gap: '0.25rem',
-                    fontSize: '0.72rem',
+                    fontSize: '0.76rem',
                     fontWeight: 700,
-                    color: item.color
+                    color: '#0071ba'
                   }}
                 >
                   <span>Specs</span>
@@ -722,21 +718,21 @@ export const ProximityScaleGrid = ({
         <span
           style={{
             fontFamily: 'monospace',
-            fontSize: '0.7rem',
-            color: '#64748b',
+            fontSize: '0.74rem',
+            color: '#475569',
             display: 'flex',
             alignItems: 'center',
             gap: '0.4rem'
           }}
         >
-          <ShieldCheck size={14} color="#00f0ff" />
-          <span>All metrics validated from live industrial installations across India,</span>
+          <ShieldCheck size={14} color="#059669" />
+          <span>All metrics validated from live industrial installations across India</span>
         </span>
         <span
           style={{
             fontFamily: 'monospace',
-            fontSize: '0.7rem',
-            color: '#00f0ff',
+            fontSize: '0.74rem',
+            color: '#0071ba',
             fontWeight: 700
           }}
         >
@@ -751,8 +747,8 @@ export const ProximityScaleGrid = ({
           style={{
             position: 'fixed',
             inset: 0,
-            backgroundColor: 'rgba(3, 7, 18, 0.82)',
-            backdropFilter: 'blur(12px)',
+            backgroundColor: 'rgba(15, 23, 42, 0.65)',
+            backdropFilter: 'blur(8px)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -765,11 +761,11 @@ export const ProximityScaleGrid = ({
             style={{
               maxWidth: '560px',
               width: '100%',
-              backgroundColor: '#0c1428',
-              border: `1.5px solid ${selectedItem.color}`,
+              backgroundColor: '#ffffff',
+              border: '1.5px solid #cbd5e1',
               borderRadius: '24px',
               padding: '2.2rem',
-              boxShadow: `0 25px 65px rgba(0, 0, 0, 0.9), 0 0 35px ${selectedItem.color}35`,
+              boxShadow: '0 25px 60px rgba(15, 23, 42, 0.25)',
               position: 'relative'
             }}
           >
@@ -780,9 +776,9 @@ export const ProximityScaleGrid = ({
                 position: 'absolute',
                 top: '1.25rem',
                 right: '1.25rem',
-                background: 'rgba(255, 255, 255, 0.08)',
-                border: '1px solid rgba(255, 255, 255, 0.15)',
-                color: '#ffffff',
+                background: '#f1f5f9',
+                border: '1px solid #cbd5e1',
+                color: '#0f172a',
                 width: '34px',
                 height: '34px',
                 borderRadius: '50%',
@@ -802,14 +798,14 @@ export const ProximityScaleGrid = ({
                 style={{
                   width: '74px',
                   height: '50px',
-                  backgroundColor: '#ffffff',
+                  backgroundColor: '#f8fafc',
+                  border: '1px solid #e2e8f0',
                   borderRadius: '12px',
                   padding: '6px 10px',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  flexShrink: 0,
-                  boxShadow: '0 6px 16px rgba(0,0,0,0.4)'
+                  flexShrink: 0
                 }}
               >
                 <img
@@ -823,19 +819,19 @@ export const ProximityScaleGrid = ({
                 <span
                   style={{
                     fontFamily: 'monospace',
-                    fontSize: '0.65rem',
+                    fontSize: '0.68rem',
                     fontWeight: 800,
                     letterSpacing: '0.08em',
                     textTransform: 'uppercase',
-                    color: selectedItem.color
+                    color: '#0071ba'
                   }}
                 >
-                  {selectedItem.categoryTag}
+                  {selectedItem.category}
                 </span>
                 <h3
                   style={{
                     fontSize: '1.45rem',
-                    color: '#ffffff',
+                    color: '#0f172a',
                     fontWeight: 800,
                     margin: '0.2rem 0',
                     letterSpacing: '-0.02em'
@@ -843,15 +839,15 @@ export const ProximityScaleGrid = ({
                 >
                   {selectedItem.title}
                 </h3>
-                <div style={{ fontSize: '0.82rem', color: '#94a3b8' }}>{selectedItem.sub}</div>
+                <div style={{ fontSize: '0.82rem', color: '#64748b' }}>{selectedItem.sub}</div>
               </div>
             </div>
 
             {/* Scope & Verified Key Impact */}
             <div
               style={{
-                backgroundColor: 'rgba(15, 23, 42, 0.65)',
-                border: '1px solid rgba(255, 255, 255, 0.08)',
+                backgroundColor: '#f8fafc',
+                border: '1px solid #e2e8f0',
                 borderRadius: '14px',
                 padding: '1rem 1.25rem',
                 marginBottom: '1.25rem'
@@ -859,9 +855,9 @@ export const ProximityScaleGrid = ({
             >
               <div
                 style={{
-                  fontSize: '0.65rem',
+                  fontSize: '0.68rem',
                   fontFamily: 'monospace',
-                  color: selectedItem.color,
+                  color: '#0071ba',
                   fontWeight: 800,
                   textTransform: 'uppercase',
                   marginBottom: '0.35rem'
@@ -869,10 +865,10 @@ export const ProximityScaleGrid = ({
               >
                 DEPLOYMENT SCOPE &amp; CORE MILESTONE
               </div>
-              <div style={{ color: '#ffffff', fontSize: '0.92rem', fontWeight: 700, marginBottom: '0.5rem' }}>
+              <div style={{ color: '#0f172a', fontSize: '0.94rem', fontWeight: 700, marginBottom: '0.5rem' }}>
                 {selectedItem.scope}
               </div>
-              <p style={{ color: '#cbd5e1', fontSize: '0.85rem', lineHeight: 1.6, margin: 0 }}>
+              <p style={{ color: '#475569', fontSize: '0.86rem', lineHeight: 1.6, margin: 0 }}>
                 {selectedItem.desc}
               </p>
             </div>
@@ -880,8 +876,8 @@ export const ProximityScaleGrid = ({
             {/* Technical Stack Deployed */}
             <div
               style={{
-                backgroundColor: 'rgba(15, 23, 42, 0.65)',
-                border: '1px solid rgba(255, 255, 255, 0.08)',
+                backgroundColor: '#eff6ff',
+                border: '1px solid #bfdbfe',
                 borderRadius: '14px',
                 padding: '1rem 1.25rem',
                 marginBottom: '1.25rem'
@@ -889,9 +885,9 @@ export const ProximityScaleGrid = ({
             >
               <div
                 style={{
-                  fontSize: '0.65rem',
+                  fontSize: '0.68rem',
                   fontFamily: 'monospace',
-                  color: '#94a3b8',
+                  color: '#0071ba',
                   fontWeight: 800,
                   textTransform: 'uppercase',
                   marginBottom: '0.35rem'
@@ -899,7 +895,7 @@ export const ProximityScaleGrid = ({
               >
                 ATPL SYSTEMS &amp; HARDWARE ARCHITECTURE
               </div>
-              <div style={{ color: '#ffffff', fontSize: '0.86rem', fontWeight: 600 }}>
+              <div style={{ color: '#0f172a', fontSize: '0.88rem', fontWeight: 600 }}>
                 {selectedItem.tech}
               </div>
             </div>
@@ -911,17 +907,17 @@ export const ProximityScaleGrid = ({
                   <div
                     key={i}
                     style={{
-                      background: 'rgba(0, 0, 0, 0.4)',
-                      border: `1px solid ${selectedItem.color}35`,
+                      background: '#f8fafc',
+                      border: '1px solid #e2e8f0',
                       borderRadius: '12px',
                       padding: '0.75rem',
                       textAlign: 'center'
                     }}
                   >
-                    <div style={{ fontSize: '0.62rem', color: '#94a3b8', textTransform: 'uppercase', marginBottom: '0.2rem' }}>
+                    <div style={{ fontSize: '0.65rem', color: '#64748b', textTransform: 'uppercase', marginBottom: '0.2rem', fontWeight: 600 }}>
                       {m.label}
                     </div>
-                    <div style={{ fontSize: '0.88rem', fontWeight: 800, color: selectedItem.color }}>
+                    <div style={{ fontSize: '0.88rem', fontWeight: 800, color: '#0071ba' }}>
                       {m.val}
                     </div>
                   </div>
@@ -937,11 +933,11 @@ export const ProximityScaleGrid = ({
                   flex: 1,
                   padding: '0.75rem',
                   borderRadius: '12px',
-                  backgroundColor: 'rgba(255, 255, 255, 0.08)',
-                  color: '#ffffff',
-                  border: '1px solid rgba(255, 255, 255, 0.15)',
+                  backgroundColor: '#ffffff',
+                  color: '#0f172a',
+                  border: '1.5px solid #cbd5e1',
                   fontWeight: 700,
-                  fontSize: '0.84rem',
+                  fontSize: '0.86rem',
                   cursor: 'pointer'
                 }}
               >
@@ -955,24 +951,25 @@ export const ProximityScaleGrid = ({
                   if (contactSection) {
                     contactSection.scrollIntoView({ behavior: 'smooth' });
                   } else {
-                    window.location.hash = '#contact';
+                    setCurrentView('contact');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
                   }
                 }}
                 style={{
                   flex: 1.3,
                   padding: '0.75rem',
                   borderRadius: '12px',
-                  background: `linear-gradient(135deg, ${selectedItem.color}, #0284c7)`,
+                  background: '#0071ba',
                   color: '#ffffff',
-                  border: 'none',
+                  border: '1px solid #005a96',
                   fontWeight: 800,
-                  fontSize: '0.84rem',
+                  fontSize: '0.86rem',
                   cursor: 'pointer',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
                   gap: '0.4rem',
-                  boxShadow: `0 4px 18px ${selectedItem.color}45`
+                  boxShadow: '0 4px 14px rgba(0, 113, 186, 0.26)'
                 }}
               >
                 <span>Request Case Blueprint</span>

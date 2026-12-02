@@ -1,14 +1,14 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { useApp } from '../../context/AppContext';
-import { FactoryBlueprintMap } from '../common/FactoryBlueprintMap';
-import { AuthenticClientsMarquee } from '../common/ClientBrandLogos';
-import { MadeInIndiaSection } from '../common/MadeInIndiaSection';
-import { Archie3DRobotSection } from '../common/Archie3DRobotSection';
-import { GlowEffect } from '../ui/glow-effect';
-import { MagneticButton } from '../ui/magnetic-button';
-import { SpotlightCard } from '../ui/spotlight-card';
-import { LiveMetricsRibbon } from '../ui/live-metrics-ribbon';
+import { useApp } from '../context/AppContext';
+import { FactoryBlueprintMap } from '../components/sections/FactoryBlueprintMap';
+import { AuthenticClientsMarquee } from '../components/shared/ClientBrandLogos';
+import { MadeInIndiaSection } from '../components/sections/MadeInIndiaSection';
+import { Archie3DRobotSection } from '../components/sections/Archie3DRobotSection';
+import { GlowEffect } from '../components/ui/glow-effect';
+import { MagneticButton } from '../components/ui/magnetic-button';
+import { SpotlightCard } from '../components/ui/spotlight-card';
+import { LiveMetricsRibbon } from '../components/ui/live-metrics-ribbon';
 import {
   PhoneCall,
   ArrowRight,
@@ -37,7 +37,7 @@ export const HomeView = () => {
   };
 
   return (
-    <div style={{ backgroundColor: '#ffffff', color: '#0f172a', overflowX: 'clip', overflowY: 'visible', transform: 'none', filter: 'none' }}>
+    <div style={{ backgroundColor: 'transparent', color: '#0f172a', overflowX: 'clip', overflowY: 'visible', transform: 'none', filter: 'none' }}>
 
       {/* =========================================================================
           1. SPLIT HERO SECTION: HERO HEADLINE & CTAS (LEFT) + 3D FACTORY BLUEPRINT TOUR (RIGHT)
@@ -47,40 +47,41 @@ export const HomeView = () => {
         aria-label="Archery Technocrats Smart Factory Automation and Interactive Shopfloor Tour"
         style={{
           position: 'relative',
-          backgroundColor: '#ffffff',
-          backgroundImage: 'linear-gradient(180deg, #ffffff 0%, #f8fafc 100%)',
+          backgroundColor: '#eff6ff',
+          backgroundImage: 'radial-gradient(rgba(0, 113, 186, 0.1) 1px, transparent 1px), linear-gradient(135deg, #e9f3ff 0%, #f6faff 48%, #edf4fc 100%)',
+          backgroundSize: '32px 32px, 100% 100%',
           color: '#0f172a',
-          paddingTop: 'clamp(2rem, 3.5vh, 3.25rem)',
-          paddingBottom: 'clamp(2rem, 3.5vh, 3.25rem)',
-          borderBottom: '1px solid #e2e8f0',
+          paddingTop: 'clamp(2.25rem, 3.8vh, 3.5rem)',
+          paddingBottom: 'clamp(2.25rem, 3.8vh, 3.5rem)',
+          borderBottom: '1px solid rgba(0, 113, 186, 0.16)',
           overflow: 'hidden'
         }}
       >
         {/* Soft Industrial Blueprint Ambient Lighting */}
         <div style={{
           position: 'absolute',
-          top: '15%',
-          left: '5%',
-          width: '650px',
-          height: '450px',
-          background: 'radial-gradient(ellipse at center, rgba(0, 113, 186, 0.08) 0%, rgba(2, 132, 199, 0.03) 50%, transparent 70%)',
-          filter: 'blur(50px)',
+          top: '-5%',
+          left: '-4%',
+          width: '720px',
+          height: '520px',
+          background: 'radial-gradient(ellipse at center, rgba(0, 113, 186, 0.16) 0%, rgba(2, 132, 199, 0.08) 50%, transparent 72%)',
+          filter: 'blur(55px)',
           pointerEvents: 'none',
           zIndex: 0
         }} />
         <div style={{
           position: 'absolute',
-          top: '25%',
-          right: '5%',
-          width: '750px',
-          height: '500px',
-          background: 'radial-gradient(ellipse at center, rgba(232, 88, 116, 0.05) 0%, transparent 70%)',
+          top: '15%',
+          right: '-4%',
+          width: '780px',
+          height: '540px',
+          background: 'radial-gradient(ellipse at center, rgba(14, 165, 233, 0.14) 0%, rgba(232, 88, 116, 0.07) 52%, transparent 74%)',
           filter: 'blur(60px)',
           pointerEvents: 'none',
           zIndex: 0
         }} />
 
-        <div className="container" style={{ maxWidth: '1600px', margin: '0 auto', position: 'relative', zIndex: 1, padding: '0 clamp(1rem, 2vw, 2rem)' }}>
+        <div className="container" style={{ maxWidth: '1360px', margin: '0 auto', position: 'relative', zIndex: 1, padding: '0 clamp(1rem, 2vw, 2rem)' }}>
           <style>{`
             .hero-master-split-grid {
               display: grid;
@@ -90,8 +91,8 @@ export const HomeView = () => {
             }
             @media (min-width: 1080px) {
               .hero-master-split-grid {
-                grid-template-columns: minmax(440px, 0.9fr) minmax(580px, 1.3fr);
-                gap: 2.25rem;
+                grid-template-columns: minmax(420px, 0.88fr) minmax(560px, 1.18fr);
+                gap: 2.5rem;
               }
             }
             .hero-cta-btn-primary {
@@ -101,19 +102,19 @@ export const HomeView = () => {
               padding: 0.85rem 1.65rem;
               font-size: 0.96rem;
               font-weight: 700;
-              border-radius: 8px;
+              border-radius: 10px;
               cursor: pointer;
               display: inline-flex;
               align-items: center;
               justify-content: center;
               gap: 0.5rem;
               min-height: 48px;
-              box-shadow: 0 4px 14px rgba(0, 113, 186, 0.25);
-              transition: all 0.15s ease;
+              box-shadow: 0 6px 18px rgba(0, 113, 186, 0.24);
+              transition: all 0.16s ease;
             }
             .hero-cta-btn-primary:hover {
               background-color: #005a96;
-              box-shadow: 0 6px 20px rgba(0, 113, 186, 0.35);
+              box-shadow: 0 8px 24px rgba(0, 113, 186, 0.34);
               transform: translateY(-1px);
             }
             .hero-cta-btn-secondary {
@@ -123,15 +124,15 @@ export const HomeView = () => {
               padding: 0.85rem 1.45rem;
               font-size: 0.96rem;
               font-weight: 700;
-              border-radius: 8px;
+              border-radius: 10px;
               cursor: pointer;
               display: inline-flex;
               align-items: center;
               justify-content: center;
               gap: 0.5rem;
               min-height: 48px;
-              box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
-              transition: all 0.15s ease;
+              box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+              transition: all 0.16s ease;
             }
             .hero-cta-btn-secondary:hover {
               border-color: #0071ba;
@@ -140,50 +141,25 @@ export const HomeView = () => {
               box-shadow: 0 4px 12px rgba(0, 113, 186, 0.12);
               transform: translateY(-1px);
             }
-            .hero-cta-btn-download {
-              background-color: #fff1f2;
-              color: #E85874;
-              border: 1px solid #fecdd3;
-              padding: 0.85rem 1.25rem;
-              font-size: 0.92rem;
-              font-weight: 700;
-              border-radius: 8px;
+            .hero-utility-link {
+              background: #ffffff;
+              color: #334155;
+              border: 1px solid #e2e8f0;
+              padding: 0.48rem 0.9rem;
+              font-size: 0.84rem;
+              font-weight: 600;
+              border-radius: 999px;
               cursor: pointer;
               display: inline-flex;
               align-items: center;
-              justify-content: center;
-              gap: 0.45rem;
-              min-height: 48px;
-              transition: all 0.15s ease;
-            }
-            .hero-cta-btn-download:hover {
-              background-color: #ffe4e6;
-              border-color: #E85874;
-              box-shadow: 0 2px 8px rgba(232, 88, 116, 0.15);
-              transform: translateY(-1px);
-            }
-            .hero-cta-btn-video {
-              background-color: #f0f9ff;
-              color: #0071ba;
-              border: 1px solid #bae6fd;
-              padding: 0.85rem 1.25rem;
-              font-size: 0.92rem;
-              font-weight: 700;
-              border-radius: 8px;
-              display: inline-flex;
-              align-items: center;
-              justify-content: center;
-              gap: 0.45rem;
-              min-height: 48px;
+              gap: 0.4rem;
               text-decoration: none;
               transition: all 0.15s ease;
             }
-            .hero-cta-btn-video:hover {
-              background-color: #e0f2fe;
-              color: #005a96;
-              border-color: #7dd3fc;
-              box-shadow: 0 2px 8px rgba(0, 113, 186, 0.12);
-              transform: translateY(-1px);
+            .hero-utility-link:hover {
+              border-color: #0071ba;
+              color: #0071ba;
+              background-color: #eff6ff;
             }
           `}</style>
 
@@ -201,7 +177,7 @@ export const HomeView = () => {
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: '0.45rem',
-                  fontSize: '0.82rem',
+                  fontSize: '0.8rem',
                   fontWeight: 700,
                   color: '#0071ba',
                   backgroundColor: '#eff6ff',
@@ -212,34 +188,25 @@ export const HomeView = () => {
                   boxShadow: '0 1px 3px rgba(0, 113, 186, 0.08)'
                 }}>
                   <span style={{ width: '7px', height: '7px', borderRadius: '50%', backgroundColor: '#E85874', boxShadow: '0 0 6px rgba(232, 88, 116, 0.8)' }} />
-                  <span>35+ Years Combined Industrial Experience • ISO 9001:2015</span>
+                  <span>ISO 9001:2015 Certified • Smart Factory &amp; AIDC Engineering</span>
                 </span>
               </div>
 
-              {/* Main Headline (Optimized H1 for SEO with Archery Technocrats brand & target keywords) */}
+              {/* Main Headline (Optimized H1 for SEO with target keywords) */}
               <motion.h1 
                 initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, delay: 0.1 }}
                 style={{
-                  fontSize: 'clamp(2.1rem, 3.4vw, 3.4rem)',
+                  fontSize: 'clamp(2.2rem, 3.6vw, 3.5rem)',
                   fontWeight: 900,
-                  lineHeight: 1.15,
-                  letterSpacing: '-0.025em',
+                  lineHeight: 1.09,
+                  letterSpacing: '-0.03em',
                   color: '#0f172a',
-                  marginBottom: '1.25rem',
+                  marginBottom: '1.15rem',
                   fontFamily: 'var(--font-display)'
                 }}
               >
-                <span style={{
-                  display: 'block',
-                  fontSize: 'clamp(1rem, 1.4vw, 1.25rem)',
-                  fontWeight: 800,
-                  color: '#0071ba',
-                  marginBottom: '0.35rem'
-                }}>
-                  Archery Technocrats
-                </span>
                 Factory Automation That <span style={{ color: '#0071ba', background: 'linear-gradient(135deg, #0071ba 0%, #0284c7 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>Actually Works</span> on the Shop Floor.
               </motion.h1>
 
@@ -249,86 +216,88 @@ export const HomeView = () => {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, delay: 0.18 }}
                 style={{
-                  fontSize: 'clamp(0.92rem, 1.15vw, 1.08rem)',
+                  fontSize: 'clamp(0.96rem, 1.15vw, 1.1rem)',
                   color: '#475569',
-                  lineHeight: 1.62,
-                  maxWidth: '680px',
+                  lineHeight: 1.6,
+                  maxWidth: '580px',
                   marginBottom: '1.75rem'
                 }}
               >
-                We build warehouse management software, RFID tracking portals, and inline vision systems that connect straight to your SAP or Oracle ERP. Built, installed, and supported by engineers who understand Indian plant realities.
+                Warehouse management software, RAIN RFID dock portals, and inline machine vision integrated directly with SAP and Oracle ERP — engineered and supported by our teams across India.
               </motion.p>
 
-              {/* Action CTAs */}
+              {/* Action CTAs: Focused Primary + Secondary Hierarchy */}
               <motion.div 
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, delay: 0.25 }}
-                style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.85rem', marginBottom: '1.85rem' }}
+                style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '1rem', marginBottom: '0.5rem' }}
               >
-                {/* Primary CTA with 21st.dev GlowEffect aura & Magnetic pull */}
-                <div style={{ position: 'relative', display: 'inline-flex' }}>
-                  <GlowEffect colors={['#29A6E8', '#0071ba', '#38bdf8', '#0284c7']} mode="breathe" blur="soft" duration={4} scale={1.12} />
+                <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.85rem' }}>
+                  <div style={{ position: 'relative', display: 'inline-flex' }}>
+                    <GlowEffect colors={['#0071ba', '#0284c7', '#38bdf8']} mode="breathe" blur="soft" duration={4.5} scale={1.08} />
+                    <MagneticButton
+                      onClick={() => openDemoModal({ mode: 'engineer', solution: 'Plant Engineering Consultation', notes: 'Initiated from Homepage Hero' })}
+                      className="hero-cta-btn-primary"
+                      style={{ position: 'relative', zIndex: 1 }}
+                    >
+                      <PhoneCall size={18} />
+                      <span>Talk to an Automation Engineer</span>
+                    </MagneticButton>
+                  </div>
+
                   <MagneticButton
-                    onClick={() => openDemoModal({ mode: 'engineer', solution: 'Plant Engineering Consultation', notes: 'Initiated from Homepage Hero' })}
-                    className="hero-cta-btn-primary"
-                    style={{ position: 'relative', zIndex: 1 }}
+                    onClick={() => openDemoModal({ mode: 'demo', solution: 'Plant Feasibility Walkthrough', notes: 'Initiated from Hero secondary button' })}
+                    className="hero-cta-btn-secondary"
                   >
-                    <PhoneCall size={18} />
-                    <span>Talk to an Automation Engineer</span>
+                    <span>Schedule Plant Walkthrough</span>
                   </MagneticButton>
                 </div>
 
-                <MagneticButton
-                  onClick={() => openDemoModal({ mode: 'demo', solution: 'Plant Feasibility Walkthrough', notes: 'Initiated from Hero secondary button' })}
-                  className="hero-cta-btn-secondary"
-                >
-                  <span>Schedule Plant Walkthrough</span>
-                </MagneticButton>
+                {/* Secondary Utility Links */}
+                <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '1.25rem', paddingTop: '0.25rem' }}>
+                  <button
+                    type="button"
+                    onClick={handleDownloadBrochure}
+                    style={{
+                      background: 'transparent',
+                      border: 'none',
+                      padding: 0,
+                      color: '#334155',
+                      fontSize: '0.86rem',
+                      fontWeight: 600,
+                      cursor: 'pointer',
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '0.4rem'
+                    }}
+                    title="Download ATPL Smart Factory Product & Engineering Overview PDF"
+                  >
+                    <Download size={14} color="#0071ba" />
+                    <span>2026 Company Brochure (PDF)</span>
+                  </button>
 
-                <motion.button
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                  onClick={handleDownloadBrochure}
-                  className="hero-cta-btn-download"
-                  title="Download ATPL Smart Factory Product & Engineering Overview PDF"
-                >
-                  <Download size={16} />
-                  <span>Overview PDF</span>
-                </motion.button>
-
-                <motion.a
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                  href="https://www.youtube.com/watch?v=4urwO-BZy08"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hero-cta-btn-video"
-                  title="Watch ATPL Corporate Overview Video on YouTube"
-                >
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
-                  </svg>
-                  <span>Watch Video</span>
-                </motion.a>
-              </motion.div>
-
-              {/* Key practical facts strip */}
-              <motion.div 
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.4, delay: 0.35 }}
-                style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '1.35rem', fontSize: '0.84rem', color: '#475569' }}
-              >
-                <span style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
-                  <CheckCircle2 size={16} color="#0071ba" /> Live Two-Way SAP & Oracle Sync
-                </span>
-                <span style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
-                  <CheckCircle2 size={16} color="#0071ba" /> Rollouts in 2 to 4 Weeks
-                </span>
-                <span style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
-                  <CheckCircle2 size={16} color="#0071ba" /> 4-Hour On-Site Support SLA in South India
-                </span>
+                  <a
+                    href="https://www.youtube.com/watch?v=4urwO-BZy08"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{
+                      color: '#334155',
+                      fontSize: '0.86rem',
+                      fontWeight: 600,
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '0.4rem',
+                      textDecoration: 'none'
+                    }}
+                    title="Watch ATPL Corporate Overview Video on YouTube"
+                  >
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="#E85874">
+                      <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                    </svg>
+                    <span>Watch Plant Video</span>
+                  </a>
+                </div>
               </motion.div>
             </motion.div>
 
@@ -390,9 +359,11 @@ export const HomeView = () => {
       <section
         id="home-platform-overview"
         style={{
-          padding: '4.5rem 0',
-          backgroundColor: '#ffffff',
-          borderBottom: '1px solid #e2e8f0'
+          padding: '4.75rem 0',
+          backgroundColor: '#eef4fb',
+          backgroundImage: 'radial-gradient(rgba(0, 113, 186, 0.08) 1px, transparent 1px), linear-gradient(180deg, #edf4fc 0%, #f6f9fd 100%)',
+          backgroundSize: '30px 30px, 100% 100%',
+          borderBottom: '1px solid #dbe7f4'
         }}
       >
         <div className="container" style={{ maxWidth: '1320px', margin: '0 auto', padding: '0 clamp(1rem, 2vw, 2.5rem)' }}>
@@ -597,9 +568,9 @@ export const HomeView = () => {
                   minHeight: '90px'
                 }}>
                   {[
-                    `"My experience with ATPL is wonderful. The service and products are of high standards at great prices. The sales reps are some of the best in the business. As a first time customer all my needs were met and we now have great tags for our products. I look forward to placing my next order and working with ATPL for years to come."`,
-                    `"ATPL integrated high-speed 2D DataMatrix DPM imagers and inline AI pokayoke inspection across our EV battery cell-to-pack line. We achieved 100% verification at 60 units/hour takt time with zero assembly fitment escapes."`,
-                    `"Deploying Perfect Trace™ across our 4 high-speed packaging lines gave us end-to-end parent-child serialization compliant with US-FDA DSCSA and DGFT export mandates. The offline handheld validation was flawless."`
+                    `ATPL delivered rugged industrial RFID tags and dock-gate readers built for harsh shopfloor conditions. Their engineers commissioned the workflow swiftly with consistent ongoing technical support.`,
+                    `ATPL integrated high-speed 2D DataMatrix DPM imagers and inline AI pokayoke inspection across our EV battery cell-to-pack line. We achieved 100% verification at 60 units/hour takt time with zero assembly fitment escapes.`,
+                    `Deploying Perfect Trace™ across our 4 high-speed packaging lines gave us end-to-end parent-child serialization compliant with US-FDA DSCSA and DGFT export mandates. The offline handheld validation was flawless.`
                   ][activeTestimonialIdx]}
                 </blockquote>
 
@@ -729,35 +700,47 @@ export const HomeView = () => {
       </section>
 
       {/* =========================================================================
-          6. FINAL CALL TO ACTION (21st.dev GlowEffect & Magnetic Button)
+          6. FINAL CALL TO ACTION (Executive Midnight Sapphire Banner)
          ========================================================================= */}
       <section style={{
-        backgroundColor: '#f8fafc',
-        padding: '4.5rem 0',
-        color: '#0f172a',
+        backgroundColor: '#071326',
+        backgroundImage: 'radial-gradient(circle at 18% 20%, rgba(14, 165, 233, 0.22) 0%, transparent 45%), radial-gradient(circle at 84% 78%, rgba(0, 113, 186, 0.28) 0%, transparent 48%), linear-gradient(135deg, #061021 0%, #0b1d3a 55%, #0e264a 100%)',
+        padding: '5rem 1rem',
+        color: '#f8fafc',
         textAlign: 'center',
         position: 'relative',
-        overflow: 'hidden'
+        overflow: 'hidden',
+        borderTop: '1px solid rgba(56, 189, 248, 0.22)'
       }}>
+        <div
+          aria-hidden="true"
+          style={{
+            position: 'absolute',
+            inset: 0,
+            backgroundImage: 'linear-gradient(to right, rgba(56, 189, 248, 0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(56, 189, 248, 0.06) 1px, transparent 1px)',
+            backgroundSize: '44px 44px',
+            pointerEvents: 'none'
+          }}
+        />
         <div className="container" style={{ maxWidth: '820px', margin: '0 auto', position: 'relative', zIndex: 1 }}>
-          <h2 style={{ fontSize: 'clamp(1.9rem, 3.8vw, 2.75rem)', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.025em', marginBottom: '1rem', lineHeight: 1.2 }}>
+          <h2 style={{ fontSize: 'clamp(1.9rem, 3.8vw, 2.75rem)', fontWeight: 800, color: '#ffffff', letterSpacing: '-0.025em', marginBottom: '1rem', lineHeight: 1.2 }}>
             Have a Bottleneck on Your Line? Let’s Walk Your Floor.
           </h2>
 
-          <p style={{ color: '#475569', fontSize: '1.05rem', lineHeight: 1.65, marginBottom: '2.25rem' }}>
+          <p style={{ color: '#cbd5e1', fontSize: '1.05rem', lineHeight: 1.65, marginBottom: '2.25rem' }}>
             Invite an ATPL systems engineer to review your dispatch dock, packing line, or warehouse layout. We will give you a practical assessment of where automation makes sense — and where it doesn't.
           </p>
 
           <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center', gap: '1.25rem' }}>
             {/* Luminous Magnetic Button */}
             <div style={{ position: 'relative', display: 'inline-flex' }}>
-              <GlowEffect colors={['#29A6E8', '#0071ba', '#38bdf8', '#0284c7']} mode="breathe" blur="soft" duration={4} scale={1.15} />
+              <GlowEffect colors={['#38bdf8', '#0071ba', '#29A6E8', '#0284c7']} mode="breathe" blur="soft" duration={4} scale={1.15} />
               <MagneticButton
                 onClick={() => openDemoModal({ mode: 'engineer', solution: 'Plant Walkthrough Audit', notes: 'Initiated from Final CTA' })}
                 style={{
                   backgroundColor: '#0071ba',
                   color: '#ffffff',
-                  border: 'none',
+                  border: '1px solid #38bdf8',
                   padding: '1rem 2.2rem',
                   fontSize: '1rem',
                   fontWeight: 700,
@@ -766,7 +749,7 @@ export const HomeView = () => {
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: '0.5rem',
-                  boxShadow: '0 6px 20px rgba(0, 113, 186, 0.35)',
+                  boxShadow: '0 8px 24px rgba(0, 113, 186, 0.45)',
                   position: 'relative',
                   zIndex: 1
                 }}
@@ -778,9 +761,9 @@ export const HomeView = () => {
             <MagneticButton
               onClick={() => setCurrentView('contact')}
               style={{
-                backgroundColor: '#ffffff',
-                color: '#0f172a',
-                border: '1.5px solid #cbd5e1',
+                backgroundColor: 'rgba(255, 255, 255, 0.1)',
+                color: '#ffffff',
+                border: '1.5px solid rgba(148, 163, 184, 0.45)',
                 padding: '1rem 2rem',
                 fontSize: '1rem',
                 fontWeight: 600,
@@ -788,11 +771,12 @@ export const HomeView = () => {
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '0.5rem',
-                boxShadow: '0 2px 6px rgba(0, 0, 0, 0.04)',
+                backdropFilter: 'blur(8px)',
+                boxShadow: '0 4px 14px rgba(0, 0, 0, 0.2)',
                 textDecoration: 'none'
               }}
             >
-              <PhoneCall size={17} color="#0071ba" />
+              <PhoneCall size={17} color="#38bdf8" />
               <span>Contact Chennai HQ</span>
             </MagneticButton>
           </div>

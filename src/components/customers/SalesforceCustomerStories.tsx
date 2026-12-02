@@ -420,7 +420,7 @@ export const SalesforceCustomerStories: React.FC<SalesforceCustomerStoriesProps>
           top: '-10%',
           left: '50%',
           transform: 'translateX(-50%)',
-          width: '1200px',
+          width: 'min(1200px, 100vw)',
           height: '600px',
           background: 'radial-gradient(ellipse at center, rgba(0, 113, 186, 0.15) 0%, rgba(67, 97, 238, 0.08) 40%, transparent 70%)',
           filter: 'blur(80px)',
@@ -1196,7 +1196,7 @@ export const SalesforceCustomerStories: React.FC<SalesforceCustomerStoriesProps>
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fill, minmax(360px, 1fr))',
+              gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 310px), 1fr))',
               gap: '2rem',
               marginBottom: '4rem'
             }}

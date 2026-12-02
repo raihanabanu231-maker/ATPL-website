@@ -75,7 +75,7 @@ export function HeroFilterPill({
         />
       )}
 
-      {Icon && <Icon size={14} color={active ? '#ffffff' : hovered ? accentColor : '#94a3b8'} />}
+      {Icon && <Icon size={14} color={active ? '#ffffff' : hovered ? accentColor : '#64748b'} />}
       <span>{label}</span>
 
       {count !== null && (
@@ -83,8 +83,8 @@ export function HeroFilterPill({
           fontSize: '0.72rem',
           padding: '0.1rem 0.45rem',
           borderRadius: '999px',
-          background: active ? 'rgba(255, 255, 255, 0.25)' : 'rgba(255, 255, 255, 0.08)',
-          color: active ? '#ffffff' : '#94a3b8',
+          background: active ? 'rgba(255, 255, 255, 0.25)' : '#f1f5f9',
+          color: active ? '#ffffff' : '#475569',
           fontWeight: 600
         }}>
           {count}
@@ -134,7 +134,7 @@ export function PageHeroBackdrop({
         textAlign: 'center'
       }}
     >
-      {/* 1. Volumetric Dual-Cone Spotlight Beaming from top */}
+      {/* 1. Volumetric Soft Enterprise Spotlight */}
       <div 
         aria-hidden="true"
         style={{
@@ -144,41 +144,39 @@ export function PageHeroBackdrop({
           transform: 'translateX(-50%)',
           width: '130%',
           height: '160%',
-          background: `radial-gradient(ellipse 70% 50% at 50% 15%, ${accentColor}55 0%, ${secondaryGlow}30 35%, rgba(232, 88, 116, 0.12) 65%, transparent 85%)`,
+          background: `radial-gradient(ellipse 70% 50% at 50% 15%, ${accentColor}16 0%, ${secondaryGlow}0c 40%, transparent 78%)`,
           filter: 'blur(45px)',
           pointerEvents: 'none',
-          zIndex: 0,
-          animation: 'heroSpotlightBreathe 9s ease-in-out infinite alternate'
+          zIndex: 0
         }}
       />
 
-      {/* 2. Cybernetic Perspective Grid Matrix Layer */}
+      {/* 2. Subtle Architectural Grid Matrix Layer */}
       <div 
         aria-hidden="true"
         style={{
           position: 'absolute',
           inset: 0,
-          backgroundImage: `linear-gradient(to right, ${secondaryGlow}15 1px, transparent 1px), linear-gradient(to bottom, ${secondaryGlow}15 1px, transparent 1px)`,
-          backgroundSize: '32px 32px',
+          backgroundImage: `linear-gradient(to right, rgba(0, 113, 186, 0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(0, 113, 186, 0.05) 1px, transparent 1px)`,
+          backgroundSize: '36px 36px',
           maskImage: 'radial-gradient(ellipse 95% 75% at 50% 35%, black 25%, transparent 85%)',
           WebkitMaskImage: 'radial-gradient(ellipse 95% 75% at 50% 35%, black 25%, transparent 85%)',
           pointerEvents: 'none',
           zIndex: 0,
-          opacity: 0.85
+          opacity: 0.75
         }}
       />
 
-      {/* 3. Luminous Horizontal Cyber Scanline */}
+      {/* 3. Crisp Top Accent Hairline */}
       <div 
         aria-hidden="true"
         style={{
           position: 'absolute',
           top: 0,
-          left: '5%',
-          right: '5%',
+          left: '8%',
+          right: '8%',
           height: '2px',
-          background: `linear-gradient(90deg, transparent 0%, ${badgeColor}40 25%, ${badgeColor} 50%, ${secondaryGlow}40 75%, transparent 100%)`,
-          boxShadow: `0 0 18px ${badgeColor}, 0 0 35px ${badgeColor}60`,
+          background: `linear-gradient(90deg, transparent 0%, ${accentColor}45 25%, ${accentColor} 50%, ${accentColor}45 75%, transparent 100%)`,
           pointerEvents: 'none',
           zIndex: 1
         }}

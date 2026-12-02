@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { useApp } from '../../context/AppContext';
+import { useApp } from '../context/AppContext';
 import { 
   Compass, 
   ShieldCheck, 
@@ -23,16 +23,16 @@ import {
   Pill,
   Truck
 } from 'lucide-react';
-import { ATPL_COMPANY_INFO, ATPL_CLIENTS } from '../../data/initialAdminData';
-import { ClientLogo, REAL_CLIENTS_DATA } from '../common/ClientBrandLogos';
-import { PageHeroBackdrop, HeroFilterPill } from '../common/PageHeroBackdrop';
-import { ProximityScaleGrid } from '../common/ProximityScaleGrid';
-import { AnimatedTabs } from '../ui/animated-tabs';
-import { BentoCard } from '../ui/bento-card';
-import { ShineBadge } from '../ui/shine-badge';
-import { ParallaxTiltCard } from '../ui/parallax-tilt-card';
-import { NumberTicker } from '../ui/number-ticker';
-import { ScrollReveal } from '../ui/scroll-reveal';
+import { ATPL_COMPANY_INFO, ATPL_CLIENTS } from '../data/initialAdminData';
+import { ClientLogo, REAL_CLIENTS_DATA } from '../components/shared/ClientBrandLogos';
+import { PageHeroBackdrop, HeroFilterPill } from '../components/shared/PageHeroBackdrop';
+import { ProximityScaleGrid } from '../components/sections/ProximityScaleGrid';
+import { AnimatedTabs } from '../components/ui/animated-tabs';
+import { BentoCard } from '../components/ui/bento-card';
+import { ShineBadge } from '../components/ui/shine-badge';
+import { ParallaxTiltCard } from '../components/ui/parallax-tilt-card';
+import { NumberTicker } from '../components/ui/number-ticker';
+import { ScrollReveal } from '../components/ui/scroll-reveal';
 
 export const AboutView = () => {
   const { openDemoModal, setCurrentView } = useApp();
@@ -157,16 +157,16 @@ export const AboutView = () => {
             margin: '2.5rem 0 3.5rem 0'
           }}>
             {[
-              { num: 35, suffix: '+', label: 'Years Combined Leadership', sub: 'Industry Heritage', dotColor: '#00f0ff' },
-              { num: 250, suffix: '+', label: 'Enterprise Plants Deployed', sub: 'Automotive & Pharma', dotColor: '#10b981' },
-              { num: 99.98, suffix: '%', decimalPlaces: 2, label: 'Traceability & QC Accuracy', sub: 'Sub-8ms Verification', dotColor: '#f59e0b' },
-              { num: 6, suffix: ' Hubs', label: 'Nationwide Engineering Hubs', sub: 'Chennai, Madurai, Hosur', dotColor: '#a855f7' }
+              { num: 35, suffix: '+', label: 'Years Combined Leadership', sub: 'Industry Heritage', dotColor: '#0071ba' },
+              { num: 250, suffix: '+', label: 'Enterprise Plants Deployed', sub: 'Automotive & Pharma', dotColor: '#059669' },
+              { num: 99.98, suffix: '%', decimalPlaces: 2, label: 'Traceability & QC Accuracy', sub: 'Sub-8ms Verification', dotColor: '#d97706' },
+              { num: 6, suffix: ' Hubs', label: 'Nationwide Engineering Hubs', sub: 'Chennai, Madurai, Hosur', dotColor: '#7c3aed' }
             ].map((stat, i) => (
               <BentoCard
                 key={i}
-                spotlightColor="rgba(0, 240, 255, 0.12)"
-                borderColor="rgba(255, 255, 255, 0.08)"
-                glowBorderColor="rgba(0, 240, 255, 0.4)"
+                spotlightColor="rgba(0, 113, 186, 0.08)"
+                borderColor="#e2e8f0"
+                glowBorderColor="rgba(0, 113, 186, 0.45)"
                 style={{ padding: '1.6rem 1.4rem', borderRadius: '14px' }}
               >
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.65rem' }}>
@@ -190,11 +190,11 @@ export const AboutView = () => {
                       backgroundColor: stat.dotColor
                     }} />
                   </span>
-                  <span style={{ fontSize: '0.72rem', fontWeight: 800, color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.06em', fontFamily: 'var(--font-mono, monospace)' }}>
+                  <span style={{ fontSize: '0.72rem', fontWeight: 800, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.06em', fontFamily: 'var(--font-mono, monospace)' }}>
                     {stat.sub}
                   </span>
                 </div>
-                <div style={{ fontSize: '2.2rem', fontWeight: 900, color: '#ffffff', letterSpacing: '-0.02em', lineHeight: 1.15, fontFamily: 'var(--font-display, Inter, sans-serif)' }}>
+                <div style={{ fontSize: '2.2rem', fontWeight: 900, color: '#0f172a', letterSpacing: '-0.02em', lineHeight: 1.15, fontFamily: 'var(--font-display, Inter, sans-serif)' }}>
                   <NumberTicker
                     value={stat.num}
                     suffix={stat.suffix || ''}
@@ -202,7 +202,7 @@ export const AboutView = () => {
                     delay={i * 0.12}
                   />
                 </div>
-                <div style={{ fontSize: '0.85rem', color: '#cbd5e1', fontWeight: 600, marginTop: '0.35rem' }}>
+                <div style={{ fontSize: '0.85rem', color: '#475569', fontWeight: 600, marginTop: '0.35rem' }}>
                   {stat.label}
                 </div>
               </BentoCard>
@@ -223,47 +223,47 @@ export const AboutView = () => {
           <div className="grid-2" style={{ gap: '3rem', alignItems: 'center' }}>
             <div>
               <div className="badge badge-cyan" style={{ marginBottom: '0.85rem' }}>SOUTH INDIA AUTOMATION LEADER</div>
-              <h2 style={{ fontSize: '2.2rem', color: '#ffffff', fontWeight: 800, lineHeight: 1.25, marginBottom: '1.25rem' }}>
+              <h2 style={{ fontSize: '2.2rem', color: '#0f172a', fontWeight: 800, lineHeight: 1.25, marginBottom: '1.25rem' }}>
                 Archery Technocrats Private Limited <span className="gradient-text">(ATPL)</span>
               </h2>
-              <p style={{ color: '#cbd5e1', fontSize: '0.98rem', lineHeight: 1.7, marginBottom: '1.25rem', textAlign: 'justify' }}>
-                Archery Technocrats Private Limited (ATPL) is a leading automation company from South India, founded by professionals who are together having more than 35+ years of experience in the AIDC &amp; IT Industry. ATPL is a leading Industrial Automation, AI/ML, IoT solutions, IT Infra, Tracking &amp; Traceability solutions, Enterprise Printing solution, Cleaning solutions and software services provider.
+              <p style={{ color: '#334155', fontSize: '0.98rem', lineHeight: 1.7, marginBottom: '1.15rem' }}>
+                Archery Technocrats Private Limited (ATPL) is a South India industrial automation leader founded by engineering veterans with over 35 years of combined experience in AIDC and enterprise IT. We deliver turnkey Industrial Automation, AI/ML Vision, IoT, Track &amp; Trace, Enterprise Printing, and custom shopfloor software.
               </p>
-              <p style={{ color: '#94a3b8', fontSize: '0.92rem', lineHeight: 1.65, marginBottom: '1.25rem', textAlign: 'justify' }}>
-                We at ATPL believe in providing best suited solutions to our clients, which should be cost effective and easy to implement. We at ATPL work on throughput to deliver the most effective solution. We have expertise in WMS, WIP Automation, Supply Chain Management, RTLS and RFID Tracking solutions. Our strength and expertise are to study problem statements and with throughput propose solutions.
+              <p style={{ color: '#475569', fontSize: '0.94rem', lineHeight: 1.65, marginBottom: '1.15rem' }}>
+                Every engagement starts on your floor: we study throughput bottlenecks first, then engineer cost-effective, fast-to-deploy systems spanning WMS, WIP automation, supply chain serialization, RTLS, and fixed UHF RFID portals.
               </p>
-              <p style={{ color: '#94a3b8', fontSize: '0.92rem', lineHeight: 1.65, margin: 0, textAlign: 'justify' }}>
-                ATPL Group is India's leader in automation solutions for industrial purpose. Every market sector sees in ATPL a technological partner of Honeywell, CSL that is vertically integrated in order to cater to specific needs. Archery Technocrats is a controlled company of ATPL Group, specialized in industrial automation, Barcode, RFID and Wireless Solutions.
+              <p style={{ color: '#475569', fontSize: '0.94rem', lineHeight: 1.65, margin: 0 }}>
+                As a vertically integrated technology partner to Honeywell, Zebra, TSC Printronix, and CSL, ATPL pairs certified Tier-1 industrial hardware with in-house software suites tailored to Indian manufacturing realities.
               </p>
             </div>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-              <motion.div whileHover={{ y: -3 }} style={{ background: 'rgba(0, 240, 255, 0.05)', border: '1px solid rgba(0, 240, 255, 0.2)', borderRadius: '12px', padding: '1.5rem' }}>
+              <motion.div whileHover={{ y: -3 }} style={{ background: '#eff6ff', border: '1px solid #bfdbfe', borderRadius: '12px', padding: '1.5rem' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', marginBottom: '0.5rem' }}>
-                  <Cpu size={20} color="#00f0ff" />
-                  <h4 style={{ color: '#ffffff', margin: 0, fontSize: '1.1rem' }}>Innovation &amp; Customization</h4>
+                  <Cpu size={20} color="#0071ba" />
+                  <h4 style={{ color: '#0f172a', margin: 0, fontSize: '1.1rem' }}>Innovation &amp; Customization</h4>
                 </div>
-                <p style={{ color: '#94a3b8', fontSize: '0.86rem', lineHeight: 1.55, margin: 0 }}>
+                <p style={{ color: '#475569', fontSize: '0.88rem', lineHeight: 1.55, margin: 0 }}>
                   Translating technological advancements into tailored solutions for customers. Products, applications, and services engineered to support modern industries at the highest level of quality and technology.
                 </p>
               </motion.div>
 
-              <motion.div whileHover={{ y: -3 }} style={{ background: 'rgba(16, 185, 129, 0.05)', border: '1px solid rgba(16, 185, 129, 0.2)', borderRadius: '12px', padding: '1.5rem' }}>
+              <motion.div whileHover={{ y: -3 }} style={{ background: '#ecfdf5', border: '1px solid #a7f3d0', borderRadius: '12px', padding: '1.5rem' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', marginBottom: '0.5rem' }}>
-                  <Globe size={20} color="#10b981" />
-                  <h4 style={{ color: '#ffffff', margin: 0, fontSize: '1.1rem' }}>With You All Over The Country</h4>
+                  <Globe size={20} color="#059669" />
+                  <h4 style={{ color: '#0f172a', margin: 0, fontSize: '1.1rem' }}>With You All Over The Country</h4>
                 </div>
-                <p style={{ color: '#94a3b8', fontSize: '0.86rem', lineHeight: 1.55, margin: 0 }}>
+                <p style={{ color: '#475569', fontSize: '0.88rem', lineHeight: 1.55, margin: 0 }}>
                   As part of a group, Archery Technocrats plays a national role: Chennai Headquarters at TIDEL Park, West Tambaram office, TCE-TBI Madurai R&amp;D Hub, Ananthapur branch, and an expansive network of sales and engineering teams across India.
                 </p>
               </motion.div>
 
-              <motion.div whileHover={{ y: -3 }} style={{ background: 'rgba(232, 88, 116, 0.05)', border: '1px solid rgba(232, 88, 116, 0.2)', borderRadius: '12px', padding: '1.5rem' }}>
+              <motion.div whileHover={{ y: -3 }} style={{ background: '#fff1f2', border: '1px solid #fecdd3', borderRadius: '12px', padding: '1.5rem' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', marginBottom: '0.5rem' }}>
                   <Target size={20} color="#E85874" />
-                  <h4 style={{ color: '#ffffff', margin: 0, fontSize: '1.1rem' }}>Total Barcoding &amp; Wireless Infrastructure</h4>
+                  <h4 style={{ color: '#0f172a', margin: 0, fontSize: '1.1rem' }}>Total Barcoding &amp; Wireless Infrastructure</h4>
                 </div>
-                <p style={{ color: '#94a3b8', fontSize: '0.86rem', lineHeight: 1.55, margin: 0 }}>
+                <p style={{ color: '#475569', fontSize: '0.88rem', lineHeight: 1.55, margin: 0 }}>
                   From wireless backbones to the ideal label and ribbon combinations, IPC consoles, POS terminals, and fixed multi-antenna RFID dock portals.
                 </p>
               </motion.div>
@@ -275,35 +275,35 @@ export const AboutView = () => {
         <ScrollReveal variant="fade-up" distance={30} duration={0.6}>
           <div id="vision-mission" className="grid-2" style={{ gap: '2rem', marginBottom: '4rem', scrollMarginTop: '6rem' }}>
             <BentoCard
-              spotlightColor="rgba(0, 240, 255, 0.16)"
-              borderColor="rgba(0, 240, 255, 0.25)"
-              glowBorderColor="rgba(0, 240, 255, 0.55)"
+              spotlightColor="rgba(0, 113, 186, 0.08)"
+              borderColor="#bfdbfe"
+              glowBorderColor="rgba(0, 113, 186, 0.45)"
               style={{ padding: '2.5rem', borderRadius: '16px' }}
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1rem' }}>
-                <div style={{ width: '42px', height: '42px', borderRadius: '8px', background: 'rgba(0, 240, 255, 0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                  <Target size={22} color="var(--cyan-primary)" />
+                <div style={{ width: '42px', height: '42px', borderRadius: '8px', background: '#eff6ff', border: '1px solid #bfdbfe', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  <Target size={22} color="#0071ba" />
                 </div>
-                <h3 style={{ color: '#ffffff', fontSize: '1.35rem', margin: 0, fontWeight: 800 }}>Our Vision</h3>
+                <h3 style={{ color: '#0f172a', fontSize: '1.35rem', margin: 0, fontWeight: 800 }}>Our Vision</h3>
               </div>
-              <blockquote style={{ color: '#f8fafc', fontSize: '1.05rem', lineHeight: 1.65, fontStyle: 'italic', margin: 0 }}>
+              <blockquote style={{ color: '#334155', fontSize: '1.05rem', lineHeight: 1.65, fontStyle: 'italic', margin: 0 }}>
                 "To be the company that best understands and satisfies the product, service and solution needs of all customers - Globally."
               </blockquote>
             </BentoCard>
 
             <BentoCard
-              spotlightColor="rgba(16, 185, 129, 0.16)"
-              borderColor="rgba(16, 185, 129, 0.25)"
-              glowBorderColor="rgba(16, 185, 129, 0.55)"
+              spotlightColor="rgba(5, 150, 105, 0.08)"
+              borderColor="#a7f3d0"
+              glowBorderColor="rgba(5, 150, 105, 0.45)"
               style={{ padding: '2.5rem', borderRadius: '16px' }}
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1rem' }}>
-                <div style={{ width: '42px', height: '42px', borderRadius: '8px', background: 'rgba(16, 185, 129, 0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                  <Compass size={22} color="#10b981" />
+                <div style={{ width: '42px', height: '42px', borderRadius: '8px', background: '#ecfdf5', border: '1px solid #a7f3d0', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  <Compass size={22} color="#059669" />
                 </div>
-                <h3 style={{ color: '#ffffff', fontSize: '1.35rem', margin: 0, fontWeight: 800 }}>Our Mission</h3>
+                <h3 style={{ color: '#0f172a', fontSize: '1.35rem', margin: 0, fontWeight: 800 }}>Our Mission</h3>
               </div>
-              <blockquote style={{ color: '#f8fafc', fontSize: '1.05rem', lineHeight: 1.65, fontStyle: 'italic', margin: 0 }}>
+              <blockquote style={{ color: '#334155', fontSize: '1.05rem', lineHeight: 1.65, fontStyle: 'italic', margin: 0 }}>
                 "To discover, develop, and deliver innovative technology oriented solutions that help customers to prevail over their problems and improve their productivity, security and infrastructure."
               </blockquote>
             </BentoCard>
@@ -320,41 +320,41 @@ export const AboutView = () => {
         <div id="infrastructure-qa" style={{ marginBottom: '4rem', scrollMarginTop: '6rem' }}>
           <div style={{ textAlign: 'center', maxWidth: '750px', margin: '0 auto 2.5rem auto' }}>
             <div className="badge badge-emerald" style={{ marginBottom: '0.5rem' }}>WORLD-CLASS FACILITIES</div>
-            <h2 style={{ fontSize: '2.1rem', color: '#ffffff', fontWeight: 800 }}>
+            <h2 style={{ fontSize: '2.1rem', color: '#0f172a', fontWeight: 800 }}>
               Our Infrastructure &amp; <span className="gradient-text">Quality Assurance</span>
             </h2>
-            <p style={{ color: '#94a3b8', fontSize: '0.95rem', marginTop: '0.5rem' }}>
+            <p style={{ color: '#475569', fontSize: '0.95rem', marginTop: '0.5rem' }}>
               Sophisticated quality control laboratories and fully configured departmental infrastructure.
             </p>
           </div>
 
           <div className="grid-2" style={{ gap: '2rem' }}>
-            <div className="glass-card" style={{ padding: '2.5rem', border: '1px solid rgba(0, 240, 255, 0.3)' }}>
+            <div className="glass-card" style={{ padding: '2.5rem', border: '1.5px solid #bfdbfe' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1.25rem' }}>
-                <div style={{ width: '48px', height: '48px', borderRadius: '10px', background: 'rgba(0, 240, 255, 0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                  <Building2 size={24} color="#00f0ff" />
+                <div style={{ width: '48px', height: '48px', borderRadius: '10px', background: '#eff6ff', border: '1px solid #bfdbfe', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  <Building2 size={24} color="#0071ba" />
                 </div>
                 <div>
-                  <h3 style={{ fontSize: '1.35rem', color: '#ffffff', margin: 0, fontWeight: 800 }}>Our Infrastructure</h3>
-                  <div style={{ fontSize: '0.8rem', color: '#38bdf8', fontWeight: 700 }}>Integrated Operational Ecosystem</div>
+                  <h3 style={{ fontSize: '1.35rem', color: '#0f172a', margin: 0, fontWeight: 800 }}>Our Infrastructure</h3>
+                  <div style={{ fontSize: '0.8rem', color: '#0071ba', fontWeight: 700 }}>Integrated Operational Ecosystem</div>
                 </div>
               </div>
-              <p style={{ color: '#cbd5e1', fontSize: '0.92rem', lineHeight: 1.65, textAlign: 'justify', margin: 0 }}>
+              <p style={{ color: '#475569', fontSize: '0.92rem', lineHeight: 1.65, margin: 0 }}>
                 We possess a well-equipped infrastructural set-up, which helps us in carrying out our operations without any interruption. Our infrastructure is configured with several specialized departments, which assists in streamlining our entire business operations. It consists of departments such as production, quality control, warehousing and packaging, logistics, and several others.
               </p>
             </div>
 
-            <div className="glass-card" style={{ padding: '2.5rem', border: '1px solid rgba(16, 185, 129, 0.3)' }}>
+            <div className="glass-card" style={{ padding: '2.5rem', border: '1.5px solid #a7f3d0' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1.25rem' }}>
-                <div style={{ width: '48px', height: '48px', borderRadius: '10px', background: 'rgba(16, 185, 129, 0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                  <ShieldCheck size={24} color="#10b981" />
+                <div style={{ width: '48px', height: '48px', borderRadius: '10px', background: '#ecfdf5', border: '1px solid #a7f3d0', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  <ShieldCheck size={24} color="#059669" />
                 </div>
                 <div>
-                  <h3 style={{ fontSize: '1.35rem', color: '#ffffff', margin: 0, fontWeight: 800 }}>Quality Assurance</h3>
-                  <div style={{ fontSize: '0.8rem', color: '#34d399', fontWeight: 700 }}>Dedicated Quality Control Laboratory</div>
+                  <h3 style={{ fontSize: '1.35rem', color: '#0f172a', margin: 0, fontWeight: 800 }}>Quality Assurance</h3>
+                  <div style={{ fontSize: '0.8rem', color: '#059669', fontWeight: 700 }}>Dedicated Quality Control Laboratory</div>
                 </div>
               </div>
-              <p style={{ color: '#cbd5e1', fontSize: '0.92rem', lineHeight: 1.65, textAlign: 'justify', margin: 0 }}>
+              <p style={{ color: '#475569', fontSize: '0.92rem', lineHeight: 1.65, margin: 0 }}>
                 Our company strictly adheres to global standards of excellence, as we are a quality-focused organization. To retain our company's formidable status in the industry, we have adopted strict quality guiding principles and policies suggested by the industry. Moreover, we have developed a sophisticated quality control laboratory, where all our activities related to quality checking are performed efficiently.
               </p>
             </div>
@@ -365,10 +365,10 @@ export const AboutView = () => {
         <div id="competitive-advantage" className="glass-card" style={{ padding: '3.5rem 2.5rem', marginBottom: '4rem', scrollMarginTop: '6rem' }}>
           <div style={{ textAlign: 'center', maxWidth: '750px', margin: '0 auto 2.5rem auto' }}>
             <div className="badge badge-purple" style={{ marginBottom: '0.5rem' }}>COMPETITIVE ADVANTAGE</div>
-            <h2 style={{ fontSize: '2.1rem', color: '#ffffff', fontWeight: 800 }}>
+            <h2 style={{ fontSize: '2.1rem', color: '#0f172a', fontWeight: 800 }}>
               Why Work With Archery Technocrats?
             </h2>
-            <p style={{ color: '#94a3b8', fontSize: '0.95rem', marginTop: '0.5rem' }}>
+            <p style={{ color: '#475569', fontSize: '0.95rem', marginTop: '0.5rem' }}>
               Manufacturer-agnostic recommendations, dedicated single-source coordination, and unmatched domain heritage.
             </p>
           </div>
@@ -403,17 +403,17 @@ export const AboutView = () => {
               <div
                 key={idx}
                 style={{
-                  background: 'rgba(255, 255, 255, 0.02)',
-                  border: '1px solid rgba(255, 255, 255, 0.1)',
-                  borderRadius: '10px',
+                  background: '#f8fafc',
+                  border: '1px solid #e2e8f0',
+                  borderRadius: '12px',
                   padding: '1.5rem'
                 }}
               >
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.65rem' }}>
-                  <Zap size={16} color="var(--cyan-primary)" />
-                  <h4 style={{ color: '#ffffff', fontSize: '1.05rem', margin: 0, fontWeight: 700 }}>{adv.title}</h4>
+                  <Zap size={16} color="#0071ba" />
+                  <h4 style={{ color: '#0f172a', fontSize: '1.05rem', margin: 0, fontWeight: 700 }}>{adv.title}</h4>
                 </div>
-                <p style={{ color: '#94a3b8', fontSize: '0.86rem', lineHeight: 1.55, margin: 0, textAlign: 'justify' }}>
+                <p style={{ color: '#475569', fontSize: '0.88rem', lineHeight: 1.55, margin: 0 }}>
                   {adv.desc}
                 </p>
               </div>
@@ -426,17 +426,17 @@ export const AboutView = () => {
         <div id="leadership" style={{ marginBottom: '4rem', scrollMarginTop: '6rem' }}>
           <div style={{ textAlign: 'center', maxWidth: '780px', margin: '0 auto 2.5rem auto' }}>
             <div className="badge badge-cyan" style={{ marginBottom: '0.5rem' }}>FOUNDER &amp; EXECUTIVE LEADERSHIP</div>
-            <h2 style={{ fontSize: '2.2rem', color: '#ffffff', fontWeight: 800 }}>
+            <h2 style={{ fontSize: '2.2rem', color: '#0f172a', fontWeight: 800 }}>
               Pioneering South India's Industrial Automation
             </h2>
-            <p style={{ color: '#94a3b8', fontSize: '0.98rem', marginTop: '0.5rem', lineHeight: 1.6 }}>
+            <p style={{ color: '#475569', fontSize: '0.98rem', marginTop: '0.5rem', lineHeight: 1.6 }}>
               Founded in April 2018 by seasoned industry veterans. Expanding from 40 initial clients to 200+ Tier-1 enterprise giants nationwide under clear engineering leadership.
             </p>
           </div>
 
           <div className="grid-2" style={{ gap: '2rem', alignItems: 'stretch' }}>
             {/* Founder Card */}
-            <div className="glass-card" style={{ padding: '2.5rem', border: '1.5px solid rgba(0, 113, 186, 0.4)', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+            <div className="glass-card" style={{ padding: '2.5rem', border: '1.5px solid #bfdbfe', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
               <div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '1.25rem', marginBottom: '1.25rem', flexWrap: 'wrap' }}>
                   <img 
@@ -455,18 +455,18 @@ export const AboutView = () => {
                       borderRadius: '16px',
                       objectFit: 'cover',
                       objectPosition: '68% 28%',
-                      border: '2px solid #00f0ff',
-                      boxShadow: '0 8px 20px rgba(0, 113, 186, 0.35)'
+                      border: '2px solid #0071ba',
+                      boxShadow: '0 8px 20px rgba(0, 113, 186, 0.2)'
                     }}
                   />
                   <div>
-                    <h3 style={{ fontSize: '1.45rem', color: '#ffffff', margin: 0, fontWeight: 800 }}>
+                    <h3 style={{ fontSize: '1.45rem', color: '#0f172a', margin: 0, fontWeight: 800 }}>
                       Amarnath Paramasivam
                     </h3>
-                    <div style={{ fontSize: '0.86rem', color: '#38bdf8', fontWeight: 700, marginTop: '0.2rem' }}>
+                    <div style={{ fontSize: '0.86rem', color: '#0071ba', fontWeight: 700, marginTop: '0.2rem' }}>
                       Founder &amp; Managing Director
                     </div>
-                    <div style={{ fontSize: '0.78rem', color: '#94a3b8', marginTop: '0.2rem' }}>
+                    <div style={{ fontSize: '0.78rem', color: '#64748b', marginTop: '0.2rem' }}>
                       Mechanical Engineer &amp; MBA, 15+ Yrs Leadership (11 Yrs AIDC/IT)
                     </div>
                   </div>
@@ -475,10 +475,10 @@ export const AboutView = () => {
                 <blockquote style={{
                   margin: '0 0 1.25rem 0',
                   padding: '1rem 1.25rem',
-                  backgroundColor: 'rgba(0, 113, 186, 0.12)',
-                  borderLeft: '3px solid #00f0ff',
+                  backgroundColor: '#eff6ff',
+                  borderLeft: '3px solid #0071ba',
                   borderRadius: '0 10px 10px 0',
-                  color: '#f1f5f9',
+                  color: '#1e293b',
                   fontSize: '0.96rem',
                   fontStyle: 'italic',
                   lineHeight: 1.6
@@ -486,44 +486,44 @@ export const AboutView = () => {
                   "We should not hesitate to take risks to accomplish our commitments. Target Perfection."
                 </blockquote>
 
-                <p style={{ color: '#cbd5e1', fontSize: '0.92rem', lineHeight: 1.65, margin: 0 }}>
+                <p style={{ color: '#475569', fontSize: '0.92rem', lineHeight: 1.65, margin: 0 }}>
                   He heads Archery Technocrats Private Limited, guiding its strategic focus across industrial automation, AIDC infrastructure, IoT, and custom shopfloor SaaS. Under his stewardship, ATPL expanded from an initial base of 40 customers in 2018 to serving over 200+ industry giants across aerospace, automotive, electronics, and pharmaceuticals.
                 </p>
               </div>
 
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginTop: '1.5rem', paddingTop: '1rem', borderTop: '1px solid rgba(255, 255, 255, 0.08)', fontSize: '0.8rem', color: '#38bdf8', fontWeight: 700 }}>
-                <CheckCircle2 size={16} color="#00f0ff" />
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginTop: '1.5rem', paddingTop: '1rem', borderTop: '1px solid #e2e8f0', fontSize: '0.8rem', color: '#0071ba', fontWeight: 700 }}>
+                <CheckCircle2 size={16} color="#0071ba" />
                 <span>Executive Steering &amp; Strategic Vision</span>
               </div>
             </div>
 
             {/* Director Card */}
-            <div className="glass-card" style={{ padding: '2.5rem', border: '1.5px solid rgba(16, 185, 129, 0.4)', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+            <div className="glass-card" style={{ padding: '2.5rem', border: '1.5px solid #a7f3d0', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
               <div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '1.25rem', marginBottom: '1.25rem', flexWrap: 'wrap' }}>
                   <div style={{
                     width: '84px',
                     height: '84px',
                     borderRadius: '16px',
-                    backgroundColor: 'rgba(16, 185, 129, 0.15)',
-                    border: '2px solid #10b981',
+                    backgroundColor: '#ecfdf5',
+                    border: '2px solid #059669',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    color: '#10b981',
+                    color: '#059669',
                     fontSize: '1.8rem',
                     fontWeight: 900
                   }}>
                     AP
                   </div>
                   <div>
-                    <h3 style={{ fontSize: '1.45rem', color: '#ffffff', margin: 0, fontWeight: 800 }}>
+                    <h3 style={{ fontSize: '1.45rem', color: '#0f172a', margin: 0, fontWeight: 800 }}>
                       Anusuya Paramasivam
                     </h3>
-                    <div style={{ fontSize: '0.86rem', color: '#34d399', fontWeight: 700, marginTop: '0.2rem' }}>
+                    <div style={{ fontSize: '0.86rem', color: '#059669', fontWeight: 700, marginTop: '0.2rem' }}>
                       Director (Full Time)
                     </div>
-                    <div style={{ fontSize: '0.78rem', color: '#94a3b8', marginTop: '0.2rem' }}>
+                    <div style={{ fontSize: '0.78rem', color: '#64748b', marginTop: '0.2rem' }}>
                       M.E. (VLSI Design), 15+ Yrs Industry Experience
                     </div>
                   </div>
@@ -532,23 +532,23 @@ export const AboutView = () => {
                 <div style={{
                   margin: '0 0 1.25rem 0',
                   padding: '1rem 1.25rem',
-                  backgroundColor: 'rgba(16, 185, 129, 0.10)',
-                  borderLeft: '3px solid #10b981',
+                  backgroundColor: '#ecfdf5',
+                  borderLeft: '3px solid #059669',
                   borderRadius: '0 10px 10px 0',
-                  color: '#f1f5f9',
+                  color: '#1e293b',
                   fontSize: '0.90rem',
                   lineHeight: 1.6
                 }}>
                   <strong>Focus:</strong> Corporate Governance, Quality Compliance, Project Execution &amp; Long-Term Institutional Growth.
                 </div>
 
-                <p style={{ color: '#cbd5e1', fontSize: '0.92rem', lineHeight: 1.65, margin: 0 }}>
+                <p style={{ color: '#475569', fontSize: '0.92rem', lineHeight: 1.65, margin: 0 }}>
                   Leads corporate operations, finance governance, and strict quality frameworks compliant with BMQR ISO 9001:2015, US-FDA 21 CFR Part 11 audit trail mandates, and DPIIT Section 80-IAC central government recognitions.
                 </p>
               </div>
 
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginTop: '1.5rem', paddingTop: '1rem', borderTop: '1px solid rgba(255, 255, 255, 0.08)', fontSize: '0.8rem', color: '#34d399', fontWeight: 700 }}>
-                <Award size={16} color="#10b981" />
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginTop: '1.5rem', paddingTop: '1rem', borderTop: '1px solid #e2e8f0', fontSize: '0.8rem', color: '#059669', fontWeight: 700 }}>
+                <Award size={16} color="#059669" />
                 <span>ISO 9001:2015 &amp; DPIIT Corporate Governance</span>
               </div>
             </div>
@@ -559,7 +559,7 @@ export const AboutView = () => {
         <div id="case-studies" style={{ marginBottom: '4rem', scrollMarginTop: '6rem' }}>
           <div style={{ textAlign: 'center', maxWidth: '700px', margin: '0 auto 2.5rem auto' }}>
             <div className="badge badge-cyan" style={{ marginBottom: '0.5rem' }}>PROVEN BUSINESS IMPACT</div>
-            <h2 style={{ fontSize: '2rem', color: '#ffffff', fontWeight: 800 }}>
+            <h2 style={{ fontSize: '2rem', color: '#0f172a', fontWeight: 800 }}>
               Measurable Client Outcomes
             </h2>
           </div>
@@ -568,16 +568,16 @@ export const AboutView = () => {
             {caseStudies.map((cs, idx) => (
               <ParallaxTiltCard key={idx} tiltFactor={8} style={{ height: '100%' }}>
                 <BentoCard
-                  spotlightColor="rgba(0, 240, 255, 0.15)"
-                  borderColor="rgba(255, 255, 255, 0.1)"
-                  glowBorderColor="rgba(0, 240, 255, 0.45)"
+                  spotlightColor="rgba(0, 113, 186, 0.08)"
+                  borderColor="#e2e8f0"
+                  glowBorderColor="rgba(0, 113, 186, 0.45)"
                   style={{ padding: '2rem', textAlign: 'center', height: '100%', borderRadius: '16px' }}
                 >
-                  <div style={{ fontSize: '1.85rem', fontWeight: 900, color: 'var(--cyan-primary)', fontFamily: 'var(--font-mono)', marginBottom: '0.5rem' }}>
+                  <div style={{ fontSize: '1.85rem', fontWeight: 900, color: '#0071ba', fontFamily: 'var(--font-mono)', marginBottom: '0.5rem' }}>
                     {cs.impact}
                   </div>
-                  <h4 style={{ color: '#ffffff', fontSize: '1.08rem', fontWeight: 800, marginBottom: '0.75rem' }}>{cs.sector}</h4>
-                  <p style={{ color: '#94a3b8', fontSize: '0.88rem', lineHeight: 1.55, margin: 0 }}>{cs.desc}</p>
+                  <h4 style={{ color: '#0f172a', fontSize: '1.08rem', fontWeight: 800, marginBottom: '0.75rem' }}>{cs.sector}</h4>
+                  <p style={{ color: '#475569', fontSize: '0.88rem', lineHeight: 1.55, margin: 0 }}>{cs.desc}</p>
                 </BentoCard>
               </ParallaxTiltCard>
             ))}
@@ -585,12 +585,12 @@ export const AboutView = () => {
         </div>
 
         {/* Marquee Clients Showcase (209+ Verified Real Logos from ATPL Brand Portfolio) */}
-        <div id="enterprise-roster" className="glass-card" style={{ padding: '3.5rem 2.5rem', marginBottom: '4rem', background: 'rgba(10, 20, 38, 0.95)', scrollMarginTop: '6rem' }}>
+        <div id="enterprise-roster" className="glass-card" style={{ padding: '3.5rem 2.5rem', marginBottom: '4rem', background: '#f8fafc', scrollMarginTop: '6rem' }}>
           <div style={{ textAlign: 'center', maxWidth: '800px', margin: '0 auto 2.5rem auto' }}>
-            <h3 style={{ fontSize: '2.2rem', color: '#ffffff', fontWeight: 800, letterSpacing: '-0.02em', marginBottom: '0.5rem' }}>
+            <h3 style={{ fontSize: '2.2rem', color: '#0f172a', fontWeight: 800, letterSpacing: '-0.02em', marginBottom: '0.5rem' }}>
               Trusted by 200+ Tier-1 Industry Leaders
             </h3>
-            <p style={{ color: '#94a3b8', fontSize: '0.98rem', lineHeight: 1.6 }}>
+            <p style={{ color: '#475569', fontSize: '0.98rem', lineHeight: 1.6 }}>
               Powering zero-defect operations across automotive, heavy metals, FMCG, pharma, defense, electronics EMS, and aerospace leaders with verified production deployments.
             </p>
           </div>
@@ -671,12 +671,12 @@ export const AboutView = () => {
         </div>
 
         {/* Pan-India Presence (21st.dev Bento Grid) */}
-        <div id="offices-branches" className="glass-card" style={{ padding: '3.5rem 2.5rem', background: 'rgba(8, 17, 34, 0.85)', marginBottom: '4rem', scrollMarginTop: '6rem' }}>
+        <div id="offices-branches" className="glass-card" style={{ padding: '3.5rem 2.5rem', background: '#f8fafc', marginBottom: '4rem', scrollMarginTop: '6rem' }}>
           <div style={{ textAlign: 'center', maxWidth: '700px', margin: '0 auto 2.5rem auto' }}>
-            <h3 style={{ fontSize: '2.2rem', color: '#ffffff', fontWeight: 800, marginBottom: '0.5rem' }}>
-              Offices & R&D Facilities Across 6 Nationwide Hubs
+            <h3 style={{ fontSize: '2.2rem', color: '#0f172a', fontWeight: 800, marginBottom: '0.5rem' }}>
+              Offices &amp; R&amp;D Facilities Across 6 Nationwide Hubs
             </h3>
-            <p style={{ color: '#94a3b8', fontSize: '0.95rem', margin: 0 }}>
+            <p style={{ color: '#475569', fontSize: '0.95rem', margin: 0 }}>
               Operating from TIDEL Park Chennai, West Tambaram, TCE-TBI Madurai, and key manufacturing corridors.
             </p>
           </div>
@@ -685,9 +685,9 @@ export const AboutView = () => {
             {offices.map((office, idx) => (
               <BentoCard
                 key={idx}
-                spotlightColor="rgba(0, 240, 255, 0.14)"
-                borderColor="rgba(255, 255, 255, 0.1)"
-                glowBorderColor="rgba(0, 240, 255, 0.4)"
+                spotlightColor="rgba(0, 113, 186, 0.08)"
+                borderColor="#e2e8f0"
+                glowBorderColor="rgba(0, 113, 186, 0.4)"
                 style={{ padding: '2rem', borderRadius: '14px' }}
               >
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', marginBottom: '0.75rem' }}>
@@ -695,26 +695,28 @@ export const AboutView = () => {
                     width: '32px',
                     height: '32px',
                     borderRadius: '8px',
-                    backgroundColor: 'rgba(0, 240, 255, 0.15)',
+                    backgroundColor: '#eff6ff',
+                    border: '1px solid #bfdbfe',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
                     flexShrink: 0
                   }}>
-                    <MapPin size={17} color="var(--cyan-primary)" />
+                    <MapPin size={17} color="#0071ba" />
                   </div>
-                  <h4 style={{ color: '#ffffff', fontSize: '1.18rem', fontWeight: 800, margin: 0 }}>{office.city}</h4>
+                  <h4 style={{ color: '#0f172a', fontSize: '1.18rem', fontWeight: 800, margin: 0 }}>{office.city}</h4>
                 </div>
-                <p style={{ color: '#cbd5e1', fontSize: '0.90rem', lineHeight: 1.55, marginBottom: '0.85rem' }}>{office.address}</p>
+                <p style={{ color: '#475569', fontSize: '0.90rem', lineHeight: 1.55, marginBottom: '0.85rem' }}>{office.address}</p>
                 <div style={{
                   fontSize: '0.78rem',
-                  color: 'var(--cyan-primary)',
+                  color: '#0071ba',
                   fontFamily: 'var(--font-mono)',
-                  backgroundColor: 'rgba(0, 240, 255, 0.08)',
+                  backgroundColor: '#eff6ff',
                   padding: '4px 10px',
                   borderRadius: '6px',
                   width: 'fit-content',
-                  border: '1px solid rgba(0, 240, 255, 0.2)'
+                  border: '1px solid #bfdbfe',
+                  fontWeight: 600
                 }}>
                   Focus: {office.focus}
                 </div>

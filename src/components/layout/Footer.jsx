@@ -1,7 +1,7 @@
 import React from 'react';
 import { useApp } from '../../context/AppContext';
-import { AtplLogo } from './AtplLogo';
-import { MapPin, Building2, Mail, Phone, ExternalLink } from 'lucide-react';
+import { AtplLogo } from '../shared/AtplLogo';
+import { MapPin, Building2, Mail, Phone, ExternalLink, Star } from 'lucide-react';
 
 // Clean SVG Social Icons
 const SocialIcons = {
@@ -76,40 +76,30 @@ export const Footer = () => {
             </div>
             <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
               <li>
-                <button onClick={() => handleNav('software')} style={{ background: 'none', border: 'none', color: '#38bdf8', cursor: 'pointer', padding: 0, fontSize: '0.86rem', textAlign: 'left', fontWeight: 700, transition: 'color 0.15s' }}>
-                  ★ PerfectEdge MDM™ (Priority #1)
-                </button>
+                <a href="/software" onClick={(e) => { e.preventDefault(); handleNav('software'); }} style={{ color: '#38bdf8', fontSize: '0.86rem', fontWeight: 700, textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '0.35rem', transition: 'color 0.15s' }}>
+                  <Star size={12} fill="#38bdf8" color="#38bdf8" />
+                  <span>PerfectEdge MDM™ (Priority #1)</span>
+                </a>
               </li>
               <li>
-                <button onClick={() => handleNav('software')} style={{ background: 'none', border: 'none', color: '#f59e0b', cursor: 'pointer', padding: 0, fontSize: '0.86rem', textAlign: 'left', fontWeight: 700, transition: 'color 0.15s' }}>
-                  ★ Perfect Labeler™ (Priority #2)
-                </button>
+                <a href="/software" onClick={(e) => { e.preventDefault(); handleNav('software'); }} style={{ color: '#f59e0b', fontSize: '0.86rem', fontWeight: 700, textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '0.35rem', transition: 'color 0.15s' }}>
+                  <Star size={12} fill="#f59e0b" color="#f59e0b" />
+                  <span>Perfect Labeler™ (Priority #2)</span>
+                </a>
               </li>
-              <li>
-                <button onClick={() => handleNav('software')} style={{ background: 'none', border: 'none', color: '#cbd5e1', cursor: 'pointer', padding: 0, fontSize: '0.86rem', textAlign: 'left', transition: 'color 0.15s' }} onMouseEnter={(e) => e.currentTarget.style.color = '#38bdf8'} onMouseLeave={(e) => e.currentTarget.style.color = '#cbd5e1'}>
-                  Perfect Flow 360 (CRM & Ops)
-                </button>
-              </li>
-              <li>
-                <button onClick={() => handleNav('software')} style={{ background: 'none', border: 'none', color: '#cbd5e1', cursor: 'pointer', padding: 0, fontSize: '0.86rem', textAlign: 'left', transition: 'color 0.15s' }} onMouseEnter={(e) => e.currentTarget.style.color = '#38bdf8'} onMouseLeave={(e) => e.currentTarget.style.color = '#cbd5e1'}>
-                  Perfect Audit (Digital ISO SaaS)
-                </button>
-              </li>
-              <li>
-                <button onClick={() => handleNav('software')} style={{ background: 'none', border: 'none', color: '#cbd5e1', cursor: 'pointer', padding: 0, fontSize: '0.86rem', textAlign: 'left', transition: 'color 0.15s' }} onMouseEnter={(e) => e.currentTarget.style.color = '#38bdf8'} onMouseLeave={(e) => e.currentTarget.style.color = '#cbd5e1'}>
-                  Perfect Store (Enterprise WMS)
-                </button>
-              </li>
-              <li>
-                <button onClick={() => handleNav('software')} style={{ background: 'none', border: 'none', color: '#cbd5e1', cursor: 'pointer', padding: 0, fontSize: '0.86rem', textAlign: 'left', transition: 'color 0.15s' }} onMouseEnter={(e) => e.currentTarget.style.color = '#38bdf8'} onMouseLeave={(e) => e.currentTarget.style.color = '#cbd5e1'}>
-                  Perfect Trace (Packaging GS1)
-                </button>
-              </li>
-              <li>
-                <button onClick={() => handleNav('software')} style={{ background: 'none', border: 'none', color: '#cbd5e1', cursor: 'pointer', padding: 0, fontSize: '0.86rem', textAlign: 'left', transition: 'color 0.15s' }} onMouseEnter={(e) => e.currentTarget.style.color = '#38bdf8'} onMouseLeave={(e) => e.currentTarget.style.color = '#cbd5e1'}>
-                  Perfect Vision AI (Defect QC)
-                </button>
-              </li>
+              {[
+                'Perfect Flow 360 (CRM & Ops)',
+                'Perfect Audit (Digital ISO SaaS)',
+                'Perfect Store (Enterprise WMS)',
+                'Perfect Trace (Packaging GS1)',
+                'Perfect Vision AI (Defect QC)'
+              ].map((label) => (
+                <li key={label}>
+                  <a href="/software" onClick={(e) => { e.preventDefault(); handleNav('software'); }} style={{ color: '#cbd5e1', textDecoration: 'none', fontSize: '0.86rem', transition: 'color 0.15s' }} onMouseEnter={(e) => e.currentTarget.style.color = '#38bdf8'} onMouseLeave={(e) => e.currentTarget.style.color = '#cbd5e1'}>
+                    {label}
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
 
@@ -119,49 +109,37 @@ export const Footer = () => {
               Shopfloor Hardware
             </div>
             <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-              <li>
-                <button onClick={() => handleNav('hardware')} style={{ background: 'none', border: 'none', color: '#cbd5e1', cursor: 'pointer', padding: 0, fontSize: '0.86rem', textAlign: 'left', transition: 'color 0.15s' }} onMouseEnter={(e) => e.currentTarget.style.color = '#38bdf8'} onMouseLeave={(e) => e.currentTarget.style.color = '#cbd5e1'}>
-                  Fixed UHF RFID Dock Portals
-                </button>
-              </li>
-              <li>
-                <button onClick={() => handleNav('hardware')} style={{ background: 'none', border: 'none', color: '#cbd5e1', cursor: 'pointer', padding: 0, fontSize: '0.86rem', textAlign: 'left', transition: 'color 0.15s' }} onMouseEnter={(e) => e.currentTarget.style.color = '#38bdf8'} onMouseLeave={(e) => e.currentTarget.style.color = '#cbd5e1'}>
-                  Industrial 2D Barcode Scanners
-                </button>
-              </li>
-              <li>
-                <button onClick={() => handleNav('hardware')} style={{ background: 'none', border: 'none', color: '#cbd5e1', cursor: 'pointer', padding: 0, fontSize: '0.86rem', textAlign: 'left', transition: 'color 0.15s' }} onMouseEnter={(e) => e.currentTarget.style.color = '#38bdf8'} onMouseLeave={(e) => e.currentTarget.style.color = '#cbd5e1'}>
-                  Thermal Barcode & RFID Printers
-                </button>
-              </li>
-              <li>
-                <button onClick={() => handleNav('hardware')} style={{ background: 'none', border: 'none', color: '#cbd5e1', cursor: 'pointer', padding: 0, fontSize: '0.86rem', textAlign: 'left', transition: 'color 0.15s' }} onMouseEnter={(e) => e.currentTarget.style.color = '#38bdf8'} onMouseLeave={(e) => e.currentTarget.style.color = '#cbd5e1'}>
-                  Rugged Forklift & Handheld Terminals
-                </button>
-              </li>
-              <li>
-                <button onClick={() => handleNav('partners')} style={{ background: 'none', border: 'none', color: '#cbd5e1', cursor: 'pointer', padding: 0, fontSize: '0.86rem', textAlign: 'left', transition: 'color 0.15s' }} onMouseEnter={(e) => e.currentTarget.style.color = '#38bdf8'} onMouseLeave={(e) => e.currentTarget.style.color = '#cbd5e1'}>
-                  Strategic Alliances (Honeywell, Zebra, TSC)
-                </button>
-              </li>
+              {[
+                { label: 'Fixed UHF RFID Dock Portals', view: 'hardware' },
+                { label: 'Industrial 2D Barcode Scanners', view: 'hardware' },
+                { label: 'Thermal Barcode & RFID Printers', view: 'hardware' },
+                { label: 'Rugged Forklift & Handheld Terminals', view: 'hardware' },
+                { label: 'Strategic Alliances (Honeywell, Zebra, TSC)', view: 'partners' }
+              ].map((item) => (
+                <li key={item.label}>
+                  <a href={`/${item.view}`} onClick={(e) => { e.preventDefault(); handleNav(item.view); }} style={{ color: '#cbd5e1', textDecoration: 'none', fontSize: '0.86rem', transition: 'color 0.15s' }} onMouseEnter={(e) => e.currentTarget.style.color = '#38bdf8'} onMouseLeave={(e) => e.currentTarget.style.color = '#cbd5e1'}>
+                    {item.label}
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
 
           {/* Col 3: Company & Facilities */}
           <div>
             <div style={{ color: '#ffffff', fontSize: '0.9rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '1.2rem' }}>
-              Company & Hubs
+              Company &amp; Hubs
             </div>
             <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
               <li>
-                <button onClick={() => handleNav('about')} style={{ background: 'none', border: 'none', color: '#cbd5e1', cursor: 'pointer', padding: 0, fontSize: '0.86rem', textAlign: 'left', transition: 'color 0.15s' }} onMouseEnter={(e) => e.currentTarget.style.color = '#38bdf8'} onMouseLeave={(e) => e.currentTarget.style.color = '#cbd5e1'}>
+                <a href="/about" onClick={(e) => { e.preventDefault(); handleNav('about'); }} style={{ color: '#cbd5e1', textDecoration: 'none', fontSize: '0.86rem', transition: 'color 0.15s' }} onMouseEnter={(e) => e.currentTarget.style.color = '#38bdf8'} onMouseLeave={(e) => e.currentTarget.style.color = '#cbd5e1'}>
                   About Archery Technocrats
-                </button>
+                </a>
               </li>
               <li>
-                <button onClick={() => handleNav('why-atpl')} style={{ background: 'none', border: 'none', color: '#38bdf8', cursor: 'pointer', padding: 0, fontSize: '0.86rem', textAlign: 'left', fontWeight: 700, transition: 'color 0.15s' }} onMouseEnter={(e) => e.currentTarget.style.color = '#ffffff'} onMouseLeave={(e) => e.currentTarget.style.color = '#38bdf8'}>
+                <a href="/why-atpl" onClick={(e) => { e.preventDefault(); handleNav('why-atpl'); }} style={{ color: '#38bdf8', textDecoration: 'none', fontSize: '0.86rem', fontWeight: 700, transition: 'color 0.15s' }} onMouseEnter={(e) => e.currentTarget.style.color = '#ffffff'} onMouseLeave={(e) => e.currentTarget.style.color = '#38bdf8'}>
                   Why ATPL (Executive Difference)
-                </button>
+                </a>
               </li>
               <li>
                 <address itemScope itemType="https://schema.org/PostalAddress" style={{ fontStyle: 'normal', color: '#94a3b8', fontSize: '0.84rem', lineHeight: 1.55 }}>
@@ -187,14 +165,14 @@ export const Footer = () => {
                 </span>
               </li>
               <li>
-                <button onClick={() => handleNav('demos')} style={{ background: 'none', border: 'none', color: '#cbd5e1', cursor: 'pointer', padding: 0, fontSize: '0.86rem', textAlign: 'left', transition: 'color 0.15s' }} onMouseEnter={(e) => e.currentTarget.style.color = '#38bdf8'} onMouseLeave={(e) => e.currentTarget.style.color = '#cbd5e1'}>
+                <a href="/demos" onClick={(e) => { e.preventDefault(); handleNav('demos'); }} style={{ color: '#cbd5e1', textDecoration: 'none', fontSize: '0.86rem', transition: 'color 0.15s' }} onMouseEnter={(e) => e.currentTarget.style.color = '#38bdf8'} onMouseLeave={(e) => e.currentTarget.style.color = '#cbd5e1'}>
                   3D Twin Simulator &amp; Demos
-                </button>
+                </a>
               </li>
               <li>
-                <button onClick={() => handleNav('insights')} style={{ background: 'none', border: 'none', color: '#00f0ff', cursor: 'pointer', padding: 0, fontSize: '0.86rem', textAlign: 'left', fontWeight: 600, transition: 'color 0.15s' }} onMouseEnter={(e) => e.currentTarget.style.color = '#ffffff'} onMouseLeave={(e) => e.currentTarget.style.color = '#00f0ff'}>
+                <a href="/insights" onClick={(e) => { e.preventDefault(); handleNav('insights'); }} style={{ color: '#38bdf8', textDecoration: 'none', fontSize: '0.86rem', fontWeight: 600, transition: 'color 0.15s' }} onMouseEnter={(e) => e.currentTarget.style.color = '#ffffff'} onMouseLeave={(e) => e.currentTarget.style.color = '#38bdf8'}>
                   Insights &amp; Plant Teardowns
-                </button>
+                </a>
               </li>
             </ul>
           </div>
@@ -349,20 +327,20 @@ export const Footer = () => {
           color: 'var(--color-slate-400, #94a3b8)',
           paddingBottom: '2.5rem'
         }}>
-          <button onClick={() => handleNav('contact')} style={{ background: 'none', border: 'none', color: 'var(--color-slate-400, #94a3b8)', cursor: 'pointer', padding: 0, fontSize: '0.82rem' }}>
+          <a href="/contact" onClick={(e) => { e.preventDefault(); handleNav('contact'); }} style={{ color: 'var(--color-slate-400, #94a3b8)', textDecoration: 'none', fontSize: '0.82rem' }}>
             Contact Us
-          </button>
-          <span style={{ color: 'var(--color-slate-400, #94a3b8)' }}>Security & 21 CFR Part 11</span>
+          </a>
+          <span style={{ color: 'var(--color-slate-400, #94a3b8)' }}>Security &amp; 21 CFR Part 11</span>
           <span style={{ color: 'var(--color-slate-400, #94a3b8)' }}>ISO 9001:2015 Compliance</span>
-          <button onClick={() => handleNav('terms')} style={{ background: 'none', border: 'none', color: 'var(--color-slate-400, #94a3b8)', cursor: 'pointer', padding: 0, fontSize: '0.82rem' }}>
+          <a href="/terms" onClick={(e) => { e.preventDefault(); handleNav('terms'); }} style={{ color: 'var(--color-slate-400, #94a3b8)', textDecoration: 'none', fontSize: '0.82rem' }}>
             Terms of Service
-          </button>
-          <button onClick={() => handleNav('privacy')} style={{ background: 'none', border: 'none', color: 'var(--color-slate-400, #94a3b8)', cursor: 'pointer', padding: 0, fontSize: '0.82rem' }}>
+          </a>
+          <a href="/privacy" onClick={(e) => { e.preventDefault(); handleNav('privacy'); }} style={{ color: 'var(--color-slate-400, #94a3b8)', textDecoration: 'none', fontSize: '0.82rem' }}>
             Privacy Policy
-          </button>
-          <button onClick={() => handleNav('login')} style={{ background: 'none', border: 'none', color: 'var(--color-slate-400, #94a3b8)', cursor: 'pointer', padding: 0, fontSize: '0.82rem' }}>
+          </a>
+          <a href="/login" onClick={(e) => { e.preventDefault(); handleNav('login'); }} style={{ color: 'var(--color-slate-400, #94a3b8)', textDecoration: 'none', fontSize: '0.82rem' }}>
             Staff Portal Login
-          </button>
+          </a>
         </div>
 
       </div>

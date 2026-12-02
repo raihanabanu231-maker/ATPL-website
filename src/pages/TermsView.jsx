@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { useApp } from '../../context/AppContext';
+import { useApp } from '../context/AppContext';
 import { Scale, FileCheck, ShieldAlert, ArrowLeft, Building2, CheckCircle2 } from 'lucide-react';
 
 export const TermsView = () => {

@@ -9,12 +9,10 @@ export function LiveMetricsRibbon() {
     {
       value: 35,
       suffix: '+',
-      label: 'Years Industry Proven',
-      subtext: 'Engineering industrial automation since 1991',
+      label: 'Years Combined Experience',
+      subtext: 'Founder & engineering leadership in industrial AIDC',
       icon: Award,
-      color: '#00f0ff',
-      glow: 'rgba(0, 240, 255, 0.25)',
-      radarColor: '#00f0ff'
+      color: '#0071ba'
     },
     {
       value: 250,
@@ -22,9 +20,7 @@ export function LiveMetricsRibbon() {
       label: 'Tier-1 Enterprise Plants',
       subtext: 'Ola, Pegatron, Hero, Motherson, Sun Pharma',
       icon: Cpu,
-      color: '#38bdf8',
-      glow: 'rgba(56, 189, 248, 0.25)',
-      radarColor: '#38bdf8'
+      color: '#0284c7'
     },
     {
       value: 99.98,
@@ -33,9 +29,7 @@ export function LiveMetricsRibbon() {
       label: 'DPM Read Accuracy',
       subtext: 'Curved metal, reflective cast & EV battery cells',
       icon: ShieldCheck,
-      color: '#10b981',
-      glow: 'rgba(16, 185, 129, 0.25)',
-      radarColor: '#10b981'
+      color: '#059669'
     },
     {
       value: 8,
@@ -44,9 +38,7 @@ export function LiveMetricsRibbon() {
       label: 'Vision Inspection Takt',
       subtext: 'Sub-second AI pokayoke zero-assembly escape',
       icon: Zap,
-      color: '#a855f7',
-      glow: 'rgba(168, 85, 247, 0.25)',
-      radarColor: '#a855f7'
+      color: '#7c3aed'
     }
   ];
 
@@ -54,10 +46,12 @@ export function LiveMetricsRibbon() {
     <div style={{
       width: '100%',
       position: 'relative',
-      padding: '2.5rem 0 3rem 0',
-      background: 'linear-gradient(180deg, #ffffff 0%, #f0f7ff 50%, #ffffff 100%)',
-      borderTop: '1px solid rgba(0, 113, 186, 0.12)',
-      borderBottom: '1px solid rgba(0, 113, 186, 0.12)',
+      padding: '2.75rem 0 3.25rem 0',
+      background: 'linear-gradient(180deg, #e7f0fa 0%, #f1f6fc 55%, #ffffff 100%)',
+      backgroundImage: 'radial-gradient(rgba(0, 113, 186, 0.08) 1px, transparent 1px), linear-gradient(180deg, #e7f0fa 0%, #f1f6fc 55%, #ffffff 100%)',
+      backgroundSize: '26px 26px, 100% 100%',
+      borderTop: '1px solid rgba(0, 113, 186, 0.16)',
+      borderBottom: '1px solid rgba(0, 113, 186, 0.14)',
       overflow: 'hidden'
     }}>
       {/* Background Ambient Lighting */}
@@ -76,7 +70,7 @@ export function LiveMetricsRibbon() {
         }}
       />
 
-      <div className="container" style={{ maxWidth: '1440px', margin: '0 auto', padding: '0 clamp(1rem, 2vw, 2.5rem)', position: 'relative', zIndex: 1 }}>
+      <div className="container" style={{ maxWidth: '1320px', margin: '0 auto', padding: '0 clamp(1rem, 2vw, 2.5rem)', position: 'relative', zIndex: 1 }}>
         
         {/* Header Indicator */}
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.5rem', flexWrap: 'wrap', gap: '1rem' }}>
@@ -109,20 +103,21 @@ export function LiveMetricsRibbon() {
               color: '#0071ba',
               fontFamily: 'var(--font-mono, monospace)'
             }}>
-              REAL-TIME PRODUCTION TELEMETRY & AUDIT VERIFICATION
+              VERIFIED ATPL DEPLOYMENT FOOTPRINT
             </span>
           </div>
 
           <div style={{
             fontSize: '0.76rem',
-            color: '#64748b',
+            color: '#475569',
+            fontWeight: 600,
             display: 'flex',
             alignItems: 'center',
             gap: '0.4rem',
             fontFamily: 'var(--font-mono, monospace)'
           }}>
             <Activity size={13} color="#0071ba" />
-            <span>Telemetry Status: Active, Sub-Millisecond Latency</span>
+            <span>SAP S/4HANA &amp; Oracle ERP Integrated</span>
           </div>
         </div>
 

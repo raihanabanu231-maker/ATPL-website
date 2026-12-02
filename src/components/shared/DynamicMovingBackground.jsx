@@ -2,11 +2,9 @@ import React, { useEffect, useRef } from 'react';
 
 export function DynamicMovingBackground({ currentView }) {
   const canvasRef = useRef(null);
-  const isDark = currentView !== 'home';
+  const isHome = currentView === 'home';
 
-  // Do not run dynamic canvas or background effects on home page for clean, crisp aesthetic
   useEffect(() => {
-    if (!isDark) return;
     const canvas = canvasRef.current;
     if (!canvas) return;
 
@@ -15,16 +13,16 @@ export function DynamicMovingBackground({ currentView }) {
     let width = (canvas.width = window.innerWidth);
     let height = (canvas.height = window.innerHeight);
 
-    const particleCount = width < 768 ? 16 : 32;
+    const particleCount = isHome ? (width < 768 ? 10 : 18) : (width < 768 ? 16 : 30);
 
-    // Particle nodes definition - floating ambient glowing nodes without connecting lines
+    // Floating telemetry node network calibrated for Light Architectural Slate
     const particles = [];
     const colors = [
-      { r: 0, g: 240, b: 255 },   // Electric Cyan
-      { r: 0, g: 113, b: 186 },   // Royal Blue
-      { r: 232, g: 88, b: 116 },  // Cyber Coral
-      { r: 16, g: 185, b: 129 },  // Emerald
-      { r: 139, g: 92, b: 246 }   // Violet
+      { r: 0, g: 113, b: 186 },   // ATPL Royal Blue
+      { r: 2, g: 132, b: 199 },   // Sky Sapphire
+      { r: 14, g: 165, b: 233 },  // Cerulean
+      { r: 232, g: 88, b: 116 },  // Cyber Coral Accent
+      { r: 16, g: 185, b: 129 }   // Emerald Telemetry
     ];
 
     for (let i = 0; i < particleCount; i++) {
@@ -32,11 +30,11 @@ export function DynamicMovingBackground({ currentView }) {
       particles.push({
         x: Math.random() * width,
         y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.35,
-        vy: (Math.random() - 0.5) * 0.35,
-        radius: Math.random() * 2.2 + 1.2,
+        vx: (Math.random() - 0.5) * 0.3,
+        vy: (Math.random() - 0.5) * 0.3,
+        radius: Math.random() * 2.2 + 1.4,
         color: colorObj,
-        baseAlpha: Math.random() * 0.35 + 0.2,
+        baseAlpha: isHome ? (Math.random() * 0.16 + 0.12) : (Math.random() * 0.28 + 0.18),
         pulseSpeed: Math.random() * 0.02 + 0.01,
         pulseOffset: Math.random() * Math.PI * 2
       });
@@ -113,15 +111,10 @@ export function DynamicMovingBackground({ currentView }) {
       window.removeEventListener('resize', handleResize);
       cancelAnimationFrame(animationFrameId);
     };
-  }, [isDark]);
-
-  // On Home view, keep background completely clean and static
-  if (!isDark) {
-    return null;
-  }
+  }, [isHome]);
 
   return (
-    <div 
+    <div
       className="dynamic-bg-container"
       aria-hidden="true"
       style={{
@@ -132,67 +125,67 @@ export function DynamicMovingBackground({ currentView }) {
         overflow: 'hidden'
       }}
     >
-      {/* Static Subtle Grid Matrix (NO animated drift) */}
-      <div 
+      {/* Architectural Isometric Mesh Matrix */}
+      <div
         style={{
           position: 'absolute',
           inset: 0,
-          backgroundImage: 'linear-gradient(to right, rgba(0, 240, 255, 0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(0, 240, 255, 0.03) 1px, transparent 1px)',
-          backgroundSize: '48px 48px',
-          maskImage: 'radial-gradient(ellipse 90% 70% at 50% 30%, black 30%, transparent 85%)',
-          WebkitMaskImage: 'radial-gradient(ellipse 90% 70% at 50% 30%, black 30%, transparent 85%)',
-          opacity: 0.6
+          backgroundImage: 'radial-gradient(rgba(0, 113, 186, 0.14) 1px, transparent 1px), linear-gradient(to right, rgba(0, 113, 186, 0.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(0, 113, 186, 0.045) 1px, transparent 1px)',
+          backgroundSize: '44px 44px',
+          maskImage: 'radial-gradient(ellipse 95% 80% at 50% 25%, black 35%, transparent 90%)',
+          WebkitMaskImage: 'radial-gradient(ellipse 95% 80% at 50% 25%, black 35%, transparent 90%)',
+          opacity: isHome ? 0.45 : 0.75
         }}
       />
 
-      {/* Top Radiant Spotlight Flare */}
-      <div 
+      {/* Top Executive Sapphire Spotlight */}
+      <div
         style={{
           position: 'absolute',
-          top: '-10%',
+          top: '-14%',
           left: '50%',
           transform: 'translateX(-50%)',
-          width: '85vw',
+          width: '92vw',
           height: '520px',
-          maxWidth: '1200px',
+          maxWidth: '1400px',
           borderRadius: '50%',
-          background: 'radial-gradient(ellipse at 50% 30%, rgba(0, 113, 186, 0.35) 0%, rgba(0, 240, 255, 0.18) 35%, rgba(232, 88, 116, 0.08) 65%, transparent 85%)',
-          filter: 'blur(60px)',
+          background: 'radial-gradient(ellipse at 50% 35%, rgba(0, 113, 186, 0.14) 0%, rgba(14, 165, 233, 0.08) 45%, transparent 75%)',
+          filter: 'blur(55px)',
           pointerEvents: 'none'
         }}
       />
 
-      {/* Luminous Soft Aurora Clouds */}
-      <div 
+      {/* Luminous Soft Aurora Clouds (Sapphire + Warm Indigo/Coral Accent) */}
+      <div
         style={{
           position: 'absolute',
-          top: '5%',
-          left: '-5%',
-          width: '50vw',
-          height: '50vw',
-          maxWidth: '650px',
-          maxHeight: '650px',
+          top: '8%',
+          left: '-6%',
+          width: '54vw',
+          height: '54vw',
+          maxWidth: '680px',
+          maxHeight: '680px',
           borderRadius: '50%',
-          background: 'radial-gradient(circle, rgba(0, 240, 255, 0.2) 0%, rgba(0, 113, 186, 0.1) 50%, transparent 75%)',
-          filter: 'blur(75px)',
-          animation: 'orbFloatSlow 20s ease-in-out infinite alternate',
+          background: 'radial-gradient(circle, rgba(2, 132, 199, 0.11) 0%, rgba(0, 113, 186, 0.05) 50%, transparent 75%)',
+          filter: 'blur(65px)',
+          animation: 'orbFloatSlow 22s ease-in-out infinite alternate',
           willChange: 'transform'
         }}
       />
 
-      <div 
+      <div
         style={{
           position: 'absolute',
-          top: '25%',
+          top: '28%',
           right: '-8%',
-          width: '48vw',
-          height: '48vw',
-          maxWidth: '620px',
-          maxHeight: '620px',
+          width: '50vw',
+          height: '50vw',
+          maxWidth: '640px',
+          maxHeight: '640px',
           borderRadius: '50%',
-          background: 'radial-gradient(circle, rgba(232, 88, 116, 0.18) 0%, rgba(139, 92, 246, 0.08) 50%, transparent 75%)',
-          filter: 'blur(80px)',
-          animation: 'orbFloatAlt 24s ease-in-out infinite alternate',
+          background: 'radial-gradient(circle, rgba(99, 102, 241, 0.09) 0%, rgba(232, 88, 116, 0.05) 45%, transparent 75%)',
+          filter: 'blur(70px)',
+          animation: 'orbFloatAlt 26s ease-in-out infinite alternate',
           willChange: 'transform'
         }}
       />

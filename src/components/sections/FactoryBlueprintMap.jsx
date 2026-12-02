@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 const blueprintImg = '/assets/images/atpl_isometric_factory.webp';
-import { AtplRobotAvatar } from './AtplRobotAvatar';
-import { AtplLogo } from './AtplLogo';
+import { AtplRobotAvatar } from '../shared/AtplRobotAvatar';
+import { AtplLogo } from '../shared/AtplLogo';
 import confetti from 'canvas-confetti';
 import { 
   ChevronLeft, 
@@ -1053,36 +1053,35 @@ export const FactoryBlueprintMap = ({ embedded = false }) => {
               zIndex: 35,
               display: 'flex',
               alignItems: 'center',
-              gap: '0.5rem',
-              backgroundColor: 'rgba(255, 255, 255, 0.95)',
-              backdropFilter: 'blur(14px)',
-              WebkitBackdropFilter: 'blur(14px)',
-              border: '1.5px solid #cbd5e1',
+              gap: '0.55rem',
+              backgroundColor: 'rgba(255, 255, 255, 0.94)',
+              backdropFilter: 'blur(16px)',
+              WebkitBackdropFilter: 'blur(16px)',
+              border: '1px solid #cbd5e1',
               borderRadius: '999px',
-              padding: '0.35rem 0.75rem',
-              boxShadow: '0 8px 24px rgba(0, 50, 100, 0.12)',
-              maxWidth: 'calc(100% - 24px)',
-              overflowX: 'auto'
+              padding: '0.32rem 0.6rem 0.32rem 0.75rem',
+              boxShadow: '0 8px 24px rgba(15, 23, 42, 0.12)',
+              maxWidth: 'calc(100% - 24px)'
             }}>
               <div style={{
                 display: 'flex',
                 alignItems: 'center',
-                gap: '0.35rem',
-                paddingRight: '0.5rem',
+                gap: '0.4rem',
+                paddingRight: '0.55rem',
                 borderRight: '1px solid #cbd5e1',
-                flexShrink: 0
+                minWidth: 0
               }}>
-                <span style={{ fontSize: '1rem' }}>{currentNode.icon}</span>
-                <span style={{ color: '#0f172a', fontSize: '0.76rem', fontWeight: 800, whiteSpace: 'nowrap' }}>
+                <span style={{ fontSize: '0.95rem', flexShrink: 0 }}>{currentNode.icon}</span>
+                <span style={{ color: '#0f172a', fontSize: '0.75rem', fontWeight: 800, whiteSpace: 'nowrap' }}>
                   {currentNode.name.replace('™', '')}
                 </span>
                 <span style={{
-                  backgroundColor: 'rgba(16, 185, 129, 0.15)',
-                  border: '1px solid rgba(16, 185, 129, 0.4)',
-                  color: '#34d399',
+                  backgroundColor: '#ecfdf5',
+                  border: '1px solid #a7f3d0',
+                  color: '#047857',
                   fontSize: '0.66rem',
                   fontWeight: 800,
-                  padding: '0.1rem 0.45rem',
+                  padding: '0.12rem 0.5rem',
                   borderRadius: '999px',
                   whiteSpace: 'nowrap'
                 }}>
@@ -1090,8 +1089,8 @@ export const FactoryBlueprintMap = ({ embedded = false }) => {
                 </span>
               </div>
 
-              {/* Station jump dots (clean, numberless modern indicators) */}
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', flexShrink: 0 }}>
+              {/* Station jump dots (crisp slate indicators) */}
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.3rem', flexShrink: 0 }}>
                 {ATPL_FACTORY_NODES.map((node, i) => (
                   <button
                     key={node.id}
@@ -1099,15 +1098,16 @@ export const FactoryBlueprintMap = ({ embedded = false }) => {
                     title={node.name}
                     aria-label={node.name}
                     style={{
-                      width: currentIndex === i ? '16px' : '6px',
+                      width: currentIndex === i ? '14px' : '6px',
                       height: '6px',
+                      minWidth: currentIndex === i ? '14px' : '6px',
+                      minHeight: '6px',
                       borderRadius: '999px',
-                      backgroundColor: currentIndex === i ? '#E85874' : 'rgba(255, 255, 255, 0.3)',
+                      backgroundColor: currentIndex === i ? '#0071ba' : '#cbd5e1',
                       border: 'none',
                       padding: 0,
                       cursor: 'pointer',
-                      transition: 'all 0.25s ease',
-                      boxShadow: currentIndex === i ? '0 0 8px #E85874' : 'none'
+                      transition: 'all 0.25s ease'
                     }}
                   />
                 ))}
@@ -1117,23 +1117,22 @@ export const FactoryBlueprintMap = ({ embedded = false }) => {
               <button
                 onClick={() => openDemoModal({ solution: currentNode.name, notes: `Inquiry from Tour - ${currentNode.name}` })}
                 style={{
-                  backgroundColor: '#E85874',
+                  backgroundColor: '#0071ba',
                   border: 'none',
                   color: '#ffffff',
                   borderRadius: '999px',
-                  padding: '0.28rem 0.75rem',
+                  padding: '0.3rem 0.75rem',
                   fontSize: '0.72rem',
-                  fontWeight: 800,
+                  fontWeight: 700,
                   cursor: 'pointer',
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: '0.3rem',
-                  boxShadow: '0 2px 10px rgba(232, 88, 116, 0.45)',
                   whiteSpace: 'nowrap',
                   flexShrink: 0
                 }}
               >
-                <Sparkles size={12} />
+                <Sparkles size={11} />
                 <span>Station Demo</span>
               </button>
             </div>

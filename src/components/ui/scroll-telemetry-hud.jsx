@@ -75,16 +75,17 @@ export function ScrollTelemetryHUD() {
             zIndex: 99990,
             display: 'flex',
             alignItems: 'center',
-            gap: '0.65rem',
-            backgroundColor: 'rgba(10, 19, 37, 0.88)',
+            gap: '0.6rem',
+            backgroundColor: 'rgba(255, 255, 255, 0.94)',
             backdropFilter: 'blur(12px)',
-            border: '1.5px solid rgba(0, 240, 255, 0.35)',
-            boxShadow: '0 12px 32px rgba(0, 0, 0, 0.55), 0 0 20px rgba(0, 240, 255, 0.2)',
+            WebkitBackdropFilter: 'blur(12px)',
+            border: '1px solid #cbd5e1',
+            boxShadow: '0 8px 24px rgba(15, 23, 42, 0.12)',
             borderRadius: '999px',
-            padding: '0.35rem 0.65rem 0.35rem 0.45rem',
+            padding: '0.35rem 0.7rem 0.35rem 0.45rem',
             cursor: 'pointer',
             userSelect: 'none',
-            color: '#ffffff'
+            color: '#0f172a'
           }}
           onClick={scrollToTop}
           role="button"
@@ -106,7 +107,7 @@ export function ScrollTelemetryHUD() {
                 cy="18"
                 r={radius}
                 fill="none"
-                stroke="rgba(255, 255, 255, 0.12)"
+                stroke="#e2e8f0"
                 strokeWidth="2.5"
               />
               {/* Active Progress Gradient Ring */}
@@ -127,8 +128,7 @@ export function ScrollTelemetryHUD() {
               <defs>
                 <linearGradient id="scrollGradient" x1="0%" y1="0%" x2="100%" y2="100%">
                   <stop offset="0%" stopColor="#0071ba" />
-                  <stop offset="50%" stopColor="#00f0ff" />
-                  <stop offset="100%" stopColor="#E85874" />
+                  <stop offset="100%" stopColor="#0284c7" />
                 </linearGradient>
               </defs>
             </svg>
@@ -139,19 +139,19 @@ export function ScrollTelemetryHUD() {
               transition={{ repeat: isHovered ? Infinity : 0, repeatType: 'reverse', duration: 0.4 }}
               style={{ position: 'absolute', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
             >
-              <ArrowUp size={15} color="#00f0ff" />
+              <ArrowUp size={15} color="#0071ba" />
             </motion.div>
           </div>
 
           {/* Telemetry Text (Percentage & Label) */}
           <div style={{ display: 'flex', flexDirection: 'column', paddingRight: '0.25rem' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
-              <span style={{ fontSize: '0.78rem', fontWeight: 800, color: '#f8fafc', letterSpacing: '-0.01em', minWidth: '28px' }}>
+              <span style={{ fontSize: '0.78rem', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.01em', minWidth: '28px' }}>
                 {scrollProgress}%
               </span>
-              <Activity size={10} color="#00f0ff" style={{ opacity: 0.8 }} />
+              <Activity size={10} color="#0071ba" style={{ opacity: 0.85 }} />
             </div>
-            <span style={{ fontSize: '0.62rem', fontWeight: 700, color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+            <span style={{ fontSize: '0.62rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
               {isHovered ? 'TOP ↑' : 'PAGE'}
             </span>
           </div>

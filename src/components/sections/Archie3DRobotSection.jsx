@@ -30,12 +30,12 @@ export const Archie3DRobotSection = () => {
       style={{
         position: 'relative',
         backgroundColor: '#f8fafc',
-        backgroundImage: 'linear-gradient(180deg, #ffffff 0%, #f8fafc 100%)',
+        backgroundImage: 'linear-gradient(180deg, #f3f7fc 0%, #ffffff 100%)',
         color: '#0f172a',
         padding: 'clamp(3.5rem, 5.5vw, 5.5rem) 0 clamp(3.5rem, 5vw, 5rem) 0',
         overflow: 'hidden',
-        borderTop: '1px solid #e2e8f0',
-        borderBottom: '1px solid #e2e8f0'
+        borderTop: '1px solid #dbe7f4',
+        borderBottom: '1px solid #dbe7f4'
       }}
     >
       {/* Background Architectural Grid Pattern in Subtle Blue */}
@@ -53,7 +53,7 @@ export const Archie3DRobotSection = () => {
       <div
         className="container"
         style={{
-          maxWidth: '1240px',
+          maxWidth: '1320px',
           margin: '0 auto',
           padding: '0 clamp(1rem, 3vw, 2.5rem)',
           position: 'relative',

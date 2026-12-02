@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { useApp } from '../../context/AppContext';
-import { fetchInsightBySlug, fetchInsightsPosts } from '../../services/insightsService';
-import { applyArticleSEO } from '../../utils/seoManager';
+import { useApp } from '../context/AppContext';
+import { fetchInsightBySlug, fetchInsightsPosts } from '../services/insightsService';
+import { applyArticleSEO } from '../utils/seoManager';
 import { 
   Calendar, 
   Clock, 
@@ -129,7 +129,7 @@ export const InsightDetailView = () => {
   }
 
   return (
-    <article style={{ minHeight: '100vh', backgroundColor: '#ffffff', color: '#0f172a', paddingBottom: '6rem' }}>
+    <article style={{ minHeight: '100vh', backgroundColor: 'transparent', color: '#0f172a', paddingBottom: '6rem' }}>
       {/* 1. TOP BREADCRUMB & BACK NAVIGATION */}
       <div style={{ borderBottom: '1px solid #e2e8f0', backgroundColor: '#f8fafc', padding: '1rem 1.5rem' }}>
         <div className="container" style={{ maxWidth: '960px', margin: '0 auto', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.75rem' }}>
@@ -464,7 +464,7 @@ export const InsightDetailView = () => {
               </button>
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '1.5rem' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '1.5rem' }}>
               {relatedPosts.map(rel => (
                 <div
                   key={rel.id}

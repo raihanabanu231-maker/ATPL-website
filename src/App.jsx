@@ -1,40 +1,39 @@
 import React, { useState, useEffect, lazy, Suspense } from 'react';
 import { AppProvider, useApp } from './context/AppContext';
-import { Navbar } from './components/common/Navbar';
-import { Footer } from './components/common/Footer';
-import { ToastContainer } from './components/common/ToastContainer';
-import { ErrorBoundary } from './components/common/ErrorBoundary';
-import { HomeView } from './components/pages/HomeView';
-import { DynamicMovingBackground } from './components/common/DynamicMovingBackground';
+import { Navbar } from './components/layout/Navbar';
+import { Footer } from './components/layout/Footer';
+import { ToastContainer } from './components/overlays/ToastContainer';
+import { ErrorBoundary } from './components/layout/ErrorBoundary';
+import { HomeView } from './pages/HomeView';
+import { DynamicMovingBackground } from './components/shared/DynamicMovingBackground';
 import { GenjutsuCursorAura } from './components/ui/genjutsu-cursor-aura';
-import { CookieConsent } from './components/common/CookieConsent';
+import { CookieConsent } from './components/overlays/CookieConsent';
 import { GlobalScrollProgress } from './components/ui/global-scroll-progress';
 import { ScrollTelemetryHUD } from './components/ui/scroll-telemetry-hud';
-import { SmoothScrollProvider } from './components/common/SmoothScrollProvider';
+import { SmoothScrollProvider } from './components/layout/SmoothScrollProvider';
 import { Toaster } from 'sonner';
 import { motion, AnimatePresence } from 'framer-motion';
 
-// Code-split Three.js ambient background and interactive modals to keep initial bundle lean
-const ThreeSpatialBackground = lazy(() => import('./components/common/ThreeSpatialBackground').then(m => ({ default: m.ThreeSpatialBackground })));
-const LeadModal = lazy(() => import('./components/common/LeadModal').then(m => ({ default: m.LeadModal })));
-const SearchModal = lazy(() => import('./components/common/SearchModal').then(m => ({ default: m.SearchModal })));
+// Code-split interactive modals to keep initial bundle lean
+const LeadModal = lazy(() => import('./components/overlays/LeadModal').then(m => ({ default: m.LeadModal })));
+const SearchModal = lazy(() => import('./components/overlays/SearchModal').then(m => ({ default: m.SearchModal })));
 
 // Code-split heavy non-home views and admin portal for sub-second LCP & TBT
-const SoftwareView = lazy(() => import('./components/pages/SoftwareView').then(m => ({ default: m.SoftwareView })));
-const HardwareView = lazy(() => import('./components/pages/HardwareView').then(m => ({ default: m.HardwareView })));
-const SolutionsView = lazy(() => import('./components/pages/SolutionsView').then(m => ({ default: m.SolutionsView })));
-const PartnersView = lazy(() => import('./components/pages/PartnersView').then(m => ({ default: m.PartnersView })));
-const DigitalTwinDemosView = lazy(() => import('./components/pages/DigitalTwinDemosView').then(m => ({ default: m.DigitalTwinDemosView })));
-const ServicesView = lazy(() => import('./components/pages/ServicesView').then(m => ({ default: m.ServicesView })));
-const CustomersView = lazy(() => import('./components/pages/CustomersView').then(m => ({ default: m.CustomersView })));
-const AboutView = lazy(() => import('./components/pages/AboutView').then(m => ({ default: m.AboutView })));
-const ContactView = lazy(() => import('./components/pages/ContactView').then(m => ({ default: m.ContactView })));
-const PrivacyView = lazy(() => import('./components/pages/PrivacyView').then(m => ({ default: m.PrivacyView })));
-const TermsView = lazy(() => import('./components/pages/TermsView').then(m => ({ default: m.TermsView })));
-const Factory3DView = lazy(() => import('./components/factory3d/Factory3DView').then(m => ({ default: m.Factory3DView })));
-const InsightsListingView = lazy(() => import('./components/pages/InsightsListingView').then(m => ({ default: m.InsightsListingView })));
-const InsightDetailView = lazy(() => import('./components/pages/InsightDetailView').then(m => ({ default: m.InsightDetailView })));
-const WhyAtplView = lazy(() => import('./components/pages/WhyAtplView').then(m => ({ default: m.WhyAtplView })));
+const SoftwareView = lazy(() => import('./pages/SoftwareView').then(m => ({ default: m.SoftwareView })));
+const HardwareView = lazy(() => import('./pages/HardwareView').then(m => ({ default: m.HardwareView })));
+const SolutionsView = lazy(() => import('./pages/SolutionsView').then(m => ({ default: m.SolutionsView })));
+const PartnersView = lazy(() => import('./pages/PartnersView').then(m => ({ default: m.PartnersView })));
+const DigitalTwinDemosView = lazy(() => import('./pages/DigitalTwinDemosView').then(m => ({ default: m.DigitalTwinDemosView })));
+const ServicesView = lazy(() => import('./pages/ServicesView').then(m => ({ default: m.ServicesView })));
+const CustomersView = lazy(() => import('./pages/CustomersView').then(m => ({ default: m.CustomersView })));
+const AboutView = lazy(() => import('./pages/AboutView').then(m => ({ default: m.AboutView })));
+const ContactView = lazy(() => import('./pages/ContactView').then(m => ({ default: m.ContactView })));
+const PrivacyView = lazy(() => import('./pages/PrivacyView').then(m => ({ default: m.PrivacyView })));
+const TermsView = lazy(() => import('./pages/TermsView').then(m => ({ default: m.TermsView })));
+const Factory3DView = lazy(() => import('./pages/Factory3DView').then(m => ({ default: m.Factory3DView })));
+const InsightsListingView = lazy(() => import('./pages/InsightsListingView').then(m => ({ default: m.InsightsListingView })));
+const InsightDetailView = lazy(() => import('./pages/InsightDetailView').then(m => ({ default: m.InsightDetailView })));
+const WhyAtplView = lazy(() => import('./pages/WhyAtplView').then(m => ({ default: m.WhyAtplView })));
 const AdminLogin = lazy(() => import('./components/admin/AdminLogin').then(m => ({ default: m.AdminLogin })));
 const AdminLayout = lazy(() => import('./components/admin/AdminLayout').then(m => ({ default: m.AdminLayout })));
 
@@ -192,7 +191,8 @@ const MainAppContent = () => {
           minHeight: '100vh',
           display: 'flex',
           flexDirection: 'column',
-          backgroundColor: '#ffffff',
+          backgroundColor: '#f4f7fb',
+          backgroundImage: 'linear-gradient(180deg, #eff5fc 0%, #f6f9fd 45%, #edf3fa 100%)',
           position: 'relative',
           overflowX: 'clip',
           overflowY: 'visible',
@@ -203,12 +203,7 @@ const MainAppContent = () => {
           {/* Global Hardware-Accelerated Scroll Progress Laser Line */}
           <GlobalScrollProgress />
 
-          {/* 1. Three.js 3D Spatial Particle Constellation Layer (Lazy-loaded) */}
-          <Suspense fallback={null}>
-            <ThreeSpatialBackground currentView={currentView} />
-          </Suspense>
-
-          {/* 2. Genjutsu Holographic Interactive Cursor Aura */}
+          {/* Subtle Holographic Interactive Cursor Aura */}
           <GenjutsuCursorAura />
 
           {/* Dynamic ambient moving background */}
@@ -229,6 +224,8 @@ const MainAppContent = () => {
               maxWidth: '100%',
               margin: 0,
               padding: 0,
+              position: 'relative',
+              zIndex: 1,
               overflowX: 'clip',
               overflowY: 'visible',
               transform: 'none',
@@ -298,7 +295,7 @@ const MainAppContent = () => {
 export default function App() {
   return (
     <AppProvider>
-      <Toaster position="top-right" richColors theme="dark" closeButton />
+      <Toaster position="top-right" richColors theme="light" closeButton />
       <MainAppContent />
     </AppProvider>
   );

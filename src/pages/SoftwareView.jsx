@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { useApp } from '../../context/AppContext';
-import { AnimatedTabs } from '../ui/animated-tabs';
-import { BentoCard } from '../ui/bento-card';
-import { ShineBadge } from '../ui/shine-badge';
-import { ParallaxTiltCard } from '../ui/parallax-tilt-card';
-import { MagneticButton } from '../ui/magnetic-button';
+import { useApp } from '../context/AppContext';
+import { AnimatedTabs } from '../components/ui/animated-tabs';
+import { BentoCard } from '../components/ui/bento-card';
+import { ShineBadge } from '../components/ui/shine-badge';
+import { ParallaxTiltCard } from '../components/ui/parallax-tilt-card';
+import { MagneticButton } from '../components/ui/magnetic-button';
 import { 
   Boxes, 
   Eye, 
@@ -535,7 +535,7 @@ export const SoftwareView = () => {
   };
 
   return (
-    <div style={{ backgroundColor: '#ffffff', color: '#1e293b', minHeight: '100vh' }}>
+    <div style={{ backgroundColor: 'transparent', color: '#1e293b', minHeight: '100vh' }}>
       
       {/* Dynamic 3D Styles */}
       <style>{`
@@ -669,9 +669,9 @@ export const SoftwareView = () => {
             borderTop: '1px solid #e2e8f0'
           }}>
             {[
-              { metric: '8+ Enterprise Modules', label: 'Proprietary Industrial Stack', icon: <Boxes size={18} color="#0071ba" /> },
+              { metric: '9 In-House Suites', label: 'Proprietary Industrial Stack', icon: <Boxes size={18} color="#0071ba" /> },
               { metric: '< 8ms Takt Time', label: 'Ultra-Fast Machine Vision Inspection', icon: <Activity size={18} color="#0071ba" /> },
-              { metric: '100% On-Prem & Cloud', label: 'Zero Extra Printer License Fees', icon: <Printer size={18} color="#0071ba" /> },
+              { metric: 'On-Premise & Cloud', label: 'Zero Per-Printer Licensing Fees', icon: <Printer size={18} color="#0071ba" /> },
               { metric: 'ISO & 21 CFR Compliant', label: 'IATF 16949 & DSCSA Verified', icon: <ShieldCheck size={18} color="#0071ba" /> }
             ].map((item, i) => (
               <motion.div

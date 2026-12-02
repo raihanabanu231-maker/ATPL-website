@@ -772,7 +772,7 @@ const TurntableVideoPlayer = ({
           loop
           muted
           playsInline
-          preload="auto"
+          preload={inModal ? 'auto' : 'metadata'}
           onLoadedMetadata={() => {
             if (videoRef.current) {
               videoRef.current.playbackRate = speedRef.current;
@@ -1085,7 +1085,7 @@ export const HardwareVideoMatrixGrid = ({
       {/* PRODUCT VIDEO MATRIX GRID */}
       <div style={{
         display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fill, minmax(330px, 1fr))',
+        gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 310px), 1fr))',
         gap: '1.75rem',
         alignItems: 'stretch'
       }}>
@@ -1452,7 +1452,7 @@ export const HardwareVideoMatrixGrid = ({
               </button>
 
               {/* Modal Content Grid */}
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '2rem', alignItems: 'center' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '2rem', alignItems: 'center' }}>
                 
                 {/* Left: Big Turntable Video Display */}
                 <div>

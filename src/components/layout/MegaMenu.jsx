@@ -11,7 +11,7 @@ const TechnicalMediaFallback = () => (
     style={{
       width: '100%',
       height: '100%',
-      background: 'radial-gradient(circle at 50% 50%, #0a172e 0%, #050a14 100%)',
+      background: 'radial-gradient(circle at 50% 50%, #eff6ff 0%, #e2ecf8 100%)',
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center',
@@ -19,19 +19,19 @@ const TechnicalMediaFallback = () => (
       overflow: 'hidden'
     }}
   >
-    <svg width="84" height="84" viewBox="0 0 100 100" fill="none" style={{ opacity: 0.85 }}>
+    <svg width="84" height="84" viewBox="0 0 100 100" fill="none" style={{ opacity: 0.9 }}>
       {/* Concentric Calibration Circles */}
-      <circle cx="50" cy="50" r="42" stroke="#1c2a44" strokeWidth="1" strokeDasharray="3 3" />
-      <circle cx="50" cy="50" r="30" stroke="#22d3ee" strokeWidth="1.2" opacity="0.65">
+      <circle cx="50" cy="50" r="42" stroke="#bfdbfe" strokeWidth="1.2" strokeDasharray="3 3" />
+      <circle cx="50" cy="50" r="30" stroke="#0071ba" strokeWidth="1.4" opacity="0.75">
         <animateTransform attributeName="transform" type="rotate" from="0 50 50" to="360 50 50" dur="9s" repeatCount="indefinite" />
       </circle>
-      <circle cx="50" cy="50" r="16" stroke="#1c2a44" strokeWidth="1.5" />
-      <circle cx="50" cy="50" r="4" fill="#22d3ee">
-        <animate attributeName="opacity" values="0.4;1;0.4" dur="2s" repeatCount="indefinite" />
+      <circle cx="50" cy="50" r="16" stroke="#93c5fd" strokeWidth="1.5" />
+      <circle cx="50" cy="50" r="4" fill="#0071ba">
+        <animate attributeName="opacity" values="0.45;1;0.45" dur="2s" repeatCount="indefinite" />
       </circle>
       {/* Crosshair Graticules */}
-      <line x1="8" y1="50" x2="92" y2="50" stroke="#1c2a44" strokeWidth="1" opacity="0.5" />
-      <line x1="50" y1="8" x2="50" y2="92" stroke="#1c2a44" strokeWidth="1" opacity="0.5" />
+      <line x1="8" y1="50" x2="92" y2="50" stroke="#bfdbfe" strokeWidth="1" opacity="0.7" />
+      <line x1="50" y1="8" x2="50" y2="92" stroke="#bfdbfe" strokeWidth="1" opacity="0.7" />
     </svg>
     <div
       style={{
@@ -40,12 +40,13 @@ const TechnicalMediaFallback = () => (
         right: '12px',
         fontSize: '9.5px',
         fontFamily: 'monospace',
-        color: '#22d3ee',
+        fontWeight: 700,
+        color: '#0071ba',
         letterSpacing: '0.08em',
-        opacity: 0.8
+        opacity: 0.85
       }}
     >
-      ATPL//SYS.ACTIVE
+      ATPL ENGINEERING
     </div>
   </div>
 );
@@ -592,14 +593,8 @@ export const MEGA_MENU_CONFIG = {
 };
 
 /**
- * REUSABLE COMPACT MEGA MENU SYSTEM (Dark Hero-Integrated Style)
- * - Fixed ~330px panel under navbar, 0 vertical scroll on desktop.
- * - Always dark (#050a14), 1px top border (#1c2a44), deep shadow below.
- * - Left 1.35fr (3 columns x up to 3 items as rows with continuous mono 01-09, 8px hover slide).
- * - Tiny accent square (#22d3ee) before uppercase headings.
- * - Solid accent button card below last group.
- * - Right 1fr (Preview panel with faint 24px grid, 16px accent corner brackets, 22px title, solid accent Explore button).
- * - Auto-rotates every 3s when idle.
+ * COMPACT APPLE-STYLE FLOATING NAVIGATION MENU
+ * Clean centered frosted-glass popover card with 3 scannable link columns.
  */
 export const MegaMenu = ({
   menuKey,
@@ -611,32 +606,8 @@ export const MegaMenu = ({
   onMouseLeave
 }) => {
   const menuData = MEGA_MENU_CONFIG[menuKey];
-  const allItems = menuData ? menuData.groups.flatMap(g => g.items) : [];
-  
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [isHoveringGrid, setIsHoveringGrid] = useState(false);
-  const [imgErrors, setImgErrors] = useState({});
-
-  // Reset active item on menu swap
-  useEffect(() => {
-    setActiveIndex(0);
-    setIsHoveringGrid(false);
-  }, [menuKey]);
-
-  // Auto-rotation every 3 seconds when mouse is not hovering rows
-  useEffect(() => {
-    if (!isOpen || isHoveringGrid || allItems.length <= 1) return;
-
-    const timer = setInterval(() => {
-      setActiveIndex(prev => (prev + 1) % allItems.length);
-    }, 3000);
-
-    return () => clearInterval(timer);
-  }, [isOpen, isHoveringGrid, allItems.length]);
 
   if (!isOpen || !menuData) return null;
-
-  const activeItem = allItems[activeIndex] || allItems[0];
 
   const handleRowClick = (item) => {
     if (item.action === 'demo-modal') {
@@ -647,22 +618,16 @@ export const MegaMenu = ({
     if (onClose) onClose();
   };
 
-  const handleCtaClick = () => {
-    const cta = menuData.cta;
-    if (!cta) return;
-    if (cta.action === 'demo-modal') {
-      if (onOpenDemo) onOpenDemo({ solution: cta.solution || cta.text });
-    } else if (onNavigate) {
-      onNavigate(cta.link, cta.anchor);
+  const handleViewAll = () => {
+    if (onNavigate) {
+      onNavigate(menuData.id);
     }
     if (onClose) onClose();
   };
 
-  let globalRowCounter = 0;
-
   return (
     <div
-      className="mega-menu-panel"
+      className="mega-menu-backdrop-wrap"
       onMouseEnter={onMouseEnter}
       onMouseLeave={onMouseLeave}
       style={{
@@ -670,481 +635,183 @@ export const MegaMenu = ({
         top: '100%',
         left: 0,
         right: 0,
-        width: '100%',
-        backgroundColor: '#050a14',
-        borderTop: '1px solid #1c2a44',
-        borderBottom: '1px solid #1c2a44',
-        boxShadow: '0 24px 60px rgba(0, 0, 0, 0.85), 0 4px 12px rgba(0, 0, 0, 0.5)',
-        zIndex: 999,
-        animation: 'megaPanelReveal 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards'
+        display: 'flex',
+        justifyContent: 'center',
+        padding: '8px 16px 0 16px',
+        pointerEvents: 'none',
+        zIndex: 999
       }}
     >
-      <style>{`
-        @keyframes megaPanelReveal {
-          from {
-            clip-path: inset(0% 0% 100% 0%);
-            opacity: 0;
+      <div
+        className="mega-menu-panel"
+        style={{
+          pointerEvents: 'auto',
+          width: '100%',
+          maxWidth: '780px',
+          backgroundColor: 'rgba(255, 255, 255, 0.96)',
+          backdropFilter: 'saturate(180%) blur(24px)',
+          WebkitBackdropFilter: 'saturate(180%) blur(24px)',
+          border: '1px solid rgba(203, 213, 225, 0.85)',
+          borderRadius: '18px',
+          boxShadow: '0 22px 48px -12px rgba(15, 23, 42, 0.16), 0 4px 14px -4px rgba(0, 113, 186, 0.08)',
+          padding: '18px 22px 20px 22px',
+          animation: 'megaPanelReveal 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+          boxSizing: 'border-box'
+        }}
+      >
+        <style>{`
+          @keyframes megaPanelReveal {
+            from {
+              opacity: 0;
+              transform: translateY(-6px) scale(0.985);
+            }
+            to {
+              opacity: 1;
+              transform: translateY(0) scale(1);
+            }
           }
-          to {
-            clip-path: inset(0% 0% 0% 0%);
-            opacity: 1;
+
+          .mega-grid-compact {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
           }
-        }
-        @keyframes megaRowFadeUp {
-          from {
-            opacity: 0;
-            transform: translateY(8px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-        @keyframes megaPreviewSlideIn {
-          from {
-            opacity: 0;
-            transform: translateX(14px);
-          }
-          to {
-            opacity: 1;
-            transform: translateX(0);
-          }
-        }
 
-        .mega-menu-content-wrap {
-          max-width: 1180px;
-          margin: 0 auto;
-          padding: 22px 20px;
-          display: grid;
-          grid-template-columns: 1.35fr 1fr;
-          gap: 34px;
-          align-items: start;
-          box-sizing: border-box;
-          min-height: 310px;
-        }
-
-        .mega-grid-left {
-          display: grid;
-          grid-template-columns: repeat(3, 1fr);
-          gap: 16px;
-        }
-
-        /* Each item is a row, not a box */
-        .mega-row-btn {
-          width: 100%;
-          text-align: left;
-          background-color: transparent;
-          border: none;
-          border-bottom: 1px solid #1c2a44;
-          padding: 8px 10px;
-          cursor: pointer;
-          position: relative;
-          transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease;
-          display: flex;
-          align-items: flex-start;
-          box-sizing: border-box;
-          min-height: 48px;
-          animation: megaRowFadeUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
-          border-radius: 4px;
-        }
-
-        .mega-row-btn:hover,
-        .mega-row-btn:focus-visible,
-        .mega-row-btn.active-row {
-          background-color: #13203a;
-          transform: translateX(8px);
-          outline: none;
-        }
-
-        .mega-row-btn:hover .mega-row-name,
-        .mega-row-btn:focus-visible .mega-row-name,
-        .mega-row-btn.active-row .mega-row-name {
-          color: #22d3ee !important;
-        }
-
-        .mega-row-num {
-          font-family: monospace;
-          font-size: 11px;
-          font-weight: 700;
-          color: #22d3ee;
-          margin-right: 8px;
-          margin-top: 1px;
-          flex-shrink: 0;
-          opacity: 0.85;
-        }
-
-        .mega-row-name {
-          font-size: 13.5px;
-          font-weight: 700;
-          color: #eaf1ff;
-          line-height: 1.25;
-          margin: 0;
-          white-space: nowrap;
-          overflow: hidden;
-          text-overflow: ellipsis;
-          transition: color 0.18s ease;
-        }
-
-        .mega-row-desc {
-          font-size: 11px;
-          color: #8aa0c4;
-          margin-top: 2px;
-          line-height: 1.3;
-          white-space: nowrap;
-          overflow: hidden;
-          text-overflow: ellipsis;
-        }
-
-        .mega-cta-card-btn {
-          grid-column: span 3;
-          margin-top: 8px;
-          background-color: #22d3ee;
-          color: #050a14;
-          border: none;
-          border-radius: 6px;
-          padding: 10px 14px;
-          cursor: pointer;
-          display: flex;
-          align-items: center;
-          justifyContent: space-between;
-          font-weight: 800;
-          font-size: 12.5px;
-          transition: background-color 0.2s ease, transform 0.2s ease;
-          box-sizing: border-box;
-          width: 100%;
-          text-align: left;
-        }
-
-        .mega-cta-card-btn:hover {
-          background-color: #06b6d4;
-          transform: translateY(-1px);
-        }
-
-        /* Right Column Preview Panel with 24px grid & 16px corner brackets */
-        .mega-preview-panel {
-          position: relative;
-          background-color: #08101e;
-          background-image: 
-            linear-gradient(rgba(28, 42, 68, 0.45) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(28, 42, 68, 0.45) 1px, transparent 1px);
-          background-size: 24px 24px;
-          border: 1px solid #1c2a44;
-          border-radius: 4px;
-          padding: 16px;
-          height: 260px;
-          max-height: 260px;
-          display: flex;
-          flex-direction: column;
-          justifyContent: space-between;
-          overflow: hidden;
-          box-sizing: border-box;
-        }
-
-        /* 16px accent corner brackets at top-left and bottom-right */
-        .corner-bracket-tl {
-          position: absolute;
-          top: -1px;
-          left: -1px;
-          width: 16px;
-          height: 16px;
-          border-top: 2px solid #22d3ee;
-          border-left: 2px solid #22d3ee;
-          pointer-events: none;
-          z-index: 4;
-        }
-
-        .corner-bracket-br {
-          position: absolute;
-          bottom: -1px;
-          right: -1px;
-          width: 16px;
-          height: 16px;
-          border-bottom: 2px solid #22d3ee;
-          border-right: 2px solid #22d3ee;
-          pointer-events: none;
-          z-index: 4;
-        }
-
-        /* Responsive Breakpoint (Under 700px) */
-        @media (max-width: 700px) {
-          .mega-menu-panel {
-            max-height: 80vh;
-            overflow-y: auto;
-          }
-          .mega-menu-content-wrap {
-            grid-template-columns: 1fr !important;
-            gap: 16px !important;
-            padding: 14px 12px !important;
-          }
-          .mega-grid-left {
-            grid-template-columns: repeat(3, 1fr) !important;
-            gap: 8px !important;
-          }
-          .mega-row-desc {
-            display: none !important;
-          }
-          .mega-row-name {
-            font-size: 11.5px !important;
-          }
           .mega-row-btn {
-            padding: 6px 6px !important;
-            min-height: 38px !important;
+            width: 100%;
+            text-align: left;
+            background-color: transparent;
+            border: 1px solid transparent;
+            padding: 8px 10px;
+            cursor: pointer;
+            transition: background-color 0.15s ease, border-color 0.15s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            box-sizing: border-box;
+            border-radius: 10px;
           }
-          .mega-preview-panel {
-            height: 210px !important;
-            max-height: 210px !important;
-          }
-        }
 
-        /* Respect prefers-reduced-motion */
-        @media (prefers-reduced-motion: reduce) {
-          .mega-menu-panel,
-          .mega-row-btn,
-          .mega-preview-slide-box {
-            animation: none !important;
-            transition: none !important;
-            transform: none !important;
+          .mega-row-btn:hover,
+          .mega-row-btn:focus-visible {
+            background-color: #f1f5f9;
+            border-color: #e2e8f0;
+            outline: none;
           }
-        }
-      `}</style>
 
-      <div className="mega-menu-content-wrap">
-        
-        {/* LEFT COLUMN: 3 Columns of Rows with Continuous 01-09 Numbers */}
-        <div>
-          <div 
-            className="mega-grid-left"
-            onMouseEnter={() => setIsHoveringGrid(true)}
-            onMouseLeave={() => setIsHoveringGrid(false)}
+          .mega-row-btn:hover .mega-row-name,
+          .mega-row-btn:focus-visible .mega-row-name {
+            color: #0071ba;
+          }
+
+          .mega-row-name {
+            font-size: 13px;
+            font-weight: 700;
+            color: #0f172a;
+            line-height: 1.3;
+            margin: 0;
+            transition: color 0.14s ease;
+          }
+
+          .mega-row-desc {
+            font-size: 11px;
+            color: #64748b;
+            margin-top: 2px;
+            line-height: 1.35;
+          }
+
+          @media (max-width: 760px) {
+            .mega-grid-compact {
+              grid-template-columns: 1fr;
+              gap: 10px;
+            }
+          }
+
+          @media (prefers-reduced-motion: reduce) {
+            .mega-menu-panel,
+            .mega-row-btn {
+              animation: none !important;
+              transition: none !important;
+            }
+          }
+        `}</style>
+
+        {/* Compact Top Header Row inside Popover */}
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            paddingBottom: '12px',
+            marginBottom: '14px',
+            borderBottom: '1px solid #e2e8f0'
+          }}
+        >
+          <span
+            style={{
+              fontSize: '13px',
+              fontWeight: 800,
+              color: '#0f172a',
+              letterSpacing: '-0.01em'
+            }}
           >
-            {menuData.groups.map((group, gIdx) => (
-              <div key={gIdx} style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                {/* Heading with tiny accent square */}
-                <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '4px', userSelect: 'none' }}>
-                  <span style={{ width: '4px', height: '4px', backgroundColor: '#22d3ee', borderRadius: '1px', flexShrink: 0 }} />
-                  <span
-                    style={{
-                      fontSize: '10.5px',
-                      fontWeight: 800,
-                      textTransform: 'uppercase',
-                      letterSpacing: '0.08em',
-                      color: '#8aa0c4'
-                    }}
-                  >
-                    {group.title}
-                  </span>
-                </div>
+            {menuData.label}
+          </span>
 
-                {group.items.map((item) => {
-                  const currentGlobalIdx = globalRowCounter++;
-                  const formattedNum = String(currentGlobalIdx + 1).padStart(2, '0');
-                  const isActive = allItems[activeIndex]?.id === item.id;
-                  const staggerDelay = `${currentGlobalIdx * 55}ms`;
-
-                  return (
-                    <button
-                      key={item.id}
-                      type="button"
-                      className={`mega-row-btn ${isActive ? 'active-row' : ''}`}
-                      style={{ animationDelay: staggerDelay }}
-                      onMouseEnter={() => setActiveIndex(currentGlobalIdx)}
-                      onFocus={() => setActiveIndex(currentGlobalIdx)}
-                      onClick={() => handleRowClick(item)}
-                      aria-label={`${item.name} - ${item.desc}`}
-                    >
-                      <span className="mega-row-num">{formattedNum}</span>
-                      <div style={{ minWidth: 0, flex: 1 }}>
-                        <div className="mega-row-name" title={item.name}>
-                          {item.name}
-                        </div>
-                        <div className="mega-row-desc" title={item.desc}>
-                          {item.desc}
-                        </div>
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
-            ))}
-
-            {/* Bottom Solid Accent-Colored Button Card */}
-            {menuData.cta && (
-              <button
-                type="button"
-                className="mega-cta-card-btn"
-                onClick={handleCtaClick}
-                aria-label={menuData.cta.text}
-              >
-                <div style={{ display: 'flex', flexDirection: 'column' }}>
-                  <span style={{ fontWeight: 800, fontSize: '13px', color: '#050a14' }}>
-                    {menuData.cta.text}
-                  </span>
-                  {menuData.cta.sub && (
-                    <span style={{ fontSize: '11px', color: '#092537', opacity: 0.9, marginTop: '1px' }}>
-                      {menuData.cta.sub}
-                    </span>
-                  )}
-                </div>
-                <ArrowRight size={16} color="#050a14" style={{ flexShrink: 0, marginLeft: '12px' }} />
-              </button>
-            )}
-          </div>
+          <button
+            type="button"
+            onClick={handleViewAll}
+            style={{
+              background: 'none',
+              border: 'none',
+              padding: '2px 4px',
+              color: '#0071ba',
+              fontSize: '12px',
+              fontWeight: 700,
+              cursor: 'pointer',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '4px'
+            }}
+          >
+            <span>Explore all {menuData.label}</span>
+            <ArrowRight size={13} />
+          </button>
         </div>
 
-        {/* RIGHT COLUMN: Preview Panel with 24px Grid & 16px Corner Brackets */}
-        {activeItem && (
-          <div
-            className="mega-preview-panel"
-            onMouseEnter={() => setIsHoveringGrid(true)}
-            onMouseLeave={() => setIsHoveringGrid(false)}
-          >
-            {/* 16px Accent Corner Brackets */}
-            <span className="corner-bracket-tl" />
-            <span className="corner-bracket-br" />
-
-            {/* Top-Right Progress Dots showing active item */}
-            <div
-              style={{
-                position: 'absolute',
-                top: '12px',
-                right: '14px',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '4px',
-                zIndex: 5
-              }}
-            >
-              {allItems.map((it, idx) => (
+        {/* Clean 3-Column Link Grid */}
+        <div className="mega-grid-compact">
+          {menuData.groups.map((group, gIdx) => (
+            <div key={gIdx} style={{ display: 'flex', flexDirection: 'column', gap: '3px' }}>
+              <div style={{ marginBottom: '4px', paddingLeft: '10px', userSelect: 'none' }}>
                 <span
-                  key={it.id}
                   style={{
-                    height: '3px',
-                    borderRadius: '2px',
-                    width: idx === activeIndex ? '14px' : '4px',
-                    backgroundColor: idx === activeIndex ? '#22d3ee' : 'rgba(138, 160, 196, 0.3)',
-                    transition: 'all 0.25s ease'
+                    fontSize: '10px',
+                    fontWeight: 700,
+                    textTransform: 'uppercase',
+                    letterSpacing: '0.08em',
+                    color: '#64748b'
                   }}
-                  title={it.name}
-                />
+                >
+                  {group.title}
+                </span>
+              </div>
+
+              {group.items.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  className="mega-row-btn"
+                  onClick={() => handleRowClick(item)}
+                  aria-label={`${item.name} - ${item.desc}`}
+                >
+                  <div className="mega-row-name">{item.name}</div>
+                  <div className="mega-row-desc">{item.desc}</div>
+                </button>
               ))}
             </div>
-
-            {/* Slide-in Animated Preview Content (0.4s) */}
-            <div
-              key={activeItem.id}
-              className="mega-preview-slide-box"
-              style={{
-                display: 'flex',
-                flexDirection: 'column',
-                height: '100%',
-                justifyContent: 'space-between',
-                animation: 'megaPreviewSlideIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards'
-              }}
-            >
-              <div>
-                {/* Media Area on Top (about 150px tall, rounded) */}
-                <div
-                  style={{
-                    width: '100%',
-                    height: '138px',
-                    borderRadius: '4px',
-                    overflow: 'hidden',
-                    backgroundColor: activeItem.img?.startsWith('/logos/') ? '#ffffff' : '#050a14',
-                    border: '1px solid #1c2a44',
-                    marginBottom: '10px',
-                    position: 'relative',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    padding: activeItem.img?.startsWith('/logos/') ? '14px' : '0',
-                    boxSizing: 'border-box'
-                  }}
-                >
-                  {activeItem.img && !imgErrors[activeItem.id] ? (
-                    <img
-                      src={activeItem.img}
-                      alt={activeItem.name}
-                      loading="eager"
-                      onError={() => setImgErrors(prev => ({ ...prev, [activeItem.id]: true }))}
-                      style={{
-                        width: '100%',
-                        height: '100%',
-                        objectFit: activeItem.img?.startsWith('/logos/') ? 'contain' : 'cover',
-                        display: 'block'
-                      }}
-                    />
-                  ) : (
-                    <TechnicalMediaFallback />
-                  )}
-                </div>
-
-                {/* 22px Title */}
-                <h4
-                  style={{
-                    fontSize: '20px',
-                    fontWeight: 800,
-                    color: '#eaf1ff',
-                    margin: '0 0 3px 0',
-                    lineHeight: 1.25,
-                    fontFamily: 'var(--font-display, inherit)'
-                  }}
-                >
-                  {activeItem.name}
-                </h4>
-
-                {/* 1-2 Line Description in Muted Color */}
-                <p
-                  style={{
-                    fontSize: '11.8px',
-                    color: '#8aa0c4',
-                    lineHeight: 1.45,
-                    margin: 0,
-                    display: '-webkit-box',
-                    WebkitLineClamp: 2,
-                    WebkitBoxOrient: 'vertical',
-                    overflow: 'hidden'
-                  }}
-                >
-                  {activeItem.longDesc || activeItem.desc}
-                </p>
-              </div>
-
-              {/* Bottom Solid Accent "Explore →" Button */}
-              <div style={{ paddingTop: '8px' }}>
-                <button
-                  type="button"
-                  onClick={() => handleRowClick(activeItem)}
-                  style={{
-                    backgroundColor: '#22d3ee',
-                    color: '#050a14',
-                    border: 'none',
-                    padding: '6px 16px',
-                    borderRadius: '4px',
-                    fontWeight: 800,
-                    fontSize: '12px',
-                    cursor: 'pointer',
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '4px',
-                    transition: 'all 0.15s ease'
-                  }}
-                  onMouseEnter={(e) => {
-                    e.currentTarget.style.backgroundColor = '#06b6d4';
-                    e.currentTarget.style.gap = '7px';
-                  }}
-                  onMouseLeave={(e) => {
-                    e.currentTarget.style.backgroundColor = '#22d3ee';
-                    e.currentTarget.style.gap = '4px';
-                  }}
-                >
-                  <span>Explore</span>
-                  <ArrowRight size={13} color="#050a14" />
-                </button>
-              </div>
-            </div>
-          </div>
-        )}
-
+          ))}
+        </div>
       </div>
     </div>
   );

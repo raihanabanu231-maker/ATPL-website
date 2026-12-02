@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { useApp } from '../../context/AppContext';
-import { fetchInsightsPosts } from '../../services/insightsService';
-import { INSIGHTS_CATEGORIES } from '../../data/seedInsightsPosts';
+import { useApp } from '../context/AppContext';
+import { fetchInsightsPosts } from '../services/insightsService';
+import { INSIGHTS_CATEGORIES } from '../data/seedInsightsPosts';
 import { 
   Search, 
   Calendar, 
@@ -21,7 +21,7 @@ import {
 import { motion, AnimatePresence } from 'framer-motion';
 
 export const InsightsListingView = () => {
-  const { navigateToInsight, openDemoModal } = useApp();
+  const { navigateToInsight, openDemoModal, setCurrentView } = useApp();
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
   const [posts, setPosts] = useState([]);
@@ -254,11 +254,11 @@ export const InsightsListingView = () => {
         
         {/* Loading Skeletons */}
         {loading && (
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(360px, 1fr))', gap: '2rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 320px), 1fr))', gap: '2rem' }}>
             {[1, 2, 3, 4, 5, 6].map(i => (
               <div key={i} style={{
-                background: 'rgba(15, 23, 42, 0.5)',
-                border: '1px solid rgba(255, 255, 255, 0.06)',
+                background: '#f8fafc',
+                border: '1px solid #e2e8f0',
                 borderRadius: '16px',
                 height: '420px',
                 padding: '1.25rem',
@@ -268,10 +268,10 @@ export const InsightsListingView = () => {
                 position: 'relative',
                 overflow: 'hidden'
               }}>
-                <div style={{ height: '200px', background: 'rgba(255, 255, 255, 0.04)', borderRadius: '12px' }} />
-                <div style={{ height: '24px', width: '40%', background: 'rgba(255, 255, 255, 0.04)', borderRadius: '6px' }} />
-                <div style={{ height: '28px', width: '85%', background: 'rgba(255, 255, 255, 0.04)', borderRadius: '6px' }} />
-                <div style={{ height: '40px', width: '100%', background: 'rgba(255, 255, 255, 0.04)', borderRadius: '6px' }} />
+                <div style={{ height: '200px', background: '#e2e8f0', borderRadius: '12px' }} />
+                <div style={{ height: '24px', width: '40%', background: '#e2e8f0', borderRadius: '6px' }} />
+                <div style={{ height: '28px', width: '85%', background: '#e2e8f0', borderRadius: '6px' }} />
+                <div style={{ height: '40px', width: '100%', background: '#e2e8f0', borderRadius: '6px' }} />
               </div>
             ))}
           </div>
@@ -282,22 +282,22 @@ export const InsightsListingView = () => {
           <div style={{
             textAlign: 'center',
             padding: '5rem 2rem',
-            background: 'rgba(15, 23, 42, 0.4)',
+            background: '#f8fafc',
             borderRadius: '20px',
-            border: '1px solid rgba(255, 255, 255, 0.06)'
+            border: '1px solid #e2e8f0'
           }}>
-            <BookOpen size={48} color="#00f0ff" style={{ margin: '0 auto 1.25rem', opacity: 0.8 }} />
-            <h3 style={{ fontSize: '1.5rem', fontWeight: 700, margin: '0 0 0.75rem', color: '#ffffff' }}>
+            <BookOpen size={48} color="#0071ba" style={{ margin: '0 auto 1.25rem', opacity: 0.85 }} />
+            <h3 style={{ fontSize: '1.5rem', fontWeight: 700, margin: '0 0 0.75rem', color: '#0f172a' }}>
               No Technical Insights Found
             </h3>
-            <p style={{ color: '#94a3b8', maxWidth: '480px', margin: '0 auto 1.5rem', fontSize: '0.95rem' }}>
+            <p style={{ color: '#475569', maxWidth: '480px', margin: '0 auto 1.5rem', fontSize: '0.95rem' }}>
               We couldn't find any articles matching your search for "{searchQuery}". Try selecting "All" categories or adjusting your keywords.
             </p>
             <button
               onClick={() => { setSelectedCategory('All'); setSearchQuery(''); }}
               style={{
-                background: 'linear-gradient(135deg, #0071ba 0%, #00f0ff 100%)',
-                color: '#040812',
+                background: '#0071ba',
+                color: '#ffffff',
                 border: 'none',
                 padding: '0.75rem 1.75rem',
                 borderRadius: '8px',
@@ -321,11 +321,11 @@ export const InsightsListingView = () => {
               fontWeight: 800,
               textTransform: 'uppercase',
               letterSpacing: '0.1em',
-              color: '#00f0ff',
+              color: '#0071ba',
               marginBottom: '1rem',
               fontFamily: 'var(--font-mono, monospace)'
             }}>
-              <TrendingUp size={16} color="#00f0ff" />
+              <TrendingUp size={16} color="#0071ba" />
               <span>FEATURED FIELD TEARDOWN</span>
             </div>
 
@@ -338,7 +338,7 @@ export const InsightsListingView = () => {
                 overflow: 'hidden',
                 cursor: 'pointer',
                 display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))',
                 boxShadow: '0 4px 20px rgba(0, 50, 100, 0.05)',
                 transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
                 position: 'relative'
@@ -452,17 +452,18 @@ export const InsightsListingView = () => {
                   alignItems: 'center',
                   justifyContent: 'space-between',
                   paddingTop: '1.5rem',
-                  borderTop: '1px solid rgba(255, 255, 255, 0.08)'
+                  borderTop: '1px solid #e2e8f0'
                 }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem' }}>
                     <img
-                      src={featuredPost.author?.avatar || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=256&q=80'}
+                      src={featuredPost.author?.avatar || '/assets/images/amarnath_paramasivam.webp'}
                       alt={featuredPost.author?.name || 'Author'}
-                      style={{ width: '42px', height: '42px', borderRadius: '50%', objectFit: 'cover', border: '1px solid #00f0ff' }}
+                      onError={(e) => { e.currentTarget.src = '/atpl_logo.webp'; }}
+                      style={{ width: '42px', height: '42px', borderRadius: '50%', objectFit: 'cover', border: '1.5px solid #bfdbfe' }}
                     />
                     <div>
-                      <div style={{ fontSize: '0.9rem', fontWeight: 700, color: '#ffffff' }}>{featuredPost.author?.name}</div>
-                      <div style={{ fontSize: '0.76rem', color: '#94a3b8' }}>{featuredPost.author?.role}</div>
+                      <div style={{ fontSize: '0.9rem', fontWeight: 700, color: '#0f172a' }}>{featuredPost.author?.name}</div>
+                      <div style={{ fontSize: '0.76rem', color: '#64748b' }}>{featuredPost.author?.role}</div>
                     </div>
                   </div>
 
@@ -470,7 +471,7 @@ export const InsightsListingView = () => {
                     display: 'flex',
                     alignItems: 'center',
                     gap: '0.4rem',
-                    color: '#00f0ff',
+                    color: '#0071ba',
                     fontWeight: 700,
                     fontSize: '0.9rem'
                   }}>
@@ -495,14 +496,14 @@ export const InsightsListingView = () => {
             }}>
               <h3 style={{
                 fontSize: '1.35rem',
-                fontWeight: 700,
-                color: '#ffffff',
+                fontWeight: 800,
+                color: '#0f172a',
                 margin: 0,
                 display: 'flex',
                 alignItems: 'center',
                 gap: '0.5rem'
               }}>
-                <Cpu size={20} color="#00f0ff" />
+                <Cpu size={20} color="#0071ba" />
                 <span>
                   {searchQuery ? `Search Results (${totalPostsCount})` : selectedCategory === 'All' ? 'Latest Plant Deployments' : `${selectedCategory} (${posts.length})`}
                 </span>
@@ -511,7 +512,7 @@ export const InsightsListingView = () => {
 
             <div style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fill, minmax(360px, 1fr))',
+              gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 320px), 1fr))',
               gap: '2rem'
             }}>
               {(searchQuery || selectedCategory !== 'All' ? posts : gridPosts).map((post) => (
@@ -642,20 +643,6 @@ export const InsightsListingView = () => {
                       }}>
                         <ArrowRight size={14} />
                       </span>
-
-                      <span style={{
-                        width: '32px',
-                        height: '32px',
-                        borderRadius: '50%',
-                        background: 'rgba(0, 240, 255, 0.08)',
-                        border: '1px solid rgba(0, 240, 255, 0.2)',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        color: '#00f0ff'
-                      }}>
-                        <ArrowRight size={15} />
-                      </span>
                     </div>
 
                   </div>
@@ -668,48 +655,50 @@ export const InsightsListingView = () => {
         {/* 4. BOTTOM PLANT WALKTHROUGH CTA BANNER */}
         <div style={{
           marginTop: '5rem',
-          background: 'linear-gradient(135deg, rgba(0, 113, 186, 0.15) 0%, rgba(232, 88, 116, 0.1) 100%)',
-          border: '1px solid rgba(0, 240, 255, 0.25)',
+          background: 'linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%)',
+          border: '1.5px solid #bfdbfe',
           borderRadius: '24px',
           padding: '3rem 2rem',
           textAlign: 'center',
           position: 'relative',
-          overflow: 'hidden'
+          overflow: 'hidden',
+          boxShadow: '0 12px 32px rgba(0, 113, 186, 0.08)'
         }}>
-          <h3 style={{ fontSize: 'clamp(1.5rem, 2.5vw, 2.2rem)', fontWeight: 800, color: '#ffffff', margin: '0 0 1rem' }}>
+          <h3 style={{ fontSize: 'clamp(1.5rem, 2.5vw, 2.2rem)', fontWeight: 800, color: '#0f172a', margin: '0 0 1rem' }}>
             Looking to Deploy Similar Automation at Your Plant?
           </h3>
-          <p style={{ color: '#94a3b8', maxWidth: '640px', margin: '0 auto 2rem', fontSize: '1rem', lineHeight: 1.6 }}>
+          <p style={{ color: '#475569', maxWidth: '640px', margin: '0 auto 2rem', fontSize: '1rem', lineHeight: 1.6 }}>
             Our senior automation and RFID systems architects offer zero-cost feasibility studies and on-site line audits across India.
           </p>
           <div style={{ display: 'flex', justifyContent: 'center', gap: '1rem', flexWrap: 'wrap' }}>
             <button
               onClick={() => openDemoModal()}
               style={{
-                background: 'linear-gradient(135deg, #00f0ff 0%, #0071ba 100%)',
-                color: '#040812',
+                background: '#0071ba',
+                color: '#ffffff',
                 border: 'none',
                 padding: '0.85rem 2rem',
                 borderRadius: '10px',
                 fontWeight: 800,
                 fontSize: '0.95rem',
                 cursor: 'pointer',
-                boxShadow: '0 0 20px rgba(0, 240, 255, 0.35)'
+                boxShadow: '0 4px 14px rgba(0, 113, 186, 0.25)'
               }}
             >
               Request Plant Walkthrough
             </button>
             <button
               onClick={() => {
-                window.location.hash = '#demos';
+                setCurrentView('demos');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
               style={{
-                background: 'rgba(255, 255, 255, 0.05)',
-                color: '#ffffff',
-                border: '1px solid rgba(255, 255, 255, 0.2)',
+                background: '#ffffff',
+                color: '#0f172a',
+                border: '1.5px solid #cbd5e1',
                 padding: '0.85rem 1.85rem',
                 borderRadius: '10px',
-                fontWeight: 600,
+                fontWeight: 700,
                 fontSize: '0.95rem',
                 cursor: 'pointer'
               }}

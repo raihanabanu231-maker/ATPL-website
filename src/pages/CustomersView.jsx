@@ -1,15 +1,15 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { useApp } from '../../context/AppContext';
-import { SalesforceCustomerStories } from '../customers/SalesforceCustomerStories';
-import { SalesforceCustomerTopBanner } from '../customers/SalesforceCustomerTopBanner';
+import { useApp } from '../context/AppContext';
+import { SalesforceCustomerStories } from '../components/customers/SalesforceCustomerStories';
+import { SalesforceCustomerTopBanner } from '../components/customers/SalesforceCustomerTopBanner';
 
 export const CustomersView = () => {
   const { openDemoModal } = useApp();
   const [selectedCaseStudy, setSelectedCaseStudy] = useState(null);
 
   return (
-    <div style={{ backgroundColor: '#ffffff', color: '#0f172a', minHeight: '100vh', overflowX: 'clip' }}>
+    <div style={{ backgroundColor: 'transparent', color: '#0f172a', minHeight: '100vh', overflowX: 'clip' }}>
       
       {/* =========================================================================
           1. FULL-SCREEN HANDSHAKE VIDEO HERO & 100% CLIENT MARQUEE (Salesforce-Style)
@@ -129,8 +129,8 @@ export const CustomersView = () => {
               </div>
 
               <div style={{ marginBottom: '1.75rem' }}>
-                <h4 style={{ color: '#ffffff', fontSize: '0.92rem', marginBottom: '0.5rem' }}>Verified Results:</h4>
-                <ul style={{ margin: 0, paddingLeft: '1.2rem', color: '#94a3b8', fontSize: '0.86rem', lineHeight: 1.6 }}>
+                <h4 style={{ color: '#0f172a', fontSize: '0.92rem', marginBottom: '0.5rem' }}>Verified Results:</h4>
+                <ul style={{ margin: 0, paddingLeft: '1.2rem', color: '#334155', fontSize: '0.88rem', lineHeight: 1.65 }}>
                   {selectedCaseStudy.results.map((r, i) => (
                     <li key={i} style={{ marginBottom: '0.35rem' }}>{r}</li>
                   ))}

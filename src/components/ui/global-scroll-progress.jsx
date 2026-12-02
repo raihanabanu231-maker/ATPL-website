@@ -25,7 +25,7 @@ export function GlobalScrollProgress() {
         top: 0,
         left: 0,
         right: 0,
-        height: '3.5px',
+        height: '3px',
         zIndex: 999999,
         pointerEvents: 'none',
         overflow: 'visible'
@@ -38,26 +38,11 @@ export function GlobalScrollProgress() {
           height: '100%',
           scaleX,
           transformOrigin: '0%',
-          background: 'linear-gradient(90deg, #0071ba 0%, #00f0ff 50%, #38bdf8 80%, #E85874 100%)',
-          boxShadow: '0 0 12px rgba(0, 240, 255, 0.75), 0 0 24px rgba(0, 113, 186, 0.45)',
+          background: 'linear-gradient(90deg, #0071ba 0%, #0284c7 70%, #38bdf8 100%)',
+          boxShadow: '0 1px 6px rgba(0, 113, 186, 0.35)',
           position: 'relative'
         }}
-      >
-        {/* Glowing Head Spark Particle */}
-        <div 
-          style={{
-            position: 'absolute',
-            top: '50%',
-            right: '-4px',
-            transform: 'translateY(-50%)',
-            width: '9px',
-            height: '9px',
-            borderRadius: '50%',
-            backgroundColor: '#ffffff',
-            boxShadow: '0 0 10px #ffffff, 0 0 20px #00f0ff, 0 0 30px #E85874'
-          }}
-        />
-      </motion.div>
+      />
     </div>
   );
 }

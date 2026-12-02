@@ -60,15 +60,15 @@ export function GenjutsuCursorAura() {
         translateX: '-50%',
         translateY: '-50%',
         pointerEvents: 'none',
-        zIndex: 9998,
+        zIndex: 0,
         willChange: 'transform, width, height, opacity',
         borderRadius: '50%',
-        width: isHoveringInteractive ? '380px' : '260px',
-        height: isHoveringInteractive ? '380px' : '260px',
+        width: isHoveringInteractive ? '320px' : '220px',
+        height: isHoveringInteractive ? '320px' : '220px',
         background: isHoveringInteractive
-          ? 'radial-gradient(circle, rgba(0, 240, 255, 0.18) 0%, rgba(0, 113, 186, 0.08) 45%, transparent 70%)'
-          : 'radial-gradient(circle, rgba(0, 240, 255, 0.09) 0%, rgba(0, 113, 186, 0.04) 50%, transparent 75%)',
-        filter: 'blur(30px)',
+          ? 'radial-gradient(circle, rgba(0, 113, 186, 0.09) 0%, rgba(2, 132, 199, 0.04) 45%, transparent 70%)'
+          : 'radial-gradient(circle, rgba(0, 113, 186, 0.05) 0%, rgba(2, 132, 199, 0.02) 50%, transparent 75%)',
+        filter: 'blur(36px)',
         transition: 'width 0.3s cubic-bezier(0.16, 1, 0.3, 1), height 0.3s cubic-bezier(0.16, 1, 0.3, 1), background 0.3s ease'
       }}
     />

@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect, useCallback, memo } from 'react';
-import { useApp } from '../../context/AppContext';
+import { useApp } from '../context/AppContext';
 import { 
   CheckCircle2, 
   X, 
@@ -32,8 +32,8 @@ import {
   RotateCw
 } from 'lucide-react';
 import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
-import { WhyAtplCardsSection } from './WhyAtplCardsSection';
-import { HowAtplComparesSection } from './HowAtplComparesSection';
+import { WhyAtplCardsSection } from '../components/sections/WhyAtplCardsSection';
+import { HowAtplComparesSection } from '../components/sections/HowAtplComparesSection';
 
 // =========================================================================
 // ISOLATED CINEMATIC THEATER BOTTOM CONTROLS (Zero Parent Re-render)
@@ -487,26 +487,10 @@ export const WhyAtplView = () => {
   return (
     <div style={{
       minHeight: '100vh',
-      backgroundColor: '#ffffff',
+      backgroundColor: 'transparent',
       color: '#0f172a',
       fontFamily: 'var(--font-sans, system-ui, -apple-system, sans-serif)'
     }}>
-
-      {/* Top Cyan Gradient Scroll Progress Bar (Page-Level Extra) */}
-      <motion.div
-        style={{
-          scaleX: progressScaleX,
-          transformOrigin: '0%',
-          position: 'fixed',
-          top: 0,
-          left: 0,
-          right: 0,
-          height: '3px',
-          background: 'linear-gradient(90deg, #22d3ee 0%, #0369a1 60%, #0284c7 100%)',
-          zIndex: 99999,
-          pointerEvents: 'none'
-        }}
-      />
 
       {/* =========================================================================
           1. BREADCRUMBS
@@ -566,51 +550,40 @@ export const WhyAtplView = () => {
           </div>
 
           <h1 style={{
-            fontSize: 'clamp(2.4rem, 4.8vw, 4rem)',
+            fontSize: 'clamp(2.3rem, 4.5vw, 3.6rem)',
             fontWeight: 900,
             letterSpacing: '-0.03em',
             lineHeight: 1.08,
             color: '#0f172a',
-            margin: '0 0 1rem',
+            margin: '0 0 1.15rem',
             fontFamily: 'var(--font-display, sans-serif)'
           }}>
-            Why ATPL
+            Why Industry Leaders Choose <span style={{ color: '#0071ba' }}>ATPL</span>
           </h1>
-
-          <h2 style={{
-            fontSize: 'clamp(1.35rem, 2.3vw, 1.95rem)',
-            fontWeight: 800,
-            lineHeight: 1.25,
-            color: '#0f172a',
-            margin: '0 0 1.25rem',
-            letterSpacing: '-0.015em'
-          }}>
-            Advanced Machine Vision &amp; Factory Automation Made Flawless
-          </h2>
 
           <p style={{
             fontSize: '1.06rem',
             lineHeight: 1.65,
             color: '#475569',
             margin: '0 auto 1.75rem',
-            maxWidth: '840px'
+            maxWidth: '820px'
           }}>
-            Archery Technocrats stands alone in combining advanced machine vision, industrial RAIN RFID, collaborative robotics, and 9 in-house software suites directly integrated with SAP S/4HANA &amp; Oracle ERP — backed by guaranteed 4-hour on-site SLA across India's manufacturing corridors.
+            We combine industrial machine vision, RAIN RFID portals, and 9 in-house software suites directly integrated with SAP S/4HANA &amp; Oracle ERP — backed by our 4-hour on-site SLA across South India's manufacturing corridors.
           </p>
 
           <div style={{ display: 'flex', gap: '0.85rem', justifyContent: 'center', flexWrap: 'wrap' }}>
             <button
               onClick={() => openDemoModal({ solution: 'Factory Automation Feasibility Walkthrough' })}
               style={{
-                background: 'linear-gradient(135deg, #0071ba 0%, #00f0ff 100%)',
-                color: '#040812',
+                background: 'linear-gradient(135deg, #0071ba 0%, #0284c7 100%)',
+                color: '#ffffff',
                 border: 'none',
                 padding: '0.85rem 1.85rem',
                 borderRadius: '8px',
                 fontWeight: 800,
                 fontSize: '0.95rem',
                 cursor: 'pointer',
-                boxShadow: '0 4px 18px rgba(0, 113, 186, 0.35)',
+                boxShadow: '0 6px 18px rgba(0, 113, 186, 0.28)',
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '0.5rem',
@@ -737,8 +710,8 @@ export const WhyAtplView = () => {
             </div>
 
             {/* Right: Expand Widescreen Toggle & External Full 3D Map Link */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
-              <span style={{ fontSize: '0.76rem', color: '#94a3b8', fontFamily: 'monospace' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', flexWrap: 'wrap' }}>
+              <span style={{ fontSize: '0.76rem', color: '#64748b', fontFamily: 'monospace' }}>
                 {activeStation.telemetry}
               </span>
 
@@ -746,9 +719,9 @@ export const WhyAtplView = () => {
                 <button
                   onClick={toggleTour}
                   style={{
-                    background: isTourPlaying ? 'rgba(0, 240, 255, 0.22)' : 'rgba(255, 255, 255, 0.08)',
-                    border: isTourPlaying ? '1px solid #00f0ff' : '1px solid rgba(255, 255, 255, 0.2)',
-                    color: isTourPlaying ? '#00f0ff' : '#ffffff',
+                    background: isTourPlaying ? '#eff6ff' : '#f8fafc',
+                    border: isTourPlaying ? '1px solid #0071ba' : '1px solid #cbd5e1',
+                    color: isTourPlaying ? '#0071ba' : '#0f172a',
                     borderRadius: '6px',
                     padding: '0.35rem 0.75rem',
                     fontSize: '0.76rem',
@@ -757,12 +730,12 @@ export const WhyAtplView = () => {
                     display: 'inline-flex',
                     alignItems: 'center',
                     gap: '0.35rem',
-                    boxShadow: isTourPlaying ? '0 0 14px rgba(0, 240, 255, 0.45)' : 'none',
+                    boxShadow: isTourPlaying ? '0 2px 8px rgba(0, 113, 186, 0.16)' : 'none',
                     transition: 'all 0.15s ease'
                   }}
                   title={isTourPlaying ? 'Pause Automated Plant Tour' : 'Resume Automated Plant Tour'}
                 >
-                  {isTourPlaying ? <Pause size={13} color="#00f0ff" /> : <Play size={13} color="#ffffff" />}
+                  {isTourPlaying ? <Pause size={13} color="#0071ba" /> : <Play size={13} color="#0071ba" />}
                   <span>{isTourPlaying ? '❚❚ Pause Tour' : '▶ Start Tour'}</span>
                 </button>
               )}
@@ -770,9 +743,9 @@ export const WhyAtplView = () => {
               <button
                 onClick={() => setIsHeroExpanded(prev => !prev)}
                 style={{
-                  background: isHeroExpanded ? 'rgba(0, 113, 186, 0.35)' : 'rgba(255, 255, 255, 0.08)',
-                  border: isHeroExpanded ? '1px solid #00f0ff' : '1px solid rgba(255, 255, 255, 0.2)',
-                  color: isHeroExpanded ? '#00f0ff' : '#ffffff',
+                  background: isHeroExpanded ? '#eff6ff' : '#f8fafc',
+                  border: isHeroExpanded ? '1px solid #0071ba' : '1px solid #cbd5e1',
+                  color: isHeroExpanded ? '#0071ba' : '#0f172a',
                   borderRadius: '6px',
                   padding: '0.35rem 0.75rem',
                   fontSize: '0.76rem',
@@ -792,9 +765,9 @@ export const WhyAtplView = () => {
               <button
                 onClick={toggleFullscreen}
                 style={{
-                  background: isFullscreen ? '#0071ba' : 'rgba(0, 240, 255, 0.15)',
-                  border: '1px solid #00f0ff',
-                  color: '#ffffff',
+                  background: isFullscreen ? '#0071ba' : '#eff6ff',
+                  border: '1px solid #0071ba',
+                  color: isFullscreen ? '#ffffff' : '#0071ba',
                   borderRadius: '6px',
                   padding: '0.35rem 0.85rem',
                   fontSize: '0.76rem',
@@ -803,12 +776,11 @@ export const WhyAtplView = () => {
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: '0.35rem',
-                  boxShadow: '0 0 12px rgba(0, 240, 255, 0.35)',
                   transition: 'all 0.15s ease'
                 }}
                 title={isFullscreen ? 'Exit Fullscreen Monitor View' : 'Open True Fullscreen Monitor View'}
               >
-                <Maximize2 size={13} color="#00f0ff" />
+                <Maximize2 size={13} color={isFullscreen ? '#ffffff' : '#0071ba'} />
                 <span>{isFullscreen ? 'Exit Fullscreen' : '⛶ Fullscreen Monitor'}</span>
               </button>
 
@@ -1597,9 +1569,11 @@ export const WhyAtplView = () => {
           5. METRICS COUNTER BAR & ENTERPRISE ROSTER
          ========================================================================= */}
       <section style={{
-        backgroundColor: '#040812',
+        backgroundColor: '#071326',
+        backgroundImage: 'linear-gradient(135deg, #061021 0%, #0b1c36 55%, #0e264a 100%)',
         color: '#ffffff',
-        padding: '4.5rem 1.5rem'
+        padding: '4.5rem 1.5rem',
+        borderTop: '1px solid rgba(56, 189, 248, 0.2)'
       }}>
         <div style={{ maxWidth: '1240px', margin: '0 auto' }}>
           
@@ -1608,46 +1582,46 @@ export const WhyAtplView = () => {
             gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
             gap: '2.5rem',
             textAlign: 'center',
-            marginBottom: '4rem'
+            marginBottom: '3.5rem'
           }}>
             <div>
-              <div style={{ fontSize: 'clamp(2.5rem, 4vw, 3.5rem)', fontWeight: 900, color: '#00f0ff', lineHeight: 1 }}>
-                500+
+              <div style={{ fontSize: 'clamp(2.5rem, 4vw, 3.5rem)', fontWeight: 900, color: '#38bdf8', lineHeight: 1 }}>
+                250+
               </div>
-              <div style={{ fontSize: '0.86rem', color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.06em', marginTop: '0.5rem' }}>
-                Plant Automations Across India
+              <div style={{ fontSize: '0.86rem', color: '#cbd5e1', textTransform: 'uppercase', letterSpacing: '0.06em', marginTop: '0.5rem' }}>
+                Enterprise Plants Automated
               </div>
             </div>
 
             <div>
-              <div style={{ fontSize: 'clamp(2.5rem, 4vw, 3.5rem)', fontWeight: 900, color: '#10b981', lineHeight: 1 }}>
+              <div style={{ fontSize: 'clamp(2.5rem, 4vw, 3.5rem)', fontWeight: 900, color: '#34d399', lineHeight: 1 }}>
                 99.985%
               </div>
-              <div style={{ fontSize: '0.86rem', color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.06em', marginTop: '0.5rem' }}>
+              <div style={{ fontSize: '0.86rem', color: '#cbd5e1', textTransform: 'uppercase', letterSpacing: '0.06em', marginTop: '0.5rem' }}>
                 First-Pass Read &amp; QC Accuracy
               </div>
             </div>
 
             <div>
-              <div style={{ fontSize: 'clamp(2.5rem, 4vw, 3.5rem)', fontWeight: 900, color: '#E85874', lineHeight: 1 }}>
+              <div style={{ fontSize: 'clamp(2.5rem, 4vw, 3.5rem)', fontWeight: 900, color: '#fb7185', lineHeight: 1 }}>
                 14,000,000+
               </div>
-              <div style={{ fontSize: '0.86rem', color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.06em', marginTop: '0.5rem' }}>
+              <div style={{ fontSize: '0.86rem', color: '#cbd5e1', textTransform: 'uppercase', letterSpacing: '0.06em', marginTop: '0.5rem' }}>
                 Parts Inspected With Zero Escape
               </div>
             </div>
 
             <div>
-              <div style={{ fontSize: 'clamp(2.5rem, 4vw, 3.5rem)', fontWeight: 900, color: '#38bdf8', lineHeight: 1 }}>
+              <div style={{ fontSize: 'clamp(2.5rem, 4vw, 3.5rem)', fontWeight: 900, color: '#60a5fa', lineHeight: 1 }}>
                 &lt; 4 Hours
               </div>
-              <div style={{ fontSize: '0.86rem', color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.06em', marginTop: '0.5rem' }}>
-                Guaranteed Emergency On-Site SLA
+              <div style={{ fontSize: '0.86rem', color: '#cbd5e1', textTransform: 'uppercase', letterSpacing: '0.06em', marginTop: '0.5rem' }}>
+                Emergency On-Site SLA (South India)
               </div>
             </div>
           </div>
 
-          <div style={{ textAlign: 'center', color: '#64748b', fontSize: '0.88rem', fontWeight: 600 }}>
+          <div style={{ textAlign: 'center', color: '#94a3b8', fontSize: '0.88rem', fontWeight: 600 }}>
             TRUSTED BY LEADERS IN AUTOMOTIVE, EV, PHARMACEUTICALS, AND 3PL LOGISTICS
           </div>
 
@@ -1660,10 +1634,11 @@ export const WhyAtplView = () => {
           7. BOTTOM CALL TO ACTION BANNER
          ========================================================================= */}
       <section style={{
-        background: 'linear-gradient(135deg, #0f172a 0%, #040812 100%)',
+        background: 'linear-gradient(135deg, #0b1c36 0%, #061021 100%)',
         color: '#ffffff',
         padding: '5rem 1.5rem',
-        textAlign: 'center'
+        textAlign: 'center',
+        borderTop: '1px solid rgba(56, 189, 248, 0.14)'
       }}>
         <div style={{ maxWidth: '820px', margin: '0 auto' }}>
           <h2 style={{
@@ -1673,24 +1648,24 @@ export const WhyAtplView = () => {
             margin: '0 0 1.25rem',
             fontFamily: 'var(--font-display, sans-serif)'
           }}>
-            Ready to Make Your Factory Automation Flawless?
+            Ready to Automate Your Production Line?
           </h2>
-          <p style={{ fontSize: '1.05rem', color: '#94a3b8', lineHeight: 1.65, margin: '0 0 2.5rem' }}>
-            Schedule an on-site feasibility study with senior ATPL automation engineers. We will inspect your line, test sample parts, and provide an integration blueprint within 5 business days.
+          <p style={{ fontSize: '1.05rem', color: '#cbd5e1', lineHeight: 1.65, margin: '0 0 2.5rem' }}>
+            Schedule an on-site feasibility study with ATPL automation engineers. We inspect your line, validate sample parts, and deliver a practical integration blueprint within 5 business days.
           </p>
           <div style={{ display: 'flex', justifyContent: 'center', gap: '1rem', flexWrap: 'wrap' }}>
             <button
               onClick={() => openDemoModal()}
               style={{
-                background: 'linear-gradient(135deg, #0071ba 0%, #00f0ff 100%)',
-                color: '#040812',
-                border: 'none',
+                background: 'linear-gradient(135deg, #0071ba 0%, #0284c7 100%)',
+                color: '#ffffff',
+                border: '1px solid #38bdf8',
                 padding: '0.9rem 2.2rem',
                 borderRadius: '8px',
                 fontWeight: 800,
                 fontSize: '1rem',
                 cursor: 'pointer',
-                boxShadow: '0 0 25px rgba(0, 240, 255, 0.4)'
+                boxShadow: '0 8px 24px rgba(0, 113, 186, 0.4)'
               }}
             >
               Book On-Site Line Audit

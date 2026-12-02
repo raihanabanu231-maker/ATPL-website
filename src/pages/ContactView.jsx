@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { useApp } from '../../context/AppContext';
-import { Mail, Phone, MapPin, Send, MessageSquare, CheckCircle, Sparkles, Building, User } from 'lucide-react';
+import { useApp } from '../context/AppContext';
+import { Mail, Phone, MapPin, Send, MessageSquare, CheckCircle, Sparkles, Building, Building2, User, Tag, Laptop, Wrench, Briefcase, Factory, FlaskConical, Landmark } from 'lucide-react';
 import confetti from 'canvas-confetti';
 
 export const ContactView = () => {
@@ -9,11 +9,11 @@ export const ContactView = () => {
   const [activeTopic, setActiveTopic] = useState('demo');
 
   const topics = [
-    { id: 'demo', label: '✨ 3D Plant Demo', solution: '3D Smart Factory & Automation Tour' },
-    { id: 'hardware', label: '🏷️ Hardware & RFID RFQ', solution: 'UHF RFID Portals & Scanners' },
-    { id: 'software', label: '💻 Software & WMS Suite', solution: 'Perfect Store™ WMS & Serialization' },
-    { id: 'amc', label: '🔧 24/7 AMC Support Desk', solution: 'Emergency Field AMC & Service' },
-    { id: 'offices', label: '🏢 Corporate Offices', solution: null }
+    { id: 'demo', label: '3D Plant Demo', icon: Sparkles, solution: '3D Smart Factory & Automation Tour' },
+    { id: 'hardware', label: 'Hardware & RFID RFQ', icon: Tag, solution: 'UHF RFID Portals & Scanners' },
+    { id: 'software', label: 'Software & WMS Suite', icon: Laptop, solution: 'Perfect Store™ WMS & Serialization' },
+    { id: 'amc', label: '24/7 AMC Support Desk', icon: Wrench, solution: 'Emergency Field AMC & Service' },
+    { id: 'offices', label: 'Corporate Offices', icon: Building2, solution: null }
   ];
 
   const handleTopicClick = (topic) => {
@@ -161,10 +161,10 @@ export const ContactView = () => {
             <Sparkles size={14} />
             <span>LET'S BUILD THE FUTURE TOGETHER</span>
           </div>
-          <h1 style={{ fontSize: '2.5rem', color: '#ffffff', marginBottom: '1rem' }}>
+          <h1 style={{ fontSize: 'clamp(2rem, 4vw, 2.75rem)', color: '#0f172a', marginBottom: '1rem', fontWeight: 800 }}>
             Connect with <span className="gradient-text">Our Automation Engineers</span>
           </h1>
-          <p style={{ color: '#94a3b8', fontSize: '1rem', lineHeight: 1.6, marginBottom: '2.25rem' }}>
+          <p style={{ color: '#475569', fontSize: '1.02rem', lineHeight: 1.65, marginBottom: '2.25rem' }}>
             Whether you are planning a new RFID-enabled warehouse, deploying AI vision inspection, or upgrading industrial barcode infrastructure, our experts are ready to assist.
           </p>
 
@@ -177,48 +177,55 @@ export const ContactView = () => {
             maxWidth: '900px',
             margin: '0 auto 2.5rem auto'
           }}>
-            {topics.map(t => (
-              <motion.button
-                key={t.id}
-                whileHover={{ scale: 1.03 }}
-                whileTap={{ scale: 0.97 }}
-                transition={{ duration: 0.15 }}
-                onClick={() => handleTopicClick(t)}
-                style={{
-                  backgroundColor: activeTopic === t.id ? '#0071ba' : 'rgba(255, 255, 255, 0.05)',
-                  border: activeTopic === t.id ? '2px solid #0071ba' : '1px solid rgba(255, 255, 255, 0.15)',
-                  color: '#ffffff',
-                  padding: '0.55rem 1.15rem',
-                  borderRadius: '10px',
-                  fontSize: '0.88rem',
-                  fontWeight: activeTopic === t.id ? 700 : 500,
-                  cursor: 'pointer',
-                  boxShadow: activeTopic === t.id ? '0 4px 15px rgba(0, 113, 186, 0.4)' : 'none'
-                }}
-              >
-                {t.label}
-              </motion.button>
-            ))}
+            {topics.map(t => {
+              const Icon = t.icon;
+              return (
+                <motion.button
+                  key={t.id}
+                  whileHover={{ scale: 1.03 }}
+                  whileTap={{ scale: 0.97 }}
+                  transition={{ duration: 0.15 }}
+                  onClick={() => handleTopicClick(t)}
+                  style={{
+                    backgroundColor: activeTopic === t.id ? '#0071ba' : '#ffffff',
+                    border: activeTopic === t.id ? '1.5px solid #0071ba' : '1.5px solid #cbd5e1',
+                    color: activeTopic === t.id ? '#ffffff' : '#0f172a',
+                    padding: '0.55rem 1.15rem',
+                    borderRadius: '10px',
+                    fontSize: '0.88rem',
+                    fontWeight: activeTopic === t.id ? 700 : 600,
+                    cursor: 'pointer',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '0.45rem',
+                    boxShadow: activeTopic === t.id ? '0 4px 15px rgba(0, 113, 186, 0.25)' : '0 1px 3px rgba(15, 23, 42, 0.04)'
+                  }}
+                >
+                  <Icon size={15} color={activeTopic === t.id ? '#ffffff' : '#0071ba'} />
+                  <span>{t.label}</span>
+                </motion.button>
+              );
+            })}
           </div>
 
           {/* WhatsApp Direct Support Hub (Sales, Software, Service) */}
           <div style={{
-            background: 'linear-gradient(135deg, rgba(37, 211, 102, 0.12) 0%, rgba(18, 140, 126, 0.12) 100%)',
-            border: '1.5px solid rgba(37, 211, 102, 0.4)',
+            background: 'linear-gradient(135deg, #ecfdf5 0%, #f0fdfa 100%)',
+            border: '1.5px solid #6ee7b7',
             borderRadius: '16px',
             padding: '1.75rem 2rem',
             maxWidth: '960px',
             margin: '0 auto',
-            boxShadow: '0 10px 30px rgba(37, 211, 102, 0.1)'
+            boxShadow: '0 10px 30px rgba(16, 185, 129, 0.08)'
           }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem', marginBottom: '0.5rem' }}>
-              <span style={{ fontSize: '1.4rem' }}>💬</span>
-              <h3 style={{ color: '#ffffff', fontSize: '1.25rem', fontWeight: 800, margin: 0 }}>
+              <MessageSquare size={20} color="#059669" />
+              <h3 style={{ color: '#0f172a', fontSize: '1.25rem', fontWeight: 800, margin: 0 }}>
                 Instant Departmental WhatsApp Direct Channels
               </h3>
             </div>
-            <p style={{ color: '#cbd5e1', fontSize: '0.9rem', marginBottom: '1.25rem' }}>
-              Connect directly with our dedicated technical & sales desks for instant WhatsApp assistance:
+            <p style={{ color: '#475569', fontSize: '0.92rem', marginBottom: '1.25rem' }}>
+              Connect directly with our dedicated technical &amp; sales desks for instant WhatsApp assistance:
             </p>
 
             <div style={{
@@ -252,11 +259,11 @@ export const ContactView = () => {
                   e.currentTarget.style.backgroundColor = '#128C7E';
                 }}
               >
-                <span style={{ fontSize: '1.6rem' }}>💼</span>
+                <Briefcase size={22} />
                 <div style={{ textAlign: 'left' }}>
                   <div style={{ fontWeight: 800, fontSize: '0.95rem' }}>Sales Support</div>
                   <div style={{ fontSize: '0.78rem', opacity: 0.95 }}>WhatsApp: +91 63808 59963</div>
-                  <div style={{ fontSize: '0.72rem', opacity: 0.8 }}>RFQs & Quotations</div>
+                  <div style={{ fontSize: '0.72rem', opacity: 0.85 }}>RFQs &amp; Quotations</div>
                 </div>
               </a>
 
@@ -286,11 +293,11 @@ export const ContactView = () => {
                   e.currentTarget.style.backgroundColor = '#0071ba';
                 }}
               >
-                <span style={{ fontSize: '1.6rem' }}>💻</span>
+                <Laptop size={22} />
                 <div style={{ textAlign: 'left' }}>
                   <div style={{ fontWeight: 800, fontSize: '0.95rem' }}>Software Support</div>
                   <div style={{ fontSize: '0.78rem', opacity: 0.95 }}>WhatsApp: +91 93421 73484</div>
-                  <div style={{ fontSize: '0.72rem', opacity: 0.8 }}>WMS, Trace & AI Helpdesk</div>
+                  <div style={{ fontSize: '0.72rem', opacity: 0.85 }}>WMS, Trace &amp; AI Helpdesk</div>
                 </div>
               </a>
 
@@ -320,11 +327,11 @@ export const ContactView = () => {
                   e.currentTarget.style.backgroundColor = '#b45309';
                 }}
               >
-                <span style={{ fontSize: '1.6rem' }}>🔧</span>
+                <Wrench size={22} />
                 <div style={{ textAlign: 'left' }}>
-                  <div style={{ fontWeight: 800, fontSize: '0.95rem' }}>Service & AMC Support</div>
+                  <div style={{ fontWeight: 800, fontSize: '0.95rem' }}>Service &amp; AMC Support</div>
                   <div style={{ fontSize: '0.78rem', opacity: 0.95 }}>WhatsApp: +91 72001 57626</div>
-                  <div style={{ fontSize: '0.72rem', opacity: 0.8 }}>Emergency Field AMC</div>
+                  <div style={{ fontSize: '0.72rem', opacity: 0.85 }}>Emergency Field AMC</div>
                 </div>
               </a>
             </div>
@@ -344,96 +351,96 @@ export const ContactView = () => {
             transition={{ duration: 0.35, ease: [0.23, 1, 0.32, 1] }}
             style={{ padding: '2.5rem', scrollMarginTop: '6rem' }}
           >
-            <h3 style={{ fontSize: '1.45rem', color: '#ffffff', marginBottom: '1.5rem' }}>Corporate Offices & Network</h3>
+            <h3 style={{ fontSize: '1.45rem', color: '#0f172a', marginBottom: '1.5rem' }}>Corporate Offices &amp; Network</h3>
 
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1.25rem', marginBottom: '1.75rem' }}>
-              <div style={{ backgroundColor: 'rgba(255, 255, 255, 0.03)', padding: '1rem', borderRadius: '10px', border: '1px solid rgba(255, 255, 255, 0.08)' }}>
-                <strong style={{ color: 'var(--cyan-primary)', display: 'block', fontSize: '0.88rem', marginBottom: '0.25rem' }}>
-                  🏢 Head Office (Chennai)
+              <div style={{ backgroundColor: '#f8fafc', padding: '1rem', borderRadius: '10px', border: '1px solid #e2e8f0' }}>
+                <strong style={{ color: '#0071ba', display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.88rem', marginBottom: '0.25rem' }}>
+                  <Building2 size={15} /> Head Office (Chennai)
                 </strong>
-                <p style={{ color: '#cbd5e1', fontSize: '0.82rem', lineHeight: 1.5, margin: 0 }}>
+                <p style={{ color: '#475569', fontSize: '0.84rem', lineHeight: 1.5, margin: 0 }}>
                   TIDEL Park, G11 Ground Floor, Canal Bank Road, Taramani, Chennai - 600113
                 </p>
               </div>
 
-              <div style={{ backgroundColor: 'rgba(255, 255, 255, 0.03)', padding: '1rem', borderRadius: '10px', border: '1px solid rgba(255, 255, 255, 0.08)' }}>
-                <strong style={{ color: 'var(--cyan-primary)', display: 'block', fontSize: '0.88rem', marginBottom: '0.25rem' }}>
-                  🏛️ Registered Office
+              <div style={{ backgroundColor: '#f8fafc', padding: '1rem', borderRadius: '10px', border: '1px solid #e2e8f0' }}>
+                <strong style={{ color: '#0071ba', display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.88rem', marginBottom: '0.25rem' }}>
+                  <Landmark size={15} /> Registered Office
                 </strong>
-                <p style={{ color: '#cbd5e1', fontSize: '0.82rem', lineHeight: 1.5, margin: 0 }}>
+                <p style={{ color: '#475569', fontSize: '0.84rem', lineHeight: 1.5, margin: 0 }}>
                   275/11, S1, Second Floor, Gandhi Road, West Tambaram, Chennai - 600045
                 </p>
               </div>
 
-              <div style={{ backgroundColor: 'rgba(255, 255, 255, 0.03)', padding: '1rem', borderRadius: '10px', border: '1px solid rgba(255, 255, 255, 0.08)' }}>
-                <strong style={{ color: '#38bdf8', display: 'block', fontSize: '0.88rem', marginBottom: '0.25rem' }}>
-                  📍 Branch 1: Bangalore Hub
+              <div style={{ backgroundColor: '#f8fafc', padding: '1rem', borderRadius: '10px', border: '1px solid #e2e8f0' }}>
+                <strong style={{ color: '#0071ba', display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.88rem', marginBottom: '0.25rem' }}>
+                  <MapPin size={15} /> Branch 1: Bangalore Hub
                 </strong>
-                <p style={{ color: '#cbd5e1', fontSize: '0.82rem', lineHeight: 1.5, margin: 0 }}>
+                <p style={{ color: '#475569', fontSize: '0.84rem', lineHeight: 1.5, margin: 0 }}>
                   Novel Tech Park, 46/4, GB Palya, Kudlu Gate, Bangalore - 560068
                 </p>
               </div>
 
-              <div style={{ backgroundColor: 'rgba(255, 255, 255, 0.03)', padding: '1rem', borderRadius: '10px', border: '1px solid rgba(255, 255, 255, 0.08)' }}>
-                <strong style={{ color: '#38bdf8', display: 'block', fontSize: '0.88rem', marginBottom: '0.25rem' }}>
-                  🔬 Branch 2: Madurai R&D
+              <div style={{ backgroundColor: '#f8fafc', padding: '1rem', borderRadius: '10px', border: '1px solid #e2e8f0' }}>
+                <strong style={{ color: '#0071ba', display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.88rem', marginBottom: '0.25rem' }}>
+                  <FlaskConical size={15} /> Branch 2: Madurai R&amp;D
                 </strong>
-                <p style={{ color: '#cbd5e1', fontSize: '0.82rem', lineHeight: 1.5, margin: 0 }}>
+                <p style={{ color: '#475569', fontSize: '0.84rem', lineHeight: 1.5, margin: 0 }}>
                   TCE, Thiyagarajar College Of Engineering, Madurai - 625015
                 </p>
               </div>
 
-              <div style={{ backgroundColor: 'rgba(255, 255, 255, 0.03)', padding: '1rem', borderRadius: '10px', border: '1px solid rgba(255, 255, 255, 0.08)' }}>
-                <strong style={{ color: '#38bdf8', display: 'block', fontSize: '0.88rem', marginBottom: '0.25rem' }}>
-                  ⚙️ Branch 3: Pune Industrial Hub
+              <div style={{ backgroundColor: '#f8fafc', padding: '1rem', borderRadius: '10px', border: '1px solid #e2e8f0' }}>
+                <strong style={{ color: '#0071ba', display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.88rem', marginBottom: '0.25rem' }}>
+                  <Wrench size={15} /> Branch 3: Pune Industrial Hub
                 </strong>
-                <p style={{ color: '#cbd5e1', fontSize: '0.82rem', lineHeight: 1.5, margin: 0 }}>
+                <p style={{ color: '#475569', fontSize: '0.84rem', lineHeight: 1.5, margin: 0 }}>
                   102, Suman Business Center, Kalyani Nagar, Pune, Maharashtra - 411014
                 </p>
               </div>
 
-              <div style={{ backgroundColor: 'rgba(255, 255, 255, 0.03)', padding: '1rem', borderRadius: '10px', border: '1px solid rgba(255, 255, 255, 0.08)' }}>
-                <strong style={{ color: '#38bdf8', display: 'block', fontSize: '0.88rem', marginBottom: '0.25rem' }}>
-                  🏭 Branch 4: Hosur Manufacturing Hub
+              <div style={{ backgroundColor: '#f8fafc', padding: '1rem', borderRadius: '10px', border: '1px solid #e2e8f0' }}>
+                <strong style={{ color: '#0071ba', display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.88rem', marginBottom: '0.25rem' }}>
+                  <Factory size={15} /> Branch 4: Hosur Manufacturing Hub
                 </strong>
-                <p style={{ color: '#cbd5e1', fontSize: '0.82rem', lineHeight: 1.5, margin: 0 }}>
+                <p style={{ color: '#475569', fontSize: '0.84rem', lineHeight: 1.5, margin: 0 }}>
                   Plot no-51, 2/749-6 MM.Nagar, Mookandapalli, Hosur - 635126
                 </p>
               </div>
             </div>
 
-            <div style={{ marginBottom: '1.5rem', backgroundColor: 'rgba(0, 113, 186, 0.1)', padding: '1.25rem', borderRadius: '12px', border: '1px solid rgba(56, 189, 248, 0.25)' }}>
-              <strong style={{ color: '#ffffff', display: 'block', fontSize: '0.96rem', marginBottom: '0.5rem' }}>
-                📞 Direct Phone & Mobile Desks
+            <div style={{ marginBottom: '1.5rem', backgroundColor: '#eff6ff', padding: '1.25rem', borderRadius: '12px', border: '1px solid #bfdbfe' }}>
+              <strong style={{ color: '#0f172a', display: 'flex', alignItems: 'center', gap: '0.45rem', fontSize: '0.96rem', marginBottom: '0.5rem' }}>
+                <Phone size={16} color="#0071ba" /> Direct Phone &amp; Mobile Desks
               </strong>
-              <div style={{ color: '#cbd5e1', fontSize: '0.88rem', lineHeight: 1.7, display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '0.5rem' }}>
-                <div><strong>Toll Free:</strong> <a href="tel:1800120774777" style={{ color: '#38bdf8', fontWeight: 700 }}>1800 120 774777</a></div>
+              <div style={{ color: '#334155', fontSize: '0.88rem', lineHeight: 1.7, display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '0.5rem' }}>
+                <div><strong>Toll Free:</strong> <a href="tel:1800120774777" style={{ color: '#0071ba', fontWeight: 700 }}>1800 120 774777</a></div>
                 <div><strong>Chennai Desk:</strong> 044 3553 7618</div>
-                <div><strong>Sales / WhatsApp:</strong> <a href="tel:+916380859963" style={{ color: '#34d399', fontWeight: 700 }}>+91 63808 59963</a></div>
-                <div><strong>Direct Line:</strong> <a href="tel:+917305535993" style={{ color: '#38bdf8' }}>+91 73055 35993</a></div>
-                <div><strong>Direct Line:</strong> <a href="tel:+917305635993" style={{ color: '#38bdf8' }}>+91 73056 35993</a></div>
-                <div><strong>Software Support:</strong> <a href="tel:+919342173484" style={{ color: '#38bdf8' }}>+91 93421 73484</a></div>
-                <div><strong>Service Mobile:</strong> <a href="tel:+917200157626" style={{ color: '#f59e0b' }}>+91 72001 57626</a></div>
+                <div><strong>Sales / WhatsApp:</strong> <a href="tel:+916380859963" style={{ color: '#047857', fontWeight: 700 }}>+91 63808 59963</a></div>
+                <div><strong>Direct Line:</strong> <a href="tel:+917305535993" style={{ color: '#0071ba' }}>+91 73055 35993</a></div>
+                <div><strong>Direct Line:</strong> <a href="tel:+917305635993" style={{ color: '#0071ba' }}>+91 73056 35993</a></div>
+                <div><strong>Software Support:</strong> <a href="tel:+919342173484" style={{ color: '#0071ba' }}>+91 93421 73484</a></div>
+                <div><strong>Service Mobile:</strong> <a href="tel:+917200157626" style={{ color: '#b45309', fontWeight: 600 }}>+91 72001 57626</a></div>
               </div>
             </div>
 
             <div style={{ marginBottom: '1.75rem' }}>
-              <strong style={{ color: 'var(--cyan-primary)', display: 'block', marginBottom: '0.35rem' }}>
-                📧 Official Departmental Emails
+              <strong style={{ color: '#0f172a', display: 'flex', alignItems: 'center', gap: '0.45rem', marginBottom: '0.35rem' }}>
+                <Mail size={16} color="#0071ba" /> Official Departmental Emails
               </strong>
-              <div style={{ color: '#cbd5e1', fontSize: '0.88rem', lineHeight: 1.6 }}>
-                <div><strong>Sales:</strong> <a href="mailto:sales@atplgroup.com" style={{ color: 'var(--cyan-primary)' }}>sales@atplgroup.com</a></div>
-                <div><strong>General:</strong> <a href="mailto:info@atplgroup.com" style={{ color: 'var(--cyan-primary)' }}>info@atplgroup.com</a></div>
-                <div><strong>Software Support:</strong> <a href="mailto:softwaresupport@atplgroup.com" style={{ color: 'var(--cyan-primary)' }}>softwaresupport@atplgroup.com</a></div>
-                <div><strong>Service Desk:</strong> <a href="mailto:support@atplgroup.com" style={{ color: 'var(--cyan-primary)' }}>support@atplgroup.com</a></div>
+              <div style={{ color: '#475569', fontSize: '0.88rem', lineHeight: 1.65 }}>
+                <div><strong>Sales:</strong> <a href="mailto:sales@atplgroup.com" style={{ color: '#0071ba', fontWeight: 600 }}>sales@atplgroup.com</a></div>
+                <div><strong>General:</strong> <a href="mailto:info@atplgroup.com" style={{ color: '#0071ba', fontWeight: 600 }}>info@atplgroup.com</a></div>
+                <div><strong>Software Support:</strong> <a href="mailto:softwaresupport@atplgroup.com" style={{ color: '#0071ba', fontWeight: 600 }}>softwaresupport@atplgroup.com</a></div>
+                <div><strong>Service Desk:</strong> <a href="mailto:support@atplgroup.com" style={{ color: '#0071ba', fontWeight: 600 }}>support@atplgroup.com</a></div>
               </div>
             </div>
 
-            <div style={{ background: 'rgba(0,240,255,0.06)', padding: '1.25rem', borderRadius: '12px', border: '1px solid rgba(0,240,255,0.25)' }}>
-              <strong style={{ color: '#ffffff', fontSize: '0.95rem', display: 'block', marginBottom: '0.25rem' }}>
-                ✨ Want an Interactive 3D Demo?
+            <div style={{ background: '#f0f9ff', padding: '1.25rem', borderRadius: '12px', border: '1px solid #bae6fd' }}>
+              <strong style={{ color: '#0f172a', fontSize: '0.95rem', display: 'flex', alignItems: 'center', gap: '0.4rem', marginBottom: '0.25rem' }}>
+                <Sparkles size={16} color="#0071ba" /> Want an Interactive 3D Demo?
               </strong>
-              <p style={{ color: '#94a3b8', fontSize: '0.85rem', marginBottom: '0.75rem' }}>
+              <p style={{ color: '#475569', fontSize: '0.85rem', marginBottom: '0.75rem' }}>
                 Experience our AI RoboGuide walking through all software and hardware products right in your browser.
               </p>
               <button 
@@ -459,20 +466,20 @@ export const ContactView = () => {
             style={{ padding: '2.5rem', scrollMarginTop: '6rem' }}
           >
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.5rem', flexWrap: 'wrap', gap: '0.5rem' }}>
-              <h3 style={{ fontSize: '1.45rem', color: '#ffffff', margin: 0 }}>Send Inquiry / Request PoC</h3>
+              <h3 style={{ fontSize: '1.45rem', color: '#0f172a', margin: 0 }}>Send Inquiry / Request PoC</h3>
               <span style={{
                 fontSize: '0.72rem',
                 fontWeight: 700,
-                color: isOnline ? '#34d399' : '#f59e0b',
-                backgroundColor: isOnline ? 'rgba(16, 185, 129, 0.15)' : 'rgba(245, 158, 11, 0.15)',
-                border: `1px solid ${isOnline ? 'rgba(16, 185, 129, 0.3)' : 'rgba(245, 158, 11, 0.3)'}`,
-                padding: '0.2rem 0.6rem',
+                color: isOnline ? '#047857' : '#b45309',
+                backgroundColor: isOnline ? '#ecfdf5' : '#fffbeb',
+                border: `1px solid ${isOnline ? '#a7f3d0' : '#fde68a'}`,
+                padding: '0.2rem 0.65rem',
                 borderRadius: '999px',
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '0.35rem'
               }}>
-                <span style={{ width: 6, height: 6, borderRadius: '50%', backgroundColor: isOnline ? '#34d399' : '#f59e0b', display: 'inline-block' }} />
+                <span style={{ width: 6, height: 6, borderRadius: '50%', backgroundColor: isOnline ? '#059669' : '#d97706', display: 'inline-block' }} />
                 {isOnline ? 'Online (Direct CRM Sync)' : 'Offline Resilient (Auto-Queue)'}
               </span>
             </div>
@@ -483,20 +490,20 @@ export const ContactView = () => {
                   width: '70px',
                   height: '70px',
                   borderRadius: '50%',
-                  background: isOfflineSaved ? 'rgba(245, 158, 11, 0.15)' : 'rgba(16, 185, 129, 0.15)',
-                  border: `2px solid ${isOfflineSaved ? '#f59e0b' : '#10b981'}`,
+                  background: isOfflineSaved ? '#fffbeb' : '#ecfdf5',
+                  border: `2px solid ${isOfflineSaved ? '#d97706' : '#059669'}`,
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
                   margin: '0 auto 1.5rem auto',
-                  boxShadow: `0 0 30px ${isOfflineSaved ? 'rgba(245, 158, 11, 0.4)' : 'rgba(16, 185, 129, 0.4)'}`
+                  boxShadow: `0 8px 24px ${isOfflineSaved ? 'rgba(217, 119, 6, 0.2)' : 'rgba(5, 150, 105, 0.2)'}`
                 }}>
-                  <CheckCircle size={38} color={isOfflineSaved ? '#f59e0b' : '#10b981'} />
+                  <CheckCircle size={38} color={isOfflineSaved ? '#d97706' : '#059669'} />
                 </div>
-                <h3 style={{ color: '#ffffff', fontSize: '1.35rem', marginBottom: '0.5rem' }}>
+                <h3 style={{ color: '#0f172a', fontSize: '1.35rem', marginBottom: '0.5rem' }}>
                   {isOfflineSaved ? 'Inquiry Saved Offline (Auto-Queued)' : 'Inquiry Transmitted to CRM!'}
                 </h3>
-                <p style={{ color: '#cbd5e1', fontSize: '0.92rem', maxWidth: '420px', margin: '0 auto 1.5rem auto' }}>
+                <p style={{ color: '#475569', fontSize: '0.92rem', maxWidth: '420px', margin: '0 auto 1.5rem auto' }}>
                   {isOfflineSaved 
                     ? 'Your inquiry is stored safely in local storage. As soon as your device reconnects to the network, it will automatically transmit to ATPL automation specialists.'
                     : 'Your request has been logged into the ATPL Admin Lead Queue. An automation specialist will get in touch with you shortly.'}
@@ -505,20 +512,20 @@ export const ContactView = () => {
                 {/* Option B: WhatsApp Fast-Track Notification */}
                 {submittedWaUrl && (
                   <div style={{
-                    background: 'linear-gradient(135deg, rgba(37, 211, 102, 0.15) 0%, rgba(18, 140, 126, 0.22) 100%)',
-                    border: '1.5px solid #25D366',
+                    background: 'linear-gradient(135deg, #ecfdf5 0%, #f0fdfa 100%)',
+                    border: '1.5px solid #10b981',
                     borderRadius: '12px',
                     padding: '1.25rem',
                     margin: '0 auto 1.5rem auto',
                     maxWidth: '460px',
                     textAlign: 'center',
-                    boxShadow: '0 8px 24px rgba(37, 211, 102, 0.2)'
+                    boxShadow: '0 8px 24px rgba(16, 185, 129, 0.12)'
                   }}>
-                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.45rem', color: '#25D366', fontWeight: 800, fontSize: '0.98rem', marginBottom: '0.35rem' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.45rem', color: '#047857', fontWeight: 800, fontSize: '0.98rem', marginBottom: '0.35rem' }}>
                       <MessageSquare size={18} />
                       <span>Instant WhatsApp Sales Desk Ping</span>
                     </div>
-                    <p style={{ color: '#cbd5e1', fontSize: '0.84rem', margin: '0 0 1rem 0', lineHeight: 1.5 }}>
+                    <p style={{ color: '#334155', fontSize: '0.84rem', margin: '0 0 1rem 0', lineHeight: 1.5 }}>
                       A formatted copy of your inquiry is ready to send directly to our Senior Engineering Desk on WhatsApp at <strong>+91 63808 59963</strong>.
                     </p>
                     <a
@@ -527,8 +534,8 @@ export const ContactView = () => {
                       rel="noopener noreferrer"
                       className="btn"
                       style={{
-                        background: '#25D366',
-                        color: '#060b14',
+                        background: '#16a34a',
+                        color: '#ffffff',
                         fontWeight: 800,
                         display: 'inline-flex',
                         alignItems: 'center',
@@ -536,7 +543,7 @@ export const ContactView = () => {
                         padding: '0.7rem 1.4rem',
                         borderRadius: '30px',
                         textDecoration: 'none',
-                        boxShadow: '0 4px 18px rgba(37, 211, 102, 0.45)',
+                        boxShadow: '0 4px 14px rgba(22, 163, 74, 0.35)',
                         fontSize: '0.88rem'
                       }}
                     >

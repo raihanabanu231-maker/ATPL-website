@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect, memo, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { useApp } from '../../context/AppContext';
+import { useApp } from '../context/AppContext';
 import { 
   Sparkles, 
   RotateCw, 
@@ -34,7 +34,7 @@ import {
   Award,
     ChevronLeft
 } from 'lucide-react';
-import { HardwareVideoMatrixGrid } from '../hardware/HardwareVideoMatrixGrid';
+import { HardwareVideoMatrixGrid } from '../components/hardware/HardwareVideoMatrixGrid';
 
 // 11 Real Customer Project Deployments explained by Archie Robot
 export const FACTORY_PROJECT_STATIONS = [
@@ -360,11 +360,12 @@ export const DigitalTwinDemosView = memo(() => {
       {/* STICKY QUICK-SWITCHER DOCK */}
       <div style={{
         position: 'sticky',
-        top: '72px',
+        top: '54px',
         zIndex: 900,
-        backgroundColor: 'rgba(6, 11, 20, 0.88)',
+        backgroundColor: 'rgba(255, 255, 255, 0.94)',
         backdropFilter: 'blur(16px)',
-        borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
+        WebkitBackdropFilter: 'blur(16px)',
+        borderBottom: '1px solid #e2e8f0',
         padding: '0.65rem 1rem'
       }}>
         <div style={{
@@ -378,16 +379,16 @@ export const DigitalTwinDemosView = memo(() => {
         }}>
           {/* Left: Quick Jump Navigation Pills */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
-            <span style={{ fontSize: '0.78rem', fontWeight: 800, color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.08em', marginRight: '0.25rem' }}>
+            <span style={{ fontSize: '0.78rem', fontWeight: 800, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.08em', marginRight: '0.25rem' }}>
               Jump To:
             </span>
 
             <button
               onClick={() => scrollToSection('3d-simulator')}
               style={{
-                backgroundColor: 'rgba(0, 240, 255, 0.08)',
-                border: '1px solid rgba(0, 240, 255, 0.35)',
-                color: '#00f0ff',
+                backgroundColor: '#eff6ff',
+                border: '1px solid #bfdbfe',
+                color: '#0071ba',
                 borderRadius: '999px',
                 padding: '0.35rem 0.85rem',
                 fontSize: '0.82rem',
@@ -398,18 +399,18 @@ export const DigitalTwinDemosView = memo(() => {
                 gap: '0.4rem',
                 transition: 'all 0.2s'
               }}
-              onMouseEnter={(e) => e.currentTarget.style.backgroundColor = 'rgba(0, 240, 255, 0.16)'}
-              onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'rgba(0, 240, 255, 0.08)'}
+              onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#dbeafe'}
+              onMouseLeave={(e) => e.currentTarget.style.backgroundColor = '#eff6ff'}
             >
-              <Sparkles size={13} color="#00f0ff" />
+              <Sparkles size={13} color="#0071ba" />
               <span>3D Plant Simulator</span>
             </button>
 
             <button
               onClick={() => scrollToSection('hardware-360-matrix')}
               style={{
-                backgroundColor: 'rgba(232, 88, 116, 0.08)',
-                border: '1px solid rgba(232, 88, 116, 0.35)',
+                backgroundColor: '#fff1f2',
+                border: '1px solid #fecdd3',
                 color: '#E85874',
                 borderRadius: '999px',
                 padding: '0.35rem 0.85rem',
@@ -421,8 +422,8 @@ export const DigitalTwinDemosView = memo(() => {
                 gap: '0.4rem',
                 transition: 'all 0.2s'
               }}
-              onMouseEnter={(e) => e.currentTarget.style.backgroundColor = 'rgba(232, 88, 116, 0.16)'}
-              onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'rgba(232, 88, 116, 0.08)'}
+              onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#ffe4e6'}
+              onMouseLeave={(e) => e.currentTarget.style.backgroundColor = '#fff1f2'}
             >
               <RotateCw size={13} color="#E85874" />
               <span>360° Product Demo Videos</span>
@@ -431,9 +432,9 @@ export const DigitalTwinDemosView = memo(() => {
             <button
               onClick={() => scrollToSection('stations-deepdive')}
               style={{
-                backgroundColor: 'rgba(255, 255, 255, 0.05)',
-                border: '1px solid rgba(255, 255, 255, 0.15)',
-                color: '#cbd5e1',
+                backgroundColor: '#f8fafc',
+                border: '1px solid #cbd5e1',
+                color: '#334155',
                 borderRadius: '999px',
                 padding: '0.35rem 0.85rem',
                 fontSize: '0.82rem',
@@ -444,11 +445,11 @@ export const DigitalTwinDemosView = memo(() => {
                 gap: '0.4rem',
                 transition: 'all 0.2s'
               }}
-              onMouseEnter={(e) => e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 0.1)'}
-              onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 0.05)'}
+              onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#f1f5f9'}
+              onMouseLeave={(e) => e.currentTarget.style.backgroundColor = '#f8fafc'}
             >
-              <Activity size={13} color="#10b981" />
-              <span>11 Project Deployments</span>
+              <Activity size={13} color="#059669" />
+              <span>12 Project Deployments</span>
             </button>
           </div>
 
@@ -457,9 +458,9 @@ export const DigitalTwinDemosView = memo(() => {
             <button
               onClick={toggleFullscreenSimulator}
               style={{
-                backgroundColor: isFullscreenSimulator ? '#00f0ff' : 'rgba(255, 255, 255, 0.06)',
-                border: isFullscreenSimulator ? '1px solid #00f0ff' : '1px solid rgba(255, 255, 255, 0.2)',
-                color: isFullscreenSimulator ? '#020b14' : '#ffffff',
+                backgroundColor: isFullscreenSimulator ? '#0071ba' : '#ffffff',
+                border: isFullscreenSimulator ? '1px solid #0071ba' : '1px solid #cbd5e1',
+                color: isFullscreenSimulator ? '#ffffff' : '#0f172a',
                 borderRadius: '8px',
                 padding: '0.35rem 0.75rem',
                 fontSize: '0.8rem',
@@ -479,7 +480,7 @@ export const DigitalTwinDemosView = memo(() => {
             <button
               onClick={() => openDemoModal('3d-twin-demos')}
               style={{
-                background: 'linear-gradient(135deg, #0071ba 0%, #00f0ff 100%)',
+                background: 'linear-gradient(135deg, #0071ba 0%, #0284c7 100%)',
                 border: 'none',
                 color: '#ffffff',
                 borderRadius: '8px',
@@ -490,7 +491,7 @@ export const DigitalTwinDemosView = memo(() => {
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '0.4rem',
-                boxShadow: '0 4px 14px rgba(0, 113, 186, 0.35)'
+                boxShadow: '0 4px 12px rgba(0, 113, 186, 0.25)'
               }}
             >
               <span>Book Plant Walkthrough</span>
@@ -511,26 +512,26 @@ export const DigitalTwinDemosView = memo(() => {
       }}>
         
         {/* Live System Badge */}
-        <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '6px 16px', borderRadius: '999px', backgroundColor: 'rgba(0, 240, 255, 0.08)', backdropFilter: 'blur(10px)', border: '1px solid rgba(0, 240, 255, 0.35)', marginBottom: '1.25rem' }}>
-          <span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#00f0ff', boxShadow: '0 0 10px #00f0ff', display: 'inline-block' }} />
-          <span style={{ fontSize: '11px', fontWeight: 800, letterSpacing: '0.08em', color: '#00f0ff', textTransform: 'uppercase' }}>
+        <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '6px 16px', borderRadius: '999px', backgroundColor: '#eff6ff', border: '1px solid #bfdbfe', marginBottom: '1.25rem' }}>
+          <span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#0071ba', boxShadow: '0 0 8px rgba(0, 113, 186, 0.5)', display: 'inline-block' }} />
+          <span style={{ fontSize: '11px', fontWeight: 800, letterSpacing: '0.08em', color: '#0071ba', textTransform: 'uppercase' }}>
             SEE THE SYSTEM WORKING // INTERACTIVE LIVE DEMONSTRATION HUB
           </span>
         </div>
 
         {/* Main Headline */}
         <h1 style={{
-          fontSize: 'clamp(2.3rem, 5vw, 3.8rem)',
+          fontSize: 'clamp(2.3rem, 5vw, 3.6rem)',
           fontWeight: 900,
           letterSpacing: '-0.035em',
           lineHeight: 1.12,
-          color: '#ffffff',
+          color: '#0f172a',
           margin: '0 auto 1.25rem auto',
           maxWidth: '960px'
         }}>
           3D Twin Simulator &amp;{' '}
           <span style={{
-            background: 'linear-gradient(135deg, #00f0ff 0%, #38bdf8 45%, #E85874 100%)',
+            background: 'linear-gradient(135deg, #0071ba 0%, #0284c7 60%, #E85874 100%)',
             WebkitBackgroundClip: 'text',
             WebkitTextFillColor: 'transparent',
             display: 'inline-block'
@@ -541,51 +542,51 @@ export const DigitalTwinDemosView = memo(() => {
 
         {/* Subtitle explaining why a live demonstration beats a blog */}
         <p style={{
-          fontSize: 'clamp(1rem, 1.8vw, 1.2rem)',
-          color: '#94a3b8',
-          lineHeight: 1.6,
+          fontSize: 'clamp(1rem, 1.8vw, 1.18rem)',
+          color: '#475569',
+          lineHeight: 1.65,
           maxWidth: '820px',
           margin: '0 auto 2rem auto',
           fontWeight: 400
         }}>
           A blog post cannot show how a conveyor imager decodes 1,200 scans a minute or how an RFID gate captures 500 tags simultaneously. 
-          Experience our systems in action: <strong style={{ color: '#e2e8f0' }}>let Archie the robot guide you through real client projects in 3D</strong>, or <strong style={{ color: '#e2e8f0' }}>inspect authentic 360° rotating video turntables</strong> for all 20 industrial hardware devices.
+          Experience our systems in action: <strong style={{ color: '#0f172a' }}>let Archie the robot guide you through real client projects in 3D</strong>, or <strong style={{ color: '#0f172a' }}>inspect authentic 360° rotating video turntables</strong> for all 20 industrial hardware devices.
         </p>
 
         {/* Key Metrics Strip */}
         <div style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
           gap: '1rem',
           maxWidth: '980px',
           margin: '0 auto 2.5rem auto'
         }}>
           <div style={{
-            backgroundColor: 'rgba(15, 23, 42, 0.65)',
-            border: '1px solid rgba(255, 255, 255, 0.08)',
+            backgroundColor: '#ffffff',
+            border: '1px solid #e2e8f0',
             borderRadius: '12px',
-            padding: '1rem 1.25rem',
+            padding: '1.1rem 1.25rem',
             textAlign: 'left',
-            backdropFilter: 'blur(8px)'
+            boxShadow: '0 4px 14px rgba(15, 23, 42, 0.04)'
           }}>
             <div style={{ fontSize: '0.74rem', color: '#64748b', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '0.3rem' }}>
               3D Smart Factory
             </div>
-            <div style={{ fontSize: '1.4rem', fontWeight: 900, color: '#00f0ff', letterSpacing: '-0.02em' }}>
-              11 Enterprise Projects
+            <div style={{ fontSize: '1.4rem', fontWeight: 900, color: '#0071ba', letterSpacing: '-0.02em' }}>
+              12 Enterprise Projects
             </div>
-            <div style={{ fontSize: '0.78rem', color: '#94a3b8', marginTop: '0.2rem' }}>
+            <div style={{ fontSize: '0.78rem', color: '#475569', marginTop: '0.2rem' }}>
               Ola Electric, Apollo, Pegatron &amp; more
             </div>
           </div>
 
           <div style={{
-            backgroundColor: 'rgba(15, 23, 42, 0.65)',
-            border: '1px solid rgba(255, 255, 255, 0.08)',
+            backgroundColor: '#ffffff',
+            border: '1px solid #e2e8f0',
             borderRadius: '12px',
-            padding: '1rem 1.25rem',
+            padding: '1.1rem 1.25rem',
             textAlign: 'left',
-            backdropFilter: 'blur(8px)'
+            boxShadow: '0 4px 14px rgba(15, 23, 42, 0.04)'
           }}>
             <div style={{ fontSize: '0.74rem', color: '#64748b', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '0.3rem' }}>
               Product Demo Rigs
@@ -593,26 +594,26 @@ export const DigitalTwinDemosView = memo(() => {
             <div style={{ fontSize: '1.4rem', fontWeight: 900, color: '#E85874', letterSpacing: '-0.02em' }}>
               20 Video Turntables
             </div>
-            <div style={{ fontSize: '0.78rem', color: '#94a3b8', marginTop: '0.2rem' }}>
+            <div style={{ fontSize: '0.78rem', color: '#475569', marginTop: '0.2rem' }}>
               Authentic 60 FPS studio 360° captures
             </div>
           </div>
 
           <div style={{
-            backgroundColor: 'rgba(15, 23, 42, 0.65)',
-            border: '1px solid rgba(255, 255, 255, 0.08)',
+            backgroundColor: '#ffffff',
+            border: '1px solid #e2e8f0',
             borderRadius: '12px',
-            padding: '1rem 1.25rem',
+            padding: '1.1rem 1.25rem',
             textAlign: 'left',
-            backdropFilter: 'blur(8px)'
+            boxShadow: '0 4px 14px rgba(15, 23, 42, 0.04)'
           }}>
             <div style={{ fontSize: '0.74rem', color: '#64748b', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '0.3rem' }}>
               ERP Connectivity
             </div>
-            <div style={{ fontSize: '1.4rem', fontWeight: 900, color: '#10b981', letterSpacing: '-0.02em' }}>
+            <div style={{ fontSize: '1.4rem', fontWeight: 900, color: '#059669', letterSpacing: '-0.02em' }}>
               &lt; 12ms Telemetry
             </div>
-            <div style={{ fontSize: '0.78rem', color: '#94a3b8', marginTop: '0.2rem' }}>
+            <div style={{ fontSize: '0.78rem', color: '#475569', marginTop: '0.2rem' }}>
               Real-time SAP S/4HANA &amp; Oracle sync
             </div>
           </div>
@@ -1156,7 +1157,7 @@ export const DigitalTwinDemosView = memo(() => {
             <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', flexWrap: 'wrap' }}>
               <span>Tour: <strong style={{ color: '#00f0ff' }}>Archie AI Voice Guided</strong></span>
               <span>•</span>
-              <span>Deployments: <strong style={{ color: '#cbd5e1' }}>11 Live Customer Case Studies</strong></span>
+              <span>Deployments: <strong style={{ color: '#cbd5e1' }}>12 Live Customer Case Studies</strong></span>
               <span>•</span>
               <span>Sync: <strong style={{ color: '#10b981' }}>SAP S/4HANA &amp; Oracle Live</strong></span>
             </div>
@@ -1210,9 +1211,9 @@ export const DigitalTwinDemosView = memo(() => {
         }}
       >
         <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '5px 14px', borderRadius: '999px', backgroundColor: 'rgba(16, 185, 129, 0.08)', border: '1px solid rgba(16, 185, 129, 0.3)', marginBottom: '0.75rem' }}>
-            <Activity size={13} color="#10b981" />
-            <span style={{ fontSize: '11px', fontWeight: 800, letterSpacing: '0.08em', color: '#10b981', textTransform: 'uppercase' }}>
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '5px 14px', borderRadius: '999px', backgroundColor: '#ecfdf5', border: '1px solid #a7f3d0', marginBottom: '0.75rem' }}>
+            <Activity size={13} color="#059669" />
+            <span style={{ fontSize: '11px', fontWeight: 800, letterSpacing: '0.08em', color: '#047857', textTransform: 'uppercase' }}>
               CONNECTED PHYSICAL-TO-DIGITAL ARCHITECTURE
             </span>
           </div>
@@ -1221,7 +1222,7 @@ export const DigitalTwinDemosView = memo(() => {
             fontSize: 'clamp(1.8rem, 3.5vw, 2.6rem)',
             fontWeight: 900,
             letterSpacing: '-0.025em',
-            color: '#ffffff',
+            color: '#0f172a',
             margin: '0 0 0.75rem 0'
           }}>
             How the 3D Twin &amp; Hardware Work Together
@@ -1229,7 +1230,7 @@ export const DigitalTwinDemosView = memo(() => {
 
           <p style={{
             fontSize: '1.02rem',
-            color: '#94a3b8',
+            color: '#475569',
             maxWidth: '720px',
             margin: '0 auto',
             lineHeight: 1.6
@@ -1246,19 +1247,20 @@ export const DigitalTwinDemosView = memo(() => {
         }}>
           {/* Step 1 */}
           <div style={{
-            backgroundColor: 'rgba(15, 23, 42, 0.75)',
-            border: '1px solid rgba(255, 255, 255, 0.08)',
+            backgroundColor: '#ffffff',
+            border: '1px solid #e2e8f0',
             borderRadius: '14px',
             padding: '1.5rem',
-            position: 'relative'
+            position: 'relative',
+            boxShadow: '0 4px 14px rgba(15, 23, 42, 0.04)'
           }}>
             <div style={{
               width: '36px',
               height: '36px',
               borderRadius: '8px',
-              backgroundColor: 'rgba(0, 240, 255, 0.1)',
-              border: '1px solid rgba(0, 240, 255, 0.3)',
-              color: '#00f0ff',
+              backgroundColor: '#eff6ff',
+              border: '1px solid #bfdbfe',
+              color: '#0071ba',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -1268,28 +1270,29 @@ export const DigitalTwinDemosView = memo(() => {
             }}>
               01
             </div>
-            <div style={{ fontSize: '1.1rem', fontWeight: 800, color: '#ffffff', marginBottom: '0.4rem' }}>
+            <div style={{ fontSize: '1.1rem', fontWeight: 800, color: '#0f172a', marginBottom: '0.4rem' }}>
               Physical Data Capture
             </div>
-            <div style={{ fontSize: '0.86rem', color: '#94a3b8', lineHeight: 1.55 }}>
+            <div style={{ fontSize: '0.88rem', color: '#475569', lineHeight: 1.55 }}>
               Industrial scanners and RFID dock portals capture serial numbers, weights, and dimensions at belt speeds up to 120 m/min with sub-millisecond hardware decode latency.
             </div>
           </div>
 
           {/* Step 2 */}
           <div style={{
-            backgroundColor: 'rgba(15, 23, 42, 0.75)',
-            border: '1px solid rgba(255, 255, 255, 0.08)',
+            backgroundColor: '#ffffff',
+            border: '1px solid #e2e8f0',
             borderRadius: '14px',
             padding: '1.5rem',
-            position: 'relative'
+            position: 'relative',
+            boxShadow: '0 4px 14px rgba(15, 23, 42, 0.04)'
           }}>
             <div style={{
               width: '36px',
               height: '36px',
               borderRadius: '8px',
-              backgroundColor: 'rgba(232, 88, 116, 0.1)',
-              border: '1px solid rgba(232, 88, 116, 0.3)',
+              backgroundColor: '#fff1f2',
+              border: '1px solid #fecdd3',
               color: '#E85874',
               display: 'flex',
               alignItems: 'center',
@@ -1300,29 +1303,30 @@ export const DigitalTwinDemosView = memo(() => {
             }}>
               02
             </div>
-            <div style={{ fontSize: '1.1rem', fontWeight: 800, color: '#ffffff', marginBottom: '0.4rem' }}>
+            <div style={{ fontSize: '1.1rem', fontWeight: 800, color: '#0f172a', marginBottom: '0.4rem' }}>
               Edge Telemetry Broker
             </div>
-            <div style={{ fontSize: '0.86rem', color: '#94a3b8', lineHeight: 1.55 }}>
+            <div style={{ fontSize: '0.88rem', color: '#475569', lineHeight: 1.55 }}>
               ATPL Edge Controllers filter tag chatter, validate GS1 barcodes, and route clean event payloads through MQTT/OPC-UA directly to the digital twin state manager.
             </div>
           </div>
 
           {/* Step 3 */}
           <div style={{
-            backgroundColor: 'rgba(15, 23, 42, 0.75)',
-            border: '1px solid rgba(255, 255, 255, 0.08)',
+            backgroundColor: '#ffffff',
+            border: '1px solid #e2e8f0',
             borderRadius: '14px',
             padding: '1.5rem',
-            position: 'relative'
+            position: 'relative',
+            boxShadow: '0 4px 14px rgba(15, 23, 42, 0.04)'
           }}>
             <div style={{
               width: '36px',
               height: '36px',
               borderRadius: '8px',
-              backgroundColor: 'rgba(16, 185, 129, 0.1)',
-              border: '1px solid rgba(16, 185, 129, 0.3)',
-              color: '#10b981',
+              backgroundColor: '#ecfdf5',
+              border: '1px solid #a7f3d0',
+              color: '#059669',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -1332,29 +1336,30 @@ export const DigitalTwinDemosView = memo(() => {
             }}>
               03
             </div>
-            <div style={{ fontSize: '1.1rem', fontWeight: 800, color: '#ffffff', marginBottom: '0.4rem' }}>
+            <div style={{ fontSize: '1.1rem', fontWeight: 800, color: '#0f172a', marginBottom: '0.4rem' }}>
               3D Simulator Visualizer
             </div>
-            <div style={{ fontSize: '0.86rem', color: '#94a3b8', lineHeight: 1.55 }}>
+            <div style={{ fontSize: '0.88rem', color: '#475569', lineHeight: 1.55 }}>
               The 3D factory map moves pallets, updates station OEE in real-time, displays heatmaps of congested aisles, and alerts operators to unread parcels before line jams occur.
             </div>
           </div>
 
           {/* Step 4 */}
           <div style={{
-            backgroundColor: 'rgba(15, 23, 42, 0.75)',
-            border: '1px solid rgba(255, 255, 255, 0.08)',
+            backgroundColor: '#ffffff',
+            border: '1px solid #e2e8f0',
             borderRadius: '14px',
             padding: '1.5rem',
-            position: 'relative'
+            position: 'relative',
+            boxShadow: '0 4px 14px rgba(15, 23, 42, 0.04)'
           }}>
             <div style={{
               width: '36px',
               height: '36px',
               borderRadius: '8px',
-              backgroundColor: 'rgba(168, 85, 247, 0.1)',
-              border: '1px solid rgba(168, 85, 247, 0.3)',
-              color: '#a855f7',
+              backgroundColor: '#f5f3ff',
+              border: '1px solid #ddd6fe',
+              color: '#7c3aed',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -1364,10 +1369,10 @@ export const DigitalTwinDemosView = memo(() => {
             }}>
               04
             </div>
-            <div style={{ fontSize: '1.1rem', fontWeight: 800, color: '#ffffff', marginBottom: '0.4rem' }}>
+            <div style={{ fontSize: '1.1rem', fontWeight: 800, color: '#0f172a', marginBottom: '0.4rem' }}>
               Instant SAP / Oracle Posting
             </div>
-            <div style={{ fontSize: '0.86rem', color: '#94a3b8', lineHeight: 1.55 }}>
+            <div style={{ fontSize: '0.88rem', color: '#475569', lineHeight: 1.55 }}>
               Two-way enterprise connectors execute Goods Receipts (MIGO), Production Confirmations (CO11N), and ASN dispatch notices with zero manual data entry.
             </div>
           </div>
@@ -1440,7 +1445,7 @@ export const DigitalTwinDemosView = memo(() => {
               <button
                 onClick={() => openDemoModal('3d-twin-cta')}
                 style={{
-                  background: 'linear-gradient(135deg, #0071ba 0%, #00f0ff 100%)',
+                  background: 'linear-gradient(135deg, #0071ba 0%, #0284c7 100%)',
                   border: 'none',
                   color: '#ffffff',
                   borderRadius: '10px',
@@ -1451,7 +1456,7 @@ export const DigitalTwinDemosView = memo(() => {
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: '0.55rem',
-                  boxShadow: '0 8px 24px rgba(0, 113, 186, 0.4)'
+                  boxShadow: '0 8px 24px rgba(0, 113, 186, 0.35)'
                 }}
               >
                 <span>Schedule an On-Site Plant Walkthrough</span>

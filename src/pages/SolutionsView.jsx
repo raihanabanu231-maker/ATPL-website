@@ -1,13 +1,13 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { useApp } from '../../context/AppContext';
-import { HeroParallax } from '../ui/hero-parallax';
-import { PARALLAX_PRODUCTS } from '../../data/parallaxProducts';
-import { ShineBadge } from '../ui/shine-badge';
-import { SpotlightCard } from '../ui/spotlight-card';
-import { MagneticButton } from '../ui/magnetic-button';
-import { GlowEffect } from '../ui/glow-effect';
-import { NumberTicker } from '../ui/number-ticker';
+import { useApp } from '../context/AppContext';
+import { HeroParallax } from '../components/ui/hero-parallax';
+import { PARALLAX_PRODUCTS } from '../data/parallaxProducts';
+import { ShineBadge } from '../components/ui/shine-badge';
+import { SpotlightCard } from '../components/ui/spotlight-card';
+import { MagneticButton } from '../components/ui/magnetic-button';
+import { GlowEffect } from '../components/ui/glow-effect';
+import { NumberTicker } from '../components/ui/number-ticker';
 import { 
   Car, 
   Pill, 
@@ -270,13 +270,13 @@ export const SolutionsView = () => {
   const activeData = industries.find(i => i.id === selectedIndustry) || industries[0];
 
   return (
-    <div style={{ backgroundColor: '#ffffff', color: '#0f172a', minHeight: '100vh', paddingBottom: '6rem' }}>
+    <div style={{ backgroundColor: 'transparent', color: '#0f172a', minHeight: '100vh', paddingBottom: '6rem' }}>
       
       {/* Hero Header Section */}
       <section style={{
         padding: '5.5rem 0 3.5rem 0',
-        background: 'linear-gradient(180deg, #f8fafc 0%, #ffffff 100%)',
-        borderBottom: '1px solid #e2e8f0',
+        background: 'linear-gradient(180deg, rgba(235, 244, 255, 0.72) 0%, rgba(255, 255, 255, 0.45) 100%)',
+        borderBottom: '1px solid rgba(0, 113, 186, 0.14)',
         textAlign: 'center',
         position: 'relative',
         overflow: 'hidden'
@@ -400,13 +400,13 @@ export const SolutionsView = () => {
               transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
             >
               <SpotlightCard
-                spotlightColor={`${activeData.color}30`}
-                borderColor={`${activeData.color}50`}
-                backgroundColor="#0a1324"
+                spotlightColor="rgba(0, 113, 186, 0.08)"
+                borderColor="#e2e8f0"
+                backgroundColor="#ffffff"
                 style={{
                   borderRadius: '24px',
                   padding: '2.5rem',
-                  boxShadow: `0 20px 50px rgba(0, 0, 0, 0.6), 0 0 35px ${activeData.color}25`
+                  boxShadow: '0 20px 45px -15px rgba(15, 23, 42, 0.08)'
                 }}
               >
             
@@ -417,7 +417,7 @@ export const SolutionsView = () => {
                   justifyContent: 'space-between',
                   alignItems: 'flex-start',
                   gap: '1.5rem',
-                  borderBottom: '1px solid rgba(255, 255, 255, 0.1)',
+                  borderBottom: '1px solid #e2e8f0',
                   paddingBottom: '2rem',
                   marginBottom: '2.5rem'
                 }}>
@@ -426,10 +426,10 @@ export const SolutionsView = () => {
                       display: 'inline-flex',
                       alignItems: 'center',
                       gap: '0.4rem',
-                      backgroundColor: `${activeData.color}25`,
-                      border: `1px solid ${activeData.color}60`,
-                      color: activeData.color === '#f59e0b' ? '#fbbf24' : activeData.color,
-                      padding: '0.3rem 0.8rem',
+                      backgroundColor: '#eff6ff',
+                      border: '1px solid #bfdbfe',
+                      color: '#0071ba',
+                      padding: '0.3rem 0.85rem',
                       borderRadius: '999px',
                       fontSize: '0.78rem',
                       fontWeight: 700,
@@ -439,44 +439,41 @@ export const SolutionsView = () => {
                       <span>{activeData.badge}</span>
                     </div>
 
-                    <h2 style={{ fontSize: 'clamp(1.8rem, 3.5vw, 2.5rem)', fontWeight: 800, color: '#ffffff', marginBottom: '0.5rem', fontFamily: 'var(--font-display, Inter, sans-serif)' }}>
+                    <h2 style={{ fontSize: 'clamp(1.8rem, 3.5vw, 2.5rem)', fontWeight: 800, color: '#0f172a', marginBottom: '0.5rem', fontFamily: 'var(--font-display, Inter, sans-serif)' }}>
                       {activeData.name} Solution Blueprint
                     </h2>
-                    <p style={{ color: '#38bdf8', fontSize: '1.1rem', fontWeight: 600 }}>
+                    <p style={{ color: '#0071ba', fontSize: '1.08rem', fontWeight: 600 }}>
                       {activeData.tagline}
                     </p>
-                    <p style={{ color: '#94a3b8', fontSize: '1rem', lineHeight: 1.6, maxWidth: '850px', marginTop: '0.75rem' }}>
+                    <p style={{ color: '#475569', fontSize: '1rem', lineHeight: 1.65, maxWidth: '850px', marginTop: '0.75rem' }}>
                       {activeData.overview}
                     </p>
                   </div>
 
-                  {/* Action Button with Magnetic Pull & Glow Effect */}
+                  {/* Unified Enterprise Primary CTA */}
                   <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
-                    <div style={{ position: 'relative', display: 'inline-flex' }}>
-                      <GlowEffect colors={['#E85874', '#ff7b92', activeData.color, '#00f0ff']} mode="breathe" blur="soft" duration={3.5} scale={1.12} />
-                      <MagneticButton
-                        onClick={() => openDemoModal({ solution: `${activeData.name} Consultation`, notes: `Industry inquiry from Solutions view (${activeData.name})` })}
-                        style={{
-                          backgroundColor: '#E85874',
-                          color: '#ffffff',
-                          border: 'none',
-                          borderRadius: '10px',
-                          padding: '0.85rem 1.8rem',
-                          fontSize: '0.95rem',
-                          fontWeight: 700,
-                          cursor: 'pointer',
-                          display: 'flex',
-                          alignItems: 'center',
-                          gap: '0.5rem',
-                          boxShadow: '0 8px 25px rgba(232, 88, 116, 0.4)',
-                          position: 'relative',
-                          zIndex: 1
-                        }}
-                      >
-                        <span>Request {activeData.name} Blueprint</span>
-                        <ArrowRight size={17} />
-                      </MagneticButton>
-                    </div>
+                    <MagneticButton
+                      onClick={() => openDemoModal({ solution: `${activeData.name} Consultation`, notes: `Industry inquiry from Solutions view (${activeData.name})` })}
+                      style={{
+                        backgroundColor: '#0071ba',
+                        color: '#ffffff',
+                        border: '1px solid #005a96',
+                        borderRadius: '10px',
+                        padding: '0.85rem 1.8rem',
+                        fontSize: '0.95rem',
+                        fontWeight: 700,
+                        cursor: 'pointer',
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '0.5rem',
+                        boxShadow: '0 6px 18px rgba(0, 113, 186, 0.28)',
+                        position: 'relative',
+                        zIndex: 1
+                      }}
+                    >
+                      <span>Request {activeData.name} Blueprint</span>
+                      <ArrowRight size={17} />
+                    </MagneticButton>
                   </div>
                 </div>
 
@@ -513,14 +510,14 @@ export const SolutionsView = () => {
                         animate={{ opacity: 1, scale: 1 }}
                         transition={{ duration: 0.3, delay: sIdx * 0.08 }}
                         style={{
-                          backgroundColor: 'rgba(255, 255, 255, 0.03)',
-                          border: '1px solid rgba(255, 255, 255, 0.08)',
+                          backgroundColor: '#f8fafc',
+                          border: '1px solid #e2e8f0',
                           borderRadius: '16px',
                           padding: '1.5rem',
                           textAlign: 'center'
                         }}
                       >
-                        <div style={{ fontSize: '2rem', fontWeight: 900, color: activeData.color, marginBottom: '0.25rem' }}>
+                        <div style={{ fontSize: '2rem', fontWeight: 900, color: '#0071ba', marginBottom: '0.25rem' }}>
                           {numVal !== null ? (
                             <span>
                               {prefix}
@@ -531,7 +528,7 @@ export const SolutionsView = () => {
                             st.value
                           )}
                         </div>
-                        <div style={{ fontSize: '0.85rem', color: '#94a3b8', fontWeight: 600 }}>
+                        <div style={{ fontSize: '0.85rem', color: '#475569', fontWeight: 600 }}>
                           {st.label}
                         </div>
                       </motion.div>
@@ -542,25 +539,25 @@ export const SolutionsView = () => {
             {/* Grid: Challenges vs Delivered Solution */}
             <div style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 290px), 1fr))',
               gap: '2rem',
               marginBottom: '3rem'
             }}>
               
               {/* Left Col: Industry Challenges */}
               <div style={{
-                backgroundColor: 'rgba(239, 68, 68, 0.05)',
-                border: '1px solid rgba(239, 68, 68, 0.2)',
+                backgroundColor: '#fff1f2',
+                border: '1px solid #fecdd3',
                 borderRadius: '16px',
                 padding: '1.75rem'
               }}>
-                <h3 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#fca5a5', marginBottom: '1.25rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                  <span>⚠️ Common Plant Bottlenecks & Pitfalls</span>
+                <h3 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#be123c', marginBottom: '1.25rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                  <span>Common Plant Bottlenecks &amp; Pitfalls</span>
                 </h3>
                 <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '1rem' }}>
                   {activeData.challenges.map((ch, cIdx) => (
-                    <li key={cIdx} style={{ display: 'flex', alignItems: 'flex-start', gap: '0.75rem', fontSize: '0.92rem', color: '#cbd5e1', lineHeight: 1.5 }}>
-                      <div style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#ef4444', marginTop: '6px', flexShrink: 0 }}></div>
+                    <li key={cIdx} style={{ display: 'flex', alignItems: 'flex-start', gap: '0.75rem', fontSize: '0.92rem', color: '#334155', lineHeight: 1.55 }}>
+                      <div style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#e11d48', marginTop: '7px', flexShrink: 0 }}></div>
                       <span>{ch}</span>
                     </li>
                   ))}
@@ -569,22 +566,22 @@ export const SolutionsView = () => {
 
               {/* Right Col: ATPL Integrated Solution Modules */}
               <div style={{
-                backgroundColor: 'rgba(0, 113, 186, 0.06)',
-                border: '1px solid rgba(0, 113, 186, 0.3)',
+                backgroundColor: '#eff6ff',
+                border: '1px solid #bfdbfe',
                 borderRadius: '16px',
                 padding: '1.75rem'
               }}>
-                <h3 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#38bdf8', marginBottom: '1.25rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                  <CheckCircle2 size={20} color="#00f0ff" />
+                <h3 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#0071ba', marginBottom: '1.25rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                  <CheckCircle2 size={20} color="#0071ba" />
                   <span>The ATPL Integrated Architecture</span>
                 </h3>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
                   {activeData.solutionsOffered.map((sol, soIdx) => (
                     <div key={soIdx}>
-                      <div style={{ fontWeight: 700, fontSize: '0.95rem', color: '#ffffff', marginBottom: '0.2rem' }}>
+                      <div style={{ fontWeight: 700, fontSize: '0.95rem', color: '#0f172a', marginBottom: '0.2rem' }}>
                         {sol.title}
                       </div>
-                      <div style={{ fontSize: '0.88rem', color: '#94a3b8', lineHeight: 1.5 }}>
+                      <div style={{ fontSize: '0.88rem', color: '#475569', lineHeight: 1.55 }}>
                         {sol.desc}
                       </div>
                     </div>
@@ -596,8 +593,8 @@ export const SolutionsView = () => {
 
             {/* Case Study Card */}
             <div style={{
-              background: 'linear-gradient(135deg, rgba(0, 113, 186, 0.15) 0%, rgba(16, 185, 129, 0.1) 100%)',
-              border: '1px solid rgba(0, 113, 186, 0.35)',
+              background: 'linear-gradient(135deg, #ecfdf5 0%, #eff6ff 100%)',
+              border: '1px solid #a7f3d0',
               borderRadius: '16px',
               padding: '1.75rem',
               display: 'flex',
@@ -607,13 +604,13 @@ export const SolutionsView = () => {
               gap: '1.5rem'
             }}>
               <div>
-                <div style={{ fontSize: '0.75rem', fontWeight: 800, color: '#34d399', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '0.25rem' }}>
+                <div style={{ fontSize: '0.75rem', fontWeight: 800, color: '#047857', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '0.25rem' }}>
                   PROVEN ENTERPRISE IMPACT
                 </div>
-                <div style={{ fontSize: '1.1rem', fontWeight: 800, color: '#ffffff', marginBottom: '0.35rem' }}>
+                <div style={{ fontSize: '1.1rem', fontWeight: 800, color: '#0f172a', marginBottom: '0.35rem' }}>
                   {activeData.caseStudy.client}
                 </div>
-                <div style={{ fontSize: '0.92rem', color: '#cbd5e1' }}>
+                <div style={{ fontSize: '0.92rem', color: '#334155' }}>
                   {activeData.caseStudy.result}
                 </div>
               </div>
@@ -621,20 +618,20 @@ export const SolutionsView = () => {
               <button
                 onClick={() => setCurrentView('about')}
                 style={{
-                  backgroundColor: 'rgba(255, 255, 255, 0.1)',
-                  color: '#ffffff',
-                  border: '1px solid rgba(255, 255, 255, 0.25)',
+                  backgroundColor: '#ffffff',
+                  color: '#0f172a',
+                  border: '1.5px solid #cbd5e1',
                   borderRadius: '8px',
                   padding: '0.65rem 1.25rem',
                   fontSize: '0.88rem',
-                  fontWeight: 600,
+                  fontWeight: 700,
                   cursor: 'pointer',
                   display: 'flex',
                   alignItems: 'center',
                   gap: '0.4rem'
                 }}
               >
-                <span>View All 500+ Clients</span>
+                <span>View All 200+ Clients</span>
                 <ChevronRight size={16} />
               </button>
             </div>
@@ -660,18 +657,18 @@ export const SolutionsView = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.35, ease: [0.23, 1, 0.32, 1] }}
             style={{
-              background: 'radial-gradient(circle at center, #0e1e38 0%, #060e1c 100%)',
-              border: '1px solid rgba(0, 240, 255, 0.3)',
+              background: 'linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%)',
+              border: '1.5px solid #bfdbfe',
               borderRadius: '20px',
               padding: '3rem 2rem',
               textAlign: 'center',
-              boxShadow: '0 15px 45px rgba(0, 0, 0, 0.6)'
+              boxShadow: '0 14px 36px rgba(0, 113, 186, 0.08)'
             }}
           >
-            <h3 style={{ fontSize: '1.8rem', fontWeight: 800, color: '#ffffff', marginBottom: '0.75rem' }}>
+            <h3 style={{ fontSize: '1.8rem', fontWeight: 800, color: '#0f172a', marginBottom: '0.75rem' }}>
               Want to see these solutions in an interactive 3D virtual plant?
             </h3>
-            <p style={{ color: '#94a3b8', maxWidth: '650px', margin: '0 auto 2rem auto', fontSize: '1rem', lineHeight: 1.6 }}>
+            <p style={{ color: '#475569', maxWidth: '650px', margin: '0 auto 2rem auto', fontSize: '1rem', lineHeight: 1.6 }}>
               Launch our 3D Digital Twin and travel across all 12 assembly and warehouse stations with live IoT sensor telemetry.
             </p>
             <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
@@ -680,9 +677,9 @@ export const SolutionsView = () => {
                 whileTap={{ scale: 0.97 }}
                 onClick={() => setCurrentView('factory-3d')}
                 style={{
-                  backgroundColor: '#00f0ff',
-                  color: '#060b14',
-                  border: 'none',
+                  backgroundColor: '#0071ba',
+                  color: '#ffffff',
+                  border: '1px solid #005a96',
                   borderRadius: '10px',
                   padding: '0.85rem 2rem',
                   fontSize: '0.95rem',
@@ -691,7 +688,7 @@ export const SolutionsView = () => {
                   display: 'flex',
                   alignItems: 'center',
                   gap: '0.5rem',
-                  boxShadow: '0 8px 25px rgba(0, 240, 255, 0.35)'
+                  boxShadow: '0 6px 18px rgba(0, 113, 186, 0.28)'
                 }}
               >
                 <Sparkles size={18} />
@@ -703,13 +700,13 @@ export const SolutionsView = () => {
                 whileTap={{ scale: 0.97 }}
                 onClick={() => openDemoModal({ solution: 'Plant Sizing Feasibility Study', notes: 'Lead requested feasibility from solutions footer' })}
                 style={{
-                  backgroundColor: 'rgba(255, 255, 255, 0.08)',
-                  color: '#ffffff',
-                  border: '1px solid rgba(255, 255, 255, 0.25)',
+                  backgroundColor: '#ffffff',
+                  color: '#0f172a',
+                  border: '1.5px solid #cbd5e1',
                   borderRadius: '10px',
                   padding: '0.85rem 1.8rem',
                   fontSize: '0.95rem',
-                  fontWeight: 600,
+                  fontWeight: 700,
                   cursor: 'pointer',
                   display: 'flex',
                   alignItems: 'center',

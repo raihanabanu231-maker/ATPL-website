@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { useApp } from '../../context/AppContext';
+import { useApp } from '../context/AppContext';
 import {
   Handshake,
   Search,
@@ -339,7 +339,7 @@ export const PartnersView = () => {
   }, [filteredPartners.length]);
 
   return (
-    <div style={{ backgroundColor: '#ffffff', color: '#0f172a', minHeight: '100vh', overflowX: 'clip', fontFamily: 'Inter, system-ui, sans-serif' }}>
+    <div style={{ backgroundColor: 'transparent', color: '#0f172a', minHeight: '100vh', overflowX: 'clip', fontFamily: 'Inter, system-ui, sans-serif' }}>
       
       <style>{`
         .partner-marquee-track {
@@ -674,12 +674,11 @@ export const PartnersView = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.35 }}
           style={{
-            background: 'linear-gradient(180deg, rgba(10, 24, 52, 0.9) 0%, rgba(6, 16, 36, 0.98) 100%)',
-            border: '1px solid rgba(34, 211, 238, 0.25)',
+            background: '#ffffff',
+            border: '1.5px solid #e2e8f0',
             borderRadius: '20px',
             padding: 'clamp(1.5rem, 3vw, 2.5rem)',
-            boxShadow: `0 20px 50px rgba(0, 0, 0, 0.5), 0 0 30px rgba(34, 211, 238, 0.15)`,
-            backdropFilter: 'blur(16px)',
+            boxShadow: '0 20px 45px -15px rgba(15, 23, 42, 0.08)',
             position: 'relative'
           }}
         >
@@ -688,13 +687,13 @@ export const PartnersView = () => {
             <div style={{
               width: '160px',
               height: '78px',
-              backgroundColor: '#ffffff',
+              backgroundColor: '#f8fafc',
+              border: '1px solid #e2e8f0',
               borderRadius: '12px',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
               padding: '10px 18px',
-              boxShadow: '0 6px 20px rgba(0, 0, 0, 0.3)',
               flexShrink: 0
             }}>
               <img
@@ -714,9 +713,9 @@ export const PartnersView = () => {
                     textTransform: 'uppercase',
                     letterSpacing: '0.06em',
                     borderRadius: '999px',
-                    backgroundColor: 'rgba(244, 63, 94, 0.14)',
-                    border: '1px solid #f43f5e',
-                    color: '#fda4af'
+                    backgroundColor: '#fff1f2',
+                    border: '1px solid #fecdd3',
+                    color: '#be123c'
                   }}>
                     {selectedPartner.s}
                   </span>
@@ -729,35 +728,35 @@ export const PartnersView = () => {
                     textTransform: 'uppercase',
                     letterSpacing: '0.05em',
                     borderRadius: '999px',
-                    backgroundColor: 'rgba(34, 211, 238, 0.12)',
-                    border: '1px solid #22d3ee',
-                    color: '#22d3ee'
+                    backgroundColor: '#eff6ff',
+                    border: '1px solid #bfdbfe',
+                    color: '#0071ba'
                   }}>
                     {selectedPartner.r}
                   </span>
                 )}
               </div>
 
-              <h2 style={{ fontSize: 'clamp(1.5rem, 2.4vw, 2rem)', fontWeight: 800, color: '#ffffff', margin: 0 }}>
+              <h2 style={{ fontSize: 'clamp(1.5rem, 2.4vw, 2rem)', fontWeight: 800, color: '#0f172a', margin: 0 }}>
                 {selectedPartner.full}
               </h2>
             </div>
           </div>
 
           {/* Description */}
-          <p style={{ fontSize: '1.02rem', color: '#cbd5e1', lineHeight: 1.65, marginBottom: '1.75rem' }}>
+          <p style={{ fontSize: '1.02rem', color: '#475569', lineHeight: 1.65, marginBottom: '1.75rem' }}>
             {selectedPartner.d}
           </p>
 
           {/* Verified Products Grid */}
           <div style={{
-            backgroundColor: 'rgba(4, 12, 28, 0.65)',
-            border: '1px solid rgba(255, 255, 255, 0.06)',
+            backgroundColor: '#f8fafc',
+            border: '1px solid #e2e8f0',
             borderRadius: '14px',
             padding: '1.25rem 1.5rem',
             marginBottom: '1.75rem'
           }}>
-            <div style={{ fontSize: '11.5px', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.08em', color: '#22d3ee', marginBottom: '0.85rem' }}>
+            <div style={{ fontSize: '11.5px', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.08em', color: '#0071ba', marginBottom: '0.85rem' }}>
               Verified Solutions &amp; Equipment Lineup
             </div>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: '8px' }}>
@@ -769,15 +768,15 @@ export const PartnersView = () => {
                     alignItems: 'center',
                     gap: '8px',
                     padding: '8px 12px',
-                    backgroundColor: 'rgba(8, 20, 42, 0.85)',
-                    border: '1px solid rgba(255, 255, 255, 0.08)',
+                    backgroundColor: '#ffffff',
+                    border: '1px solid #e2e8f0',
                     borderRadius: '8px',
                     fontSize: '13px',
                     fontWeight: 600,
-                    color: '#e2e8f0'
+                    color: '#0f172a'
                   }}
                 >
-                  <Sparkles size={13} color="#22d3ee" style={{ flexShrink: 0 }} />
+                  <Sparkles size={13} color="#0071ba" style={{ flexShrink: 0 }} />
                   <span>{prod}</span>
                 </div>
               ))}
@@ -793,10 +792,10 @@ export const PartnersView = () => {
                   style={{
                     fontSize: '11px',
                     padding: '3px 9px',
-                    backgroundColor: 'rgba(255, 255, 255, 0.06)',
-                    border: '1px solid rgba(255, 255, 255, 0.1)',
+                    backgroundColor: '#f1f5f9',
+                    border: '1px solid #e2e8f0',
                     borderRadius: '999px',
-                    color: '#94a3b8',
+                    color: '#475569',
                     fontWeight: 600
                   }}
                 >

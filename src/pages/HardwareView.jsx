@@ -1,11 +1,11 @@
 import React from 'react';
-import { useApp } from '../../context/AppContext';
+import { useApp } from '../context/AppContext';
 import { ArrowRight, Cpu, FileText, CheckCircle2 } from 'lucide-react';
-import { HardwareVideoMatrixGrid } from '../hardware/HardwareVideoMatrixGrid';
-import { BentoCard } from '../ui/bento-card';
-import { ShineBadge } from '../ui/shine-badge';
-import { MagneticButton } from '../ui/magnetic-button';
-import { GlowEffect } from '../ui/glow-effect';
+import { HardwareVideoMatrixGrid } from '../components/hardware/HardwareVideoMatrixGrid';
+import { BentoCard } from '../components/ui/bento-card';
+import { ShineBadge } from '../components/ui/shine-badge';
+import { MagneticButton } from '../components/ui/magnetic-button';
+import { GlowEffect } from '../components/ui/glow-effect';
 
 export const HardwareView = () => {
   const { openDemoModal } = useApp();
@@ -17,7 +17,7 @@ export const HardwareView = () => {
       style={{ 
         paddingTop: 'clamp(5.5rem, 8vw, 7.5rem)', 
         paddingBottom: '6rem', 
-        backgroundColor: '#ffffff',
+        backgroundColor: 'transparent',
         position: 'relative'
       }}
     >

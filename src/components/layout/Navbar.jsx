@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { useApp } from '../../context/AppContext';
-import { AtplLogo } from './AtplLogo';
-import { GsapDropdown } from './GsapDropdown';
+import { AtplLogo } from '../shared/AtplLogo';
+import { GsapDropdown } from '../shared/GsapDropdown';
 import { MegaMenu } from './MegaMenu';
 import {
   Sparkles,
@@ -12,7 +12,16 @@ import {
   Globe,
   ChevronDown,
   ArrowRight,
-  ExternalLink
+  ExternalLink,
+  Settings,
+  Zap,
+  Package,
+  Layers,
+  Users,
+  Handshake,
+  Check,
+  Star,
+  ShieldCheck
 } from 'lucide-react';
 
 const ATPL_LANGUAGES = [
@@ -35,39 +44,27 @@ const ATPL_LANGUAGES = [
 
 const NAV_DROPDOWN_KEYS = ['hardware', 'software', 'customers', 'partners', 'why-atpl'];
 
-const HERO_TICKER_ITEMS = [
-  '35+ Years Combined Industrial Experience',
-  'ISO 9001:2015 & GS1 Certified Alliance',
-  'Live Two-Way SAP & Oracle ERP Sync',
-  'Rapid Factory Rollouts in 2 to 4 Weeks',
-  '4-Hour On-Site Support SLA in South India'
-];
-
 export const Navbar = ({ onOpenSearch }) => {
   const { currentView, setCurrentView, openDemoModal } = useApp();
-  
+
   // Navigation & dropdown state
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState(null);
   const [hoveredNav, setHoveredNav] = useState(null);
   const [isScrolled, setIsScrolled] = useState(false);
-  
-  // Ticker animation state (3.2s interval, 0.5s slide up + fade)
-  const [tickerIndex, setTickerIndex] = useState(0);
-  const [tickerAnimating, setTickerAnimating] = useState(false);
-  
+
   // Search expander state
   const [searchExpanded, setSearchExpanded] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
-  
+
   // Language & mobile state
   const [languageOpen, setLanguageOpen] = useState(false);
   const [selectedLang, setSelectedLang] = useState('English');
   const [mobileExpandedSection, setMobileExpandedSection] = useState(null);
-  
+
   // Sliding pill highlight coordinates
   const [pillStyle, setPillStyle] = useState({ opacity: 0, left: 0, width: 0, height: 0, top: 0 });
-  
+
   // DOM Refs
   const headerRef = useRef(null);
   const navContainerRef = useRef(null);
@@ -75,18 +72,6 @@ export const Navbar = ({ onOpenSearch }) => {
   const closeTimeoutRef = useRef(null);
   const searchInputRef = useRef(null);
   const searchContainerRef = useRef(null);
-
-  // Rotate message ticker every 3.2s
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setTickerAnimating(true);
-      setTimeout(() => {
-        setTickerIndex((prev) => (prev + 1) % HERO_TICKER_ITEMS.length);
-        setTickerAnimating(false);
-      }, 500); // 0.5s slide up & fade
-    }, 3200);
-    return () => clearInterval(timer);
-  }, []);
 
   // Track scroll position: shrink navbar from 64px to 54px past 20px
   useEffect(() => {
@@ -106,7 +91,7 @@ export const Navbar = ({ onOpenSearch }) => {
       const navContainer = navContainerRef.current;
       const elRect = el.getBoundingClientRect();
       const containerRect = navContainer.getBoundingClientRect();
-      
+
       setPillStyle({
         opacity: 1,
         left: elRect.left - containerRect.left,
@@ -197,25 +182,7 @@ export const Navbar = ({ onOpenSearch }) => {
   }, [searchExpanded]);
 
   const handleNavClick = (viewId) => {
-    if (viewId === 'why-atpl') {
-      setCurrentView('why-atpl');
-      try {
-        window.history.pushState({ view: 'why-atpl' }, '', '/why-atpl');
-      } catch (e) {}
-      setMobileMenuOpen(false);
-      setActiveDropdown(null);
-      setLanguageOpen(false);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      return;
-    }
     setCurrentView(viewId);
-    try {
-      if (viewId === 'home') {
-        window.history.pushState(null, '', window.location.pathname);
-      } else {
-        window.history.pushState(null, '', `#${viewId}`);
-      }
-    } catch (e) { }
     setMobileMenuOpen(false);
     setActiveDropdown(null);
     setLanguageOpen(false);
@@ -261,9 +228,11 @@ export const Navbar = ({ onOpenSearch }) => {
     <>
       {/* Dynamic Keyframes & Responsive Rules for Header */}
       <style>{`
-        /* Global header white text override */
+        /* Translucent Apple-grade Frosted Glass Header */
         .atpl-white-header {
-          background-color: #ffffff !important;
+          background-color: rgba(255, 255, 255, 0.86) !important;
+          backdrop-filter: saturate(180%) blur(20px);
+          -webkit-backdrop-filter: saturate(180%) blur(20px);
           color: #0e1a2b !important;
         }
         .atpl-white-header button {
@@ -340,162 +309,7 @@ export const Navbar = ({ onOpenSearch }) => {
         }
       `}</style>
 
-      {/* 1) TOP STRIP: Light (#edf3fd), 32px slim bar with ticker & telemetry */}
-      <div
-        style={{
-          backgroundColor: '#edf3fd',
-          borderBottom: '1px solid #d8e3f5',
-          height: '32px',
-          minHeight: '32px',
-          padding: '0 1.25rem',
-          fontSize: '0.75rem',
-          color: '#5b6a84',
-          display: 'flex',
-          alignItems: 'center',
-          position: 'relative',
-          zIndex: 1002,
-          boxSizing: 'border-box'
-        }}
-      >
-        <div
-          style={{
-            maxWidth: '1240px',
-            width: '100%',
-            margin: '0 auto',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            gap: '0.75rem'
-          }}
-        >
-          {/* Left: Outlined Badge & Tagline */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', flexShrink: 0 }}>
-            <span
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                backgroundColor: '#ffffff',
-                border: '1px solid #c7d7ed',
-                color: '#0071ba',
-                fontSize: '0.62rem',
-                fontWeight: 800,
-                letterSpacing: '0.06em',
-                padding: '0.08rem 0.45rem',
-                borderRadius: '4px',
-                flexShrink: 0
-              }}
-            >
-              ATPL GROUP
-            </span>
-            <span
-              className="top-strip-tagline"
-              style={{
-                color: '#5b6a84',
-                fontSize: '0.74rem',
-                fontWeight: 500,
-                overflow: 'hidden',
-                textOverflow: 'ellipsis',
-                whiteSpace: 'nowrap'
-              }}
-            >
-              Enterprise Shopfloor Automation, AIDC &amp; Barcode Solutions
-            </span>
-          </div>
-
-          {/* Center: Message Ticker rotating every 3.2s + Green Pulsing Dot with "Telemetry active" */}
-          <div
-            className="top-strip-ticker-wrap"
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '1rem',
-              overflow: 'hidden',
-              minWidth: 0,
-              flex: 1,
-              justifyContent: 'center'
-            }}
-          >
-            <div
-              style={{
-                height: '20px',
-                overflow: 'hidden',
-                position: 'relative',
-                display: 'flex',
-                alignItems: 'center'
-              }}
-            >
-              <div
-                style={{
-                  transform: tickerAnimating ? 'translateY(-12px)' : 'translateY(0)',
-                  opacity: tickerAnimating ? 0 : 1,
-                  transition: 'transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.5s ease',
-                  color: '#0e1a2b',
-                  fontWeight: 600,
-                  fontSize: '0.74rem',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '0.4rem',
-                  whiteSpace: 'nowrap'
-                }}
-              >
-                <span style={{ color: '#0071ba', fontWeight: 800 }}>⚡</span>
-                <span>{HERO_TICKER_ITEMS[tickerIndex]}</span>
-              </div>
-            </div>
-
-            {/* Small green pulsing dot with "Telemetry active" */}
-            <div
-              className="top-strip-telemetry"
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '0.35rem',
-                flexShrink: 0
-              }}
-            >
-              <span className="green-pulse-dot" />
-              <span
-                style={{
-                  color: '#059669',
-                  fontSize: '0.7rem',
-                  fontWeight: 700,
-                  letterSpacing: '0.02em',
-                  whiteSpace: 'nowrap'
-                }}
-              >
-                Telemetry active
-              </span>
-            </div>
-          </div>
-
-          {/* Right: Admin Panel Link */}
-          <button
-            onClick={() => handleNavClick('admin')}
-            style={{
-              background: 'transparent',
-              border: 'none',
-              color: '#0071ba',
-              cursor: 'pointer',
-              fontWeight: 600,
-              fontSize: '0.74rem',
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '0.3rem',
-              padding: '0.15rem 0.4rem',
-              borderRadius: '4px',
-              transition: 'color 0.15s ease',
-              flexShrink: 0
-            }}
-            onMouseEnter={(e) => { e.currentTarget.style.color = '#0e1a2b'; }}
-            onMouseLeave={(e) => { e.currentTarget.style.color = '#0071ba'; }}
-            title="Open ATPL Control Center & SEO Manager"
-          >
-            <span>⚙️ Admin Panel</span>
-          </button>
-        </div>
-      </div>
-
-      {/* 2) NAVBAR: Sticky, full width, WHITE (#ffffff), explicit dark text (#0e1a2b) & muted (#5b6a84) */}
+      {/* Unified Translucent Apple-Style Sticky Navbar */}
       <header
         ref={headerRef}
         className="atpl-white-header"
@@ -503,11 +317,11 @@ export const Navbar = ({ onOpenSearch }) => {
           position: 'sticky',
           top: 0,
           zIndex: 1000,
-          backgroundColor: '#ffffff',
-          boxShadow: '0 2px 16px rgba(14, 26, 43, 0.06)',
-          borderBottom: '1px solid #e2e8f0',
-          transition: 'height 0.25s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease',
-          height: isScrolled ? '54px' : '64px',
+          backgroundColor: 'rgba(255, 255, 255, 0.86)',
+          boxShadow: isScrolled ? '0 4px 20px rgba(15, 23, 42, 0.08)' : '0 1px 0 rgba(15, 23, 42, 0.06)',
+          borderBottom: '1px solid rgba(226, 232, 240, 0.8)',
+          transition: 'height 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease',
+          height: isScrolled ? '56px' : '64px',
           width: '100%',
           maxWidth: '100vw',
           boxSizing: 'border-box'
@@ -566,240 +380,66 @@ export const Navbar = ({ onOpenSearch }) => {
               }}
             />
 
-            {/* 1. Hardware */}
-            <div
-              ref={(el) => { navItemRefs.current['hardware'] = el; }}
-              onMouseEnter={() => handleDropdownEnter('hardware')}
-              onMouseLeave={handleDropdownLeave}
-              style={{ position: 'relative', zIndex: 2 }}
-            >
-              <button
-                onClick={() => {
-                  if (activeDropdown === 'hardware') {
-                    handleNavClick('hardware');
-                  } else {
-                    handleDropdownEnter('hardware');
-                  }
-                }}
-                role="menuitem"
-                aria-haspopup="true"
-                aria-expanded={activeDropdown === 'hardware'}
-                style={{
-                  background: 'transparent',
-                  border: 'none',
-                  color: (activeDropdown === 'hardware' || hoveredNav === 'hardware' || currentView === 'hardware') ? '#0071ba' : '#0e1a2b',
-                  padding: '0.45rem 0.75rem',
-                  fontSize: '0.92rem',
-                  fontWeight: 600,
-                  cursor: 'pointer',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '0.35rem',
-                  borderRadius: '9999px',
-                  whiteSpace: 'nowrap',
-                  transition: 'color 0.15s ease'
-                }}
-              >
-                <span>Hardware</span>
-                <ChevronDown
-                  size={14}
-                  color={(activeDropdown === 'hardware' || hoveredNav === 'hardware') ? '#0071ba' : '#5b6a84'}
-                  style={{
-                    transform: activeDropdown === 'hardware' ? 'rotate(180deg)' : 'none',
-                    transition: 'transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), color 0.15s ease'
-                  }}
-                />
-              </button>
-            </div>
-
-            {/* 2. Software */}
-            <div
-              ref={(el) => { navItemRefs.current['software'] = el; }}
-              onMouseEnter={() => handleDropdownEnter('software')}
-              onMouseLeave={handleDropdownLeave}
-              style={{ position: 'relative', zIndex: 2 }}
-            >
-              <button
-                onClick={() => {
-                  if (activeDropdown === 'software') {
-                    handleNavClick('software');
-                  } else {
-                    handleDropdownEnter('software');
-                  }
-                }}
-                role="menuitem"
-                aria-haspopup="true"
-                aria-expanded={activeDropdown === 'software'}
-                style={{
-                  background: 'transparent',
-                  border: 'none',
-                  color: (activeDropdown === 'software' || hoveredNav === 'software' || currentView === 'software') ? '#0071ba' : '#0e1a2b',
-                  padding: '0.45rem 0.75rem',
-                  fontSize: '0.92rem',
-                  fontWeight: 600,
-                  cursor: 'pointer',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '0.35rem',
-                  borderRadius: '9999px',
-                  whiteSpace: 'nowrap',
-                  transition: 'color 0.15s ease'
-                }}
-              >
-                <span>Software</span>
-                <ChevronDown
-                  size={14}
-                  color={(activeDropdown === 'software' || hoveredNav === 'software') ? '#0071ba' : '#5b6a84'}
-                  style={{
-                    transform: activeDropdown === 'software' ? 'rotate(180deg)' : 'none',
-                    transition: 'transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), color 0.15s ease'
-                  }}
-                />
-              </button>
-            </div>
-
-            {/* 3. Customers */}
-            <div
-              ref={(el) => { navItemRefs.current['customers'] = el; }}
-              onMouseEnter={() => handleDropdownEnter('customers')}
-              onMouseLeave={handleDropdownLeave}
-              style={{ position: 'relative', zIndex: 2 }}
-            >
-              <button
-                onClick={() => {
-                  if (activeDropdown === 'customers') {
-                    handleNavClick('customers');
-                  } else {
-                    handleDropdownEnter('customers');
-                  }
-                }}
-                role="menuitem"
-                aria-haspopup="true"
-                aria-expanded={activeDropdown === 'customers'}
-                style={{
-                  background: 'transparent',
-                  border: 'none',
-                  color: (activeDropdown === 'customers' || hoveredNav === 'customers' || currentView === 'customers') ? '#0071ba' : '#0e1a2b',
-                  padding: '0.45rem 0.75rem',
-                  fontSize: '0.92rem',
-                  fontWeight: 600,
-                  cursor: 'pointer',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '0.35rem',
-                  borderRadius: '9999px',
-                  whiteSpace: 'nowrap',
-                  transition: 'color 0.15s ease'
-                }}
-              >
-                <span>Customers</span>
-                <ChevronDown
-                  size={14}
-                  color={(activeDropdown === 'customers' || hoveredNav === 'customers') ? '#0071ba' : '#5b6a84'}
-                  style={{
-                    transform: activeDropdown === 'customers' ? 'rotate(180deg)' : 'none',
-                    transition: 'transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), color 0.15s ease'
-                  }}
-                />
-              </button>
-            </div>
-
-            {/* 4. Partners */}
-            <div
-              ref={(el) => { navItemRefs.current['partners'] = el; }}
-              onMouseEnter={() => handleDropdownEnter('partners')}
-              onMouseLeave={handleDropdownLeave}
-              style={{ position: 'relative', zIndex: 2 }}
-            >
-              <button
-                onClick={() => {
-                  if (activeDropdown === 'partners') {
-                    handleNavClick('partners');
-                  } else {
-                    handleDropdownEnter('partners');
-                  }
-                }}
-                role="menuitem"
-                aria-haspopup="true"
-                aria-expanded={activeDropdown === 'partners'}
-                style={{
-                  background: 'transparent',
-                  border: 'none',
-                  color: (activeDropdown === 'partners' || hoveredNav === 'partners' || currentView === 'partners') ? '#0071ba' : '#0e1a2b',
-                  padding: '0.45rem 0.75rem',
-                  fontSize: '0.92rem',
-                  fontWeight: 600,
-                  cursor: 'pointer',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '0.35rem',
-                  borderRadius: '9999px',
-                  whiteSpace: 'nowrap',
-                  transition: 'color 0.15s ease'
-                }}
-              >
-                <span>Partners</span>
-                <ChevronDown
-                  size={14}
-                  color={(activeDropdown === 'partners' || hoveredNav === 'partners') ? '#0071ba' : '#5b6a84'}
-                  style={{
-                    transform: activeDropdown === 'partners' ? 'rotate(180deg)' : 'none',
-                    transition: 'transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), color 0.15s ease'
-                  }}
-                />
-              </button>
-            </div>
-
-            {/* 5. Why ATPL (Positioned identically like Partners) */}
-            <div
-              ref={(el) => { navItemRefs.current['why-atpl'] = el; }}
-              onMouseEnter={() => handleDropdownEnter('why-atpl')}
-              onMouseLeave={handleDropdownLeave}
-              style={{ position: 'relative', zIndex: 2 }}
-            >
-              <button
-                onClick={() => {
-                  if (activeDropdown === 'why-atpl') {
-                    handleNavClick('why-atpl');
-                  } else {
-                    handleDropdownEnter('why-atpl');
-                  }
-                }}
-                role="menuitem"
-                aria-haspopup="true"
-                aria-expanded={activeDropdown === 'why-atpl'}
-                style={{
-                  background: 'transparent',
-                  border: 'none',
-                  color: (activeDropdown === 'why-atpl' || hoveredNav === 'why-atpl' || currentView === 'why-atpl') ? '#0071ba' : '#0e1a2b',
-                  padding: '0.45rem 0.75rem',
-                  fontSize: '0.92rem',
-                  fontWeight: 600,
-                  cursor: 'pointer',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '0.35rem',
-                  borderRadius: '9999px',
-                  whiteSpace: 'nowrap',
-                  transition: 'color 0.15s ease'
-                }}
-              >
-                <span>Why ATPL</span>
-                <ChevronDown
-                  size={14}
-                  color={(activeDropdown === 'why-atpl' || hoveredNav === 'why-atpl') ? '#0071ba' : '#5b6a84'}
-                  style={{
-                    transform: activeDropdown === 'why-atpl' ? 'rotate(180deg)' : 'none',
-                    transition: 'transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), color 0.15s ease'
-                  }}
-                />
-              </button>
-            </div>
+            {[
+              { id: 'hardware', label: 'Hardware' },
+              { id: 'software', label: 'Software' },
+              { id: 'customers', label: 'Customers' },
+              { id: 'partners', label: 'Partners' },
+              { id: 'why-atpl', label: 'Why ATPL' }
+            ].map((item) => {
+              const isHighlighted = activeDropdown === item.id || hoveredNav === item.id || currentView === item.id;
+              return (
+                <div
+                  key={item.id}
+                  ref={(el) => { navItemRefs.current[item.id] = el; }}
+                  onMouseEnter={() => handleDropdownEnter(item.id)}
+                  onMouseLeave={handleDropdownLeave}
+                  style={{ position: 'relative', zIndex: 2 }}
+                >
+                  <a
+                    href={`/${item.id}`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      handleNavClick(item.id);
+                    }}
+                    role="menuitem"
+                    aria-haspopup="true"
+                    aria-expanded={activeDropdown === item.id}
+                    style={{
+                      background: 'transparent',
+                      border: 'none',
+                      textDecoration: 'none',
+                      color: isHighlighted ? '#0071ba' : '#0e1a2b',
+                      padding: '0.45rem 0.75rem',
+                      fontSize: '0.92rem',
+                      fontWeight: 600,
+                      cursor: 'pointer',
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '0.35rem',
+                      borderRadius: '9999px',
+                      whiteSpace: 'nowrap',
+                      transition: 'color 0.15s ease'
+                    }}
+                  >
+                    <span>{item.label}</span>
+                    <ChevronDown
+                      size={14}
+                      color={(activeDropdown === item.id || hoveredNav === item.id) ? '#0071ba' : '#5b6a84'}
+                      style={{
+                        transform: activeDropdown === item.id ? 'rotate(180deg)' : 'none',
+                        transition: 'transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), color 0.15s ease'
+                      }}
+                    />
+                  </a>
+                </div>
+              );
+            })}
           </nav>
 
           {/* Right: Expandable Search, Language Selector, Admin Pill & Red "Talk to an Engineer" */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', flexShrink: 0 }}>
-            
+
             {/* Search Icon that expands into input field */}
             <div
               ref={searchContainerRef}
@@ -986,48 +626,14 @@ export const Navbar = ({ onOpenSearch }) => {
                         <span style={{ fontSize: '1rem' }}>{lang.flag}</span>
                         <span>{lang.native}</span>
                       </span>
-                      {isSelected && <span style={{ color: '#0071ba', fontSize: '0.8rem' }}>✓</span>}
+                      {isSelected && <Check size={14} color="#0071ba" />}
                     </button>
                   );
                 })}
               </GsapDropdown>
             </div>
 
-            {/* Admin button as a light solid pill (#f1f5f9) */}
-            <button
-              onClick={() => handleNavClick('admin')}
-              className="desktop-only-action"
-              style={{
-                backgroundColor: '#f1f5f9',
-                color: '#0e1a2b',
-                border: '1px solid #cbd5e1',
-                fontWeight: 700,
-                fontSize: '0.84rem',
-                padding: '0.38rem 0.95rem',
-                borderRadius: '9999px',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '0.4rem',
-                cursor: 'pointer',
-                transition: 'all 0.2s ease'
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.backgroundColor = '#0e1a2b';
-                e.currentTarget.style.color = '#ffffff';
-                e.currentTarget.style.borderColor = '#0e1a2b';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.backgroundColor = '#f1f5f9';
-                e.currentTarget.style.color = '#0e1a2b';
-                e.currentTarget.style.borderColor = '#cbd5e1';
-              }}
-              title="Open Admin Control Center & SEO Manager"
-            >
-              <LayoutDashboard size={14} />
-              <span>Admin</span>
-            </button>
-
-            {/* Red Pill Button: "Talk to an Engineer" with right-moving arrow & 3.6s white shine sweep */}
+            {/* Unified Enterprise Primary CTA: "Talk to an Engineer" */}
             <button
               onClick={() => {
                 if (openDemoModal) {
@@ -1039,9 +645,9 @@ export const Navbar = ({ onOpenSearch }) => {
               className="talk-engineer-btn desktop-only-action"
               title="Connect Directly with an ATPL Factory Automation Engineer"
               style={{
-                backgroundColor: '#dc2626',
+                backgroundColor: '#0071ba',
                 color: '#ffffff',
-                border: 'none',
+                border: '1px solid #005a96',
                 borderRadius: '9999px',
                 fontWeight: 700,
                 fontSize: '0.84rem',
@@ -1050,21 +656,19 @@ export const Navbar = ({ onOpenSearch }) => {
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '0.45rem',
-                boxShadow: '0 2px 10px rgba(220, 38, 38, 0.28)',
+                boxShadow: '0 2px 10px rgba(0, 113, 186, 0.25)',
                 position: 'relative',
                 overflow: 'hidden',
                 flexShrink: 0,
                 transition: 'background-color 0.2s ease, transform 0.15s ease'
               }}
               onMouseEnter={(e) => {
-                e.currentTarget.style.backgroundColor = '#b91c1c';
+                e.currentTarget.style.backgroundColor = '#005a96';
               }}
               onMouseLeave={(e) => {
-                e.currentTarget.style.backgroundColor = '#dc2626';
+                e.currentTarget.style.backgroundColor = '#0071ba';
               }}
             >
-              {/* White shine sweep animation every 3.6s */}
-              <div className="talk-engineer-shine" />
               <span style={{ position: 'relative', zIndex: 2 }}>Talk to an Engineer</span>
               <ArrowRight size={14} className="talk-engineer-arrow" style={{ position: 'relative', zIndex: 2 }} />
             </button>
@@ -1207,9 +811,9 @@ export const Navbar = ({ onOpenSearch }) => {
                 style={{
                   width: '100%',
                   minHeight: '46px',
-                  background: '#dc2626',
+                  background: '#0071ba',
                   color: '#ffffff',
-                  border: 'none',
+                  border: '1px solid #005a96',
                   borderRadius: '8px',
                   padding: '0.7rem 1rem',
                   fontSize: '0.96rem',
@@ -1218,7 +822,7 @@ export const Navbar = ({ onOpenSearch }) => {
                   justifyContent: 'space-between',
                   alignItems: 'center',
                   cursor: 'pointer',
-                  boxShadow: '0 2px 10px rgba(220, 38, 38, 0.25)'
+                  boxShadow: '0 2px 10px rgba(0, 113, 186, 0.22)'
                 }}
               >
                 <span>Talk to an Engineer</span>
@@ -1246,7 +850,7 @@ export const Navbar = ({ onOpenSearch }) => {
                   }}
                 >
                   <span style={{ display: 'flex', alignItems: 'center', gap: '0.55rem' }}>
-                    <span style={{ color: '#0071ba' }}>📦</span>
+                    <Package size={17} color="#0071ba" />
                     <span>Hardware Solutions</span>
                   </span>
                   <ChevronDown
@@ -1292,7 +896,7 @@ export const Navbar = ({ onOpenSearch }) => {
                   }}
                 >
                   <span style={{ display: 'flex', alignItems: 'center', gap: '0.55rem' }}>
-                    <span style={{ color: '#0071ba' }}>💻</span>
+                    <Layers size={17} color="#0071ba" />
                     <span>Software Suites (ATPL One™)</span>
                   </span>
                   <ChevronDown
@@ -1307,11 +911,11 @@ export const Navbar = ({ onOpenSearch }) => {
                 {mobileExpandedSection === 'software' && (
                   <div style={{ padding: '0.5rem 0.5rem 0.5rem 0.85rem', display: 'flex', flexDirection: 'column', gap: '0.4rem', borderLeft: '2px solid #0071ba', marginLeft: '0.5rem', marginTop: '0.35rem' }}>
                     <button onClick={() => handleNavClick('software')} style={{ minHeight: '44px', background: 'rgba(0, 113, 186, 0.08)', borderRadius: '6px', border: '1px solid rgba(0, 113, 186, 0.25)', textAlign: 'left', padding: '0.5rem 0.65rem', color: '#0071ba', fontWeight: 800, fontSize: '0.9rem', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                      <span>★ PerfectEdge MDM™</span>
-                      <span style={{ backgroundColor: '#dc2626', color: '#fff', fontSize: '0.62rem', padding: '1px 5px', borderRadius: '4px' }}>FLEET</span>
+                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}><Star size={13} fill="#0071ba" color="#0071ba" /> PerfectEdge MDM™</span>
+                      <span style={{ backgroundColor: '#0071ba', color: '#fff', fontSize: '0.62rem', padding: '1px 5px', borderRadius: '4px' }}>FLEET</span>
                     </button>
                     <button onClick={() => handleNavClick('software')} style={{ minHeight: '44px', background: 'rgba(245, 158, 11, 0.08)', borderRadius: '6px', border: '1px solid rgba(245, 158, 11, 0.25)', textAlign: 'left', padding: '0.5rem 0.65rem', color: '#b45309', fontWeight: 800, fontSize: '0.9rem', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                      <span>★ Perfect Labeler™</span>
+                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}><Star size={13} fill="#d97706" color="#d97706" /> Perfect Labeler™</span>
                       <span style={{ backgroundColor: '#f59e0b', color: '#0f172a', fontSize: '0.62rem', padding: '1px 5px', borderRadius: '4px' }}>AI CLOUD</span>
                     </button>
                     <button onClick={() => handleNavClick('software')} style={{ minHeight: '44px', background: 'none', border: 'none', textAlign: 'left', padding: '0.5rem', color: '#0e1a2b', fontWeight: 600, fontSize: '0.9rem', cursor: 'pointer', display: 'flex', alignItems: 'center' }}>Perfect Flow 360™ (CRM & Ops)</button>
@@ -1345,7 +949,7 @@ export const Navbar = ({ onOpenSearch }) => {
                   }}
                 >
                   <span style={{ display: 'flex', alignItems: 'center', gap: '0.55rem' }}>
-                    <span style={{ color: '#0071ba' }}>👥</span>
+                    <Users size={17} color="#0071ba" />
                     <span>Customers &amp; Case Studies</span>
                   </span>
                   <ChevronDown
@@ -1390,7 +994,7 @@ export const Navbar = ({ onOpenSearch }) => {
                   }}
                 >
                   <span style={{ display: 'flex', alignItems: 'center', gap: '0.55rem' }}>
-                    <span style={{ color: '#0071ba' }}>🤝</span>
+                    <Handshake size={17} color="#0071ba" />
                     <span>Partners &amp; OEM Alliances</span>
                   </span>
                   <ChevronDown
@@ -1434,7 +1038,7 @@ export const Navbar = ({ onOpenSearch }) => {
                   }}
                 >
                   <span style={{ display: 'flex', alignItems: 'center', gap: '0.55rem' }}>
-                    <span style={{ color: '#0071ba' }}>✨</span>
+                    <Sparkles size={17} color="#0071ba" />
                     <span>Why ATPL (Executive Difference)</span>
                   </span>
                   <ChevronDown
