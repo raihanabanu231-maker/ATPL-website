@@ -3,6 +3,8 @@ import { useApp } from '../../context/AppContext';
 import { AtplLogo } from '../shared/AtplLogo';
 import { GsapDropdown } from '../shared/GsapDropdown';
 import { MegaMenu } from './MegaMenu';
+import { preloadRoute } from '../../utils/routePreload';
+import { ATPL_STATS } from '../../config/stats';
 import {
   Sparkles,
   LayoutDashboard,
@@ -278,12 +280,12 @@ export const Navbar = ({ onOpenSearch }) => {
         }
 
         /* Responsive Breakpoints */
-        @media (max-width: 1024px) {
+        @media (max-width: 1120px) {
           .atpl-desktop-nav { display: none !important; }
           .desktop-only-action { display: none !important; }
           .mobile-toggle-btn { display: flex !important; }
         }
-        @media (min-width: 1025px) {
+        @media (min-width: 1121px) {
           .atpl-desktop-nav { display: flex !important; }
           .desktop-only-action { display: inline-flex !important; }
           .mobile-toggle-btn { display: none !important; }
@@ -392,15 +394,20 @@ export const Navbar = ({ onOpenSearch }) => {
                 <div
                   key={item.id}
                   ref={(el) => { navItemRefs.current[item.id] = el; }}
-                  onMouseEnter={() => handleDropdownEnter(item.id)}
+                  onMouseEnter={() => { handleDropdownEnter(item.id); preloadRoute(item.id); }}
                   onMouseLeave={handleDropdownLeave}
                   style={{ position: 'relative', zIndex: 2 }}
                 >
                   <a
                     href={`/${item.id}`}
+                    onFocus={() => preloadRoute(item.id)}
                     onClick={(e) => {
                       e.preventDefault();
-                      handleNavClick(item.id);
+                      if (activeDropdown === item.id) {
+                        handleNavClick(item.id);
+                      } else {
+                        handleDropdownEnter(item.id);
+                      }
                     }}
                     role="menuitem"
                     aria-haspopup="true"
@@ -672,6 +679,43 @@ export const Navbar = ({ onOpenSearch }) => {
               <span style={{ position: 'relative', zIndex: 2 }}>Talk to an Engineer</span>
               <ArrowRight size={14} className="talk-engineer-arrow" style={{ position: 'relative', zIndex: 2 }} />
             </button>
+
+            <a
+              href="/admin"
+              onClick={(e) => {
+                e.preventDefault();
+                handleNavClick('admin');
+              }}
+              className="desktop-only-action"
+              title="Admin Login & SEO / Keyword Portal"
+              aria-label="Admin Login and SEO Portal"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.3rem',
+                padding: '0.4rem 0.72rem',
+                borderRadius: '9999px',
+                border: '1px solid #cbd5e1',
+                backgroundColor: '#f8fafc',
+                color: '#334155',
+                fontSize: '0.78rem',
+                fontWeight: 700,
+                textDecoration: 'none',
+                flexShrink: 0,
+                transition: 'border-color 0.15s ease, color 0.15s ease'
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.borderColor = '#0071ba';
+                e.currentTarget.style.color = '#0071ba';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.borderColor = '#cbd5e1';
+                e.currentTarget.style.color = '#334155';
+              }}
+            >
+              <LayoutDashboard size={13} />
+              <span>Admin</span>
+            </a>
 
             {/* Mobile Hamburger Button (44x44px minimum tap target) */}
             <button
@@ -967,7 +1011,7 @@ export const Navbar = ({ onOpenSearch }) => {
                     <button onClick={() => handleNavClick('customers')} style={{ minHeight: '44px', background: 'none', border: 'none', textAlign: 'left', padding: '0.5rem', color: '#0071ba', fontWeight: 600, fontSize: '0.9rem', cursor: 'pointer', display: 'flex', alignItems: 'center' }}>Heavy Engg &amp; Defense (L&amp;T, ABB, BEL)</button>
                     <button onClick={() => handleNavClick('customers')} style={{ minHeight: '44px', background: 'none', border: 'none', textAlign: 'left', padding: '0.5rem', color: '#0e1a2b', fontWeight: 600, fontSize: '0.9rem', cursor: 'pointer', display: 'flex', alignItems: 'center' }}>FMCG &amp; Packaging (HUL, Hatsun, ITC)</button>
                     <button onClick={() => handleNavClick('customers')} style={{ minHeight: '44px', background: '#f1f5f9', borderRadius: '6px', border: '1px solid #e2e8f0', textAlign: 'left', padding: '0.5rem 0.75rem', color: '#0071ba', fontWeight: 700, fontSize: '0.9rem', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                      <span>Explore 200+ Enterprise Clients</span>
+                      <span>Explore {ATPL_STATS.plants.display} Enterprise Clients</span>
                     </button>
                   </div>
                 )}

@@ -21,20 +21,20 @@ export const AnimatedTabs = ({
     <div 
       role="tablist"
       aria-label="Navigation Tabs"
-      className={className}
+      className={`atpl-animated-tabs ${className}`}
       style={{
         display: 'inline-flex',
+        flexWrap: 'wrap',
+        justifyContent: 'center',
         alignItems: 'center',
         padding: '0.35rem',
-        borderRadius: '999px',
+        borderRadius: '20px',
         backgroundColor: 'rgba(15, 23, 42, 0.06)',
         border: '1px solid rgba(226, 232, 240, 0.9)',
         position: 'relative',
-        gap: '0.25rem',
+        gap: '0.3rem',
         maxWidth: '100%',
-        overflowX: 'auto',
-        WebkitOverflowScrolling: 'touch',
-        scrollbarWidth: 'none',
+        boxSizing: 'border-box',
         boxShadow: 'inset 0 1px 2px rgba(0, 0, 0, 0.04)'
       }}
     >
@@ -49,6 +49,7 @@ export const AnimatedTabs = ({
             onClick={() => onSelectTab(tab.id)}
             style={{
               position: 'relative',
+              isolation: 'isolate',
               display: 'inline-flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -60,12 +61,12 @@ export const AnimatedTabs = ({
               fontWeight: 700,
               cursor: 'pointer',
               border: 'none',
-              backgroundColor: 'transparent',
-              color: isSelected ? '#ffffff' : '#64748b',
+              backgroundColor: isSelected ? '#0071ba' : 'transparent',
+              color: isSelected ? '#ffffff' : '#334155',
               whiteSpace: 'nowrap',
-              zIndex: 1,
+              zIndex: isSelected ? 2 : 1,
               outline: 'none',
-              transition: 'color 0.2s cubic-bezier(0.2, 0.9, 0.3, 1)'
+              transition: 'color 0.2s cubic-bezier(0.2, 0.9, 0.3, 1), background-color 0.2s ease'
             }}
           >
             {isSelected && (
@@ -83,27 +84,31 @@ export const AnimatedTabs = ({
                   borderRadius: '999px',
                   backgroundColor: '#0071ba',
                   boxShadow: '0 4px 14px rgba(0, 113, 186, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.25)',
-                  zIndex: -1
+                  zIndex: 0
                 }}
               />
             )}
             
             {tab.icon && (
-              <span style={{ display: 'flex', alignItems: 'center', flexShrink: 0 }}>
+              <span style={{ position: 'relative', zIndex: 2, display: 'flex', alignItems: 'center', flexShrink: 0, color: isSelected ? '#ffffff' : '#475569' }}>
                 {tab.icon}
               </span>
             )}
             
-            <span>{tab.label}</span>
+            <span style={{ position: 'relative', zIndex: 2, color: isSelected ? '#ffffff' : '#334155' }}>
+              {tab.label}
+            </span>
 
             {tab.count !== undefined && (
               <span
                 style={{
+                  position: 'relative',
+                  zIndex: 2,
                   fontSize: '0.72rem',
                   padding: '2px 6px',
                   borderRadius: '999px',
-                  backgroundColor: isSelected ? 'rgba(255, 255, 255, 0.22)' : 'rgba(100, 116, 139, 0.12)',
-                  color: isSelected ? '#ffffff' : '#64748b',
+                  backgroundColor: isSelected ? 'rgba(255, 255, 255, 0.24)' : 'rgba(100, 116, 139, 0.14)',
+                  color: isSelected ? '#ffffff' : '#334155',
                   fontWeight: 800
                 }}
               >

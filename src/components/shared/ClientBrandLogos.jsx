@@ -6,6 +6,7 @@ import { useApp } from '../../context/AppContext';
 /**
  * Authentic Official Enterprise Client Brand Logos for ATPL Group
  * Extracted directly from ATPL certified client & OEM partner roster.
+ * CONTENT_TODO: Verify formal written logo usage permissions for all displayed client brands (see CONTENT_TODO.md).
  */
 
 // Mapping of common slug aliases to canonical client IDs

@@ -31,7 +31,9 @@ export const AdminSEOManager = () => {
   const { 
     seoData, 
     updatePageSEO, 
+    addPageSEO,
     updateGlobalSEO, 
+    saveSEOToServer,
     resetPageSEO, 
     resetAllSEO, 
     addToast,
@@ -43,6 +45,9 @@ export const AdminSEOManager = () => {
   const [pageSearchQuery, setPageSearchQuery] = useState('');
   const [activeEditorTab, setActiveEditorTab] = useState('serp'); // 'serp' | 'social' | 'technical' | 'global'
   const [serpDevice, setSerpDevice] = useState('desktop'); // 'desktop' | 'mobile'
+  const [showAddPageForm, setShowAddPageForm] = useState(false);
+  const [newPageForm, setNewPageForm] = useState({ id: '', name: '', route: '', title: '', description: '', keywords: '' });
+  const [globalKeywordInput, setGlobalKeywordInput] = useState('');
 
   // Input states for adding new keywords
   const [newKeywordInput, setNewKeywordInput] = useState('');
@@ -150,11 +155,59 @@ export const AdminSEOManager = () => {
     }
   };
 
-  // Save confirmation
-  const handleSaveAll = () => {
-    // In our architecture, updates are already auto-persisted to AppContext and LocalStorage!
-    // Triggering a feedback toast reassures the admin.
-    addToast('SEO Changes Applied', `SEO settings for ${activePage.name} and all pages are live across the site!`, 'success');
+  // Save confirmation + server sync
+  const handleSaveAll = async () => {
+    const serverSaved = saveSEOToServer ? await saveSEOToServer() : false;
+    addToast(
+      'SEO Changes Published',
+      serverSaved
+        ? `SEO settings & keywords for ${activePage.name} saved to server and live across the website.`
+        : `SEO settings for ${activePage.name} are active locally in browser storage.`,
+      'success'
+    );
+  };
+
+  const handleCreateNewPage = (e) => {
+    e.preventDefault();
+    const rawId = newPageForm.id || newPageForm.name;
+    const kwList = newPageForm.keywords
+      .split(/[,;\n]+/)
+      .map(k => k.trim())
+      .filter(Boolean);
+    const createdId = addPageSEO({
+      id: rawId,
+      name: newPageForm.name || rawId,
+      route: newPageForm.route || `/${String(rawId).toLowerCase().trim()}`,
+      title: newPageForm.title,
+      description: newPageForm.description,
+      keywords: kwList
+    });
+    if (!createdId) {
+      addToast('Missing Page ID', 'Enter a valid page key or name (e.g. products-rfid).', 'warning');
+      return;
+    }
+    setSelectedPageId(createdId);
+    setShowAddPageForm(false);
+    setNewPageForm({ id: '', name: '', route: '', title: '', description: '', keywords: '' });
+    addToast('Page SEO Added', `Created SEO & keyword configuration for "${createdId}".`, 'success');
+  };
+
+  const handleAddGlobalKeyword = () => {
+    const trimmed = globalKeywordInput.trim();
+    if (!trimmed) return;
+    const existing = Array.isArray(globalConfig.defaultKeywords) ? globalConfig.defaultKeywords : [];
+    if (existing.some(k => k.toLowerCase() === trimmed.toLowerCase())) {
+      addToast('Duplicate Keyword', `"${trimmed}" is already in global website keywords.`, 'warning');
+      return;
+    }
+    updateGlobalSEO({ defaultKeywords: [...existing, trimmed] });
+    setGlobalKeywordInput('');
+    addToast('Global Keyword Added', `"${trimmed}" now applies site-wide across all pages.`, 'success');
+  };
+
+  const handleRemoveGlobalKeyword = (kw) => {
+    const existing = Array.isArray(globalConfig.defaultKeywords) ? globalConfig.defaultKeywords : [];
+    updateGlobalSEO({ defaultKeywords: existing.filter(k => k !== kw) });
   };
 
   // JSON Export / Import
@@ -365,10 +418,30 @@ export const AdminSEOManager = () => {
         gap: '0.85rem'
       }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.75rem' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
             <span style={{ fontSize: '0.78rem', textTransform: 'uppercase', letterSpacing: '0.06em', color: '#64748b', fontWeight: 700 }}>
               Select Page to Configure:
             </span>
+            <button
+              type="button"
+              onClick={() => setShowAddPageForm(!showAddPageForm)}
+              style={{
+                background: 'rgba(0, 240, 255, 0.12)',
+                border: '1px solid rgba(0, 240, 255, 0.35)',
+                color: '#00f0ff',
+                borderRadius: '8px',
+                padding: '0.32rem 0.7rem',
+                fontSize: '0.75rem',
+                fontWeight: 700,
+                cursor: 'pointer',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.3rem'
+              }}
+            >
+              <Plus size={13} />
+              <span>{showAddPageForm ? 'Cancel New Page' : 'Add New Page SEO'}</span>
+            </button>
           </div>
 
           {/* Search Filter for Pages */}
@@ -390,6 +463,84 @@ export const AdminSEOManager = () => {
             />
           </div>
         </div>
+
+        {/* Inline Form to Add New Page SEO & Keywords */}
+        {showAddPageForm && (
+          <form
+            onSubmit={handleCreateNewPage}
+            style={{
+              background: 'rgba(0, 240, 255, 0.05)',
+              border: '1px solid rgba(0, 240, 255, 0.25)',
+              borderRadius: '12px',
+              padding: '1rem',
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))',
+              gap: '0.75rem',
+              alignItems: 'end'
+            }}
+          >
+            <div>
+              <label style={{ display: 'block', fontSize: '0.72rem', color: '#94a3b8', marginBottom: '0.25rem' }}>Page Name *</label>
+              <input
+                type="text"
+                required
+                placeholder="e.g. RFID Solutions"
+                value={newPageForm.name}
+                onChange={(e) => setNewPageForm({ ...newPageForm, name: e.target.value })}
+                className="form-control"
+                style={{ fontSize: '0.8rem', width: '100%' }}
+              />
+            </div>
+            <div>
+              <label style={{ display: 'block', fontSize: '0.72rem', color: '#94a3b8', marginBottom: '0.25rem' }}>Route Slug *</label>
+              <input
+                type="text"
+                required
+                placeholder="e.g. /rfid-solutions"
+                value={newPageForm.route}
+                onChange={(e) => setNewPageForm({ ...newPageForm, route: e.target.value, id: e.target.value })}
+                className="form-control"
+                style={{ fontSize: '0.8rem', width: '100%' }}
+              />
+            </div>
+            <div>
+              <label style={{ display: 'block', fontSize: '0.72rem', color: '#94a3b8', marginBottom: '0.25rem' }}>Meta Title *</label>
+              <input
+                type="text"
+                required
+                placeholder="Page Title | ATPL Group"
+                value={newPageForm.title}
+                onChange={(e) => setNewPageForm({ ...newPageForm, title: e.target.value })}
+                className="form-control"
+                style={{ fontSize: '0.8rem', width: '100%' }}
+              />
+            </div>
+            <div>
+              <label style={{ display: 'block', fontSize: '0.72rem', color: '#94a3b8', marginBottom: '0.25rem' }}>Initial Keywords (comma separated)</label>
+              <input
+                type="text"
+                placeholder="RAIN RFID, Dock Portals, WMS"
+                value={newPageForm.keywords}
+                onChange={(e) => setNewPageForm({ ...newPageForm, keywords: e.target.value })}
+                className="form-control"
+                style={{ fontSize: '0.8rem', width: '100%' }}
+              />
+            </div>
+            <div style={{ gridColumn: '1 / -1', display: 'flex', gap: '0.6rem', alignItems: 'center' }}>
+              <input
+                type="text"
+                placeholder="Meta Description summary for Google search snippets..."
+                value={newPageForm.description}
+                onChange={(e) => setNewPageForm({ ...newPageForm, description: e.target.value })}
+                className="form-control"
+                style={{ fontSize: '0.8rem', flex: 1 }}
+              />
+              <button type="submit" className="btn btn-cyan btn-sm" style={{ fontWeight: 700, fontSize: '0.78rem', whiteSpace: 'nowrap' }}>
+                + Create Page SEO
+              </button>
+            </div>
+          </form>
+        )}
 
         {/* Scrollable Page Pills */}
         <div style={{
@@ -1006,6 +1157,64 @@ export const AdminSEOManager = () => {
                 <span style={{ fontSize: '0.72rem', color: '#64748b', marginTop: '0.3rem', display: 'block' }}>
                   Injects &lt;meta name="google-site-verification" content="..."&gt; into &lt;head&gt;.
                 </span>
+              </div>
+
+              <div>
+                <label style={{ fontSize: '0.82rem', fontWeight: 600, color: '#e2e8f0', display: 'block', marginBottom: '0.4rem' }}>
+                  Site-Wide Global Keywords (Injected on All Pages)
+                </label>
+                <div style={{ display: 'flex', gap: '0.5rem', marginBottom: '0.65rem' }}>
+                  <input
+                    type="text"
+                    value={globalKeywordInput}
+                    onChange={(e) => setGlobalKeywordInput(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter') {
+                        e.preventDefault();
+                        handleAddGlobalKeyword();
+                      }
+                    }}
+                    placeholder="Add a site-wide keyword and press Enter..."
+                    className="form-control"
+                    style={{ fontSize: '0.82rem', flex: 1 }}
+                  />
+                  <button
+                    type="button"
+                    onClick={handleAddGlobalKeyword}
+                    className="btn btn-cyan btn-sm"
+                    style={{ fontSize: '0.78rem', fontWeight: 700 }}
+                  >
+                    + Add Global Keyword
+                  </button>
+                </div>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem', marginBottom: '0.85rem' }}>
+                  {(globalConfig.defaultKeywords || []).map((kw) => (
+                    <span
+                      key={kw}
+                      style={{
+                        background: 'rgba(0, 240, 255, 0.08)',
+                        border: '1px solid rgba(0, 240, 255, 0.25)',
+                        borderRadius: '20px',
+                        padding: '0.2rem 0.6rem',
+                        fontSize: '0.76rem',
+                        color: '#e0f2fe',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '0.35rem'
+                      }}
+                    >
+                      <span>{kw}</span>
+                      <button
+                        type="button"
+                        onClick={() => handleRemoveGlobalKeyword(kw)}
+                        style={{ background: 'none', border: 'none', color: '#94a3b8', cursor: 'pointer', padding: 0, display: 'flex' }}
+                        title={`Remove global keyword "${kw}"`}
+                      >
+                        <X size={12} />
+                      </button>
+                    </span>
+                  ))}
+                </div>
               </div>
 
               <div style={{ paddingTop: '0.85rem', borderTop: '1px solid rgba(255, 255, 255, 0.08)' }}>

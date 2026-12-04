@@ -120,6 +120,7 @@ const SALESFORCE_STYLE_STORIES: SalesforceStory[] = [
     logoUrl: '/assets/images/clients/proconnect-logistics.svg',
     headline: 'How Proconnect accelerated inbound dock turnaround 3.5× with paperless WMS',
     subheadline: 'Omnichannel fulfillment across 45,000+ active distribution SKUs',
+    // CONTENT_TODO: Illustrative metrics ("3.5×", "99.98%") awaiting verified client case study sign-off
     metric: '3.5×',
     metricLabel: 'Dock turnaround acceleration',
     secondaryMetric: '99.98%',

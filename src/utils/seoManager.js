@@ -40,10 +40,12 @@ export const applyPageSEO = (pageKey, seoData) => {
   setMetaTag('meta[name="title"]', 'name', 'title', siteTitle);
   setMetaTag('meta[name="description"]', 'name', 'description', currentPage.description || '');
   
-  const keywordsStr = Array.isArray(currentPage.keywords) 
-    ? currentPage.keywords.join(', ') 
-    : (currentPage.keywords || '');
-  setMetaTag('meta[name="keywords"]', 'name', 'keywords', keywordsStr);
+  const pageKeywords = Array.isArray(currentPage.keywords)
+    ? currentPage.keywords
+    : (currentPage.keywords ? String(currentPage.keywords).split(',').map(k => k.trim()).filter(Boolean) : []);
+  const globalKeywords = Array.isArray(globalConfig.defaultKeywords) ? globalConfig.defaultKeywords : [];
+  const mergedKeywords = [...new Set([...pageKeywords, ...globalKeywords])];
+  setMetaTag('meta[name="keywords"]', 'name', 'keywords', mergedKeywords.join(', '));
   
   setMetaTag('meta[name="robots"]', 'name', 'robots', currentPage.robots || 'index, follow');
 

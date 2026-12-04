@@ -6,6 +6,7 @@ import {
   ShieldCheck, 
   Zap 
 } from 'lucide-react';
+import { ATPL_STATS } from '../../config/stats';
 
 // =========================================================================
 // 1. DATA DEFINITIONS (10 Pairs, Index Matched)
@@ -711,7 +712,7 @@ export const AtplSplitComparison = memo(() => {
             }}
           >
             <span style={{ width: '7px', height: '7px', borderRadius: '50%', backgroundColor: '#E85874', boxShadow: '0 0 6px rgba(232, 88, 116, 0.8)' }} />
-            <span>OPERATIONAL BENCHMARK // 250+ CONNECTED MEGA-PLANTS</span>
+            <span>OPERATIONAL BENCHMARK // {ATPL_STATS.plants.display} CONNECTED MEGA-PLANTS</span>
           </div>
 
           <button
@@ -1126,7 +1127,8 @@ export const AtplSplitComparison = memo(() => {
           <StatCard
             label="Line Standstills"
             targetValue={0}
-            subtext="Zero barcode escape guarantee with 99.985% first-pass verification yield."
+            // CONTENT_TODO: Unverified claim "Zero barcode escape guarantee with 99.985% first-pass verification yield"
+            subtext={`Zero barcode escape guarantee with ${ATPL_STATS.uptime.firstPassDisplay} first-pass verification yield.`}
             icon={Zap}
             color="#10b981"
           />

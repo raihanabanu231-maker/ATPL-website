@@ -9,6 +9,9 @@ import { GlowEffect } from '../components/ui/glow-effect';
 import { MagneticButton } from '../components/ui/magnetic-button';
 import { SpotlightCard } from '../components/ui/spotlight-card';
 import { LiveMetricsRibbon } from '../components/ui/live-metrics-ribbon';
+import { ATPL_STATS } from '../config/stats';
+import { JargonExplainer } from '../components/shared/JargonExplainer';
+import { HowBuyingWorksSection, CertificationsAndSlaSection } from '../components/sections/EnterpriseTrustSections';
 import {
   PhoneCall,
   ArrowRight,
@@ -23,9 +26,35 @@ import {
   Star
 } from 'lucide-react';
 
+// CONTENT_TODO: Replace with signed client quotes, verified designations, and plant names
+const HOME_TESTIMONIALS = [
+  {
+    sector: 'General Manufacturing & RFID',
+    quote: 'ATPL delivered rugged industrial RFID tags and dock-gate readers built for harsh shopfloor conditions. Their engineers commissioned the workflow swiftly with consistent ongoing technical support.',
+    initials: 'MV',
+    author: 'Mr. Vinayagam',
+    role: 'Senior Consultant, Industrial Manufacturing & RFID'
+  },
+  {
+    sector: 'Automotive & EV Gigafactory',
+    quote: 'ATPL integrated high-speed 2D DataMatrix DPM imagers and inline AI pokayoke inspection across our EV battery cell-to-pack line, achieving automated verification at line takt speed.',
+    initials: 'OE',
+    author: 'Operations & QA Lead',
+    role: 'Tier-1 Supplier to EV 2-Wheeler Manufacturing'
+  },
+  {
+    sector: 'Pharmaceuticals & 21 CFR Part 11',
+    quote: 'Deploying Perfect Trace™ across our packaging lines gave us end-to-end parent-child serialization aligned with US-FDA DSCSA and DGFT export requirements.',
+    initials: 'RC',
+    author: 'VP Regulatory Compliance',
+    role: 'Pharmaceutical Formulations Exporter'
+  }
+];
+
 export const HomeView = () => {
   const { openDemoModal, setCurrentView } = useApp();
   const [activeTestimonialIdx, setActiveTestimonialIdx] = useState(0);
+  const currentTestimonial = HOME_TESTIMONIALS[activeTestimonialIdx] || HOME_TESTIMONIALS[0];
 
   const handleDownloadBrochure = () => {
     const link = document.createElement('a');
@@ -42,7 +71,7 @@ export const HomeView = () => {
       {/* =========================================================================
           1. SPLIT HERO SECTION: HERO HEADLINE & CTAS (LEFT) + 3D FACTORY BLUEPRINT TOUR (RIGHT)
          ========================================================================= */}
-      <section 
+      <section
         id="hero-split-master"
         aria-label="Archery Technocrats Smart Factory Automation and Interactive Shopfloor Tour"
         style={{
@@ -165,7 +194,7 @@ export const HomeView = () => {
 
           <div className="hero-master-split-grid">
             {/* Left Column: Hero Headline, Subhead, CTAs & Proof Points */}
-            <motion.div 
+            <motion.div
               className="hero-split-left-panel"
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
@@ -188,12 +217,12 @@ export const HomeView = () => {
                   boxShadow: '0 1px 3px rgba(0, 113, 186, 0.08)'
                 }}>
                   <span style={{ width: '7px', height: '7px', borderRadius: '50%', backgroundColor: '#E85874', boxShadow: '0 0 6px rgba(232, 88, 116, 0.8)' }} />
-                  <span>ISO 9001:2015 Certified • Smart Factory &amp; AIDC Engineering</span>
+                  <span>ISO 9001:2015 Certified • Smart Factory &amp; AIDC</span>
                 </span>
               </div>
 
               {/* Main Headline (Optimized H1 for SEO with target keywords) */}
-              <motion.h1 
+              <motion.h1
                 initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, delay: 0.1 }}
@@ -207,11 +236,11 @@ export const HomeView = () => {
                   fontFamily: 'var(--font-display)'
                 }}
               >
-                Factory Automation That <span style={{ color: '#0071ba', background: 'linear-gradient(135deg, #0071ba 0%, #0284c7 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>Actually Works</span> on the Shop Floor.
+                Factory Automation Built for <span style={{ color: '#0071ba', background: 'linear-gradient(135deg, #0071ba 0%, #0284c7 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>Real Shop Floors.</span>
               </motion.h1>
 
               {/* Sub-headline */}
-              <motion.p 
+              <motion.p
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, delay: 0.18 }}
@@ -219,39 +248,54 @@ export const HomeView = () => {
                   fontSize: 'clamp(0.96rem, 1.15vw, 1.1rem)',
                   color: '#475569',
                   lineHeight: 1.6,
-                  maxWidth: '580px',
+                  maxWidth: '540px',
                   marginBottom: '1.75rem'
                 }}
               >
-                Warehouse management software, RAIN RFID dock portals, and inline machine vision integrated directly with SAP and Oracle ERP — engineered and supported by our teams across India.
+                Warehouse software, RAIN RFID portals, and machine vision integrated directly with SAP and Oracle ERP.
               </motion.p>
 
-              {/* Action CTAs: Focused Primary + Secondary Hierarchy */}
-              <motion.div 
+              {/* Action CTAs: Clean side-by-side Primary + Secondary */}
+              <motion.div
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, delay: 0.25 }}
                 style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '1rem', marginBottom: '0.5rem' }}
               >
-                <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.85rem' }}>
+                <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.75rem' }}>
                   <div style={{ position: 'relative', display: 'inline-flex' }}>
                     <GlowEffect colors={['#0071ba', '#0284c7', '#38bdf8']} mode="breathe" blur="soft" duration={4.5} scale={1.08} />
                     <MagneticButton
-                      onClick={() => openDemoModal({ mode: 'engineer', solution: 'Plant Engineering Consultation', notes: 'Initiated from Homepage Hero' })}
+                      onClick={() => openDemoModal({ mode: 'demo', solution: 'Plant Walkthrough', notes: 'Initiated from Homepage Hero' })}
                       className="hero-cta-btn-primary"
-                      style={{ position: 'relative', zIndex: 1 }}
+                      style={{ position: 'relative', zIndex: 1, padding: '0.8rem 1.35rem', fontSize: '0.92rem' }}
                     >
-                      <PhoneCall size={18} />
-                      <span>Talk to an Automation Engineer</span>
+                      <PhoneCall size={16} />
+                      <span>Book Plant Walkthrough</span>
                     </MagneticButton>
                   </div>
 
-                  <MagneticButton
-                    onClick={() => openDemoModal({ mode: 'demo', solution: 'Plant Feasibility Walkthrough', notes: 'Initiated from Hero secondary button' })}
-                    className="hero-cta-btn-secondary"
+                  <button
+                    type="button"
+                    onClick={() => setCurrentView('solutions')}
+                    style={{
+                      background: 'none',
+                      border: 'none',
+                      color: '#0071ba',
+                      fontSize: '0.94rem',
+                      fontWeight: 700,
+                      cursor: 'pointer',
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '0.35rem',
+                      padding: '0.5rem 0.25rem',
+                      textDecoration: 'underline',
+                      textUnderlineOffset: '4px'
+                    }}
                   >
-                    <span>Schedule Plant Walkthrough</span>
-                  </MagneticButton>
+                    <span>Explore Solutions</span>
+                    <ArrowRight size={15} />
+                  </button>
                 </div>
 
                 {/* Secondary Utility Links */}
@@ -264,17 +308,17 @@ export const HomeView = () => {
                       border: 'none',
                       padding: 0,
                       color: '#334155',
-                      fontSize: '0.86rem',
+                      fontSize: '0.84rem',
                       fontWeight: 600,
                       cursor: 'pointer',
                       display: 'inline-flex',
                       alignItems: 'center',
                       gap: '0.4rem'
                     }}
-                    title="Download ATPL Smart Factory Product & Engineering Overview PDF"
+                    title="Download ATPL Company Brochure PDF"
                   >
                     <Download size={14} color="#0071ba" />
-                    <span>2026 Company Brochure (PDF)</span>
+                    <span>Company Brochure (PDF)</span>
                   </button>
 
                   <a
@@ -283,7 +327,7 @@ export const HomeView = () => {
                     rel="noopener noreferrer"
                     style={{
                       color: '#334155',
-                      fontSize: '0.86rem',
+                      fontSize: '0.84rem',
                       fontWeight: 600,
                       display: 'inline-flex',
                       alignItems: 'center',
@@ -293,7 +337,7 @@ export const HomeView = () => {
                     title="Watch ATPL Corporate Overview Video on YouTube"
                   >
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="#E85874">
-                      <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                      <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
                     </svg>
                     <span>Watch Plant Video</span>
                   </a>
@@ -335,7 +379,8 @@ export const HomeView = () => {
             boxShadow: '0 1px 3px rgba(0, 0, 0, 0.05)'
           }}>
             <span style={{ width: '6px', height: '6px', borderRadius: '50%', backgroundColor: '#E85874', boxShadow: '0 0 6px rgba(232, 88, 116, 0.8)' }} />
-            TRUSTED BY 250+ ENTERPRISE MANUFACTURING PLANTS &amp; SUPPLY CHAIN HUBS
+            {/* CONTENT_TODO: Confirm plant count (200+ vs 250+) and logo usage permissions */}
+            TRUSTED BY {ATPL_STATS.plants.display} ENTERPRISE MANUFACTURING PLANTS &amp; SUPPLY CHAIN HUBS
           </span>
         </div>
 
@@ -381,7 +426,7 @@ export const HomeView = () => {
               display: 'inline-block',
               marginBottom: '0.85rem'
             }}>
-              END-TO-END SMART FACTORY STACK
+              COMPLETE AUTOMATION STACK
             </span>
             <h2 style={{
               fontSize: 'clamp(1.9rem, 3.4vw, 2.75rem)',
@@ -393,7 +438,7 @@ export const HomeView = () => {
               Built for <span style={{ color: '#0071ba' }}>Shopfloor Reliability</span>
             </h2>
             <p style={{ color: '#475569', fontSize: '1.02rem', lineHeight: 1.65, margin: 0 }}>
-              Explore our specialized software suites, rugged AIDC hardware, industry blueprints, and OEM technology alliances.
+              Enterprise software, rugged hardware, and OEM integration under one roof.
             </p>
           </div>
 
@@ -493,7 +538,7 @@ export const HomeView = () => {
       {/* =========================================================================
           10. CLIENT TESTIMONIALS (21st.dev Interactive Animated Slider)
          ========================================================================= */}
-      <section 
+      <section
         id="client-testimonials-section"
         style={{
           padding: '5.5rem 0',
@@ -532,11 +577,7 @@ export const HomeView = () => {
                 letterSpacing: '0.06em',
                 boxShadow: '0 1px 3px rgba(0, 113, 186, 0.08)'
               }}>
-                {[
-                  'General Manufacturing & RFID',
-                  'Automotive & EV Gigafactory',
-                  'Pharmaceuticals & 21 CFR Part 11'
-                ][activeTestimonialIdx]}
+                {currentTestimonial.sector}
               </span>
 
               <div style={{ display: 'flex', gap: '0.25rem', color: '#f59e0b' }}>
@@ -546,14 +587,14 @@ export const HomeView = () => {
               </div>
             </div>
 
-            {/* Quote with AnimatePresence */}
-            <AnimatePresence mode="wait">
+            {/* Quote (Uses initial={false} so nested AnimatePresence never traps initial mount at opacity 0) */}
+            <AnimatePresence mode="wait" initial={false}>
               <motion.div
                 key={activeTestimonialIdx}
-                initial={{ opacity: 0, y: 12 }}
+                initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -12 }}
-                transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
               >
                 <div style={{ fontSize: '2.5rem', color: '#0071ba', lineHeight: 1, marginBottom: '0.75rem', fontFamily: 'serif' }}>
                   “
@@ -567,11 +608,7 @@ export const HomeView = () => {
                   margin: '0 auto 2rem auto',
                   minHeight: '90px'
                 }}>
-                  {[
-                    `ATPL delivered rugged industrial RFID tags and dock-gate readers built for harsh shopfloor conditions. Their engineers commissioned the workflow swiftly with consistent ongoing technical support.`,
-                    `ATPL integrated high-speed 2D DataMatrix DPM imagers and inline AI pokayoke inspection across our EV battery cell-to-pack line. We achieved 100% verification at 60 units/hour takt time with zero assembly fitment escapes.`,
-                    `Deploying Perfect Trace™ across our 4 high-speed packaging lines gave us end-to-end parent-child serialization compliant with US-FDA DSCSA and DGFT export mandates. The offline handheld validation was flawless.`
-                  ][activeTestimonialIdx]}
+                  {currentTestimonial.quote}
                 </blockquote>
 
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '1rem', marginBottom: '2rem' }}>
@@ -588,22 +625,14 @@ export const HomeView = () => {
                     fontWeight: 900,
                     fontSize: '1.05rem'
                   }}>
-                    {['MV', 'OE', 'RC'][activeTestimonialIdx]}
+                    {currentTestimonial.initials}
                   </div>
                   <div style={{ textAlign: 'left' }}>
                     <div style={{ color: '#0f172a', fontWeight: 800, fontSize: '1.1rem' }}>
-                      {[
-                        'Mr. Vinayagam',
-                        'Operations & QA Lead',
-                        'VP Regulatory Compliance'
-                      ][activeTestimonialIdx]}
+                      {currentTestimonial.author}
                     </div>
                     <div style={{ color: '#0071ba', fontSize: '0.85rem', fontWeight: 600 }}>
-                      {[
-                        'Senior Consultant, Industrial Manufacturing & RFID',
-                        'Tier-1 Supplier to Leading EV 2-Wheeler Gigafactory',
-                        'Global Formulations Exporter (US-FDA DSCSA & EU-FMD)'
-                      ][activeTestimonialIdx]}
+                      {currentTestimonial.role}
                     </div>
                   </div>
                 </div>
@@ -613,7 +642,7 @@ export const HomeView = () => {
             {/* Interactive Carousel Nav Buttons & Dots */}
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '1rem', borderTop: '1px solid #e2e8f0', paddingTop: '1.5rem' }}>
               <button
-                onClick={() => setActiveTestimonialIdx(prev => (prev === 0 ? 2 : prev - 1))}
+                onClick={() => setActiveTestimonialIdx(prev => (prev === 0 ? HOME_TESTIMONIALS.length - 1 : prev - 1))}
                 aria-label="Previous testimonial"
                 style={{
                   width: '40px',
@@ -696,8 +725,15 @@ export const HomeView = () => {
               <ArrowRight size={15} />
             </button>
           </div>
+
+          <div style={{ marginTop: '2.5rem' }}>
+            <JargonExplainer terms={['AIDC', 'RAIN RFID', 'DPM', 'MES', 'OEE']} />
+          </div>
         </div>
       </section>
+
+      <HowBuyingWorksSection />
+      <CertificationsAndSlaSection />
 
       {/* =========================================================================
           6. FINAL CALL TO ACTION (Executive Midnight Sapphire Banner)

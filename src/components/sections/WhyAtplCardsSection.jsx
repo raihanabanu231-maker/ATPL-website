@@ -255,6 +255,7 @@ const LiveTelemetryStrip = memo(() => {
             color: '#0284c7',
             fontVariantNumeric: 'tabular-nums'
           }}>
+            {/* CONTENT_TODO: Unverified claim "99.985% First-Pass Yield" — see CONTENT_TODO.md */}
             99.985%
           </span>
           <span style={{ fontSize: '11px', fontWeight: 600, color: '#64748b' }}>

@@ -17,15 +17,26 @@ import { AdminInsightsManager } from './AdminInsightsManager';
 export const AdminLayout = () => {
   const { 
     setCurrentView, 
-    authSession,
+    adminTab,
     logoutAdmin,
+    saveSEOToServer,
     addToast
   } = useApp();
 
-  const [activeTab, setActiveTab] = useState('insights'); // 'insights' | 'seo'
+  const [activeTab, setActiveTab] = useState(adminTab === 'insights' ? 'insights' : 'seo'); // 'seo' | 'insights'
+  const [isSavingSeo, setIsSavingSeo] = useState(false);
 
-  const handleSaveNotification = () => {
-    addToast('SEO Saved', 'All page titles, meta descriptions, and keywords are live across the site.', 'success');
+  const handleSaveNotification = async () => {
+    setIsSavingSeo(true);
+    const serverSaved = saveSEOToServer ? await saveSEOToServer() : false;
+    setIsSavingSeo(false);
+    addToast(
+      'SEO Saved',
+      serverSaved
+        ? 'All page titles, meta descriptions, and keywords are saved to server & live across the site.'
+        : 'All page titles, meta descriptions, and keywords are applied locally in browser storage.',
+      'success'
+    );
   };
 
   return (
@@ -61,7 +72,7 @@ export const AdminLayout = () => {
             title="Return to Public Website"
           >
             <ArrowLeft size={16} />
-            <span>← Back to Public Site</span>
+            <span>Back to Public Site</span>
           </button>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
@@ -166,6 +177,7 @@ export const AdminLayout = () => {
           {activeTab === 'seo' && (
             <button
               onClick={handleSaveNotification}
+              disabled={isSavingSeo}
               className="btn btn-cyan btn-sm"
               style={{ 
                 display: 'flex', 
@@ -173,12 +185,13 @@ export const AdminLayout = () => {
                 gap: '0.45rem', 
                 fontWeight: 700,
                 padding: '0.45rem 0.9rem',
-                fontSize: '0.82rem'
+                fontSize: '0.82rem',
+                opacity: isSavingSeo ? 0.75 : 1
               }}
               title="Publish current SEO changes"
             >
               <Save size={15} />
-              <span>Save All</span>
+              <span>{isSavingSeo ? 'Saving...' : 'Save All'}</span>
             </button>
           )}
 
@@ -194,10 +207,10 @@ export const AdminLayout = () => {
               padding: '0.45rem 0.75rem',
               fontSize: '0.82rem'
             }}
-            title="Log out of Admin"
+            title="Sign out and return to Admin Login"
           >
             <LogOut size={14} />
-            <span>Exit</span>
+            <span>Log Out</span>
           </button>
 
         </div>

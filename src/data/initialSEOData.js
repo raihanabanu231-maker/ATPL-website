@@ -14,7 +14,15 @@ export const INITIAL_SEO_DATA = {
     twitterHandle: '@ATPLGroup',
     language: 'en',
     geoRegion: 'IN-TN',
-    geoPlacename: 'Chennai, Tamil Nadu, India'
+    geoPlacename: 'Chennai, Tamil Nadu, India',
+    defaultKeywords: [
+      'Archery Technocrats',
+      'ATPL Group',
+      'Factory Automation',
+      'AIDC Hardware',
+      'RAIN RFID',
+      'SAP Oracle ERP Integration'
+    ]
   },
   pages: {
     home: {

@@ -1,6 +1,7 @@
 import React from 'react';
 import { useApp } from '../../context/AppContext';
 import { AtplLogo } from '../shared/AtplLogo';
+import { preloadRoute } from '../../utils/routePreload';
 import { MapPin, Building2, Mail, Phone, ExternalLink, Star } from 'lucide-react';
 
 // Clean SVG Social Icons
@@ -76,27 +77,34 @@ export const Footer = () => {
             </div>
             <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
               <li>
-                <a href="/software" onClick={(e) => { e.preventDefault(); handleNav('software'); }} style={{ color: '#38bdf8', fontSize: '0.86rem', fontWeight: 700, textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '0.35rem', transition: 'color 0.15s' }}>
+                <a href="/software" onMouseEnter={() => preloadRoute('software')} onFocus={() => preloadRoute('software')} onClick={(e) => { e.preventDefault(); handleNav('software'); }} style={{ color: '#38bdf8', fontSize: '0.86rem', fontWeight: 700, textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '0.35rem', transition: 'color 0.15s' }}>
                   <Star size={12} fill="#38bdf8" color="#38bdf8" />
-                  <span>PerfectEdge MDM™ (Priority #1)</span>
+                  <span>PerfectEdge MDM™</span>
                 </a>
               </li>
               <li>
-                <a href="/software" onClick={(e) => { e.preventDefault(); handleNav('software'); }} style={{ color: '#f59e0b', fontSize: '0.86rem', fontWeight: 700, textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '0.35rem', transition: 'color 0.15s' }}>
+                <a href="/software" onMouseEnter={() => preloadRoute('software')} onFocus={() => preloadRoute('software')} onClick={(e) => { e.preventDefault(); handleNav('software'); }} style={{ color: '#f59e0b', fontSize: '0.86rem', fontWeight: 700, textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '0.35rem', transition: 'color 0.15s' }}>
                   <Star size={12} fill="#f59e0b" color="#f59e0b" />
-                  <span>Perfect Labeler™ (Priority #2)</span>
+                  <span>Perfect Labeler™</span>
                 </a>
               </li>
               {[
-                'Perfect Flow 360 (CRM & Ops)',
-                'Perfect Audit (Digital ISO SaaS)',
-                'Perfect Store (Enterprise WMS)',
-                'Perfect Trace (Packaging GS1)',
-                'Perfect Vision AI (Defect QC)'
-              ].map((label) => (
-                <li key={label}>
-                  <a href="/software" onClick={(e) => { e.preventDefault(); handleNav('software'); }} style={{ color: '#cbd5e1', textDecoration: 'none', fontSize: '0.86rem', transition: 'color 0.15s' }} onMouseEnter={(e) => e.currentTarget.style.color = '#38bdf8'} onMouseLeave={(e) => e.currentTarget.style.color = '#cbd5e1'}>
-                    {label}
+                { label: 'Perfect Flow 360 (CRM & Ops)', view: 'software' },
+                { label: 'Perfect Audit (Digital ISO SaaS)', view: 'software' },
+                { label: 'Perfect Store (Enterprise WMS)', view: 'software' },
+                { label: 'Perfect Trace (Packaging GS1)', view: 'software' },
+                { label: 'Perfect Vision AI (Defect QC)', view: 'software' }
+              ].map((item) => (
+                <li key={item.label}>
+                  <a
+                    href={`/${item.view}`}
+                    onMouseEnter={(e) => { e.currentTarget.style.color = '#38bdf8'; preloadRoute(item.view); }}
+                    onMouseLeave={(e) => e.currentTarget.style.color = '#cbd5e1'}
+                    onFocus={() => preloadRoute(item.view)}
+                    onClick={(e) => { e.preventDefault(); handleNav(item.view); }}
+                    style={{ color: '#cbd5e1', textDecoration: 'none', fontSize: '0.86rem', transition: 'color 0.15s' }}
+                  >
+                    {item.label}
                   </a>
                 </li>
               ))}
@@ -117,7 +125,14 @@ export const Footer = () => {
                 { label: 'Strategic Alliances (Honeywell, Zebra, TSC)', view: 'partners' }
               ].map((item) => (
                 <li key={item.label}>
-                  <a href={`/${item.view}`} onClick={(e) => { e.preventDefault(); handleNav(item.view); }} style={{ color: '#cbd5e1', textDecoration: 'none', fontSize: '0.86rem', transition: 'color 0.15s' }} onMouseEnter={(e) => e.currentTarget.style.color = '#38bdf8'} onMouseLeave={(e) => e.currentTarget.style.color = '#cbd5e1'}>
+                  <a
+                    href={`/${item.view}`}
+                    onMouseEnter={(e) => { e.currentTarget.style.color = '#38bdf8'; preloadRoute(item.view); }}
+                    onMouseLeave={(e) => e.currentTarget.style.color = '#cbd5e1'}
+                    onFocus={() => preloadRoute(item.view)}
+                    onClick={(e) => { e.preventDefault(); handleNav(item.view); }}
+                    style={{ color: '#cbd5e1', textDecoration: 'none', fontSize: '0.86rem', transition: 'color 0.15s' }}
+                  >
                     {item.label}
                   </a>
                 </li>
@@ -132,12 +147,12 @@ export const Footer = () => {
             </div>
             <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
               <li>
-                <a href="/about" onClick={(e) => { e.preventDefault(); handleNav('about'); }} style={{ color: '#cbd5e1', textDecoration: 'none', fontSize: '0.86rem', transition: 'color 0.15s' }} onMouseEnter={(e) => e.currentTarget.style.color = '#38bdf8'} onMouseLeave={(e) => e.currentTarget.style.color = '#cbd5e1'}>
+                <a href="/about" onMouseEnter={(e) => { e.currentTarget.style.color = '#38bdf8'; preloadRoute('about'); }} onMouseLeave={(e) => e.currentTarget.style.color = '#cbd5e1'} onFocus={() => preloadRoute('about')} onClick={(e) => { e.preventDefault(); handleNav('about'); }} style={{ color: '#cbd5e1', textDecoration: 'none', fontSize: '0.86rem', transition: 'color 0.15s' }}>
                   About Archery Technocrats
                 </a>
               </li>
               <li>
-                <a href="/why-atpl" onClick={(e) => { e.preventDefault(); handleNav('why-atpl'); }} style={{ color: '#38bdf8', textDecoration: 'none', fontSize: '0.86rem', fontWeight: 700, transition: 'color 0.15s' }} onMouseEnter={(e) => e.currentTarget.style.color = '#ffffff'} onMouseLeave={(e) => e.currentTarget.style.color = '#38bdf8'}>
+                <a href="/why-atpl" onMouseEnter={(e) => { e.currentTarget.style.color = '#ffffff'; preloadRoute('why-atpl'); }} onMouseLeave={(e) => e.currentTarget.style.color = '#38bdf8'} onFocus={() => preloadRoute('why-atpl')} onClick={(e) => { e.preventDefault(); handleNav('why-atpl'); }} style={{ color: '#38bdf8', textDecoration: 'none', fontSize: '0.86rem', fontWeight: 700, transition: 'color 0.15s' }}>
                   Why ATPL (Executive Difference)
                 </a>
               </li>
@@ -251,7 +266,7 @@ export const Footer = () => {
                     textDecoration: 'none'
                   }}
                 >
-                  <span>Perfectflow 360 Portal</span>
+                  <span>Perfect Flow 360 Portal</span>
                   <ExternalLink size={13} />
                 </a>
               </li>
@@ -338,8 +353,8 @@ export const Footer = () => {
           <a href="/privacy" onClick={(e) => { e.preventDefault(); handleNav('privacy'); }} style={{ color: 'var(--color-slate-400, #94a3b8)', textDecoration: 'none', fontSize: '0.82rem' }}>
             Privacy Policy
           </a>
-          <a href="/login" onClick={(e) => { e.preventDefault(); handleNav('login'); }} style={{ color: 'var(--color-slate-400, #94a3b8)', textDecoration: 'none', fontSize: '0.82rem' }}>
-            Staff Portal Login
+          <a href="/admin" onClick={(e) => { e.preventDefault(); handleNav('admin'); }} style={{ color: 'var(--color-slate-400, #94a3b8)', textDecoration: 'none', fontSize: '0.82rem' }}>
+            Admin Login &amp; SEO Portal
           </a>
         </div>
 

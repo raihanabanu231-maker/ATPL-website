@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { ArrowRight } from 'lucide-react';
+import { preloadRoute } from '../../utils/routePreload';
+import { ATPL_STATS } from '../../config/stats';
 
 /**
  * TECHNICAL MEDIA FALLBACK
@@ -347,12 +349,12 @@ export const MEGA_MENU_CONFIG = {
         items: [
           {
             id: 'directory-200',
-            name: '200+ Client Directory',
+            name: `${ATPL_STATS.plants.display} Client Directory`, // CONTENT_TODO: Confirm 200+ vs 250+
             desc: 'Search deployments across Tier-1 manufacturers',
             link: 'customers',
             anchor: 'client-roster',
             img: '/assets/images/atpl_team_full_group.webp',
-            longDesc: 'Explore our searchable database of 200+ enterprise customers with verified plant locations and case studies.'
+            longDesc: `Explore our searchable database of ${ATPL_STATS.plants.display} enterprise customers with verified plant locations and case studies.`
           },
           {
             id: 'case-studies',
@@ -376,7 +378,7 @@ export const MEGA_MENU_CONFIG = {
     ],
     cta: {
       text: 'Download Enterprise Case Studies Portfolio',
-      sub: 'Verified production results and ROI metrics across 200+ industry leaders',
+      sub: `Verified production results and ROI metrics across ${ATPL_STATS.plants.display} industry leaders`,
       action: 'demo-modal',
       solution: 'Enterprise Customer Case Studies Portfolio'
     }
@@ -566,7 +568,7 @@ export const MEGA_MENU_CONFIG = {
           },
           {
             id: 'track-record',
-            name: '35+ Years Proven Track Record',
+            name: `${ATPL_STATS.years.display} Years Proven Track Record`,
             desc: 'ISO 9001:2015 certified engineering heritage',
             link: 'why-atpl',
             img: '/assets/images/atpl_tech_campus_bg.jpg',
@@ -575,10 +577,11 @@ export const MEGA_MENU_CONFIG = {
           {
             id: 'roi-metrics',
             name: 'Operational ROI & Metrics',
-            desc: 'Average 18% OEE uplift & 99.98% inventory accuracy',
+            // CONTENT_TODO: Unverified claims "18% OEE uplift" and "99.98% inventory accuracy"
+            desc: `Average ${ATPL_STATS.uptime.oeeUpliftDisplay} OEE uplift & ${ATPL_STATS.uptime.display} inventory accuracy`,
             link: 'why-atpl',
             img: '/assets/images/hw_logistics_forklift.jpg',
-            longDesc: 'Tangible productivity gains, reduced scrap rates, and rapid payback periods proven across 200+ enterprise clients.'
+            longDesc: `Tangible productivity gains, reduced scrap rates, and rapid payback periods proven across ${ATPL_STATS.plants.display} enterprise clients.`
           }
         ]
       }
@@ -760,6 +763,8 @@ export const MegaMenu = ({
 
           <button
             type="button"
+            onMouseEnter={() => preloadRoute(menuData.id)}
+            onFocus={() => preloadRoute(menuData.id)}
             onClick={handleViewAll}
             style={{
               background: 'none',
@@ -802,6 +807,8 @@ export const MegaMenu = ({
                   key={item.id}
                   type="button"
                   className="mega-row-btn"
+                  onMouseEnter={() => preloadRoute(item.link)}
+                  onFocus={() => preloadRoute(item.link)}
                   onClick={() => handleRowClick(item)}
                   aria-label={`${item.name} - ${item.desc}`}
                 >

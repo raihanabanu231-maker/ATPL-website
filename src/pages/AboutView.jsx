@@ -1,19 +1,19 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { useApp } from '../context/AppContext';
-import { 
-  Compass, 
-  ShieldCheck, 
-  Award, 
-  Globe, 
-  Users, 
-  Sparkles, 
-  Building2, 
-  CheckCircle2, 
-  MapPin, 
-  Target, 
-  Cpu, 
-  Clock, 
+import {
+  Compass,
+  ShieldCheck,
+  Award,
+  Globe,
+  Users,
+  Sparkles,
+  Building2,
+  CheckCircle2,
+  MapPin,
+  Target,
+  Cpu,
+  Clock,
   ArrowRight,
   TrendingUp,
   UserCheck,
@@ -33,6 +33,7 @@ import { ShineBadge } from '../components/ui/shine-badge';
 import { ParallaxTiltCard } from '../components/ui/parallax-tilt-card';
 import { NumberTicker } from '../components/ui/number-ticker';
 import { ScrollReveal } from '../components/ui/scroll-reveal';
+import { ATPL_STATS } from '../config/stats';
 
 export const AboutView = () => {
   const { openDemoModal, setCurrentView } = useApp();
@@ -54,7 +55,7 @@ export const AboutView = () => {
     { id: 'infrastructure-qa', label: 'Infrastructure & QA' },
     { id: 'competitive-advantage', label: 'Why Work With ATPL' },
     { id: 'case-studies', label: 'Case Studies & Impact' },
-    { id: 'enterprise-roster', label: 'Enterprise Roster (200+)' },
+    { id: 'enterprise-roster', label: `Enterprise Roster (${ATPL_STATS.plants.display})` },
     { id: 'offices-branches', label: 'Offices & R&D Hubs (6 Hubs)' }
   ];
 
@@ -124,7 +125,7 @@ export const AboutView = () => {
   return (
     <div className="section" style={{ paddingTop: '4rem', paddingBottom: '5rem', backgroundColor: 'transparent' }}>
       <div className="container">
-        
+
         {/* Dynamic Radiant Page Hero Backdrop */}
         <PageHeroBackdrop
           badgeIcon={Sparkles}
@@ -157,9 +158,10 @@ export const AboutView = () => {
             margin: '2.5rem 0 3.5rem 0'
           }}>
             {[
-              { num: 35, suffix: '+', label: 'Years Combined Leadership', sub: 'Industry Heritage', dotColor: '#0071ba' },
-              { num: 250, suffix: '+', label: 'Enterprise Plants Deployed', sub: 'Automotive & Pharma', dotColor: '#059669' },
-              { num: 99.98, suffix: '%', decimalPlaces: 2, label: 'Traceability & QC Accuracy', sub: 'Sub-8ms Verification', dotColor: '#d97706' },
+              { num: ATPL_STATS.years.value, suffix: '+', label: 'Years Combined Leadership', sub: 'Industry Heritage', dotColor: '#0071ba' },
+              { num: ATPL_STATS.plants.value, suffix: '+', label: 'Enterprise Plants Deployed', sub: 'Automotive & Pharma', dotColor: '#059669' },
+              // CONTENT_TODO: Unverified claim "99.98%" & "Sub-8ms" — see CONTENT_TODO.md
+              { num: ATPL_STATS.uptime.value, suffix: '%', decimalPlaces: 2, label: 'Traceability & QC Accuracy', sub: `Sub-${ATPL_STATS.latency.visionMs}ms Verification`, dotColor: '#d97706' },
               { num: 6, suffix: ' Hubs', label: 'Nationwide Engineering Hubs', sub: 'Chennai, Madurai, Hosur', dotColor: '#7c3aed' }
             ].map((stat, i) => (
               <BentoCard
@@ -211,9 +213,9 @@ export const AboutView = () => {
         </ScrollReveal>
 
         {/* Official About ATPL Company Profile (From atplgroup.com/about-us/) */}
-        <motion.div 
-          id="about-atpl" 
-          className="glass-card" 
+        <motion.div
+          id="about-atpl"
+          className="glass-card"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -430,7 +432,7 @@ export const AboutView = () => {
               Pioneering South India's Industrial Automation
             </h2>
             <p style={{ color: '#475569', fontSize: '0.98rem', marginTop: '0.5rem', lineHeight: 1.6 }}>
-              Founded in April 2018 by seasoned industry veterans. Expanding from 40 initial clients to 200+ Tier-1 enterprise giants nationwide under clear engineering leadership.
+              Founded in April {ATPL_STATS.years.foundedYear} by seasoned industry veterans. Expanding from 40 initial clients to {ATPL_STATS.plants.display} Tier-1 enterprise plants nationwide under clear engineering leadership.
             </p>
           </div>
 
@@ -439,9 +441,9 @@ export const AboutView = () => {
             <div className="glass-card" style={{ padding: '2.5rem', border: '1.5px solid #bfdbfe', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
               <div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '1.25rem', marginBottom: '1.25rem', flexWrap: 'wrap' }}>
-                  <img 
-                    src="/assets/images/amarnath_paramasivam.webp" 
-                    alt="Amarnath Paramasivam - Founder & Managing Director, ATPL Group" 
+                  <img
+                    src="/assets/images/amarnath_paramasivam.webp"
+                    alt="Amarnath Paramasivam - Founder & Managing Director, ATPL Group"
                     width="84"
                     height="84"
                     loading="lazy"
@@ -587,8 +589,9 @@ export const AboutView = () => {
         {/* Marquee Clients Showcase (209+ Verified Real Logos from ATPL Brand Portfolio) */}
         <div id="enterprise-roster" className="glass-card" style={{ padding: '3.5rem 2.5rem', marginBottom: '4rem', background: '#f8fafc', scrollMarginTop: '6rem' }}>
           <div style={{ textAlign: 'center', maxWidth: '800px', margin: '0 auto 2.5rem auto' }}>
+            {/* CONTENT_TODO: Confirm plant count (200+ vs 250+) and logo usage permissions */}
             <h3 style={{ fontSize: '2.2rem', color: '#0f172a', fontWeight: 800, letterSpacing: '-0.02em', marginBottom: '0.5rem' }}>
-              Trusted by 200+ Tier-1 Industry Leaders
+              Trusted by {ATPL_STATS.plants.display} Tier-1 Industry Leaders
             </h3>
             <p style={{ color: '#475569', fontSize: '0.98rem', lineHeight: 1.6 }}>
               Powering zero-defect operations across automotive, heavy metals, FMCG, pharma, defense, electronics EMS, and aerospace leaders with verified production deployments.
@@ -652,11 +655,11 @@ export const AboutView = () => {
                 title={`${client.name}, ${client.category}`}
               >
                 <ClientLogo slug={client.slug} clientName={client.name} height={46} />
-                <span style={{ 
-                  fontSize: '0.72rem', 
-                  color: '#475569', 
-                  fontWeight: 700, 
-                  marginTop: '0.4rem', 
+                <span style={{
+                  fontSize: '0.72rem',
+                  color: '#475569',
+                  fontWeight: 700,
+                  marginTop: '0.4rem',
                   textAlign: 'center',
                   whiteSpace: 'nowrap',
                   overflow: 'hidden',

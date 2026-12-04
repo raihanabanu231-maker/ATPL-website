@@ -9,8 +9,8 @@ import { DynamicMovingBackground } from './components/shared/DynamicMovingBackgr
 import { GenjutsuCursorAura } from './components/ui/genjutsu-cursor-aura';
 import { CookieConsent } from './components/overlays/CookieConsent';
 import { GlobalScrollProgress } from './components/ui/global-scroll-progress';
-import { ScrollTelemetryHUD } from './components/ui/scroll-telemetry-hud';
 import { SmoothScrollProvider } from './components/layout/SmoothScrollProvider';
+import { ROUTE_LOADERS } from './utils/routePreload';
 import { Toaster } from 'sonner';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -18,46 +18,76 @@ import { motion, AnimatePresence } from 'framer-motion';
 const LeadModal = lazy(() => import('./components/overlays/LeadModal').then(m => ({ default: m.LeadModal })));
 const SearchModal = lazy(() => import('./components/overlays/SearchModal').then(m => ({ default: m.SearchModal })));
 
-// Code-split heavy non-home views and admin portal for sub-second LCP & TBT
-const SoftwareView = lazy(() => import('./pages/SoftwareView').then(m => ({ default: m.SoftwareView })));
-const HardwareView = lazy(() => import('./pages/HardwareView').then(m => ({ default: m.HardwareView })));
-const SolutionsView = lazy(() => import('./pages/SolutionsView').then(m => ({ default: m.SolutionsView })));
-const PartnersView = lazy(() => import('./pages/PartnersView').then(m => ({ default: m.PartnersView })));
-const DigitalTwinDemosView = lazy(() => import('./pages/DigitalTwinDemosView').then(m => ({ default: m.DigitalTwinDemosView })));
-const ServicesView = lazy(() => import('./pages/ServicesView').then(m => ({ default: m.ServicesView })));
-const CustomersView = lazy(() => import('./pages/CustomersView').then(m => ({ default: m.CustomersView })));
-const AboutView = lazy(() => import('./pages/AboutView').then(m => ({ default: m.AboutView })));
-const ContactView = lazy(() => import('./pages/ContactView').then(m => ({ default: m.ContactView })));
-const PrivacyView = lazy(() => import('./pages/PrivacyView').then(m => ({ default: m.PrivacyView })));
-const TermsView = lazy(() => import('./pages/TermsView').then(m => ({ default: m.TermsView })));
-const Factory3DView = lazy(() => import('./pages/Factory3DView').then(m => ({ default: m.Factory3DView })));
-const InsightsListingView = lazy(() => import('./pages/InsightsListingView').then(m => ({ default: m.InsightsListingView })));
-const InsightDetailView = lazy(() => import('./pages/InsightDetailView').then(m => ({ default: m.InsightDetailView })));
-const WhyAtplView = lazy(() => import('./pages/WhyAtplView').then(m => ({ default: m.WhyAtplView })));
-const AdminLogin = lazy(() => import('./components/admin/AdminLogin').then(m => ({ default: m.AdminLogin })));
-const AdminLayout = lazy(() => import('./components/admin/AdminLayout').then(m => ({ default: m.AdminLayout })));
+// Code-split non-home views with shared preloader map for instant hover prefetching
+const SoftwareView = lazy(() => ROUTE_LOADERS.software().then(m => ({ default: m.SoftwareView })));
+const HardwareView = lazy(() => ROUTE_LOADERS.hardware().then(m => ({ default: m.HardwareView })));
+const SolutionsView = lazy(() => ROUTE_LOADERS.solutions().then(m => ({ default: m.SolutionsView })));
+const PartnersView = lazy(() => ROUTE_LOADERS.partners().then(m => ({ default: m.PartnersView })));
+const DigitalTwinDemosView = lazy(() => ROUTE_LOADERS.demos().then(m => ({ default: m.DigitalTwinDemosView })));
+const ServicesView = lazy(() => ROUTE_LOADERS.services().then(m => ({ default: m.ServicesView })));
+const CustomersView = lazy(() => ROUTE_LOADERS.customers().then(m => ({ default: m.CustomersView })));
+const AboutView = lazy(() => ROUTE_LOADERS.about().then(m => ({ default: m.AboutView })));
+const ContactView = lazy(() => ROUTE_LOADERS.contact().then(m => ({ default: m.ContactView })));
+const PrivacyView = lazy(() => ROUTE_LOADERS.privacy().then(m => ({ default: m.PrivacyView })));
+const TermsView = lazy(() => ROUTE_LOADERS.terms().then(m => ({ default: m.TermsView })));
+const Factory3DView = lazy(() => ROUTE_LOADERS['factory-3d']().then(m => ({ default: m.Factory3DView })));
+const InsightsListingView = lazy(() => ROUTE_LOADERS.insights().then(m => ({ default: m.InsightsListingView })));
+const InsightDetailView = lazy(() => ROUTE_LOADERS['insight-detail']().then(m => ({ default: m.InsightDetailView })));
+const WhyAtplView = lazy(() => ROUTE_LOADERS['why-atpl']().then(m => ({ default: m.WhyAtplView })));
+const AdminLogin = lazy(() => ROUTE_LOADERS.login().then(m => ({ default: m.AdminLogin })));
+const AdminLayout = lazy(() => ROUTE_LOADERS.admin().then(m => ({ default: m.AdminLayout })));
 
 const ViewLoadingFallback = () => (
-  <div style={{
-    minHeight: '60vh',
-    display: 'flex',
-    flexDirection: 'column',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: '1.25rem',
-    color: '#38bdf8'
-  }}>
-    <div style={{
-      width: '42px',
-      height: '42px',
-      border: '3px solid rgba(56, 189, 248, 0.2)',
-      borderTopColor: '#38bdf8',
-      borderRadius: '50%',
-      animation: 'spin 0.8s linear infinite'
-    }} />
-    <span style={{ fontSize: '0.88rem', fontWeight: 600, letterSpacing: '0.05em', color: '#94a3b8' }}>
-      Loading Enterprise Platform...
-    </span>
+  <div
+    role="status"
+    aria-label="Loading page content"
+    style={{
+      maxWidth: '1280px',
+      margin: '0 auto',
+      padding: '3.5rem clamp(1rem, 2.5vw, 2.5rem) 5rem',
+      display: 'flex',
+      flexDirection: 'column',
+      gap: '2rem',
+      minHeight: '58vh'
+    }}
+  >
+    <style>{`
+      @keyframes atplSkeletonPulse {
+        0%, 100% { opacity: 0.6; }
+        50% { opacity: 1; }
+      }
+      .atpl-skel-bar {
+        background: linear-gradient(90deg, #e2e8f0 0%, #f1f5f9 50%, #e2e8f0 100%);
+        border-radius: 10px;
+        animation: atplSkeletonPulse 1.4s ease-in-out infinite;
+      }
+    `}</style>
+    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.85rem' }}>
+      <div className="atpl-skel-bar" style={{ width: '180px', height: '26px', borderRadius: '999px' }} />
+      <div className="atpl-skel-bar" style={{ width: 'min(560px, 90%)', height: '44px' }} />
+      <div className="atpl-skel-bar" style={{ width: 'min(420px, 80%)', height: '20px' }} />
+    </div>
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 290px), 1fr))', gap: '1.5rem' }}>
+      {[0, 1, 2].map((item) => (
+        <div
+          key={item}
+          style={{
+            backgroundColor: '#ffffff',
+            border: '1px solid #e2e8f0',
+            borderRadius: '18px',
+            padding: '1.5rem',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '1rem'
+          }}
+        >
+          <div className="atpl-skel-bar" style={{ width: '100%', height: '160px', borderRadius: '12px' }} />
+          <div className="atpl-skel-bar" style={{ width: '70%', height: '22px' }} />
+          <div className="atpl-skel-bar" style={{ width: '100%', height: '14px' }} />
+          <div className="atpl-skel-bar" style={{ width: '55%', height: '14px' }} />
+        </div>
+      ))}
+    </div>
   </div>
 );
 
@@ -283,9 +313,6 @@ const MainAppContent = () => {
           <ErrorBoundary title="Cookie Consent">
             <CookieConsent />
           </ErrorBoundary>
-
-          {/* Global Floating Scroll Telemetry & 1-Click Jump to Top */}
-          <ScrollTelemetryHUD />
         </div>
       </ErrorBoundary>
     </SmoothScrollProvider>

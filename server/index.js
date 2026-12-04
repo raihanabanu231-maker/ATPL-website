@@ -19,6 +19,7 @@ app.use(express.json({ limit: '10mb' }));
 
 // In-Memory store fallback for ultra-fast response and offline development
 let inMemoryPosts = [...INITIAL_INSIGHTS_POSTS];
+let inMemorySeo = null;
 
 let sql = null;
 try {
@@ -86,6 +87,13 @@ const initDatabase = async () => {
         id SERIAL PRIMARY KEY,
         email TEXT UNIQUE NOT NULL,
         created_at TIMESTAMPTZ DEFAULT NOW()
+      );
+    `;
+    await sql`
+      CREATE TABLE IF NOT EXISTS seo_settings (
+        id VARCHAR(64) PRIMARY KEY,
+        payload JSONB NOT NULL,
+        updated_at TIMESTAMPTZ DEFAULT NOW()
       );
     `;
     console.log('✅ PostgreSQL tables verified.');
@@ -228,6 +236,11 @@ const verifyAdminAuth = (req, res, next) => {
   }
   return res.status(401).json({ success: false, error: 'Unauthorized: Valid admin token required.' });
 };
+
+// Admin Token Verification Endpoint
+app.get('/api/admin/verify', verifyAdminAuth, (req, res) => {
+  return res.json({ success: true });
+});
 
 // 1. GET /api/insights - List posts with search, category filter, and pagination
 app.get('/api/insights', async (req, res) => {
@@ -587,6 +600,53 @@ app.post('/api/insights/seed', verifyAdminAuth, async (req, res) => {
     return res.json({ success: true, count: inMemoryPosts.length });
   } catch (err) {
     res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+// 7. GET /api/seo - Read website SEO & keyword configuration (Public)
+app.get('/api/seo', async (req, res) => {
+  try {
+    if (sql) {
+      try {
+        const rows = await sql`SELECT payload FROM seo_settings WHERE id = 'default' LIMIT 1;`;
+        if (rows?.[0]?.payload) {
+          inMemorySeo = rows[0].payload;
+          return res.json({ success: true, seo: rows[0].payload });
+        }
+      } catch (dbErr) {
+        console.warn('PostgreSQL SEO read fallback:', dbErr.message);
+      }
+    }
+    return res.json({ success: true, seo: inMemorySeo });
+  } catch (err) {
+    return res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+// 8. PUT /api/seo - Persist website SEO & keywords (Protected)
+app.put('/api/seo', verifyAdminAuth, async (req, res) => {
+  try {
+    const payload = req.body?.seo;
+    if (!payload || typeof payload !== 'object' || !payload.pages) {
+      return res.status(400).json({ success: false, error: 'Valid seo payload with pages map is required.' });
+    }
+    inMemorySeo = payload;
+    if (sql) {
+      try {
+        await sql`
+          INSERT INTO seo_settings (id, payload, updated_at)
+          VALUES ('default', ${JSON.stringify(payload)}::jsonb, NOW())
+          ON CONFLICT (id) DO UPDATE SET
+            payload = EXCLUDED.payload,
+            updated_at = NOW();
+        `;
+      } catch (dbErr) {
+        console.warn('PostgreSQL SEO write warning:', dbErr.message);
+      }
+    }
+    return res.json({ success: true, seo: inMemorySeo });
+  } catch (err) {
+    return res.status(500).json({ success: false, error: err.message });
   }
 });
 

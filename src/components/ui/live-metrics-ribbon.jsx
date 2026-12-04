@@ -3,27 +3,29 @@ import { motion } from 'framer-motion';
 import { NumberTicker } from './number-ticker';
 import { SpotlightCard } from './spotlight-card';
 import { ShieldCheck, Activity, Zap, Cpu, Award, CheckCircle2 } from 'lucide-react';
+import { ATPL_STATS } from '../../config/stats';
 
 export function LiveMetricsRibbon() {
+  // CONTENT_TODO: Confirm plant count (200+ vs 250+) and attach evidence for 99.98% / <8ms / "Live Verified"
   const metrics = [
     {
-      value: 35,
+      value: ATPL_STATS.years.value,
       suffix: '+',
-      label: 'Years Combined Experience',
+      label: ATPL_STATS.years.label,
       subtext: 'Founder & engineering leadership in industrial AIDC',
       icon: Award,
       color: '#0071ba'
     },
     {
-      value: 250,
+      value: ATPL_STATS.plants.value,
       suffix: '+',
-      label: 'Tier-1 Enterprise Plants',
+      label: ATPL_STATS.plants.label,
       subtext: 'Ola, Pegatron, Hero, Motherson, Sun Pharma',
       icon: Cpu,
       color: '#0284c7'
     },
     {
-      value: 99.98,
+      value: ATPL_STATS.uptime.value,
       suffix: '%',
       decimalPlaces: 2,
       label: 'DPM Read Accuracy',
@@ -32,11 +34,11 @@ export function LiveMetricsRibbon() {
       color: '#059669'
     },
     {
-      value: 8,
+      value: ATPL_STATS.latency.visionMs,
       prefix: '< ',
       suffix: 'ms',
       label: 'Vision Inspection Takt',
-      subtext: 'Sub-second AI pokayoke zero-assembly escape',
+      subtext: 'Sub-second AI pokayoke inspection benchmark',
       icon: Zap,
       color: '#7c3aed'
     }
@@ -172,6 +174,7 @@ export function LiveMetricsRibbon() {
                       borderRadius: '999px',
                       border: `1px solid ${m.color}30`
                     }}>
+                      {/* CONTENT_TODO: Replace "Live Verified" with factual metric source/scope */}
                       <span style={{ width: '6px', height: '6px', borderRadius: '50%', backgroundColor: m.color === '#00f0ff' ? '#0071ba' : m.color }} />
                       <span>Live Verified</span>
                     </div>

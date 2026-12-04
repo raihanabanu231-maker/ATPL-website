@@ -52,7 +52,7 @@ export const SalesforceCustomerTopBanner = () => {
             1. BOLD HEADING & SUBTITLE (Positioned ABOVE the Video)
            ===================================================================== */}
         <div style={{ textAlign: 'center', maxWidth: '1040px', margin: '0 auto clamp(2rem, 3.5vw, 3rem) auto' }}>
-          
+
           <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '6px 18px', borderRadius: '999px', backgroundColor: 'rgba(0, 240, 255, 0.08)', backdropFilter: 'blur(10px)', border: '1px solid rgba(0, 240, 255, 0.3)', marginBottom: '1.25rem' }}>
             <span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#00f0ff', boxShadow: '0 0 8px #00f0ff' }} />
             <span style={{ fontSize: '11.5px', fontWeight: 800, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#00f0ff' }}>
@@ -67,26 +67,26 @@ export const SalesforceCustomerTopBanner = () => {
               lineHeight: 1.15,
               letterSpacing: '-0.025em',
               color: '#ffffff',
-              margin: '0 0 1.25rem 0'
+              margin: '0 0 1.1rem 0'
             }}
           >
-            Customers of every size, business, and industry{' '}
+            Trusted Across High-Throughput{' '}
             <span style={{ background: 'linear-gradient(135deg, #00f0ff 0%, #38bdf8 55%, #ffffff 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', textShadow: '0 0 35px rgba(0, 240, 255, 0.3)' }}>
-              succeed with ATPL
+              Shop Floors
             </span>
           </h1>
 
           <p
             style={{
-              fontSize: 'clamp(1.05rem, 1.6vw, 1.25rem)',
+              fontSize: 'clamp(1.02rem, 1.45vw, 1.18rem)',
               lineHeight: 1.6,
-              color: '#94a3b8',
-              maxWidth: '860px',
+              color: '#cbd5e1',
+              maxWidth: '760px',
               margin: '0 auto',
               fontWeight: 450
             }}
           >
-            Where human ingenuity joins industrial precision robotics. From automotive mega-factories and SMT cleanrooms to 3PL omnichannel distribution hubs, India's leading manufacturers rely on ATPL for millisecond traceability, cognitive vision, and zero-defect execution.
+            Automotive gigafactories, SMT lines, pharma pack houses, and 3PL hubs running ATPL traceability, RAIN RFID, and vision systems.
           </p>
         </div>
 

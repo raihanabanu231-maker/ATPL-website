@@ -6,23 +6,25 @@ import { BentoCard } from '../components/ui/bento-card';
 import { ShineBadge } from '../components/ui/shine-badge';
 import { MagneticButton } from '../components/ui/magnetic-button';
 import { GlowEffect } from '../components/ui/glow-effect';
+import { JargonExplainer } from '../components/shared/JargonExplainer';
+import { HowBuyingWorksSection } from '../components/sections/EnterpriseTrustSections';
 
 export const HardwareView = () => {
   const { openDemoModal } = useApp();
 
   return (
-    <div 
+    <div
       id="hardware"
-      className="section" 
-      style={{ 
-        paddingTop: 'clamp(5.5rem, 8vw, 7.5rem)', 
-        paddingBottom: '6rem', 
+      className="section"
+      style={{
+        paddingTop: 'clamp(5.5rem, 8vw, 7.5rem)',
+        paddingBottom: '6rem',
         backgroundColor: 'transparent',
         position: 'relative'
       }}
     >
       <div className="container" style={{ maxWidth: '1360px', margin: '0 auto', padding: '0 clamp(1rem, 2.5vw, 2.5rem)' }}>
-        
+
         {/* =========================================================================
             1. PAGE HERO & SEO H1 (Audit Fix: Clarity, H1 & Instant Quotation CTA)
            ========================================================================= */}
@@ -62,13 +64,13 @@ export const HardwareView = () => {
             fontSize: 'clamp(1rem, 1.25vw, 1.15rem)',
             color: '#475569',
             lineHeight: 1.65,
-            margin: '0 auto 2rem auto',
-            maxWidth: '820px'
+            margin: '0 auto 1.75rem auto',
+            maxWidth: '760px'
           }}>
-            Rugged handheld computers, fixed UHF portals, industrial barcode printers, and high-speed DPM machine vision scanners engineered for automotive assembly, sterile pharma packaging, and mega fulfillment hubs.
+            ATPL-engineered portals, DPM vision imagers, and certified Honeywell, Zebra, HID Fargo, and Bradma industrial gear ready for your ERP.
           </p>
 
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '1rem', flexWrap: 'wrap' }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '1.25rem', flexWrap: 'wrap' }}>
             <button
               type="button"
               onClick={() => openDemoModal({ mode: 'quote', solution: 'Enterprise Hardware RFQ', notes: 'Requesting formal price quotation & SLA for hardware fleet' })}
@@ -97,27 +99,21 @@ export const HardwareView = () => {
             <a
               href="#hardware-video-matrix"
               style={{
-                backgroundColor: '#ffffff',
-                color: '#0f172a',
-                border: '1.5px solid #cbd5e1',
-                borderRadius: '999px',
-                padding: '0.8rem 1.75rem',
+                color: '#0071ba',
                 fontSize: '0.92rem',
                 fontWeight: 700,
                 textDecoration: 'none',
                 display: 'inline-flex',
                 alignItems: 'center',
-                gap: '0.5rem',
-                boxShadow: '0 2px 6px rgba(0, 0, 0, 0.04)',
-                transition: 'all 0.15s ease'
+                gap: '0.4rem'
               }}
-              onMouseEnter={(e) => { e.currentTarget.style.borderColor = '#0071ba'; e.currentTarget.style.color = '#0071ba'; }}
-              onMouseLeave={(e) => { e.currentTarget.style.borderColor = '#cbd5e1'; e.currentTarget.style.color = '#0f172a'; }}
             >
               <span>Explore 360° Studio Models</span>
               <ArrowRight size={15} />
             </a>
           </div>
+
+          <JargonExplainer terms={['AIDC', 'RAIN RFID', 'DPM', 'SCADA']} />
         </div>
 
         {/* =========================================================================
@@ -135,8 +131,8 @@ export const HardwareView = () => {
           borderColor="#e2e8f0"
           glowBorderColor="rgba(0, 113, 186, 0.45)"
           bgGradient="linear-gradient(180deg, #ffffff 0%, #f8fafc 100%)"
-          style={{ 
-            padding: '2.5rem 3rem', 
+          style={{
+            padding: '2.5rem 3rem',
             marginTop: '3.5rem',
             borderRadius: '20px',
             border: '1.5px solid #e2e8f0',
@@ -144,9 +140,9 @@ export const HardwareView = () => {
           }}
         >
           <div style={{
-            display: 'grid', 
-            gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', 
-            gap: '2rem', 
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+            gap: '2rem',
             alignItems: 'center'
           }}>
             <div>
@@ -200,6 +196,10 @@ export const HardwareView = () => {
           </div>
         </BentoCard>
 
+      </div>
+
+      <div style={{ marginTop: '3.5rem' }}>
+        <HowBuyingWorksSection />
       </div>
     </div>
   );

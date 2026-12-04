@@ -2,13 +2,14 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { useApp } from '../context/AppContext';
 import { Scale, FileCheck, ShieldAlert, ArrowLeft, Building2, CheckCircle2 } from 'lucide-react';
+import { ATPL_STATS } from '../config/stats';
 
 export const TermsView = () => {
   const { setCurrentView } = useApp();
 
   return (
     <div style={{ backgroundColor: '#ffffff', color: '#1e293b', minHeight: '100vh', paddingBottom: '6rem' }}>
-      
+
       {/* Header Banner */}
       <section style={{
         background: 'linear-gradient(180deg, #f8fafc 0%, #ffffff 100%)',
@@ -17,8 +18,8 @@ export const TermsView = () => {
         position: 'relative',
         borderBottom: '1px solid #e2e8f0'
       }}>
-        <motion.div 
-          className="container" 
+        <motion.div
+          className="container"
           style={{ maxWidth: '900px', margin: '0 auto' }}
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
@@ -79,7 +80,7 @@ export const TermsView = () => {
       {/* Main Content Body */}
       <section style={{ padding: '3.5rem 1.5rem 0 1.5rem' }}>
         <div className="container" style={{ maxWidth: '900px', margin: '0 auto', fontSize: '0.96rem', lineHeight: 1.75, color: '#334155' }}>
-          
+
           {/* Quick Summary Cards */}
           <div style={{
             display: 'grid',
@@ -95,7 +96,8 @@ export const TermsView = () => {
             <div style={{ backgroundColor: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '12px', padding: '1.25rem' }}>
               <FileCheck size={22} color="#009a44" style={{ marginBottom: '0.5rem' }} />
               <h3 style={{ fontSize: '1rem', fontWeight: 800, color: '#0f172a', marginBottom: '0.25rem' }}>Certified Uptime SLAs</h3>
-              <p style={{ fontSize: '0.84rem', color: '#64748b', margin: 0 }}>Guaranteed 4-hour on-site dispatch and 99.98% platform operational uptime.</p>
+              {/* CONTENT_TODO: Verify contractual SLA uptime % in TermsView */}
+              <p style={{ fontSize: '0.84rem', color: '#64748b', margin: 0 }}>Guaranteed {ATPL_STATS.sla.display.toLowerCase()} on-site dispatch and {ATPL_STATS.uptime.display} platform operational uptime.</p>
             </div>
             <div style={{ backgroundColor: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '12px', padding: '1.25rem' }}>
               <Building2 size={22} color="#E85874" style={{ marginBottom: '0.5rem' }} />

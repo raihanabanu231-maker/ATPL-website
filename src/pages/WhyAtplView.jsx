@@ -1,39 +1,41 @@
 import React, { useState, useRef, useEffect, useCallback, memo } from 'react';
 import { useApp } from '../context/AppContext';
-import { 
-  CheckCircle2, 
-  X, 
-  Play, 
+import { JargonExplainer } from '../components/shared/JargonExplainer';
+import {
+  CheckCircle2,
+  X,
+  Play,
   Pause,
   Volume2,
   VolumeX,
   Maximize2,
   Minimize2,
   RotateCcw,
-  ArrowRight, 
-  ShieldCheck, 
-  Zap, 
-  Clock, 
-  Cpu, 
-  Award, 
-  ChevronRight, 
-  Sparkles, 
+  ArrowRight,
+  ShieldCheck,
+  Zap,
+  Clock,
+  Cpu,
+  Award,
+  ChevronRight,
+  Sparkles,
   Bot,
   Activity,
-  Layers, 
-  Eye, 
-  Radio, 
-  Factory, 
-  Building2, 
-  Check, 
-  TrendingUp, 
-  PhoneCall, 
+  Layers,
+  Eye,
+  Radio,
+  Factory,
+  Building2,
+  Check,
+  TrendingUp,
+  PhoneCall,
   ExternalLink,
   RotateCw
 } from 'lucide-react';
 import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
 import { WhyAtplCardsSection } from '../components/sections/WhyAtplCardsSection';
 import { HowAtplComparesSection } from '../components/sections/HowAtplComparesSection';
+import { ATPL_STATS } from '../config/stats';
 
 // =========================================================================
 // ISOLATED CINEMATIC THEATER BOTTOM CONTROLS (Zero Parent Re-render)
@@ -59,7 +61,7 @@ const TheaterBottomControls = memo(({
   }, [fullVideoPlaying]);
 
   return (
-    <div 
+    <div
       className="archie-bottom-hud"
       style={{
         position: 'relative',
@@ -70,7 +72,7 @@ const TheaterBottomControls = memo(({
       }}
     >
       {/* Scrubber Bar */}
-      <div 
+      <div
         onClick={(e) => {
           const rect = e.currentTarget.getBoundingClientRect();
           const clickX = e.clientX - rect.left;
@@ -192,9 +194,9 @@ const TheaterBottomControls = memo(({
           <button
             onClick={() => openDemoModal({ solution: 'Archie 3D AI Robot Shopfloor Walkthrough' })}
             style={{
-              background: 'linear-gradient(135deg, #0071ba 0%, #00f0ff 100%)',
-              color: '#040812',
-              border: 'none',
+              background: 'linear-gradient(135deg, #0071ba 0%, #0284c7 100%)',
+              color: '#ffffff',
+              border: '1px solid rgba(56, 189, 248, 0.5)',
               padding: '0.55rem 1.35rem',
               borderRadius: '8px',
               fontSize: '0.82rem',
@@ -203,7 +205,7 @@ const TheaterBottomControls = memo(({
               display: 'inline-flex',
               alignItems: 'center',
               gap: '0.45rem',
-              boxShadow: '0 0 25px rgba(0, 240, 255, 0.4)',
+              boxShadow: '0 6px 18px rgba(0, 113, 186, 0.45)',
               touchAction: 'manipulation'
             }}
           >
@@ -353,7 +355,7 @@ export const WhyAtplView = () => {
       gain.connect(ctx.destination);
       osc.start();
       osc.stop(ctx.currentTime + 0.25);
-    } catch {}
+    } catch { }
   };
 
   const toggleFullScreenVideo = () => {
@@ -363,7 +365,7 @@ export const WhyAtplView = () => {
         setVideoModalOpen(true);
       });
     } else {
-      document.exitFullscreen().catch(() => {});
+      document.exitFullscreen().catch(() => { });
     }
   };
 
@@ -565,13 +567,13 @@ export const WhyAtplView = () => {
             fontSize: '1.06rem',
             lineHeight: 1.65,
             color: '#475569',
-            margin: '0 auto 1.75rem',
-            maxWidth: '820px'
+            margin: '0 auto 1.65rem',
+            maxWidth: '760px'
           }}>
-            We combine industrial machine vision, RAIN RFID portals, and 9 in-house software suites directly integrated with SAP S/4HANA &amp; Oracle ERP — backed by our 4-hour on-site SLA across South India's manufacturing corridors.
+            Machine vision, RAIN RFID portals, and 9 in-house software suites synced straight to SAP and Oracle with a 4-hour SLA.
           </p>
 
-          <div style={{ display: 'flex', gap: '0.85rem', justifyContent: 'center', flexWrap: 'wrap' }}>
+          <div style={{ display: 'flex', gap: '1.25rem', justifyContent: 'center', alignItems: 'center', flexWrap: 'wrap' }}>
             <button
               onClick={() => openDemoModal({ solution: 'Factory Automation Feasibility Walkthrough' })}
               style={{
@@ -597,64 +599,50 @@ export const WhyAtplView = () => {
             </button>
 
             <button
+              type="button"
               onClick={() => setCurrentView('insights')}
               style={{
-                background: '#ffffff',
-                color: '#0f172a',
-                border: '1.5px solid #cbd5e1',
-                padding: '0.85rem 1.75rem',
-                borderRadius: '8px',
+                background: 'none',
+                color: '#0071ba',
+                border: 'none',
                 fontWeight: 700,
                 fontSize: '0.95rem',
                 cursor: 'pointer',
-                transition: 'all 0.15s ease'
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.borderColor = '#0071ba';
-                e.currentTarget.style.color = '#0071ba';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.borderColor = '#cbd5e1';
-                e.currentTarget.style.color = '#0f172a';
+                textDecoration: 'underline',
+                textUnderlineOffset: '4px'
               }}
             >
               Read Customer Teardowns
             </button>
 
             <button
+              type="button"
               onClick={() => {
                 const el = document.getElementById('archie-robot-full-view');
                 if (el) el.scrollIntoView({ behavior: 'smooth' });
               }}
               style={{
-                background: 'rgba(0, 113, 186, 0.08)',
-                color: '#0071ba',
-                border: '1.5px solid rgba(0, 113, 186, 0.3)',
-                padding: '0.85rem 1.4rem',
-                borderRadius: '8px',
+                background: 'none',
+                color: '#0f172a',
+                border: 'none',
                 fontWeight: 700,
                 fontSize: '0.95rem',
                 cursor: 'pointer',
                 display: 'inline-flex',
                 alignItems: 'center',
-                gap: '0.45rem',
-                transition: 'all 0.15s ease'
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.background = 'rgba(0, 113, 186, 0.15)';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.background = 'rgba(0, 113, 186, 0.08)';
+                gap: '0.35rem'
               }}
             >
-              <Bot size={16} />
+              <Bot size={16} color="#0071ba" />
               <span>Meet Archie 3D AI Robot</span>
             </button>
           </div>
+
+          <JargonExplainer terms={['RAIN RFID', 'AIDC', 'OEE', 'MES']} />
         </div>
 
         {/* EXPANSIVE BIG-SIZE VIEW: 3D PLANT TWIN & INSPECTION STATIONS CONSOLE */}
-        <div 
+        <div
           ref={consoleContainerRef}
           style={{
             position: 'relative',
@@ -1031,7 +1019,7 @@ export const WhyAtplView = () => {
           3. DEDICATED FULL-VIEW THEATER: ARCHIE 3D AI ROBOT AGENT
              (Placed in a separate, dedicated section in expansive full view)
          ========================================================================= */}
-      <section 
+      <section
         id="archie-robot-full-view"
         style={{
           backgroundColor: '#030816',
@@ -1116,7 +1104,7 @@ export const WhyAtplView = () => {
         `}</style>
 
         <div style={{ maxWidth: '1280px', margin: '0 auto', position: 'relative', zIndex: 10 }}>
-          
+
           {/* Section Header */}
           <div style={{ textAlign: 'center', maxWidth: '840px', margin: '0 auto 2.5rem' }}>
             <div style={{
@@ -1150,8 +1138,9 @@ export const WhyAtplView = () => {
               Meet <span style={{ background: 'linear-gradient(135deg, #00f0ff 0%, #38bdf8 50%, #ec4899 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>Archie 3D AI</span> in Full View
             </h2>
 
-            <p style={{ fontSize: '1.08rem', color: '#94a3b8', lineHeight: 1.65, margin: 0 }}>
-              Autonomous multi-camera cognitive vision, live plant telemetry monitoring, and native ERP synchronization across 250+ connected manufacturing plants.
+            <p style={{ fontSize: '1.08rem', color: '#cbd5e1', lineHeight: 1.65, margin: 0 }}>
+              {/* CONTENT_TODO: Confirm plant count (200+ vs 250+) in src/config/stats.js */}
+              Autonomous multi-camera cognitive vision, live plant telemetry monitoring, and native ERP synchronization across {ATPL_STATS.plants.display} connected manufacturing plants.
             </p>
           </div>
 
@@ -1250,7 +1239,7 @@ export const WhyAtplView = () => {
             }} />
 
             {/* Top HUD Status Bar */}
-            <div 
+            <div
               className="archie-top-hud"
               style={{
                 position: 'relative',
@@ -1283,7 +1272,7 @@ export const WhyAtplView = () => {
                 <span style={{ color: '#10b981' }}>{activeFeed.status}</span>
               </div>
 
-              <div 
+              <div
                 className="archie-top-hud-pill-telemetry"
                 style={{
                   display: 'flex',
@@ -1307,7 +1296,7 @@ export const WhyAtplView = () => {
               </div>
             </div>
 
-            {/* Floating Holographic Cyber Glass Board HUD (Precision-aligned over in-video blank glass screen) */}
+            {/* High-Contrast Glass Panel Overlay + Real Action Button (replaces low-contrast "[ Request a Demo ]" video-baked text) */}
             {fullVideoMode === 'presentation' && (
               <div
                 className="archie-glass-hud-overlay"
@@ -1317,15 +1306,14 @@ export const WhyAtplView = () => {
                   top: 'clamp(52px, 9.5%, 64px)',
                   bottom: 'clamp(72px, 11%, 84px)',
                   width: 'clamp(300px, 39.5%, 460px)',
-                  background: 'linear-gradient(145deg, rgba(2, 10, 24, 0.45) 0%, rgba(3, 16, 32, 0.35) 50%, rgba(2, 10, 24, 0.45) 100%)',
-                  backgroundImage: 'radial-gradient(circle at 50% 15%, rgba(0, 240, 255, 0.1) 0%, transparent 65%), linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px)',
-                  backgroundSize: '100% 100%, 100% 6px',
-                  backdropFilter: 'blur(10px)',
-                  WebkitBackdropFilter: 'blur(10px)',
-                  border: '1.5px solid rgba(0, 240, 255, 0.75)',
-                  borderRadius: '16px',
-                  boxShadow: '0 0 35px rgba(0, 240, 255, 0.35), inset 0 0 20px rgba(0, 240, 255, 0.15)',
-                  padding: 'clamp(0.85rem, 1.35vw, 1.25rem)',
+                  backgroundColor: 'rgba(6, 13, 28, 0.92)',
+                  backgroundImage: 'radial-gradient(circle at 50% 10%, rgba(0, 113, 186, 0.22) 0%, transparent 65%)',
+                  backdropFilter: 'blur(18px)',
+                  WebkitBackdropFilter: 'blur(18px)',
+                  border: '1px solid rgba(56, 189, 248, 0.45)',
+                  borderRadius: '18px',
+                  boxShadow: '0 20px 50px rgba(0, 0, 0, 0.65)',
+                  padding: 'clamp(0.95rem, 1.4vw, 1.35rem)',
                   display: 'flex',
                   flexDirection: 'column',
                   justifyContent: 'space-between',
@@ -1334,84 +1322,57 @@ export const WhyAtplView = () => {
                   transition: 'all 0.3s ease'
                 }}
               >
-                {/* Top Reflection Light Bar */}
-                <div style={{
-                  position: 'absolute',
-                  top: 0,
-                  left: '12%',
-                  right: '12%',
-                  height: '2px',
-                  background: 'linear-gradient(90deg, transparent, #00f0ff, transparent)',
-                  opacity: 0.9,
-                  borderRadius: '999px'
-                }} />
-
-                {/* Glowing Corner HUD Accents matching the video stand */}
-                <div style={{ position: 'absolute', top: '-1px', left: '-1px', width: '14px', height: '14px', borderTop: '2.5px solid #00f0ff', borderLeft: '2.5px solid #00f0ff', borderTopLeftRadius: '16px' }} />
-                <div style={{ position: 'absolute', top: '-1px', right: '-1px', width: '14px', height: '14px', borderTop: '2.5px solid #00f0ff', borderRight: '2.5px solid #00f0ff', borderTopRightRadius: '16px' }} />
-                <div style={{ position: 'absolute', bottom: '-1px', left: '-1px', width: '14px', height: '14px', borderBottom: '2.5px solid #00f0ff', borderLeft: '2.5px solid #00f0ff', borderBottomLeftRadius: '16px' }} />
-                <div style={{ position: 'absolute', bottom: '-1px', right: '-1px', width: '14px', height: '14px', borderBottom: '2.5px solid #00f0ff', borderRight: '2.5px solid #00f0ff', borderBottomRightRadius: '16px' }} />
-
                 {/* Glass Header */}
                 <div>
                   <div style={{
-                    color: '#00f0ff',
-                    fontSize: 'clamp(0.6rem, 0.8vw, 0.7rem)',
+                    color: '#7dd3fc',
+                    fontSize: 'clamp(0.62rem, 0.8vw, 0.72rem)',
                     fontWeight: 800,
-                    letterSpacing: '0.12em',
+                    letterSpacing: '0.1em',
                     textTransform: 'uppercase',
                     marginBottom: '4px',
                     display: 'flex',
                     alignItems: 'center',
                     gap: '6px'
                   }}>
-                    <span style={{ width: '6px', height: '6px', borderRadius: '50%', backgroundColor: '#00f0ff', boxShadow: '0 0 10px #00f0ff' }} />
+                    <span style={{ width: '6px', height: '6px', borderRadius: '50%', backgroundColor: '#38bdf8' }} />
                     <span>ATPL PROVEN ECOSYSTEM</span>
                   </div>
 
-                  {/* Main Title matching the video */}
+                  {/* Main Title */}
                   <h3 style={{
                     margin: 0,
                     color: '#ffffff',
-                    fontSize: 'clamp(0.95rem, 1.4vw, 1.3rem)',
+                    fontSize: 'clamp(1rem, 1.45vw, 1.35rem)',
                     fontWeight: 900,
                     letterSpacing: '-0.02em',
-                    lineHeight: 1.2,
-                    textShadow: '0 0 16px rgba(0, 240, 255, 0.7), 0 2px 4px rgba(0, 0, 0, 0.8)'
+                    lineHeight: 1.2
                   }}>
-                    Hardware + Software, <span style={{ color: '#00f0ff' }}>One Partner</span>
+                    Hardware + Software, <span style={{ color: '#38bdf8' }}>One Partner</span>
                   </h3>
 
-                  {/* Luminous Center Subtitle matching the video's original layout */}
                   <div style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '8px',
-                    margin: 'clamp(0.25rem, 0.5vw, 0.45rem) 0'
-                  }}>
-                    <div style={{ flex: 1, height: '1px', background: 'linear-gradient(90deg, transparent, rgba(0, 240, 255, 0.6))' }} />
-                    <span style={{ color: '#00f0ff', fontSize: 'clamp(0.58rem, 0.75vw, 0.68rem)', fontWeight: 800, letterSpacing: '0.14em', textShadow: '0 0 8px #00f0ff' }}>
-                      — ONE PARTNER —
-                    </span>
-                    <div style={{ flex: 1, height: '1px', background: 'linear-gradient(90deg, rgba(0, 240, 255, 0.6), transparent)' }} />
-                  </div>
+                    height: '1px',
+                    background: 'linear-gradient(90deg, rgba(56, 189, 248, 0.45), transparent)',
+                    margin: 'clamp(0.4rem, 0.7vw, 0.6rem) 0'
+                  }} />
                 </div>
 
-                {/* Exact Features Bullet Points (using '+' like the video) */}
-                <div 
+                {/* High-Contrast Features List */}
+                <div
                   className="archie-hud-feat-list"
                   style={{
                     display: 'flex',
                     flexDirection: 'column',
-                    gap: 'clamp(0.25rem, 0.55vw, 0.45rem)'
+                    gap: 'clamp(0.3rem, 0.6vw, 0.5rem)'
                   }}
                 >
                   {[
-                    '9 In-House Specialized Software Products',
+                    `${ATPL_STATS.softwareSuitesCount} In-House Specialized Software Products`,
                     'Direct SAP & Oracle Integration',
                     'RFID, Barcode & Machine Vision',
                     'Direct Factory Line Automation',
-                    '200+ Plants Automated',
+                    `${ATPL_STATS.plants.display} Plants Automated`, // CONTENT_TODO: Confirm plant count (200+ vs 250+)
                     'PAN India Service & AMC Support'
                   ].map((feat, fidx) => (
                     <div
@@ -1419,66 +1380,53 @@ export const WhyAtplView = () => {
                       style={{
                         display: 'flex',
                         alignItems: 'center',
-                        gap: '0.45rem',
-                        color: '#ffffff',
-                        fontSize: 'clamp(0.7rem, 0.95vw, 0.84rem)',
-                        fontWeight: 700,
-                        lineHeight: 1.25,
-                        textShadow: '0 0 10px rgba(0, 0, 0, 0.95), 0 1px 3px rgba(0, 0, 0, 0.9)'
+                        gap: '0.5rem',
+                        color: '#f8fafc',
+                        fontSize: 'clamp(0.74rem, 0.96vw, 0.86rem)',
+                        fontWeight: 600,
+                        lineHeight: 1.3
                       }}
                     >
-                      <span style={{
-                        color: '#00f0ff',
-                        fontWeight: 900,
-                        fontSize: '0.95rem',
-                        textShadow: '0 0 10px #00f0ff',
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        width: '14px',
-                        flexShrink: 0
-                      }}>+</span>
-                      <span style={{ letterSpacing: '0.01em' }}>{feat}</span>
+                      <CheckCircle2 size={14} color="#38bdf8" style={{ flexShrink: 0 }} />
+                      <span>{feat}</span>
                     </div>
                   ))}
                 </div>
 
-                {/* Glowing CTA Button matching the video's [Request a Demo] button */}
+                {/* Real High-Contrast Solid CTA Button */}
                 <button
+                  type="button"
                   onClick={() => openDemoModal({ solution: 'ATPL Turnkey Hardware + Software Ecosystem' })}
                   style={{
                     width: '100%',
-                    background: 'rgba(0, 240, 255, 0.15)',
-                    border: '1.5px solid #00f0ff',
-                    color: '#00f0ff',
-                    borderRadius: '8px',
-                    padding: 'clamp(0.4rem, 0.7vw, 0.58rem) 1rem',
-                    fontSize: 'clamp(0.74rem, 0.98vw, 0.86rem)',
-                    fontWeight: 900,
-                    letterSpacing: '0.04em',
+                    background: 'linear-gradient(135deg, #0071ba 0%, #0284c7 100%)',
+                    border: '1px solid rgba(125, 211, 252, 0.5)',
+                    color: '#ffffff',
+                    borderRadius: '10px',
+                    padding: 'clamp(0.5rem, 0.8vw, 0.7rem) 1rem',
+                    fontSize: 'clamp(0.78rem, 0.98vw, 0.88rem)',
+                    fontWeight: 800,
+                    letterSpacing: '0.02em',
                     cursor: 'pointer',
                     display: 'inline-flex',
                     alignItems: 'center',
                     justifyContent: 'center',
                     gap: '0.45rem',
-                    boxShadow: '0 0 20px rgba(0, 240, 255, 0.35), inset 0 0 10px rgba(0, 240, 255, 0.15)',
-                    textShadow: '0 0 8px rgba(0, 240, 255, 0.8)',
-                    transition: 'all 0.2s cubic-bezier(0.16, 1, 0.3, 1)',
-                    marginTop: '0.35rem'
+                    boxShadow: '0 8px 20px rgba(0, 113, 186, 0.45)',
+                    transition: 'transform 0.16s ease, box-shadow 0.16s ease',
+                    marginTop: '0.45rem'
                   }}
                   onMouseEnter={(e) => {
-                    e.currentTarget.style.background = '#00f0ff';
-                    e.currentTarget.style.color = '#020713';
-                    e.currentTarget.style.boxShadow = '0 0 30px #00f0ff';
+                    e.currentTarget.style.transform = 'translateY(-1px)';
+                    e.currentTarget.style.boxShadow = '0 10px 24px rgba(0, 113, 186, 0.6)';
                   }}
                   onMouseLeave={(e) => {
-                    e.currentTarget.style.background = 'rgba(0, 240, 255, 0.15)';
-                    e.currentTarget.style.color = '#00f0ff';
-                    e.currentTarget.style.boxShadow = '0 0 20px rgba(0, 240, 255, 0.35), inset 0 0 10px rgba(0, 240, 255, 0.15)';
+                    e.currentTarget.style.transform = 'translateY(0)';
+                    e.currentTarget.style.boxShadow = '0 8px 20px rgba(0, 113, 186, 0.45)';
                   }}
                 >
-                  <span>[ Request a Demo ]</span>
-                  <ArrowRight size={14} />
+                  <span>Request a Demo</span>
+                  <ArrowRight size={15} />
                 </button>
               </div>
             )}
@@ -1510,9 +1458,10 @@ export const WhyAtplView = () => {
               padding: '1.25rem',
               backdropFilter: 'blur(8px)'
             }}>
+              {/* CONTENT_TODO: Benchmark figures below require bench test sheet & QA audit citations */}
               <div style={{ fontSize: '0.74rem', color: '#00f0ff', fontWeight: 800, textTransform: 'uppercase' }}>EDGE COGNITIVE LATENCY</div>
-              <div style={{ fontSize: '1.8rem', fontWeight: 900, color: '#ffffff', marginTop: '0.2rem' }}>5.8 ms</div>
-              <div style={{ fontSize: '0.78rem', color: '#94a3b8', marginTop: '0.3rem' }}>Sub-8ms decode with zero line standstills</div>
+              <div style={{ fontSize: '1.8rem', fontWeight: 900, color: '#ffffff', marginTop: '0.2rem' }}>{ATPL_STATS.latency.benchVisionDisplay}</div>
+              <div style={{ fontSize: '0.78rem', color: '#94a3b8', marginTop: '0.3rem' }}>Sub-{ATPL_STATS.latency.visionMs}ms decode with zero line standstills</div>
             </div>
 
             <div style={{
@@ -1534,8 +1483,9 @@ export const WhyAtplView = () => {
               padding: '1.25rem',
               backdropFilter: 'blur(8px)'
             }}>
+              {/* CONTENT_TODO: Unverified claim "0.00% defect escape" & "14M+ parts verified" — see CONTENT_TODO.md */}
               <div style={{ fontSize: '0.74rem', color: '#E85874', fontWeight: 800, textTransform: 'uppercase' }}>DEFECT ESCAPE RATE</div>
-              <div style={{ fontSize: '1.8rem', fontWeight: 900, color: '#ffffff', marginTop: '0.2rem' }}>0.00%</div>
+              <div style={{ fontSize: '1.8rem', fontWeight: 900, color: '#ffffff', marginTop: '0.2rem' }}>{ATPL_STATS.uptime.defectEscapeDisplay}</div>
               <div style={{ fontSize: '0.78rem', color: '#94a3b8', marginTop: '0.3rem' }}>14M+ parts verified with optical SLA guarantee</div>
             </div>
 
@@ -1576,7 +1526,7 @@ export const WhyAtplView = () => {
         borderTop: '1px solid rgba(56, 189, 248, 0.2)'
       }}>
         <div style={{ maxWidth: '1240px', margin: '0 auto' }}>
-          
+
           <div style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
@@ -1586,7 +1536,7 @@ export const WhyAtplView = () => {
           }}>
             <div>
               <div style={{ fontSize: 'clamp(2.5rem, 4vw, 3.5rem)', fontWeight: 900, color: '#38bdf8', lineHeight: 1 }}>
-                250+
+                {ATPL_STATS.plants.display}
               </div>
               <div style={{ fontSize: '0.86rem', color: '#cbd5e1', textTransform: 'uppercase', letterSpacing: '0.06em', marginTop: '0.5rem' }}>
                 Enterprise Plants Automated
@@ -1594,8 +1544,9 @@ export const WhyAtplView = () => {
             </div>
 
             <div>
+              {/* CONTENT_TODO: Unverified claim "99.985% first-pass yield" — see CONTENT_TODO.md */}
               <div style={{ fontSize: 'clamp(2.5rem, 4vw, 3.5rem)', fontWeight: 900, color: '#34d399', lineHeight: 1 }}>
-                99.985%
+                {ATPL_STATS.uptime.firstPassDisplay}
               </div>
               <div style={{ fontSize: '0.86rem', color: '#cbd5e1', textTransform: 'uppercase', letterSpacing: '0.06em', marginTop: '0.5rem' }}>
                 First-Pass Read &amp; QC Accuracy
@@ -1603,6 +1554,7 @@ export const WhyAtplView = () => {
             </div>
 
             <div>
+              {/* CONTENT_TODO: Unverified claim "14,000,000+ parts inspected" — see CONTENT_TODO.md */}
               <div style={{ fontSize: 'clamp(2.5rem, 4vw, 3.5rem)', fontWeight: 900, color: '#fb7185', lineHeight: 1 }}>
                 14,000,000+
               </div>
@@ -1613,7 +1565,7 @@ export const WhyAtplView = () => {
 
             <div>
               <div style={{ fontSize: 'clamp(2.5rem, 4vw, 3.5rem)', fontWeight: 900, color: '#60a5fa', lineHeight: 1 }}>
-                &lt; 4 Hours
+                {ATPL_STATS.sla.shortDisplay}
               </div>
               <div style={{ fontSize: '0.86rem', color: '#cbd5e1', textTransform: 'uppercase', letterSpacing: '0.06em', marginTop: '0.5rem' }}>
                 Emergency On-Site SLA (South India)

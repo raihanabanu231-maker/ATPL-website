@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useApp } from '../context/AppContext';
+import { ATPL_STATS } from '../config/stats';
+import { JargonExplainer } from '../components/shared/JargonExplainer';
 import { HeroParallax } from '../components/ui/hero-parallax';
 import { PARALLAX_PRODUCTS } from '../data/parallaxProducts';
 import { ShineBadge } from '../components/ui/shine-badge';
@@ -8,23 +10,23 @@ import { SpotlightCard } from '../components/ui/spotlight-card';
 import { MagneticButton } from '../components/ui/magnetic-button';
 import { GlowEffect } from '../components/ui/glow-effect';
 import { NumberTicker } from '../components/ui/number-ticker';
-import { 
-  Car, 
-  Pill, 
-  Truck, 
-  Package, 
-  Factory, 
-  Headphones, 
-  ArrowRight, 
-  CheckCircle2, 
-  Sparkles, 
-  ShieldCheck, 
-  FileCheck, 
-  Eye, 
-  Radio, 
-  Printer, 
-  Boxes, 
-  Smartphone, 
+import {
+  Car,
+  Pill,
+  Truck,
+  Package,
+  Factory,
+  Headphones,
+  ArrowRight,
+  CheckCircle2,
+  Sparkles,
+  ShieldCheck,
+  FileCheck,
+  Eye,
+  Radio,
+  Printer,
+  Boxes,
+  Smartphone,
   ChevronRight,
   Download,
   Building2,
@@ -271,7 +273,7 @@ export const SolutionsView = () => {
 
   return (
     <div style={{ backgroundColor: 'transparent', color: '#0f172a', minHeight: '100vh', paddingBottom: '6rem' }}>
-      
+
       {/* Hero Header Section */}
       <section style={{
         padding: '5.5rem 0 3.5rem 0',
@@ -282,7 +284,7 @@ export const SolutionsView = () => {
         overflow: 'hidden'
       }}>
         {/* Optical aura */}
-        <div 
+        <div
           aria-hidden="true"
           style={{
             position: 'absolute',
@@ -297,7 +299,7 @@ export const SolutionsView = () => {
           }}
         />
 
-        <motion.div 
+        <motion.div
           className="container"
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
@@ -320,11 +322,13 @@ export const SolutionsView = () => {
             color: '#475569',
             fontSize: 'clamp(1.05rem, 2vw, 1.25rem)',
             maxWidth: '820px',
-            margin: '0 auto 2.75rem auto',
+            margin: '0 auto 1.5rem auto',
             lineHeight: 1.6
           }}>
-            Explore specialized hardware, proprietary software, and automated AIDC systems tailored specifically for your industry vertical.
+            Specialized hardware, ATPL software suites, and machine vision tailored for your production line.
           </p>
+
+          <JargonExplainer terms={['AIDC', 'DPM', 'MES', 'OEE']} />
 
           {/* Industry Selection Tabs with Spring Layout Animation */}
           <div style={{
@@ -409,7 +413,7 @@ export const SolutionsView = () => {
                   boxShadow: '0 20px 45px -15px rgba(15, 23, 42, 0.08)'
                 }}
               >
-            
+
                 {/* Header with Title & Badge */}
                 <div style={{
                   display: 'flex',
@@ -504,7 +508,7 @@ export const SolutionsView = () => {
                     }
 
                     return (
-                      <motion.div 
+                      <motion.div
                         key={`${activeData.id}-${sIdx}`}
                         initial={{ opacity: 0, scale: 0.95 }}
                         animate={{ opacity: 1, scale: 1 }}
@@ -536,105 +540,103 @@ export const SolutionsView = () => {
                   })}
                 </div>
 
-            {/* Grid: Challenges vs Delivered Solution */}
-            <div style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 290px), 1fr))',
-              gap: '2rem',
-              marginBottom: '3rem'
-            }}>
-              
-              {/* Left Col: Industry Challenges */}
-              <div style={{
-                backgroundColor: '#fff1f2',
-                border: '1px solid #fecdd3',
-                borderRadius: '16px',
-                padding: '1.75rem'
-              }}>
-                <h3 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#be123c', marginBottom: '1.25rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                  <span>Common Plant Bottlenecks &amp; Pitfalls</span>
-                </h3>
-                <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-                  {activeData.challenges.map((ch, cIdx) => (
-                    <li key={cIdx} style={{ display: 'flex', alignItems: 'flex-start', gap: '0.75rem', fontSize: '0.92rem', color: '#334155', lineHeight: 1.55 }}>
-                      <div style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#e11d48', marginTop: '7px', flexShrink: 0 }}></div>
-                      <span>{ch}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+                {/* Grid: Challenges vs Delivered Solution */}
+                <div style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 290px), 1fr))',
+                  gap: '2rem',
+                  marginBottom: '3rem'
+                }}>
 
-              {/* Right Col: ATPL Integrated Solution Modules */}
-              <div style={{
-                backgroundColor: '#eff6ff',
-                border: '1px solid #bfdbfe',
-                borderRadius: '16px',
-                padding: '1.75rem'
-              }}>
-                <h3 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#0071ba', marginBottom: '1.25rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                  <CheckCircle2 size={20} color="#0071ba" />
-                  <span>The ATPL Integrated Architecture</span>
-                </h3>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-                  {activeData.solutionsOffered.map((sol, soIdx) => (
-                    <div key={soIdx}>
-                      <div style={{ fontWeight: 700, fontSize: '0.95rem', color: '#0f172a', marginBottom: '0.2rem' }}>
-                        {sol.title}
-                      </div>
-                      <div style={{ fontSize: '0.88rem', color: '#475569', lineHeight: 1.55 }}>
-                        {sol.desc}
-                      </div>
+                  {/* Left Col: Industry Challenges */}
+                  <div style={{
+                    backgroundColor: '#fff1f2',
+                    border: '1px solid #fecdd3',
+                    borderRadius: '16px',
+                    padding: '1.75rem'
+                  }}>
+                    <h3 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#be123c', marginBottom: '1.25rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                      <span>Common Plant Bottlenecks &amp; Pitfalls</span>
+                    </h3>
+                    <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+                      {activeData.challenges.map((ch, cIdx) => (
+                        <li key={cIdx} style={{ display: 'flex', alignItems: 'flex-start', gap: '0.75rem', fontSize: '0.92rem', color: '#334155', lineHeight: 1.55 }}>
+                          <div style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#e11d48', marginTop: '7px', flexShrink: 0 }}></div>
+                          <span>{ch}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  {/* Right Col: ATPL Integrated Solution Modules */}
+                  <div style={{
+                    backgroundColor: '#eff6ff',
+                    border: '1px solid #bfdbfe',
+                    borderRadius: '16px',
+                    padding: '1.75rem'
+                  }}>
+                    <h3 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#0071ba', marginBottom: '1.25rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                      <CheckCircle2 size={20} color="#0071ba" />
+                      <span>The ATPL Integrated Architecture</span>
+                    </h3>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+                      {activeData.solutionsOffered.map((sol, soIdx) => (
+                        <div key={soIdx}>
+                          <div style={{ fontWeight: 700, fontSize: '0.95rem', color: '#0f172a', marginBottom: '0.2rem' }}>
+                            {sol.title}
+                          </div>
+                          <div style={{ fontSize: '0.88rem', color: '#475569', lineHeight: 1.55 }}>
+                            {sol.desc}
+                          </div>
+                        </div>
+                      ))}
                     </div>
-                  ))}
-                </div>
-              </div>
+                  </div>
 
-            </div>
+                </div>
 
-            {/* Case Study Card */}
-            <div style={{
-              background: 'linear-gradient(135deg, #ecfdf5 0%, #eff6ff 100%)',
-              border: '1px solid #a7f3d0',
-              borderRadius: '16px',
-              padding: '1.75rem',
-              display: 'flex',
-              flexWrap: 'wrap',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              gap: '1.5rem'
-            }}>
-              <div>
-                <div style={{ fontSize: '0.75rem', fontWeight: 800, color: '#047857', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '0.25rem' }}>
-                  PROVEN ENTERPRISE IMPACT
-                </div>
-                <div style={{ fontSize: '1.1rem', fontWeight: 800, color: '#0f172a', marginBottom: '0.35rem' }}>
-                  {activeData.caseStudy.client}
-                </div>
-                <div style={{ fontSize: '0.92rem', color: '#334155' }}>
-                  {activeData.caseStudy.result}
-                </div>
-              </div>
-
-              <button
-                onClick={() => setCurrentView('about')}
-                style={{
-                  backgroundColor: '#ffffff',
-                  color: '#0f172a',
-                  border: '1.5px solid #cbd5e1',
-                  borderRadius: '8px',
-                  padding: '0.65rem 1.25rem',
-                  fontSize: '0.88rem',
-                  fontWeight: 700,
-                  cursor: 'pointer',
+                {/* Case Study Card */}
+                <div style={{
+                  background: 'linear-gradient(135deg, #ecfdf5 0%, #eff6ff 100%)',
+                  border: '1px solid #a7f3d0',
+                  borderRadius: '16px',
+                  padding: '1.75rem',
                   display: 'flex',
+                  flexWrap: 'wrap',
+                  justifyContent: 'space-between',
                   alignItems: 'center',
-                  gap: '0.4rem'
-                }}
-              >
-                <span>View All 200+ Clients</span>
-                <ChevronRight size={16} />
-              </button>
-            </div>
+                  gap: '1.25rem'
+                }}>
+                  <div style={{ maxWidth: '640px' }}>
+                    <div style={{ fontSize: '0.75rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.07em', color: '#059669', marginBottom: '0.35rem' }}>
+                      Deployment Proof · {activeData.caseStudy.client}
+                    </div>
+                    <p style={{ margin: 0, fontSize: '0.96rem', fontWeight: 600, color: '#0f172a', lineHeight: 1.55 }}>
+                      {activeData.caseStudy.result}
+                    </p>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => setCurrentView('about')}
+                    style={{
+                      backgroundColor: '#ffffff',
+                      color: '#0f172a',
+                      border: '1.5px solid #cbd5e1',
+                      borderRadius: '8px',
+                      padding: '0.65rem 1.25rem',
+                      fontSize: '0.88rem',
+                      fontWeight: 700,
+                      cursor: 'pointer',
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '0.4rem'
+                    }}
+                  >
+                    <span>View All {ATPL_STATS.plants.display} Clients</span>
+                    <ChevronRight size={16} />
+                  </button>
+                </div>
 
               </SpotlightCard>
             </motion.div>
@@ -651,7 +653,7 @@ export const SolutionsView = () => {
       {/* Explore Virtual Plant Callout */}
       <section style={{ padding: '2rem 0' }}>
         <div className="container">
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}

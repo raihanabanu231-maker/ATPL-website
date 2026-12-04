@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useApp } from '../context/AppContext';
 import { SalesforceCustomerStories } from '../components/customers/SalesforceCustomerStories';
 import { SalesforceCustomerTopBanner } from '../components/customers/SalesforceCustomerTopBanner';
+import { CaseStudyTemplatesSection, CertificationsAndSlaSection } from '../components/sections/EnterpriseTrustSections';
 
 export const CustomersView = () => {
   const { openDemoModal } = useApp();
@@ -10,7 +11,7 @@ export const CustomersView = () => {
 
   return (
     <div style={{ backgroundColor: 'transparent', color: '#0f172a', minHeight: '100vh', overflowX: 'clip' }}>
-      
+
       {/* =========================================================================
           1. FULL-SCREEN HANDSHAKE VIDEO HERO & 100% CLIENT MARQUEE (Salesforce-Style)
              (Cinematic full-screen video with live telemetry, heading, and 18-logo ticker)
@@ -177,6 +178,9 @@ export const CustomersView = () => {
           </div>
         )}
       </AnimatePresence>
+
+      <CaseStudyTemplatesSection />
+      <CertificationsAndSlaSection />
 
     </div>
   );

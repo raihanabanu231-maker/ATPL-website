@@ -21,7 +21,9 @@ const spaFallbackPlugin = () => ({
         '/privacy',
         '/terms',
         '/factory-tour',
-        '/resources'
+        '/resources',
+        '/login',
+        '/admin'
       ];
       const pathname = req.url ? req.url.split('?')[0].replace(/\/+$/, '') : '';
       if (spaRoutes.includes(pathname) || pathname.startsWith('/insights/')) {

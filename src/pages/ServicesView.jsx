@@ -1,19 +1,19 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useApp } from '../context/AppContext';
-import { 
-  Headphones, 
-  ShieldCheck, 
-  Wrench, 
-  Clock, 
-  CheckCircle2, 
-  Send, 
-  Sparkles, 
-  PhoneCall, 
-  AlertCircle, 
-  Zap, 
-  Layers, 
-  Check, 
+import {
+  Headphones,
+  ShieldCheck,
+  Wrench,
+  Clock,
+  CheckCircle2,
+  Send,
+  Sparkles,
+  PhoneCall,
+  AlertCircle,
+  Zap,
+  Layers,
+  Check,
   ArrowRight,
   Settings,
   Flame,
@@ -21,6 +21,7 @@ import {
   Eye
 } from 'lucide-react';
 import { ScrollReveal } from '../components/ui/scroll-reveal';
+import { JargonExplainer } from '../components/shared/JargonExplainer';
 
 export const ServicesView = () => {
   const { openDemoModal } = useApp();
@@ -69,7 +70,7 @@ export const ServicesView = () => {
   return (
     <div className="section" style={{ paddingTop: '4rem' }}>
       <div className="container">
-        
+
         {/* Header */}
         <div style={{ textAlign: 'center', maxWidth: '850px', margin: '0 auto 3.5rem auto' }}>
           <div className="badge badge-cyan" style={{ marginBottom: '0.75rem' }}>
@@ -79,9 +80,11 @@ export const ServicesView = () => {
           <h1 style={{ fontSize: 'clamp(2rem, 4vw, 2.75rem)', color: '#0f172a', marginBottom: '1rem', fontWeight: 800 }}>
             Guaranteed SLAs &amp; <span className="gradient-text">24/7 Engineering Field Services</span>
           </h1>
-          <p style={{ color: '#475569', fontSize: '1.02rem', lineHeight: 1.65, marginBottom: '2.25rem' }}>
-            Keep your production lines running at peak OEE with structured Annual Maintenance Contracts (AMC). From ISO-grade optical calibration and hot-swap hardware spares to 24/7 software support, our field engineers protect your uptime with measurable SLAs.
+          <p style={{ color: '#475569', fontSize: '1.02rem', lineHeight: 1.65, marginBottom: '1.75rem' }}>
+            Structured Annual Maintenance Contracts with optical calibration, standby spares, and measurable response SLAs.
           </p>
+
+          <JargonExplainer terms={['OEE', 'AIDC', 'CMMS']} />
 
           {/* Submenu Topic Pills */}
           <div style={{
@@ -276,10 +279,10 @@ export const ServicesView = () => {
         </div>
 
         <div className="grid-3" style={{ gap: '2rem', marginBottom: '4.5rem' }}>
-          
+
           {/* Tier 1 */}
-          <motion.div 
-            className="glass-card" 
+          <motion.div
+            className="glass-card"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -293,7 +296,7 @@ export const ServicesView = () => {
               <p style={{ color: '#475569', fontSize: '0.88rem', marginBottom: '1.5rem' }}>
                 Ideal for single-shift distribution centers, standard warehouse hubs, and non-continuous packaging lines.
               </p>
-              
+
               <div style={{ fontSize: '2rem', fontWeight: 900, color: '#0071ba', fontFamily: 'var(--font-mono)', marginBottom: '1.5rem' }}>
                 8-Hour SLA
               </div>
@@ -326,8 +329,8 @@ export const ServicesView = () => {
           </motion.div>
 
           {/* Tier 2 */}
-          <motion.div 
-            className="glass-card" 
+          <motion.div
+            className="glass-card"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -369,7 +372,7 @@ export const ServicesView = () => {
               <p style={{ color: '#cbd5e1', fontSize: '0.88rem', marginBottom: '1.5rem' }}>
                 Designed for high-speed pharmaceutical packaging, automotive assembly lines, and 24/7 fulfillment centers.
               </p>
-              
+
               <div style={{ fontSize: '2rem', fontWeight: 900, color: '#34d399', fontFamily: 'var(--font-mono)', marginBottom: '1.5rem' }}>
                 4-Hour On-Site SLA
               </div>
@@ -402,8 +405,8 @@ export const ServicesView = () => {
           </motion.div>
 
           {/* Tier 3 */}
-          <motion.div 
-            className="glass-card" 
+          <motion.div
+            className="glass-card"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -417,7 +420,7 @@ export const ServicesView = () => {
               <p style={{ color: '#475569', fontSize: '0.88rem', marginBottom: '1.5rem' }}>
                 Full-time ATPL automation engineers permanently stationed inside your facility with on-site spare inventory.
               </p>
-              
+
               <div style={{ fontSize: '2rem', fontWeight: 900, color: '#6d28d9', fontFamily: 'var(--font-mono)', marginBottom: '1.5rem' }}>
                 Instant Zero-Delay SLA
               </div>

@@ -1153,20 +1153,15 @@ export const HowAtplComparesSection = memo(() => {
           .how-atpl-tablist {
             width: 100%;
             max-width: 100%;
-            flex-direction: row;
-            overflow-x: auto;
-            padding-bottom: 0.5rem;
-            -webkit-overflow-scrolling: touch;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
             gap: 0.5rem;
-            scroll-snap-type: x proximity;
           }
           .how-atpl-tab-btn {
-            width: auto !important;
-            white-space: nowrap;
-            flex-shrink: 0;
-            padding: 0.75rem 1rem !important;
+            width: 100% !important;
+            white-space: normal;
+            padding: 0.75rem 0.9rem !important;
             min-height: 44px;
-            scroll-snap-align: start;
           }
           .how-atpl-active-indicator {
             left: 0 !important;

@@ -320,46 +320,25 @@ export const FactoryBlueprintMap = ({ embedded = false }) => {
           marginBottom: '0.65rem',
           flexWrap: 'wrap'
         }}>
-          <div className="hud-header-left" style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', flexWrap: 'wrap' }}>
-            <div className="hud-header-pill" style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '0.35rem',
-              background: 'rgba(0, 113, 186, 0.08)',
-              border: '1px solid rgba(0, 113, 186, 0.25)',
-              borderRadius: '999px',
-              padding: '0.2rem 0.65rem',
-              boxShadow: '0 2px 6px rgba(0, 113, 186, 0.08)'
-            }}>
-              <span style={{
-                width: '6px',
-                height: '6px',
-                borderRadius: '50%',
-                backgroundColor: '#0071ba',
-                boxShadow: '0 0 6px rgba(0, 113, 186, 0.6)',
-                display: 'inline-block',
-                animation: 'sonarPingDot 1.6s infinite'
-              }} />
-              <span className="hud-header-pill-text" style={{
-                fontFamily: 'var(--font-mono)',
-                fontSize: '0.72rem',
-                fontWeight: 700,
-                color: '#0071ba'
-              }}>
-                Smart Factory Floor Tour
-              </span>
-            </div>
-
+          <div className="hud-header-left" style={{ display: 'flex', alignItems: 'center', gap: '0.55rem' }}>
+            <span style={{
+              width: '7px',
+              height: '7px',
+              borderRadius: '50%',
+              backgroundColor: '#0071ba',
+              display: 'inline-block',
+              animation: 'sonarPingDot 1.6s infinite'
+            }} />
             <h2 className="hud-header-title" style={{
               fontFamily: 'var(--font-display)',
-              fontSize: 'clamp(1.05rem, 1.8vw, 1.35rem)',
+              fontSize: 'clamp(1rem, 1.4vw, 1.18rem)',
               fontWeight: 800,
               color: '#0f172a',
               letterSpacing: '-0.02em',
               margin: 0,
               lineHeight: 1.2
             }}>
-              Autonomous <span style={{ color: '#0071ba', background: 'linear-gradient(135deg, #0071ba 0%, #29A6E8 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>Factory Flight Inspection</span>
+              Interactive Shopfloor Tour
             </h2>
           </div>
 
@@ -369,13 +348,8 @@ export const FactoryBlueprintMap = ({ embedded = false }) => {
             display: 'flex',
             alignItems: 'center',
             gap: '0.5rem',
-            flexWrap: 'wrap',
             flexShrink: 0
           }}>
-            <span style={{ color: '#0071ba', fontFamily: 'var(--font-mono)', fontSize: '0.74rem', fontWeight: 800 }}>
-              LIVE INSPECTION: <span style={{ color: '#0f172a' }}>{currentNode.name.replace('™', '')}</span>
-            </span>
-
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
               <button
                 onClick={handlePrev}
@@ -949,9 +923,9 @@ export const FactoryBlueprintMap = ({ embedded = false }) => {
                     fontSize: '0.7rem',
                     fontWeight: 800,
                     color: '#ffffff',
-                    letterSpacing: '0.04em'
+                    letterSpacing: '0.03em'
                   }}>
-                    SCANNING: <span style={{ color: '#00f0ff' }}>{currentNode.name.replace('™', '')}</span>
+                    {currentNode.name.replace('™', '')}
                   </span>
                 </div>
 

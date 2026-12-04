@@ -619,7 +619,7 @@ const TurntableVideoPlayer = ({
     return src.replace('/assets/videos/', '/assets/videos/posters/').replace(/\.mp4$/, '.jpg');
   }, [poster, src]);
 
-  // Viewport intersection observer (rootMargin '300px', threshold 0 with 2000ms exit grace period)
+  // Strict visible-only IntersectionObserver (plays video only when visible in viewport)
   useEffect(() => {
     if (inModal) {
       setInView(true);
@@ -636,25 +636,31 @@ const TurntableVideoPlayer = ({
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            // Become visible immediately; clear any pending exit timeout
             if (leaveTimeoutRef.current) {
               clearTimeout(leaveTimeoutRef.current);
               leaveTimeoutRef.current = null;
             }
             setInView(true);
+            if (videoRef.current && videoRef.current.paused) {
+              videoRef.current.play().catch(() => {});
+            }
           } else {
-            // Wait 2000ms before unmounting out-of-view videos
+            if (videoRef.current && !videoRef.current.paused) {
+              try {
+                videoRef.current.pause();
+              } catch (e) {}
+            }
             if (leaveTimeoutRef.current) {
               clearTimeout(leaveTimeoutRef.current);
             }
             leaveTimeoutRef.current = setTimeout(() => {
               setInView(false);
               leaveTimeoutRef.current = null;
-            }, 2000);
+            }, 600);
           }
         });
       },
-      { root: null, rootMargin: '300px', threshold: 0 }
+      { root: null, rootMargin: '0px', threshold: 0.15 }
     );
 
     observer.observe(container);
@@ -768,11 +774,11 @@ const TurntableVideoPlayer = ({
           key={src}
           src={src}
           poster={posterUrl}
-          autoPlay
+          autoPlay={inModal || inView}
           loop
           muted
           playsInline
-          preload={inModal ? 'auto' : 'metadata'}
+          preload={inModal ? 'metadata' : 'none'}
           onLoadedMetadata={() => {
             if (videoRef.current) {
               videoRef.current.playbackRate = speedRef.current;
@@ -869,7 +875,7 @@ export const HardwareVideoMatrixGrid = ({
             transform: 'translateX(-50%)',
             width: 'min(90vw, 750px)',
             height: '350px',
-            background: 'radial-gradient(ellipse at center, rgba(0, 240, 255, 0.16) 0%, rgba(2, 132, 199, 0.06) 45%, transparent 70%)',
+            background: 'radial-gradient(ellipse at center, rgba(0, 113, 186, 0.12) 0%, rgba(2, 132, 199, 0.05) 45%, transparent 70%)',
             filter: 'blur(50px)',
             pointerEvents: 'none',
             zIndex: 0
@@ -999,10 +1005,10 @@ export const HardwareVideoMatrixGrid = ({
           })}
         </div>
 
-        {/* Search, Turntable Global Speed Controller & Count Bar */}
+        {/* Search Bar */}
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '1rem', flexWrap: 'wrap', paddingTop: '0.75rem', borderTop: '1px solid #e2e8f0' }}>
           {/* Search Input */}
-          <div style={{ position: 'relative', display: 'flex', alignItems: 'center', flex: '1 1 240px', maxWidth: '380px' }}>
+          <div style={{ position: 'relative', display: 'flex', alignItems: 'center', flex: '1 1 260px', maxWidth: '420px' }}>
             <Search size={14} style={{ position: 'absolute', left: '12px', color: '#64748b' }} />
             <input
               type="text"
@@ -1032,52 +1038,6 @@ export const HardwareVideoMatrixGrid = ({
                 <X size={13} />
               </button>
             )}
-          </div>
-
-          <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', flexWrap: 'wrap', marginLeft: 'auto' }}>
-            {/* Speed Selector */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-              <span style={{ fontSize: '11px', color: '#64748b', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em' }}>Speed:</span>
-              <div style={{ 
-                display: 'inline-flex', 
-                alignItems: 'center', 
-                gap: '2px', 
-                background: 'rgba(0, 0, 0, 0.45)', 
-                padding: '3px', 
-                borderRadius: '8px',
-                border: '1px solid rgba(255, 255, 255, 0.1)' 
-              }}>
-                {[
-                  { val: 0.75, label: '0.75x' },
-                  { val: 1.0, label: '1x' },
-                  { val: 1.5, label: '1.5x' }
-                ].map(s => (
-                  <button
-                    key={s.val}
-                    onClick={() => setPlaybackSpeed(s.val)}
-                    style={{
-                      padding: '0.25rem 0.55rem',
-                      fontSize: '0.74rem',
-                      fontWeight: 700,
-                      borderRadius: '6px',
-                      border: 'none',
-                      cursor: 'pointer',
-                      background: playbackSpeed === s.val ? '#00f0ff' : 'transparent',
-                      color: playbackSpeed === s.val ? '#050b14' : '#94a3b8',
-                      boxShadow: playbackSpeed === s.val ? '0 0 10px rgba(0, 240, 255, 0.5)' : 'none',
-                      transition: 'all 0.2s ease'
-                    }}
-                  >
-                    {s.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {/* Results Count Pill */}
-            <span style={{ fontSize: '12px', fontWeight: 700, color: '#38bdf8', backgroundColor: 'rgba(56, 189, 248, 0.1)', border: '1px solid rgba(56, 189, 248, 0.25)', padding: '4px 12px', borderRadius: '999px', whiteSpace: 'nowrap' }}>
-              {filteredProducts.length} Systems Active
-            </span>
           </div>
         </div>
       </div>
@@ -1130,33 +1090,18 @@ export const HardwareVideoMatrixGrid = ({
                   e.currentTarget.style.transform = 'translateY(0)';
                 }}
               >
-                {/* Ambient Corner Accent Glow */}
-                <div
-                  style={{
-                    position: 'absolute',
-                    top: '-40px',
-                    right: '-40px',
-                    width: '120px',
-                    height: '120px',
-                    background: `radial-gradient(circle, ${product.accentColor ? `${product.accentColor}40` : 'rgba(0, 240, 255, 0.25)'} 0%, transparent 70%)`,
-                    filter: 'blur(25px)',
-                    pointerEvents: 'none'
-                  }}
-                />
-
                 {/* CARD HEADER: OEM & Category Badge */}
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.9rem', position: 'relative', zIndex: 2 }}>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem', marginBottom: '0.9rem', position: 'relative', zIndex: 2 }}>
                   <span style={{ 
                     fontSize: '0.70rem', 
-                    letterSpacing: '0.08em', 
+                    letterSpacing: '0.07em', 
                     textTransform: 'uppercase', 
                     fontWeight: 800, 
-                    color: product.accentColor || '#00f0ff',
-                    background: `${product.accentColor ? `${product.accentColor}18` : 'rgba(0, 240, 255, 0.1)'}`,
+                    color: '#0071ba',
+                    backgroundColor: '#eff6ff',
                     padding: '3px 10px',
                     borderRadius: '6px',
-                    border: `1px solid ${product.accentColor ? `${product.accentColor}45` : 'rgba(0, 240, 255, 0.35)'}`,
-                    boxShadow: `0 0 10px ${product.accentColor ? `${product.accentColor}25` : 'rgba(0, 240, 255, 0.2)'}`
+                    border: '1px solid #bfdbfe'
                   }}>
                     {product.oem}
                   </span>
@@ -1164,31 +1109,32 @@ export const HardwareVideoMatrixGrid = ({
                   <span style={{
                     fontSize: '0.70rem',
                     fontWeight: 700,
-                    letterSpacing: '0.04em',
-                    color: '#e2e8f0',
+                    letterSpacing: '0.03em',
+                    color: '#047857',
                     display: 'flex',
                     alignItems: 'center',
                     gap: '6px',
-                    backgroundColor: 'rgba(255, 255, 255, 0.05)',
+                    backgroundColor: '#ecfdf5',
                     padding: '3px 9px',
                     borderRadius: '999px',
-                    border: '1px solid rgba(255, 255, 255, 0.1)'
+                    border: '1px solid #a7f3d0'
                   }}>
-                    <span style={{ width: '6px', height: '6px', borderRadius: '50%', backgroundColor: '#10b981', boxShadow: '0 0 8px #10b981' }} />
+                    <span style={{ width: '6px', height: '6px', borderRadius: '50%', backgroundColor: '#10b981' }} />
                     <span>{product.badgeText}</span>
                   </span>
                 </div>
 
-                {/* 360° TURNTABLE VIDEO BOX */}
+                {/* 360° TURNTABLE VIDEO BOX (Clean Light-Framed Studio Viewport) */}
                 <div 
                   onClick={() => setActiveModalProduct(product)}
                   style={{
                     width: '100%',
                     height: '240px',
                     borderRadius: '14px',
-                    background: 'radial-gradient(circle at 50% 50%, #0d1a33 0%, #060d1c 75%, #02050c 100%)',
-                    border: '1.5px solid rgba(0, 240, 255, 0.35)',
-                    boxShadow: 'inset 0 2px 14px rgba(0, 0, 0, 0.9), 0 8px 24px rgba(0, 0, 0, 0.5)',
+                    background: '#f1f5f9',
+                    border: '1px solid #e2e8f0',
+                    padding: '6px',
+                    boxSizing: 'border-box',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
@@ -1199,52 +1145,46 @@ export const HardwareVideoMatrixGrid = ({
                   }}
                   title="Click to inspect full-screen 360° model"
                 >
-                  {/* Cyber Corner Telemetry Brackets */}
-                  <span style={{ position: 'absolute', top: '8px', left: '8px', width: '10px', height: '10px', borderTop: '2px solid #00f0ff', borderLeft: '2px solid #00f0ff', zIndex: 4, pointerEvents: 'none' }} />
-                  <span style={{ position: 'absolute', top: '8px', right: '8px', width: '10px', height: '10px', borderTop: '2px solid #00f0ff', borderRight: '2px solid #00f0ff', zIndex: 4, pointerEvents: 'none' }} />
-                  <span style={{ position: 'absolute', bottom: '8px', left: '8px', width: '10px', height: '10px', borderBottom: '2px solid #00f0ff', borderLeft: '2px solid #00f0ff', zIndex: 4, pointerEvents: 'none' }} />
-                  <span style={{ position: 'absolute', bottom: '8px', right: '8px', width: '10px', height: '10px', borderBottom: '2px solid #00f0ff', borderRight: '2px solid #00f0ff', zIndex: 4, pointerEvents: 'none' }} />
-
-                  {/* Top-Right Expand Button */}
                   <div style={{
-                    position: 'absolute',
-                    top: '12px',
-                    right: '12px',
-                    zIndex: 5,
-                    background: 'rgba(5, 11, 24, 0.92)',
-                    border: '1px solid rgba(255, 255, 255, 0.25)',
-                    padding: '6px',
-                    borderRadius: '8px',
-                    color: '#ffffff',
+                    width: '100%',
+                    height: '100%',
+                    borderRadius: '10px',
+                    background: 'linear-gradient(180deg, #1e293b 0%, #111827 100%)',
+                    overflow: 'hidden',
+                    position: 'relative',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    boxShadow: '0 4px 12px rgba(0, 0, 0, 0.4)',
-                    transition: 'all 0.2s ease'
+                    filter: 'brightness(1.12) contrast(1.03)'
                   }}>
-                    <Maximize2 size={12} />
+                    {/* Top-Right Clean Glass Expand Button */}
+                    <div style={{
+                      position: 'absolute',
+                      top: '8px',
+                      right: '8px',
+                      zIndex: 5,
+                      background: 'rgba(255, 255, 255, 0.94)',
+                      border: '1px solid rgba(226, 232, 240, 0.95)',
+                      padding: '6px',
+                      borderRadius: '8px',
+                      color: '#0f172a',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      boxShadow: '0 2px 8px rgba(15, 23, 42, 0.14)',
+                      transition: 'all 0.2s ease'
+                    }}>
+                      <Maximize2 size={12} />
+                    </div>
+
+                    {/* 360° Slow-Motion Authentic Video Player with Viewport Stream Optimization */}
+                    <TurntableVideoPlayer
+                      src={product.videoUrl}
+                      playbackSpeed={playbackSpeed}
+                      accentColor={product.accentColor}
+                      title={product.title}
+                    />
                   </div>
-
-                  {/* Glowing Hologram Pedestal Base */}
-                  <div style={{
-                    position: 'absolute',
-                    bottom: '-12px',
-                    width: '85%',
-                    height: '28px',
-                    borderRadius: '50%',
-                    background: `radial-gradient(ellipse at center, ${product.accentColor ? `${product.accentColor}75` : 'rgba(0, 240, 255, 0.65)'} 0%, transparent 70%)`,
-                    filter: 'blur(8px)',
-                    zIndex: 1,
-                    pointerEvents: 'none'
-                  }} />
-
-                  {/* 360° Slow-Motion Authentic Video Player with Viewport Stream Optimization */}
-                  <TurntableVideoPlayer
-                    src={product.videoUrl}
-                    playbackSpeed={playbackSpeed}
-                    accentColor={product.accentColor}
-                    title={product.title}
-                  />
                 </div>
 
                 {/* PRODUCT TITLE & SUBTITLE */}
@@ -1391,38 +1331,38 @@ export const HardwareVideoMatrixGrid = ({
       {/* FULLSCREEN 360 INSPECTION MODAL */}
       <AnimatePresence>
         {activeModalProduct && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setActiveModalProduct(null)}
-            style={{
-              position: 'fixed',
-              top: 0,
-              left: 0,
-              width: '100vw',
-              height: '100vh',
-              background: 'rgba(2, 6, 17, 0.88)',
-              backdropFilter: 'blur(20px)',
-              zIndex: 99999,
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              padding: '1.5rem'
-            }}
-          >
             <motion.div
-              initial={{ scale: 0.9, y: 20 }}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setActiveModalProduct(null)}
+              style={{
+                position: 'fixed',
+                top: 0,
+                left: 0,
+                width: '100vw',
+                height: '100vh',
+                background: 'rgba(15, 23, 42, 0.55)',
+                backdropFilter: 'blur(12px)',
+                zIndex: 99999,
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                padding: '1.5rem'
+              }}
+            >
+            <motion.div
+              initial={{ scale: 0.96, y: 12 }}
               animate={{ scale: 1, y: 0 }}
-              exit={{ scale: 0.9, y: 20 }}
+              exit={{ scale: 0.96, y: 12 }}
               onClick={(e) => e.stopPropagation()}
               style={{
                 width: '100%',
                 maxWidth: '920px',
                 borderRadius: '24px',
-                background: 'linear-gradient(145deg, #0b1329 0%, #060b17 100%)',
-                border: '1.5px solid rgba(0, 240, 255, 0.4)',
-                boxShadow: '0 25px 60px rgba(0, 0, 0, 0.8), 0 0 50px rgba(0, 240, 255, 0.2)',
+                background: '#ffffff',
+                border: '1px solid #e2e8f0',
+                boxShadow: '0 25px 60px rgba(15, 23, 42, 0.22)',
                 padding: '2rem',
                 position: 'relative',
                 maxHeight: '92vh',
@@ -1439,9 +1379,9 @@ export const HardwareVideoMatrixGrid = ({
                   width: '36px',
                   height: '36px',
                   borderRadius: '50%',
-                  background: 'rgba(255, 255, 255, 0.08)',
-                  border: '1px solid rgba(255, 255, 255, 0.15)',
-                  color: '#ffffff',
+                  background: '#f1f5f9',
+                  border: '1px solid #e2e8f0',
+                  color: '#0f172a',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -1460,9 +1400,8 @@ export const HardwareVideoMatrixGrid = ({
                     width: '100%',
                     height: '380px',
                     borderRadius: '16px',
-                    background: 'radial-gradient(circle at 50% 50%, #0d1527 0%, #060b17 75%, #02050c 100%)',
-                    border: '1.5px solid rgba(0, 240, 255, 0.4)',
-                    boxShadow: 'inset 0 2px 15px rgba(0,0,0,0.9), 0 10px 30px rgba(0,0,0,0.7)',
+                    background: 'linear-gradient(180deg, #1e293b 0%, #0f172a 100%)',
+                    border: '1px solid #cbd5e1',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
@@ -1486,50 +1425,50 @@ export const HardwareVideoMatrixGrid = ({
                       fontSize: '0.72rem', 
                       fontWeight: 800, 
                       letterSpacing: '0.08em', 
-                      color: activeModalProduct.accentColor,
+                      color: '#0071ba',
                       textTransform: 'uppercase'
                     }}>
                       {activeModalProduct.oem}
                     </span>
-                    <span style={{ color: '#475569' }}>•</span>
-                    <span style={{ fontSize: '0.75rem', color: '#94a3b8' }}>{activeModalProduct.categoryName}</span>
+                    <span style={{ color: '#cbd5e1' }}>•</span>
+                    <span style={{ fontSize: '0.75rem', color: '#64748b', fontWeight: 600 }}>{activeModalProduct.categoryName}</span>
                   </div>
 
-                  <h3 style={{ fontSize: '1.65rem', fontWeight: 900, color: '#ffffff', marginBottom: '0.5rem', lineHeight: 1.2 }}>
+                  <h3 style={{ fontSize: '1.65rem', fontWeight: 900, color: '#0f172a', marginBottom: '0.5rem', lineHeight: 1.2 }}>
                     {activeModalProduct.title}
                   </h3>
-                  <p style={{ color: '#94a3b8', fontSize: '0.92rem', lineHeight: 1.6, marginBottom: '1.25rem' }}>
+                  <p style={{ color: '#475569', fontSize: '0.92rem', lineHeight: 1.6, marginBottom: '1.25rem' }}>
                     {activeModalProduct.subtitle}
                   </p>
 
                   {/* Blueprint Specifications */}
                   <div style={{ 
                     borderRadius: '12px', 
-                    background: 'rgba(0, 0, 0, 0.35)', 
-                    border: '1px solid rgba(255, 255, 255, 0.08)',
+                    background: '#f8fafc', 
+                    border: '1px solid #e2e8f0',
                     padding: '1rem',
                     marginBottom: '1.25rem'
                   }}>
-                    <div style={{ fontSize: '0.72rem', fontWeight: 800, color: '#00f0ff', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '0.6rem' }}>
+                    <div style={{ fontSize: '0.72rem', fontWeight: 800, color: '#0071ba', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '0.6rem' }}>
                       FACTORY INTEGRATION SPECS
                     </div>
 
                     <div style={{ display: 'grid', gap: '0.5rem', fontSize: '0.82rem' }}>
                       <div>
                         <span style={{ color: '#64748b' }}>Controller: </span>
-                        <span style={{ color: '#e2e8f0', fontWeight: 600 }}>{activeModalProduct.blueprint.controller}</span>
+                        <span style={{ color: '#0f172a', fontWeight: 600 }}>{activeModalProduct.blueprint.controller}</span>
                       </div>
                       <div>
                         <span style={{ color: '#64748b' }}>Connectivity: </span>
-                        <span style={{ color: '#e2e8f0', fontWeight: 600 }}>{activeModalProduct.blueprint.connectivity}</span>
+                        <span style={{ color: '#0f172a', fontWeight: 600 }}>{activeModalProduct.blueprint.connectivity}</span>
                       </div>
                       <div>
                         <span style={{ color: '#64748b' }}>Protocols: </span>
-                        <span style={{ color: '#e2e8f0', fontWeight: 600 }}>{activeModalProduct.blueprint.protocols}</span>
+                        <span style={{ color: '#0f172a', fontWeight: 600 }}>{activeModalProduct.blueprint.protocols}</span>
                       </div>
                       <div>
                         <span style={{ color: '#64748b' }}>ROI Impact: </span>
-                        <span style={{ color: '#10b981', fontWeight: 700 }}>{activeModalProduct.blueprint.roiMetric}</span>
+                        <span style={{ color: '#047857', fontWeight: 700 }}>{activeModalProduct.blueprint.roiMetric}</span>
                       </div>
                     </div>
                   </div>

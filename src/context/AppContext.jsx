@@ -101,6 +101,24 @@ export const AppProvider = ({ children }) => {
     }
   });
 
+  // Verify cached admin session token against server so stale tokens force fresh login
+  useEffect(() => {
+    if (!authSession?.token) return;
+    let active = true;
+    fetch('/api/admin/verify', {
+      headers: { Authorization: `Bearer ${authSession.token}` }
+    })
+      .then((r) => {
+        if (!active) return;
+        if (r.status === 401 || r.status === 403 || r.status === 503) {
+          setAuthSession(null);
+          localStorage.removeItem('atpl_auth_session');
+        }
+      })
+      .catch(() => {});
+    return () => { active = false; };
+  }, []);
+
   const loginAdmin = (userSession, remember = true, targetTab = 'dashboard', openProjectModal = false) => {
     setAuthSession(userSession);
     if (remember) {
@@ -330,6 +348,22 @@ export const AppProvider = ({ children }) => {
     }
   }, [seoData]);
 
+  // Hydrate SEO overrides from Express/PostgreSQL API on load
+  useEffect(() => {
+    let active = true;
+    fetch('/api/seo')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((res) => {
+        if (!active || !res?.seo?.pages) return;
+        setSeoData((prev) => ({
+          global: { ...INITIAL_SEO_DATA.global, ...(prev.global || {}), ...(res.seo.global || {}) },
+          pages: { ...INITIAL_SEO_DATA.pages, ...(prev.pages || {}), ...res.seo.pages }
+        }));
+      })
+      .catch(() => {});
+    return () => { active = false; };
+  }, []);
+
   // Dynamic Head SEO Tag Injection
   useEffect(() => {
     applyPageSEO(currentView, seoData);
@@ -506,17 +540,65 @@ export const AppProvider = ({ children }) => {
   };
 
   // SEO Management Handlers
+  const saveSEOToServer = async (overrideSeoData = null) => {
+    const payload = overrideSeoData || seoData;
+    if (!authSession?.token) return false;
+    try {
+      const res = await fetch('/api/seo', {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${authSession.token}`
+        },
+        body: JSON.stringify({ seo: payload })
+      });
+      return res.ok;
+    } catch {
+      return false;
+    }
+  };
+
   const updatePageSEO = (pageId, updatedFields) => {
+    setSeoData(prev => {
+      const next = {
+        ...prev,
+        pages: {
+          ...prev.pages,
+          [pageId]: {
+            ...(prev.pages[pageId] || { id: pageId, name: pageId, route: `/${pageId}`, keywords: [], robots: 'index, follow' }),
+            ...updatedFields
+          }
+        }
+      };
+      return next;
+    });
+  };
+
+  const addPageSEO = ({ id, name, route, title, description, keywords = [], robots = 'index, follow' }) => {
+    const cleanId = String(id || '').trim().toLowerCase().replace(/[^a-z0-9-_]/g, '-').replace(/^-+|-+$/g, '');
+    if (!cleanId) return null;
+    const normalizedRoute = route ? (route.startsWith('/') ? route : `/${route}`) : `/${cleanId}`;
+    const entry = {
+      id: cleanId,
+      name: (name || cleanId).trim(),
+      route: normalizedRoute,
+      title: (title || `${name || cleanId} | ATPL Group`).trim(),
+      description: (description || '').trim(),
+      keywords: Array.isArray(keywords) ? keywords : [],
+      canonical: `https://atplgroup.com${normalizedRoute === '/' ? '' : normalizedRoute}`,
+      ogTitle: (title || `${name || cleanId} | ATPL Group`).trim(),
+      ogDescription: (description || '').trim(),
+      ogImage: 'https://atplgroup.com/og-image.png',
+      robots
+    };
     setSeoData(prev => ({
       ...prev,
       pages: {
         ...prev.pages,
-        [pageId]: {
-          ...prev.pages[pageId],
-          ...updatedFields
-        }
+        [cleanId]: entry
       }
     }));
+    return cleanId;
   };
 
   const updateGlobalSEO = (updatedGlobalFields) => {
@@ -618,7 +700,9 @@ export const AppProvider = ({ children }) => {
         setSiteSettings,
         seoData,
         updatePageSEO,
+        addPageSEO,
         updateGlobalSEO,
+        saveSEOToServer,
         resetPageSEO,
         resetAllSEO,
         resetDemoData,

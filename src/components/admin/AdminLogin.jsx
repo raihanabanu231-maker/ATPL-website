@@ -45,7 +45,7 @@ export const AdminLogin = () => {
         setErrorMsg(data?.error || 'Authentication failed. Check your credentials or server configuration.');
         return;
       }
-      loginAdmin(data.user, rememberMe, 'dashboard', false);
+      loginAdmin(data.user, rememberMe, 'seo', false);
     } catch (err) {
       setErrorMsg('Unable to reach authentication server. Start the backend API to sign in.');
     } finally {
@@ -139,7 +139,7 @@ export const AdminLogin = () => {
             letterSpacing: '-0.02em',
             marginBottom: '0.35rem'
           }}>
-            ATPL CRM Portal
+            ATPL Admin &amp; SEO Portal
           </h1>
 
           <p style={{
@@ -147,7 +147,7 @@ export const AdminLogin = () => {
             fontSize: '0.88rem',
             lineHeight: 1.5
           }}>
-            Sign in to access Perfectflow 360 CRM & Enterprise Management Suite.
+            Sign in to add website SEO tags, target keywords, and Insights updates.
           </p>
         </div>
 
@@ -176,7 +176,7 @@ export const AdminLogin = () => {
           {/* Email Input */}
           <div>
             <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, color: '#cbd5e1', marginBottom: '0.4rem' }}>
-              CRM Admin Email Address
+              Admin Email Address
             </label>
             <div style={{ position: 'relative' }}>
               <div style={{ position: 'absolute', left: '0.9rem', top: '50%', transform: 'translateY(-50%)', color: '#64748b' }}>
@@ -324,10 +324,10 @@ export const AdminLogin = () => {
             }}
           >
             {isLoading ? (
-              <span>Connecting to Perfectflow 360 CRM...</span>
+              <span>Signing In to ATPL Admin Portal...</span>
             ) : (
               <>
-                <span>Sign In to Perfectflow 360 CRM</span>
+                <span>Sign In to Admin &amp; SEO Portal</span>
                 <ArrowRight size={17} />
               </>
             )}

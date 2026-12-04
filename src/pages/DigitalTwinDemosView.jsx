@@ -1,30 +1,30 @@
 import React, { useState, useRef, useEffect, memo, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useApp } from '../context/AppContext';
-import { 
-  Sparkles, 
-  RotateCw, 
-  Play, 
-  Pause, 
-  Maximize2, 
-  Minimize2, 
-  ExternalLink, 
-  ShieldCheck, 
-  Cpu, 
-  Layers, 
-  Activity, 
-  CheckCircle2, 
-  Boxes, 
-  Radio, 
-  ArrowRight, 
-  ChevronRight, 
-  Eye, 
-  Zap, 
-  Printer, 
-  Smartphone, 
-  Factory, 
-  Video, 
-  Share2, 
+import {
+  Sparkles,
+  RotateCw,
+  Play,
+  Pause,
+  Maximize2,
+  Minimize2,
+  ExternalLink,
+  ShieldCheck,
+  Cpu,
+  Layers,
+  Activity,
+  CheckCircle2,
+  Boxes,
+  Radio,
+  ArrowRight,
+  ChevronRight,
+  Eye,
+  Zap,
+  Printer,
+  Smartphone,
+  Factory,
+  Video,
+  Share2,
   HelpCircle,
   Clock,
   Compass,
@@ -32,7 +32,7 @@ import {
   VolumeX,
   Bot,
   Award,
-    ChevronLeft
+  ChevronLeft
 } from 'lucide-react';
 import { HardwareVideoMatrixGrid } from '../components/hardware/HardwareVideoMatrixGrid';
 
@@ -97,7 +97,7 @@ export const FACTORY_PROJECT_STATIONS = [
   {
     index: 4,
     num: '05',
-    name: 'PerfectFlow 360™',
+    name: 'Perfect Flow 360™',
     category: 'Enterprise Field Operations & CRM',
     challenge: 'Uncoordinated field sales routes, manual quote preparation delays, and missing dispatch visibility across regional warehouses.',
     solution: 'Centralized CRM & operations suite combining instant quotation generation, live GPS field attendance, and real-time dispatch tracking.',
@@ -105,7 +105,7 @@ export const FACTORY_PROJECT_STATIONS = [
     telemetry: 'Live GPS & Instant Quotations',
     hardwareRef: 'vid-hw-tablet-rugged',
     hardwareName: 'Rugged Enterprise Tablet',
-    speechText: "Station 05 is PerfectFlow 360! It unifies enterprise CRM, quotation approvals, and live field dispatch operations in real-time, connecting sales reps and warehouse dispatch teams seamlessly.",
+    speechText: "Station 05 is Perfect Flow 360! It unifies enterprise CRM, quotation approvals, and live field dispatch operations in real-time, connecting sales reps and warehouse dispatch teams seamlessly.",
     desc: 'Real-time lead management, instant quotations, employee GPS tracking, and multi-facility order fulfillment on one unified cloud platform.'
   },
   {
@@ -241,7 +241,7 @@ export const DigitalTwinDemosView = memo(() => {
       utterance.rate = 1.05;
       utterance.pitch = 1.08;
       window.speechSynthesis.speak(utterance);
-    } catch (e) {}
+    } catch (e) { }
   }, []);
 
   // Send station selection message to the iframe
@@ -510,7 +510,7 @@ export const DigitalTwinDemosView = memo(() => {
         zIndex: 1,
         textAlign: 'center'
       }}>
-        
+
         {/* Live System Badge */}
         <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '6px 16px', borderRadius: '999px', backgroundColor: '#eff6ff', border: '1px solid #bfdbfe', marginBottom: '1.25rem' }}>
           <span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#0071ba', boxShadow: '0 0 8px rgba(0, 113, 186, 0.5)', display: 'inline-block' }} />
@@ -549,7 +549,7 @@ export const DigitalTwinDemosView = memo(() => {
           margin: '0 auto 2rem auto',
           fontWeight: 400
         }}>
-          A blog post cannot show how a conveyor imager decodes 1,200 scans a minute or how an RFID gate captures 500 tags simultaneously. 
+          A blog post cannot show how a conveyor imager decodes 1,200 scans a minute or how an RFID gate captures 500 tags simultaneously.
           Experience our systems in action: <strong style={{ color: '#0f172a' }}>let Archie the robot guide you through real client projects in 3D</strong>, or <strong style={{ color: '#0f172a' }}>inspect authentic 360° rotating video turntables</strong> for all 20 industrial hardware devices.
         </p>
 
@@ -621,7 +621,7 @@ export const DigitalTwinDemosView = memo(() => {
       </div>
 
       {/* SECTION 1: INTERACTIVE 3D DIGITAL TWIN SIMULATOR WITH ARCHIE ROBOT TOUR */}
-      <section 
+      <section
         id="3d-simulator"
         style={{
           maxWidth: '1360px',
@@ -640,7 +640,7 @@ export const DigitalTwinDemosView = memo(() => {
           boxShadow: '0 20px 50px rgba(0, 240, 255, 0.12), inset 0 0 30px rgba(0, 240, 255, 0.04)',
           position: 'relative'
         }}>
-          
+
           {/* Console Header Bar */}
           <div style={{
             backgroundColor: 'rgba(7, 19, 34, 0.98)',
@@ -749,8 +749,8 @@ export const DigitalTwinDemosView = memo(() => {
               <button
                 onClick={toggleRobotTour}
                 style={{
-                  background: isPlayingTour 
-                    ? 'linear-gradient(135deg, #E85874 0%, #ff4d6d 100%)' 
+                  background: isPlayingTour
+                    ? 'linear-gradient(135deg, #E85874 0%, #ff4d6d 100%)'
                     : 'linear-gradient(135deg, #00f0ff 0%, #0071ba 100%)',
                   border: 'none',
                   color: isPlayingTour ? '#ffffff' : '#020b14',
@@ -762,8 +762,8 @@ export const DigitalTwinDemosView = memo(() => {
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: '0.45rem',
-                  boxShadow: isPlayingTour 
-                    ? '0 0 20px rgba(232, 88, 116, 0.5)' 
+                  boxShadow: isPlayingTour
+                    ? '0 0 20px rgba(232, 88, 116, 0.5)'
                     : '0 0 20px rgba(0, 240, 255, 0.45)',
                   transition: 'all 0.2s ease'
                 }}
@@ -855,16 +855,15 @@ export const DigitalTwinDemosView = memo(() => {
             </div>
           </div>
 
-          {/* Quick Station Navigation Selector Bar (All 11 Project Stations) */}
+          {/* Quick Station Navigation Selector Bar (All 12 Project Stations) */}
           <div style={{
             backgroundColor: 'rgba(4, 14, 26, 0.95)',
             borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
-            padding: '0.5rem 1rem',
+            padding: '0.6rem 1rem',
             display: 'flex',
             alignItems: 'center',
-            gap: '0.5rem',
-            overflowX: 'auto',
-            whiteSpace: 'nowrap'
+            flexWrap: 'wrap',
+            gap: '0.45rem'
           }}>
             <span style={{ fontSize: '0.74rem', color: '#64748b', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em', flexShrink: 0 }}>
               Tour Stations:
@@ -891,13 +890,13 @@ export const DigitalTwinDemosView = memo(() => {
               >
                 <span style={{ opacity: 0.6 }}>{station.num}</span>
                 <span>{station.name}</span>
-                
+
               </button>
             ))}
           </div>
 
           {/* IFRAME 3D SIMULATOR VIEWPORT */}
-          <div 
+          <div
             style={{
               position: 'relative',
               width: '100%',
@@ -1028,7 +1027,7 @@ export const DigitalTwinDemosView = memo(() => {
                   {currentProject.name}
                 </div>
 
-                
+
 
                 {/* Archie's Project Explanation Speech Box */}
                 <div style={{
@@ -1187,7 +1186,7 @@ export const DigitalTwinDemosView = memo(() => {
       </section>
 
       {/* SECTION 2: 360° HARDWARE PRODUCT DEMO VIDEOS */}
-      <section 
+      <section
         id="hardware-360-matrix"
         style={{
           maxWidth: '1360px',
