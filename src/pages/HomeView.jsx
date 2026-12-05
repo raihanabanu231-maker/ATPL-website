@@ -15,7 +15,6 @@ import { HowBuyingWorksSection, CertificationsAndSlaSection } from '../component
 import {
   PhoneCall,
   ArrowRight,
-  Download,
   CheckCircle2,
   Cpu,
   Layers,
@@ -55,15 +54,6 @@ export const HomeView = () => {
   const { openDemoModal, setCurrentView } = useApp();
   const [activeTestimonialIdx, setActiveTestimonialIdx] = useState(0);
   const currentTestimonial = HOME_TESTIMONIALS[activeTestimonialIdx] || HOME_TESTIMONIALS[0];
-
-  const handleDownloadBrochure = () => {
-    const link = document.createElement('a');
-    link.href = '/ATPL_Smart_Factory_Overview_2026.pdf';
-    link.setAttribute('download', 'ATPL_Smart_Factory_Overview_2026.pdf');
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-  };
 
   return (
     <div style={{ backgroundColor: 'transparent', color: '#0f172a', overflowX: 'clip', overflowY: 'visible', transform: 'none', filter: 'none' }}>
@@ -296,51 +286,6 @@ export const HomeView = () => {
                     <span>Explore Solutions</span>
                     <ArrowRight size={15} />
                   </button>
-                </div>
-
-                {/* Secondary Utility Links */}
-                <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '1.25rem', paddingTop: '0.25rem' }}>
-                  <button
-                    type="button"
-                    onClick={handleDownloadBrochure}
-                    style={{
-                      background: 'transparent',
-                      border: 'none',
-                      padding: 0,
-                      color: '#334155',
-                      fontSize: '0.84rem',
-                      fontWeight: 600,
-                      cursor: 'pointer',
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: '0.4rem'
-                    }}
-                    title="Download ATPL Company Brochure PDF"
-                  >
-                    <Download size={14} color="#0071ba" />
-                    <span>Company Brochure (PDF)</span>
-                  </button>
-
-                  <a
-                    href="https://www.youtube.com/watch?v=4urwO-BZy08"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    style={{
-                      color: '#334155',
-                      fontSize: '0.84rem',
-                      fontWeight: 600,
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: '0.4rem',
-                      textDecoration: 'none'
-                    }}
-                    title="Watch ATPL Corporate Overview Video on YouTube"
-                  >
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="#E85874">
-                      <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
-                    </svg>
-                    <span>Watch Plant Video</span>
-                  </a>
                 </div>
               </motion.div>
             </motion.div>

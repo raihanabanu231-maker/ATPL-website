@@ -131,6 +131,7 @@ export const AtplSplitComparison = memo(() => {
 
   const [hasStarted, setHasStarted] = useState(false);
   const [activeHoverRow, setActiveHoverRow] = useState(null);
+  const [autoSweepRow, setAutoSweepRow] = useState(0);
 
   // 3D tilt coordinates & cursor glow position
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
@@ -192,133 +193,81 @@ export const AtplSplitComparison = memo(() => {
     }
   }, []);
 
-  // Build the 6.4s endless loop keyframes for a single chip
-  // Phases:
-  // - 0% to 17%: Fall from top edge with gravity ease-in & bounce physics (squash 1.14x0.76, 62px rebound, 15px settle)
-  // - 17% to 76%: Rest phase with gentle floating idle
-  // - 76% to 90%: Lift straight up, tilt opposite way, fade out above panel top edge
-  // - 90% to 100%: Hidden above panel top edge until cycle repeats
-  const buildEndlessKeyframes = (dropDistance, isLeft) => {
-    const initialTilt = isLeft ? ANIM_CONFIG.tiltLeft : ANIM_CONFIG.tiltRight;
-    const oppositeTilt = -initialTilt;
-
+  // Smooth staggered per-row cascade (zero vertical collisions or overlapping chips)
+  const buildCascadeKeyframes = (isLeft) => {
+    const startRotate = isLeft ? -3 : 3;
     return [
-      // 0% (t = 0s): Tilted, clipped above panel top edge
-      { transform: `translate3d(0, -${dropDistance}px, 0) rotate(${initialTilt}deg) scale(1, 1)`, opacity: 0, offset: 0 },
-      // 1.5% (t = ~0.10s): Enters top edge of panel
-      { transform: `translate3d(0, -${dropDistance * 0.9}px, 0) rotate(${initialTilt * 0.9}deg) scale(1, 1)`, opacity: 1, offset: 0.015 },
-      // 9% (t = ~0.58s): Impact 1 - Hard landing squash (1.14 x 0.76)
-      { transform: `translate3d(0, 0px, 0) rotate(0deg) scale(1.14, 0.76)`, opacity: 1, offset: 0.09 },
-      // 11.5% (t = ~0.74s): Rebound 1 - Big spring up 62px
-      { transform: `translate3d(0, -${ANIM_CONFIG.firstBounceHeight}px, 0) rotate(${initialTilt * 0.15}deg) scale(0.96, 1.05)`, opacity: 1, offset: 0.115 },
-      // 14% (t = ~0.90s): Landing 2 - Secondary squash (1.06 x 0.90)
-      { transform: `translate3d(0, 0px, 0) rotate(0deg) scale(1.06, 0.90)`, opacity: 1, offset: 0.14 },
-      // 15.5% (t = ~0.99s): Rebound 2 - Small bounce 15px
-      { transform: `translate3d(0, -${ANIM_CONFIG.secondBounceHeight}px, 0) rotate(0deg) scale(0.98, 1.02)`, opacity: 1, offset: 0.155 },
-      // 17% (t = ~1.09s): Fully settled!
-      { transform: `translate3d(0, 0px, 0) rotate(0deg) scale(1, 1)`, opacity: 1, offset: 0.17 },
-
-      // 17% to 76%: REST PHASE with gentle floating idle (translateY 6px)
-      { transform: `translate3d(0, -3px, 0) rotate(0deg) scale(1, 1)`, opacity: 1, offset: 0.32 },
-      { transform: `translate3d(0, 3px, 0) rotate(0deg) scale(1, 1)`, opacity: 1, offset: 0.47 },
-      { transform: `translate3d(0, -3px, 0) rotate(0deg) scale(1, 1)`, opacity: 1, offset: 0.62 },
-      { transform: `translate3d(0, 0px, 0) rotate(0deg) scale(1, 1)`, opacity: 1, offset: 0.76 },
-
-      // 76% to 90%: LIFT AND HIDE PHASE (Lifts straight up, tilts opposite way, fades to 0)
-      { transform: `translate3d(0, -${dropDistance * 0.5}px, 0) rotate(${oppositeTilt * 0.5}deg) scale(1, 1)`, opacity: 0.8, offset: 0.83 },
-      { transform: `translate3d(0, -${dropDistance + 25}px, 0) rotate(${oppositeTilt}deg) scale(1, 1)`, opacity: 0, offset: 0.90 },
-
-      // 90% to 100%: HIDDEN above panel edge until cycle restarts
-      { transform: `translate3d(0, -${dropDistance + 25}px, 0) rotate(${initialTilt}deg) scale(1, 1)`, opacity: 0, offset: 0.98 },
-      { transform: `translate3d(0, -${dropDistance}px, 0) rotate(${initialTilt}deg) scale(1, 1)`, opacity: 0, offset: 1 }
+      { transform: `translate3d(0, -16px, 0) rotate(${startRotate}deg) scale(0.96)`, opacity: 0, offset: 0 },
+      { transform: 'translate3d(0, 2px, 0) rotate(0deg) scale(1.01)', opacity: 1, offset: 0.72 },
+      { transform: 'translate3d(0, 0px, 0) rotate(0deg) scale(1, 1)', opacity: 1, offset: 1 }
     ];
   };
 
-  // Launch the endless fall loop across all 10 rows
-  const launchEndlessFallLoop = useCallback(() => {
+  const launchCascadeAnimation = useCallback(() => {
     cleanupAllAnimations();
     setHasStarted(true);
+    setAutoSweepRow(0);
 
-    const cycleMs = ANIM_CONFIG.cycleLength * 1000;
-    const staggerMs = ANIM_CONFIG.rowStagger * 1000;
+    if (prefersReduced) return;
 
     ROWS.forEach((row, i) => {
-      const delayMs = i * staggerMs;
-      const dropDistance = 110 + i * 46;
+      const delayMs = i * 65;
 
       const timer = setTimeout(() => {
         const atplEl = atplRefs.current[row.id];
         const probEl = probRefs.current[row.id];
 
-        // 1. Web Animations API with iterations: Infinity for flawless 60fps compositor motion
         if (atplEl) {
-          const animLeft = atplEl.animate(buildEndlessKeyframes(dropDistance, true), {
-            duration: cycleMs,
-            iterations: Infinity,
-            easing: 'linear',
-            fill: 'both'
+          const animLeft = atplEl.animate(buildCascadeKeyframes(true), {
+            duration: 460,
+            easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
+            fill: 'forwards'
           });
           animInstancesRef.current.push(animLeft);
         }
 
         if (probEl) {
-          const animRight = probEl.animate(buildEndlessKeyframes(dropDistance, false), {
-            duration: cycleMs,
-            iterations: Infinity,
-            easing: 'linear',
-            fill: 'both'
+          const animRight = probEl.animate(buildCascadeKeyframes(false), {
+            duration: 460,
+            easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
+            fill: 'forwards'
           });
           animInstancesRef.current.push(animRight);
         }
 
-        // 2. Landing impact sparks on EVERY loop (at 9% of cycle = impact moment)
-        const impactOffsetMs = cycleMs * 0.09;
-        
-        // Initial impact
-        const timerFirstImpact = setTimeout(() => {
-          triggerImpact(atplRefs.current[row.id], '#00f0ff');
-          triggerImpact(probRefs.current[row.id], '#ef4444');
-        }, impactOffsetMs);
-        timersRef.current.push(timerFirstImpact);
-
-        // Recurring impact on every subsequent loop
-        const intervalImpact = setInterval(() => {
-          triggerImpact(atplRefs.current[row.id], '#00f0ff');
-          triggerImpact(probRefs.current[row.id], '#ef4444');
-        }, cycleMs);
-        intervalsRef.current.push(intervalImpact);
-
+        if (i === 0 || i === 4 || i === 9) {
+          const sparkTimer = setTimeout(() => {
+            triggerImpact(atplRefs.current[row.id], '#00f0ff');
+            triggerImpact(probRefs.current[row.id], '#ef4444');
+          }, 260);
+          timersRef.current.push(sparkTimer);
+        }
       }, delayMs);
 
       timersRef.current.push(timer);
     });
-  }, [cleanupAllAnimations, triggerImpact]);
+  }, [cleanupAllAnimations, prefersReduced, triggerImpact]);
 
-  // Start when scrolled into view (once), never stop afterwards
+  // Trigger cascade smoothly when scrolled into view
   useEffect(() => {
     if (isInView && !hasStarted) {
-      launchEndlessFallLoop();
+      launchCascadeAnimation();
     }
-  }, [isInView, hasStarted, launchEndlessFallLoop]);
+  }, [isInView, hasStarted, launchCascadeAnimation]);
 
-  // BATTERY & CPU OPTIMIZATION: Pause WAAPI animations when scrolled off-screen
+  // Continuous side-by-side paired row highlight sweep (0..9), paused on user hover or offscreen
   useEffect(() => {
-    if (!hasStarted) return;
-    if (isInView) {
-      animInstancesRef.current.forEach(a => {
-        if (a && a.playState === 'paused') a.play();
-      });
-    } else {
-      animInstancesRef.current.forEach(a => {
-        if (a && a.playState === 'running') a.pause();
-      });
-    }
-  }, [isInView, hasStarted]);
+    if (prefersReduced || !isInView || activeHoverRow !== null) return undefined;
+    const sweepInterval = setInterval(() => {
+      setAutoSweepRow((prev) => (prev + 1) % ROWS.length);
+    }, 1500);
+    return () => clearInterval(sweepInterval);
+  }, [prefersReduced, isInView, activeHoverRow]);
 
   // Replay animation button click
   const handleReplay = useCallback(() => {
-    launchEndlessFallLoop();
-  }, [launchEndlessFallLoop]);
+    launchCascadeAnimation();
+  }, [launchCascadeAnimation]);
 
   // 3D Tilt calculation & cursor glow on mouse move
   const handleMouseMove = (e) => {
@@ -620,7 +569,7 @@ export const AtplSplitComparison = memo(() => {
         }
         @keyframes spinCounterClockwise {
           from { transform: rotate(360deg); }
-          to { rotate: 0deg; }
+          to { transform: rotate(0deg); }
         }
         @keyframes vsPulseGlow {
           0%, 100% { box-shadow: 0 0 20px rgba(0, 240, 255, 0.45); }
@@ -831,53 +780,52 @@ export const AtplSplitComparison = memo(() => {
             </div>
           </div>
 
-          {/* 10 Fixed Rows with Zigzag Alignment */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.38rem', position: 'relative', zIndex: 10 }}>
+          {/* 10 Clean Symmetrical Comparison Rows */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', position: 'relative', zIndex: 10 }}>
             {ROWS.map((row, idx) => {
-              const isHovered = activeHoverRow === row.id;
+              const isHovered = activeHoverRow === row.id || (!prefersReduced && activeHoverRow === null && autoSweepRow === row.id);
 
               return (
                 <div
                   key={row.id}
                   className="split-chip-row"
                   style={{
-                    height: '46px',
+                    minHeight: '44px',
                     display: 'flex',
                     alignItems: 'center',
-                    justifyContent: row.alignAtpl,
+                    justifyContent: 'center',
                     position: 'relative',
                     zIndex: isHovered ? 25 : 5
                   }}
                   onMouseEnter={() => setActiveHoverRow(row.id)}
                   onMouseLeave={() => setActiveHoverRow(null)}
                 >
-                  {/* The Endless Falling ATPL Chip */}
+                  {/* Clean Paired ATPL Chip */}
                   <div
                     ref={(el) => { atplRefs.current[row.id] = el; }}
                     className="chip-item"
                     style={{
-                      transformOrigin: '50% 100%',
+                      width: 'min(100%, 340px)',
+                      transformOrigin: '50% 50%',
                       backgroundColor: isHovered ? '#0071ba' : '#ffffff',
                       color: isHovered ? '#ffffff' : '#0f172a',
                       border: isHovered ? '1.5px solid #005a96' : '1.5px solid #cbd5e1',
                       borderRadius: '9999px',
-                      padding: '0.38rem 0.95rem 0.38rem 0.55rem',
-                      fontSize: '0.8rem',
+                      padding: '0.45rem 1.05rem 0.45rem 0.6rem',
+                      fontSize: '0.84rem',
                       fontWeight: 800,
                       letterSpacing: '-0.01em',
                       whiteSpace: 'nowrap',
                       display: 'inline-flex',
                       alignItems: 'center',
-                      gap: '0.55rem',
+                      gap: '0.6rem',
                       cursor: 'pointer',
                       position: 'relative',
                       overflow: 'hidden',
-                      backdropFilter: 'blur(10px)',
-                      WebkitBackdropFilter: 'blur(10px)',
                       boxShadow: isHovered
-                        ? '0 6px 20px rgba(0, 113, 186, 0.35)'
-                        : '0 2px 8px rgba(0, 0, 0, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.8)',
-                      transition: 'background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease'
+                        ? '0 8px 22px rgba(0, 113, 186, 0.3)'
+                        : '0 2px 8px rgba(0, 0, 0, 0.04)',
+                      transition: 'background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease'
                     }}
                   >
                     {/* Sweeping Light Shine */}
@@ -949,53 +897,52 @@ export const AtplSplitComparison = memo(() => {
             </div>
           </div>
 
-          {/* 10 Fixed Rows with Zigzag Alignment */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.38rem', position: 'relative', zIndex: 10 }}>
+          {/* 10 Clean Symmetrical Problem Rows */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', position: 'relative', zIndex: 10 }}>
             {ROWS.map((row, idx) => {
-              const isHovered = activeHoverRow === row.id;
+              const isHovered = activeHoverRow === row.id || (!prefersReduced && activeHoverRow === null && autoSweepRow === row.id);
 
               return (
                 <div
                   key={row.id}
                   className="split-chip-row"
                   style={{
-                    height: '46px',
+                    minHeight: '44px',
                     display: 'flex',
                     alignItems: 'center',
-                    justifyContent: row.alignProb,
+                    justifyContent: 'center',
                     position: 'relative',
                     zIndex: isHovered ? 25 : 5
                   }}
                   onMouseEnter={() => setActiveHoverRow(row.id)}
                   onMouseLeave={() => setActiveHoverRow(null)}
                 >
-                  {/* The Endless Falling Problem Chip + RGB Glitch */}
+                  {/* Clean Paired Problem Chip */}
                   <div
                     ref={(el) => { probRefs.current[row.id] = el; }}
-                    className="chip-item red-chip-glitch"
+                    className="chip-item"
                     style={{
-                      transformOrigin: '50% 100%',
+                      width: 'min(100%, 340px)',
+                      transformOrigin: '50% 50%',
                       backgroundColor: isHovered ? '#e11d48' : '#ffffff',
                       color: isHovered ? '#ffffff' : '#991b1b',
                       border: isHovered ? '1.5px solid #be123c' : '1.5px solid #fecdd3',
                       borderRadius: '9999px',
-                      padding: '0.38rem 0.95rem 0.38rem 0.55rem',
-                      fontSize: '0.8rem',
+                      padding: '0.45rem 1.05rem 0.45rem 0.6rem',
+                      fontSize: '0.84rem',
                       fontWeight: 700,
                       letterSpacing: '-0.01em',
                       whiteSpace: 'nowrap',
                       display: 'inline-flex',
                       alignItems: 'center',
-                      gap: '0.55rem',
+                      gap: '0.6rem',
                       cursor: 'pointer',
                       position: 'relative',
                       overflow: 'hidden',
-                      backdropFilter: 'blur(10px)',
-                      WebkitBackdropFilter: 'blur(10px)',
                       boxShadow: isHovered
-                        ? '0 6px 20px rgba(225, 29, 72, 0.35)'
-                        : '0 2px 8px rgba(0, 0, 0, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.8)',
-                      transition: 'background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease'
+                        ? '0 8px 22px rgba(225, 29, 72, 0.28)'
+                        : '0 2px 8px rgba(0, 0, 0, 0.04)',
+                      transition: 'background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease'
                     }}
                   >
                     {/* Sweeping Light Shine */}
