@@ -56,7 +56,7 @@ export const SalesforceCustomerTopBanner = () => {
           <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '6px 18px', borderRadius: '999px', backgroundColor: 'rgba(0, 240, 255, 0.08)', backdropFilter: 'blur(10px)', border: '1px solid rgba(0, 240, 255, 0.3)', marginBottom: '1.25rem' }}>
             <span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#00f0ff', boxShadow: '0 0 8px #00f0ff' }} />
             <span style={{ fontSize: '11.5px', fontWeight: 800, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#00f0ff' }}>
-              VERIFIED ENTERPRISE SUCCESS
+              ENTERPRISE CUSTOMER STORIES
             </span>
           </div>
 

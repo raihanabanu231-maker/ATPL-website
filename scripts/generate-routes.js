@@ -4,7 +4,6 @@ import path from 'path';
 const routes = [
   'software',
   'hardware',
-  'solutions',
   'partners',
   'customers',
   'factory-tour',

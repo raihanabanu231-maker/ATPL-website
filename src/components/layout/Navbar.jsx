@@ -1,17 +1,14 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { useApp } from '../../context/AppContext';
 import { AtplLogo } from '../shared/AtplLogo';
-import { GsapDropdown } from '../shared/GsapDropdown';
 import { MegaMenu } from './MegaMenu';
 import { preloadRoute } from '../../utils/routePreload';
 import { ATPL_STATS } from '../../config/stats';
 import {
   Sparkles,
-  LayoutDashboard,
   Menu,
   X,
   Search,
-  Globe,
   ChevronDown,
   ArrowRight,
   ExternalLink,
@@ -21,28 +18,9 @@ import {
   Layers,
   Users,
   Handshake,
-  Check,
   Star,
   ShieldCheck
 } from 'lucide-react';
-
-const ATPL_LANGUAGES = [
-  { code: 'en', name: 'English', native: 'English', flag: '🇬🇧' },
-  { code: 'hi', name: 'Hindi', native: 'हिन्दी (Hindi)', flag: '🇮🇳' },
-  { code: 'ta', name: 'Tamil', native: 'தமிழ் (Tamil)', flag: '🇮🇳' },
-  { code: 'te', name: 'Telugu', native: 'తెలుగు (Telugu)', flag: '🇮🇳' },
-  { code: 'kn', name: 'Kannada', native: 'ಕನ್ನಡ (Kannada)', flag: '🇮🇳' },
-  { code: 'ml', name: 'Malayalam', native: 'മലയാളം (Malayalam)', flag: '🇮🇳' },
-  { code: 'mr', name: 'Marathi', native: 'मराठी (Marathi)', flag: '🇮🇳' },
-  { code: 'gu', name: 'Gujarati', native: 'ગુજરાતી (Gujarati)', flag: '🇮🇳' },
-  { code: 'bn', name: 'Bengali', native: 'বাংলা (Bengali)', flag: '🇮🇳' },
-  { code: 'de', name: 'German', native: 'Deutsch', flag: '🇩🇪' },
-  { code: 'ja', name: 'Japanese', native: '日本語', flag: '🇯🇵' },
-  { code: 'es', name: 'Spanish', native: 'Español', flag: '🇪🇸' },
-  { code: 'fr', name: 'French', native: 'Français', flag: '🇫🇷' },
-  { code: 'ar', name: 'Arabic', native: 'العربية', flag: '🇸🇦' },
-  { code: 'zh-CN', name: 'Chinese', native: '中文 (Simplified)', flag: '🇨🇳' }
-];
 
 const NAV_DROPDOWN_KEYS = ['hardware', 'software', 'customers', 'partners', 'why-atpl'];
 
@@ -59,9 +37,7 @@ export const Navbar = ({ onOpenSearch }) => {
   const [searchExpanded, setSearchExpanded] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
 
-  // Language & mobile state
-  const [languageOpen, setLanguageOpen] = useState(false);
-  const [selectedLang, setSelectedLang] = useState('English');
+  // Mobile drawer accordion state
   const [mobileExpandedSection, setMobileExpandedSection] = useState(null);
 
   // Sliding pill highlight coordinates
@@ -113,7 +89,6 @@ export const Navbar = ({ onOpenSearch }) => {
       closeTimeoutRef.current = null;
     }
     setHoveredNav(name);
-    setLanguageOpen(false);
     setActiveDropdown(name);
   };
 
@@ -127,13 +102,12 @@ export const Navbar = ({ onOpenSearch }) => {
     }, 200);
   };
 
-  // Restore saved language preference on mount
+  // Clear any legacy translation preferences so site stays in plain English
   useEffect(() => {
     try {
-      const savedName = localStorage.getItem('atpl_selected_lang_name');
-      if (savedName) {
-        setSelectedLang(savedName);
-      }
+      localStorage.removeItem('atpl_selected_lang_code');
+      localStorage.removeItem('atpl_selected_lang_name');
+      document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
     } catch (e) { }
   }, []);
 
@@ -154,7 +128,6 @@ export const Navbar = ({ onOpenSearch }) => {
     const handleClickOutside = (e) => {
       if (headerRef.current && !headerRef.current.contains(e.target)) {
         setActiveDropdown(null);
-        setLanguageOpen(false);
       }
       if (searchContainerRef.current && !searchContainerRef.current.contains(e.target) && !searchQuery) {
         setSearchExpanded(false);
@@ -164,7 +137,6 @@ export const Navbar = ({ onOpenSearch }) => {
       if (e.key === 'Escape') {
         setMobileMenuOpen(false);
         setActiveDropdown(null);
-        setLanguageOpen(false);
         setSearchExpanded(false);
       }
     };
@@ -187,7 +159,6 @@ export const Navbar = ({ onOpenSearch }) => {
     setCurrentView(viewId);
     setMobileMenuOpen(false);
     setActiveDropdown(null);
-    setLanguageOpen(false);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -198,41 +169,13 @@ export const Navbar = ({ onOpenSearch }) => {
     }
   };
 
-  const handleLanguageChange = (langObj) => {
-    setSelectedLang(langObj.native);
-    setLanguageOpen(false);
-
-    try {
-      localStorage.setItem('atpl_selected_lang_code', langObj.code);
-      localStorage.setItem('atpl_selected_lang_name', langObj.native);
-
-      // Set cookie for Google Translate
-      const host = window.location.hostname;
-      document.cookie = `googtrans=/en/${langObj.code}; path=/;`;
-      if (host && host !== 'localhost') {
-        document.cookie = `googtrans=/en/${langObj.code}; domain=.${host}; path=/;`;
-      }
-
-      // Trigger translate combo box
-      const select = document.querySelector('.goog-te-combo');
-      if (select) {
-        select.value = langObj.code;
-        select.dispatchEvent(new Event('change'));
-      } else {
-        window.location.reload();
-      }
-    } catch (e) {
-      console.warn('Language change error:', e);
-    }
-  };
-
   return (
     <>
       {/* Dynamic Keyframes & Responsive Rules for Header */}
       <style>{`
         /* Translucent Apple-grade Frosted Glass Header */
         .atpl-white-header {
-          background-color: rgba(255, 255, 255, 0.86) !important;
+          background-color: rgba(255, 255, 255, 0.96) !important;
           backdrop-filter: saturate(180%) blur(20px);
           -webkit-backdrop-filter: saturate(180%) blur(20px);
           color: #0e1a2b !important;
@@ -323,7 +266,7 @@ export const Navbar = ({ onOpenSearch }) => {
           boxShadow: isScrolled ? '0 4px 20px rgba(15, 23, 42, 0.08)' : '0 1px 0 rgba(15, 23, 42, 0.06)',
           borderBottom: '1px solid rgba(226, 232, 240, 0.8)',
           transition: 'height 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease',
-          height: isScrolled ? '56px' : '64px',
+          height: isScrolled ? '60px' : '72px',
           width: '100%',
           maxWidth: '100vw',
           boxSizing: 'border-box'
@@ -331,11 +274,11 @@ export const Navbar = ({ onOpenSearch }) => {
       >
         <div
           style={{
-            maxWidth: '1240px',
+            maxWidth: 'none',
             width: '100%',
             height: '100%',
             margin: '0 auto',
-            padding: '0 1.25rem',
+            padding: '0 14px',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
@@ -346,7 +289,7 @@ export const Navbar = ({ onOpenSearch }) => {
           {/* Left: Brand Logo with dark text for white navbar */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.2rem', flexShrink: 0 }}>
             <AtplLogo
-              size={isScrolled ? 34 : 38}
+              size={isScrolled ? 48 : 58}
               showText={true}
               lightText={false}
               onClick={() => handleNavClick('home')}
@@ -526,120 +469,6 @@ export const Navbar = ({ onOpenSearch }) => {
               </form>
             </div>
 
-            {/* Language Selector: Rounded pill with small dropdown */}
-            <div style={{ position: 'relative' }} className="desktop-only-action">
-              <button
-                onClick={() => {
-                  setActiveDropdown(null);
-                  setLanguageOpen(!languageOpen);
-                }}
-                aria-label="Change Website Language"
-                aria-expanded={languageOpen}
-                style={{
-                  background: '#f8fafc',
-                  border: '1px solid #cbd5e1',
-                  color: '#0e1a2b',
-                  cursor: 'pointer',
-                  fontSize: '0.84rem',
-                  fontWeight: 600,
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '0.4rem',
-                  padding: '0.36rem 0.75rem',
-                  borderRadius: '9999px',
-                  transition: 'all 0.15s ease'
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.borderColor = '#0071ba';
-                  e.currentTarget.style.color = '#0071ba';
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.borderColor = '#cbd5e1';
-                  e.currentTarget.style.color = '#0e1a2b';
-                }}
-              >
-                <Globe size={14} color="#0071ba" />
-                <span>{selectedLang.split(' ')[0]}</span>
-                <ChevronDown
-                  size={13}
-                  color="#5b6a84"
-                  style={{
-                    transform: languageOpen ? 'rotate(180deg)' : 'none',
-                    transition: 'transform 0.2s ease'
-                  }}
-                />
-              </button>
-
-              <GsapDropdown
-                isOpen={languageOpen}
-                width="220px"
-                align="right"
-                style={{
-                  backgroundColor: '#ffffff',
-                  border: '1px solid #e2e8f0',
-                  boxShadow: '0 12px 32px rgba(14, 26, 43, 0.12)',
-                  maxHeight: '340px',
-                  overflowY: 'auto',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: '0.2rem',
-                  padding: '0.6rem 0.5rem',
-                  borderRadius: '10px'
-                }}
-              >
-                <div
-                  style={{
-                    fontSize: '0.7rem',
-                    fontWeight: 700,
-                    textTransform: 'uppercase',
-                    letterSpacing: '0.08em',
-                    color: '#5b6a84',
-                    padding: '0.3rem 0.5rem 0.2rem 0.5rem',
-                    borderBottom: '1px solid #f1f5f9'
-                  }}
-                >
-                  Select Language / மொழி
-                </div>
-                {ATPL_LANGUAGES.map((lang) => {
-                  const isSelected = selectedLang === lang.native || selectedLang === lang.name;
-                  return (
-                    <button
-                      key={lang.code}
-                      onClick={() => handleLanguageChange(lang)}
-                      style={{
-                        background: isSelected ? 'rgba(0, 113, 186, 0.08)' : 'transparent',
-                        border: 'none',
-                        color: isSelected ? '#0071ba' : '#0e1a2b',
-                        fontWeight: isSelected ? 700 : 500,
-                        fontSize: '0.84rem',
-                        textAlign: 'left',
-                        padding: '0.5rem 0.65rem',
-                        borderRadius: '6px',
-                        cursor: 'pointer',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'space-between',
-                        gap: '0.5rem',
-                        transition: 'background 0.15s ease'
-                      }}
-                      onMouseEnter={(e) => {
-                        if (!isSelected) e.currentTarget.style.backgroundColor = '#f8fafc';
-                      }}
-                      onMouseLeave={(e) => {
-                        if (!isSelected) e.currentTarget.style.backgroundColor = 'transparent';
-                      }}
-                    >
-                      <span style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                        <span style={{ fontSize: '1rem' }}>{lang.flag}</span>
-                        <span>{lang.native}</span>
-                      </span>
-                      {isSelected && <Check size={14} color="#0071ba" />}
-                    </button>
-                  );
-                })}
-              </GsapDropdown>
-            </div>
-
             {/* Unified Enterprise Primary CTA: "Talk to an Engineer" */}
             <button
               onClick={() => {
@@ -679,43 +508,6 @@ export const Navbar = ({ onOpenSearch }) => {
               <span style={{ position: 'relative', zIndex: 2 }}>Talk to an Engineer</span>
               <ArrowRight size={14} className="talk-engineer-arrow" style={{ position: 'relative', zIndex: 2 }} />
             </button>
-
-            <a
-              href="/admin"
-              onClick={(e) => {
-                e.preventDefault();
-                handleNavClick('admin');
-              }}
-              className="desktop-only-action"
-              title="Admin Login & SEO / Keyword Portal"
-              aria-label="Admin Login and SEO Portal"
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '0.3rem',
-                padding: '0.4rem 0.72rem',
-                borderRadius: '9999px',
-                border: '1px solid #cbd5e1',
-                backgroundColor: '#f8fafc',
-                color: '#334155',
-                fontSize: '0.78rem',
-                fontWeight: 700,
-                textDecoration: 'none',
-                flexShrink: 0,
-                transition: 'border-color 0.15s ease, color 0.15s ease'
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.borderColor = '#0071ba';
-                e.currentTarget.style.color = '#0071ba';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.borderColor = '#cbd5e1';
-                e.currentTarget.style.color = '#334155';
-              }}
-            >
-              <LayoutDashboard size={13} />
-              <span>Admin</span>
-            </a>
 
             {/* Mobile Hamburger Button (44x44px minimum tap target) */}
             <button
@@ -800,7 +592,7 @@ export const Navbar = ({ onOpenSearch }) => {
               }}
             >
               <AtplLogo
-                size={34}
+                size={46}
                 showText={true}
                 lightText={false}
                 onClick={() => {
@@ -1107,114 +899,6 @@ export const Navbar = ({ onOpenSearch }) => {
                 )}
               </div>
 
-              {/* Language Selector Bar */}
-              <div>
-                <button
-                  onClick={() => setMobileExpandedSection(mobileExpandedSection === 'language' ? null : 'language')}
-                  style={{
-                    width: '100%',
-                    minHeight: '40px',
-                    background: '#f8fafc',
-                    border: '1px solid #e2e8f0',
-                    borderRadius: '8px',
-                    padding: '0.5rem 0.75rem',
-                    fontSize: '0.85rem',
-                    fontWeight: 600,
-                    color: '#5b6a84',
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    alignItems: 'center',
-                    cursor: 'pointer'
-                  }}
-                >
-                  <span style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
-                    <Globe size={16} color="#0071ba" />
-                    <span>Language / மொழி: <strong style={{ color: '#0071ba' }}>{selectedLang.split(' ')[0]}</strong></span>
-                  </span>
-                  <ChevronDown
-                    size={15}
-                    color="#5b6a84"
-                    style={{
-                      transform: mobileExpandedSection === 'language' ? 'rotate(180deg)' : 'none',
-                      transition: 'transform 0.2s ease'
-                    }}
-                  />
-                </button>
-                {mobileExpandedSection === 'language' && (
-                  <div
-                    style={{
-                      padding: '0.4rem',
-                      display: 'grid',
-                      gridTemplateColumns: 'repeat(2, 1fr)',
-                      gap: '0.4rem',
-                      backgroundColor: '#f8fafc',
-                      border: '1px solid #e2e8f0',
-                      borderRadius: '8px',
-                      marginTop: '0.35rem'
-                    }}
-                  >
-                    {ATPL_LANGUAGES.map((lang) => {
-                      const isSelected = selectedLang === lang.native || selectedLang === lang.name;
-                      return (
-                        <button
-                          key={lang.code}
-                          onClick={() => {
-                            handleLanguageChange(lang);
-                            setMobileMenuOpen(false);
-                          }}
-                          style={{
-                            minHeight: '38px',
-                            background: isSelected ? '#0071ba' : '#ffffff',
-                            color: isSelected ? '#ffffff' : '#0e1a2b',
-                            border: '1px solid #e2e8f0',
-                            borderRadius: '6px',
-                            padding: '0.4rem 0.55rem',
-                            fontSize: '0.8rem',
-                            fontWeight: isSelected ? 700 : 500,
-                            textAlign: 'left',
-                            display: 'flex',
-                            alignItems: 'center',
-                            gap: '0.35rem',
-                            cursor: 'pointer'
-                          }}
-                        >
-                          <span>{lang.flag}</span>
-                          <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{lang.native}</span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                )}
-              </div>
-
-              {/* Admin Control Link */}
-              <div style={{ marginTop: '0.85rem', paddingTop: '0.85rem', borderTop: '1px solid #e2e8f0' }}>
-                <button
-                  onClick={() => {
-                    setMobileMenuOpen(false);
-                    handleNavClick('admin');
-                  }}
-                  style={{
-                    width: '100%',
-                    minHeight: '44px',
-                    backgroundColor: '#f1f5f9',
-                    color: '#0e1a2b',
-                    border: '1px solid #cbd5e1',
-                    borderRadius: '8px',
-                    padding: '0.6rem 1rem',
-                    fontWeight: 700,
-                    fontSize: '0.88rem',
-                    cursor: 'pointer',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    gap: '0.4rem'
-                  }}
-                >
-                  <LayoutDashboard size={16} />
-                  <span>Admin &amp; Control Center</span>
-                </button>
-              </div>
             </div>
           </div>
         )}

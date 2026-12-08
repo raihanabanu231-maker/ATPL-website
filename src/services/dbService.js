@@ -10,7 +10,14 @@ export const saveLeadToDatabase = async (leadData) => {
     });
     if (res.ok) {
       const data = await res.json();
-      if (data?.success) return { success: true, id: data.id };
+      if (data?.success) {
+        return {
+          success: true,
+          id: data.id,
+          crmConfigured: Boolean(data.crmConfigured),
+          crmSynced: Boolean(data.crmSynced)
+        };
+      }
     }
     return { success: false };
   } catch (err) {

@@ -479,7 +479,7 @@ export const OfficialPartnersShowcase = ({
             backgroundColor: badgeColor,
             boxShadow: `0 0 6px ${badgeColor}`
           }} />
-          {category === 'all' ? `All ${ALL_PARTNER_LOGOS.length} Official Brand Alliances` : `Showing ${displayedLogos.length} Verified Alliances`}
+          {category === 'all' ? `All ${ALL_PARTNER_LOGOS.length} Official Brand Alliances` : `Showing ${displayedLogos.length} Partner Alliances`}
         </span>
         <h2 style={{
           fontSize: '1.8rem',

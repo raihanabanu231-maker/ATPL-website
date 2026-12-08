@@ -152,7 +152,7 @@ export const SoftwareView = () => {
         metric: 'ISO COMPLIANT',
         sub: 'Digital Audit & CAPA',
         status: 'Audit Prep: -70% Time',
-        tag: 'VERIFIED',
+        tag: 'ISO READY',
         color: '#38bdf8'
       }
     },

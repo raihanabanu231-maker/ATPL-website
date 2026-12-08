@@ -1,49 +1,70 @@
 import React, { useState, useEffect, useRef, useCallback, memo } from 'react';
 import { useInView, useReducedMotion } from 'framer-motion';
-import { 
-  RotateCcw, 
-  Clock, 
-  ShieldCheck, 
-  Zap 
-} from 'lucide-react';
-import { ATPL_STATS } from '../../config/stats';
 
 // =========================================================================
-// 1. DATA DEFINITIONS (10 Pairs, Index Matched)
+// 1. PRODUCT-WISE SOFTWARE COMPARISON DATA
 // =========================================================================
-export const ROWS = [
-  { id: 0, atpl: 'Live Real-Time Sync', problem: 'Inventory Drift', alignAtpl: 'flex-start', alignProb: 'flex-end', rotAtpl: -1.4, rotProb: 1.6 },
-  { id: 1, atpl: 'Native SAP & Oracle', problem: 'Middleware Mess', alignAtpl: 'flex-end', alignProb: 'flex-start', rotAtpl: 1.2, rotProb: -1.5 },
-  { id: 2, atpl: '<4-Hr Emergency SLA', problem: '3 to 7 Days Delay', alignAtpl: 'flex-start', alignProb: 'flex-end', rotAtpl: -1.8, rotProb: 1.4 },
-  { id: 3, atpl: '100% In-House WMS', problem: 'Unorganized IT', alignAtpl: 'flex-end', alignProb: 'flex-start', rotAtpl: 1.5, rotProb: -1.2 },
-  { id: 4, atpl: 'Zero Scanner Tax', problem: 'Manual Scans', alignAtpl: 'flex-start', alignProb: 'flex-end', rotAtpl: -1.1, rotProb: 1.8 },
-  { id: 5, atpl: 'Resident Engineers', problem: 'Vendor Spam', alignAtpl: 'flex-end', alignProb: 'flex-start', rotAtpl: 1.3, rotProb: -1.4 },
-  { id: 6, atpl: 'IP67 Harsh Grade', problem: 'Broken Components', alignAtpl: 'flex-start', alignProb: 'flex-end', rotAtpl: -1.5, rotProb: 1.2 },
-  { id: 7, atpl: 'Lab Golden-Staged', problem: 'Random Firmware', alignAtpl: 'flex-end', alignProb: 'flex-start', rotAtpl: 1.6, rotProb: -1.7 },
-  { id: 8, atpl: 'Open Standards', problem: 'Costly Lock-In', alignAtpl: 'flex-start', alignProb: 'flex-end', rotAtpl: -1.2, rotProb: 1.5 },
-  { id: 9, atpl: 'Zero Line Standstills', problem: 'Line Standstills', alignAtpl: 'flex-end', alignProb: 'flex-start', rotAtpl: 1.0, rotProb: -1.3 }
+export const SOFTWARE_COMPARISONS = {
+  labeler: {
+    id: 'labeler',
+    name: 'Perfect Labeler',
+    subtitle: 'AI cloud-native label design and high-speed printing across multi-branch plants.',
+    rows: [
+      { id: 0, atpl: 'AI Prompt Label Creation', problem: 'Manual Template Coding' },
+      { id: 1, atpl: 'Excel & PDF Direct Import', problem: 'Complex Database Scripts' },
+      { id: 2, atpl: 'Cloud Multi-Branch Sync', problem: 'Local Desktop Installs' },
+      { id: 3, atpl: 'Zero Extra Printer Fees', problem: 'Per-Printer Seat Licensing' },
+      { id: 4, atpl: 'No Technical Training Needed', problem: 'Steep Designer Learning Curve' },
+      { id: 5, atpl: 'Built-In Barcode & RFID', problem: 'Paid Encoding Plugins' },
+      { id: 6, atpl: 'Instant Browser Deployment', problem: 'Heavy Workstation Setup' },
+      { id: 7, atpl: 'Direct ATPL Support Desk', problem: 'Slow Ticket Escalations' }
+    ]
+  },
+  mdm: {
+    id: 'mdm',
+    name: 'Perfect MDM',
+    subtitle: 'Centralized fleet lockdown, battery health telemetry, and remote control for shopfloor devices.',
+    rows: [
+      { id: 0, atpl: 'Multi-Location Cloud Console', problem: 'Scattered Device Spreadsheets' },
+      { id: 1, atpl: 'Tamper-Proof Kiosk Lockdown', problem: 'Unrestricted Apps & Gaming' },
+      { id: 2, atpl: 'Real-Time Battery Analytics', problem: 'Mid-Shift Dead Battery Halts' },
+      { id: 3, atpl: 'Live Online & GPS Tracking', problem: 'Manual Floor Device Hunts' },
+      { id: 4, atpl: 'Zero-Touch Remote Enroll', problem: 'One-by-One USB Cable Setup' },
+      { id: 5, atpl: 'Group Policy Push in Seconds', problem: 'Slow Plant-by-Plant Updates' },
+      { id: 6, atpl: 'Built for Industrial Handhelds', problem: 'Consumer-Only Phone Tools' },
+      { id: 7, atpl: 'Dedicated ATPL Engineering', problem: 'Generic Helpdesk Scripts' }
+    ]
+  },
+  wms: {
+    id: 'wms',
+    name: 'WMS',
+    subtitle: 'Perfect Store™ warehouse optimization with native SAP/Oracle integration and AI bin workflows.',
+    rows: [
+      { id: 0, atpl: '20–30% Less Manual Work', problem: 'Repetitive Manual Entries' },
+      { id: 1, atpl: 'Native SAP & Oracle Sync', problem: 'Fragile CSV Batch Middleware' },
+      { id: 2, atpl: 'AI Virtual Warehouse Slotting', problem: 'Blind Floor Putaway Guesswork' },
+      { id: 3, atpl: 'Automated Exec Daily Reports', problem: 'End-of-Month Reconciliation' },
+      { id: 4, atpl: 'Sub-Second FIFO/FEFO Checks', problem: 'Wrong-Bin Dispatch Errors' },
+      { id: 5, atpl: 'Unified Barcode & RAIN RFID', problem: 'Extra Per-Scanner Licensing' },
+      { id: 6, atpl: '100% In-House Software Stack', problem: 'Fragmented Third-Party Add-Ons' },
+      { id: 7, atpl: 'Rapid On-Site Commissioning', problem: 'Months-Long ERP Customizing' }
+    ]
+  }
+};
+
+export const PRODUCT_TABS = [
+  { id: 'labeler', label: 'Perfect Labeler' },
+  { id: 'mdm', label: 'Perfect MDM' },
+  { id: 'wms', label: 'WMS' }
 ];
 
 // =========================================================================
-// 2. ANIMATION TIMING CONFIGURATION (EASILY TUNE PARAMETERS HERE)
+// 2. ANIMATION TIMING CONFIGURATION
 // =========================================================================
 export const ANIM_CONFIG = {
-  // Total length of one endless loop cycle per chip (in seconds)
-  cycleLength: 6.4, 
-  // Stagger between consecutive rows (in seconds, top row first)
-  rowStagger: 0.30, 
-  // Bounce physics: first rebound up 62px, second rebound 15px
-  firstBounceHeight: 62, 
-  secondBounceHeight: 15,
-  // Drop initial tilt angle in degrees (-14deg left, +14deg right)
-  tiltLeft: -14,
-  tiltRight: 14,
   // Landing impact effects (duration in ms and upward spark count)
   impactDuration: 700,
   sparkCount: 7,
-  // Idle floating loop duration in seconds
-  floatDuration: 4.5,
-  floatDisplacement: 6,
   // 3D Panel Tilt Angles (degrees)
   maxTiltX: 5,
   maxTiltY: 7,
@@ -51,67 +72,7 @@ export const ANIM_CONFIG = {
 };
 
 // =========================================================================
-// 3. STATS COUNT-UP COMPONENT (Counts up once section starts)
-// =========================================================================
-const StatCard = memo(({ label, targetValue, prefix = '', suffix = '', subtext, icon: Icon, color = '#00f0ff' }) => {
-  const [val, setVal] = useState(0);
-
-  useEffect(() => {
-    let start = 0;
-    const duration = 1800;
-    const startTime = performance.now();
-
-    const animateCount = (now) => {
-      const elapsed = now - startTime;
-      const progress = Math.min(1, elapsed / duration);
-      // easeOutExpo for ultra smooth counter
-      const ease = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
-      setVal(Math.round(ease * targetValue));
-      if (progress < 1) {
-        requestAnimationFrame(animateCount);
-      }
-    };
-
-    const id = requestAnimationFrame(animateCount);
-    return () => cancelAnimationFrame(id);
-  }, [targetValue]);
-
-  return (
-    <div
-      style={{
-        flex: '1 1 240px',
-        background: '#ffffff',
-        border: '1.5px solid #e2e8f0',
-        borderRadius: '16px',
-        padding: '1.35rem 1.45rem',
-        boxShadow: '0 4px 18px rgba(0, 0, 0, 0.04)',
-        display: 'flex',
-        flexDirection: 'column',
-        gap: '0.4rem',
-        position: 'relative',
-        overflow: 'hidden'
-      }}
-    >
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-        <span style={{ fontSize: '0.78rem', fontWeight: 800, color: '#475569', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
-          {label}
-        </span>
-        <Icon size={18} color="#0071ba" />
-      </div>
-      <div style={{ fontSize: 'clamp(1.75rem, 2.5vw, 2.2rem)', fontWeight: 900, color: '#0071ba', fontFamily: 'var(--font-mono, monospace)', letterSpacing: '-0.02em' }}>
-        <span>{prefix}</span>
-        {val}
-        <span>{suffix}</span>
-      </div>
-      <div style={{ fontSize: '0.78rem', color: '#64748b', lineHeight: 1.4, fontWeight: 500 }}>
-        {subtext}
-      </div>
-    </div>
-  );
-});
-
-// =========================================================================
-// 4. MAIN ATPL SPLIT COMPARISON COMPONENT (ENDLESS FALL LOOP)
+// 3. MAIN ATPL SPLIT COMPARISON COMPONENT
 // =========================================================================
 export const AtplSplitComparison = memo(() => {
   const containerRef = useRef(null);
@@ -129,9 +90,13 @@ export const AtplSplitComparison = memo(() => {
   const prefersReduced = useReducedMotion();
   const isInView = useInView(containerRef, { amount: 0.1 });
 
+  const [activeProduct, setActiveProduct] = useState('labeler');
   const [hasStarted, setHasStarted] = useState(false);
   const [activeHoverRow, setActiveHoverRow] = useState(null);
   const [autoSweepRow, setAutoSweepRow] = useState(0);
+
+  const activeComparison = SOFTWARE_COMPARISONS[activeProduct] || SOFTWARE_COMPARISONS.labeler;
+  const activeRows = activeComparison.rows;
 
   // 3D tilt coordinates & cursor glow position
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
@@ -203,15 +168,15 @@ export const AtplSplitComparison = memo(() => {
     ];
   };
 
-  const launchCascadeAnimation = useCallback(() => {
+  const launchCascadeAnimation = useCallback((rowsToAnimate = activeRows) => {
     cleanupAllAnimations();
     setHasStarted(true);
     setAutoSweepRow(0);
 
     if (prefersReduced) return;
 
-    ROWS.forEach((row, i) => {
-      const delayMs = i * 65;
+    rowsToAnimate.forEach((row, i) => {
+      const delayMs = i * 55;
 
       const timer = setTimeout(() => {
         const atplEl = atplRefs.current[row.id];
@@ -219,7 +184,7 @@ export const AtplSplitComparison = memo(() => {
 
         if (atplEl) {
           const animLeft = atplEl.animate(buildCascadeKeyframes(true), {
-            duration: 460,
+            duration: 440,
             easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
             fill: 'forwards'
           });
@@ -228,46 +193,51 @@ export const AtplSplitComparison = memo(() => {
 
         if (probEl) {
           const animRight = probEl.animate(buildCascadeKeyframes(false), {
-            duration: 460,
+            duration: 440,
             easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
             fill: 'forwards'
           });
           animInstancesRef.current.push(animRight);
         }
 
-        if (i === 0 || i === 4 || i === 9) {
+        if (i === 0 || i === rowsToAnimate.length - 1) {
           const sparkTimer = setTimeout(() => {
             triggerImpact(atplRefs.current[row.id], '#00f0ff');
             triggerImpact(probRefs.current[row.id], '#ef4444');
-          }, 260);
+          }, 240);
           timersRef.current.push(sparkTimer);
         }
       }, delayMs);
 
       timersRef.current.push(timer);
     });
-  }, [cleanupAllAnimations, prefersReduced, triggerImpact]);
+  }, [activeRows, cleanupAllAnimations, prefersReduced, triggerImpact]);
 
   // Trigger cascade smoothly when scrolled into view
   useEffect(() => {
     if (isInView && !hasStarted) {
-      launchCascadeAnimation();
+      launchCascadeAnimation(activeRows);
     }
-  }, [isInView, hasStarted, launchCascadeAnimation]);
+  }, [isInView, hasStarted, activeRows, launchCascadeAnimation]);
 
-  // Continuous side-by-side paired row highlight sweep (0..9), paused on user hover or offscreen
+  // Continuous side-by-side paired row highlight sweep, paused on hover or offscreen
   useEffect(() => {
     if (prefersReduced || !isInView || activeHoverRow !== null) return undefined;
     const sweepInterval = setInterval(() => {
-      setAutoSweepRow((prev) => (prev + 1) % ROWS.length);
+      setAutoSweepRow((prev) => (prev + 1) % activeRows.length);
     }, 1500);
     return () => clearInterval(sweepInterval);
-  }, [prefersReduced, isInView, activeHoverRow]);
+  }, [prefersReduced, isInView, activeHoverRow, activeRows.length]);
 
-  // Replay animation button click
-  const handleReplay = useCallback(() => {
-    launchCascadeAnimation();
-  }, [launchCascadeAnimation]);
+  const handleSelectProduct = useCallback((productId) => {
+    if (productId === activeProduct) return;
+    setActiveProduct(productId);
+    setActiveHoverRow(null);
+    const nextRows = (SOFTWARE_COMPARISONS[productId] || SOFTWARE_COMPARISONS.labeler).rows;
+    requestAnimationFrame(() => {
+      launchCascadeAnimation(nextRows);
+    });
+  }, [activeProduct, launchCascadeAnimation]);
 
   // 3D Tilt calculation & cursor glow on mouse move
   const handleMouseMove = (e) => {
@@ -370,7 +340,7 @@ export const AtplSplitComparison = memo(() => {
         width: '100%',
         maxWidth: '1240px',
         margin: '0 auto',
-        padding: 'clamp(2rem, 4vw, 3.5rem) clamp(1rem, 2.5vw, 2rem)',
+        padding: '1.15rem clamp(1rem, 2vw, 1.75rem)',
         backgroundColor: '#ffffff',
         backgroundImage: 'linear-gradient(180deg, #ffffff 0%, #f8fafc 100%)',
         borderRadius: '24px',
@@ -639,81 +609,76 @@ export const AtplSplitComparison = memo(() => {
       `}</style>
 
       {/* =====================================================================
-          TOP HEADER: Badge, Shimmering Title, Subtext & Replay Button
+          TOP HEADER: Title, Subtext & 3-Product Selector Tabs
          ===================================================================== */}
-      <div style={{ position: 'relative', zIndex: 10, marginBottom: '2rem' }}>
-        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '1rem', marginBottom: '0.75rem' }}>
-          <div
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '8px',
-              padding: '5px 14px',
-              borderRadius: '999px',
-              backgroundColor: '#eff6ff',
-              border: '1px solid #bfdbfe',
-              fontSize: '11px',
-              fontWeight: 800,
-              letterSpacing: '0.08em',
-              textTransform: 'uppercase',
-              color: '#0071ba',
-              boxShadow: '0 1px 3px rgba(0, 113, 186, 0.08)'
-            }}
-          >
-            <span style={{ width: '7px', height: '7px', borderRadius: '50%', backgroundColor: '#E85874', boxShadow: '0 0 6px rgba(232, 88, 116, 0.8)' }} />
-            <span>OPERATIONAL BENCHMARK // {ATPL_STATS.plants.display} CONNECTED MEGA-PLANTS</span>
-          </div>
-
-          <button
-            type="button"
-            onClick={handleReplay}
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '0.45rem',
-              backgroundColor: '#ffffff',
-              border: '1.5px solid #cbd5e1',
-              color: '#0071ba',
-              padding: '0.45rem 1.15rem',
-              borderRadius: '999px',
-              fontSize: '0.8rem',
-              fontWeight: 800,
-              cursor: 'pointer',
-              boxShadow: '0 2px 6px rgba(0, 0, 0, 0.04)',
-              transition: 'all 0.2s ease'
-            }}
-            title="Restart the continuous chip fall loop"
-          >
-            <RotateCcw size={13} color="#0071ba" />
-            <span>Replay Animation</span>
-          </button>
-        </div>
-
+      <div style={{ position: 'relative', zIndex: 10, marginBottom: '1rem' }}>
         <h2
           className="title-blur-rise"
           style={{
-            fontSize: 'clamp(2rem, 3.8vw, 3rem)',
+            fontSize: 'clamp(1.65rem, 2.8vw, 2.3rem)',
             fontWeight: 900,
-            lineHeight: 1.15,
+            lineHeight: 1.12,
             letterSpacing: '-0.03em',
             color: '#0f172a',
-            margin: '0 0 0.5rem 0'
+            margin: '0 0 0.3rem 0'
           }}
         >
-          Why ATPL for <span className="shimmer-text">Factory Automation</span>
+          Why choose <span className="shimmer-text">ATPL software solutions</span>
         </h2>
 
         <p
           style={{
-            fontSize: 'clamp(0.92rem, 1.15vw, 1.05rem)',
-            lineHeight: 1.55,
+            fontSize: 'clamp(0.88rem, 1.05vw, 0.96rem)',
+            lineHeight: 1.45,
             color: '#475569',
-            margin: '0',
+            margin: '0 0 0.75rem 0',
             maxWidth: '820px'
           }}
         >
-          Direct engineering integration with in-house software, guaranteed &lt;4-hr SLAs, and native SAP/Oracle synchronization.
+          {activeComparison.subtitle}
         </p>
+
+        {/* Product Selector Tabs: Perfect Labeler | Perfect MDM | WMS */}
+        <div
+          role="tablist"
+          aria-label="ATPL software solutions comparison selector"
+          style={{
+            display: 'inline-flex',
+            flexWrap: 'wrap',
+            gap: '0.4rem',
+            padding: '0.28rem',
+            backgroundColor: '#eff6ff',
+            border: '1px solid #bfdbfe',
+            borderRadius: '12px'
+          }}
+        >
+          {PRODUCT_TABS.map((tab) => {
+            const isSelected = activeProduct === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                role="tab"
+                aria-selected={isSelected}
+                onClick={() => handleSelectProduct(tab.id)}
+                style={{
+                  padding: '0.42rem 1rem',
+                  borderRadius: '9px',
+                  border: 'none',
+                  backgroundColor: isSelected ? '#0071ba' : 'transparent',
+                  color: isSelected ? '#ffffff' : '#1e3a5f',
+                  fontSize: '0.84rem',
+                  fontWeight: 700,
+                  cursor: 'pointer',
+                  boxShadow: isSelected ? '0 4px 12px rgba(0, 113, 186, 0.24)' : 'none',
+                  transition: 'background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease'
+                }}
+              >
+                {tab.label}
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       {/* =====================================================================
@@ -746,8 +711,8 @@ export const AtplSplitComparison = memo(() => {
           ref={leftPanelRef}
           className="conic-border-left"
           style={{
-            borderRadius: '20px',
-            padding: '1.25rem 1.25rem 1.4rem 1.25rem',
+            borderRadius: '18px',
+            padding: '0.85rem 1rem 0.95rem 1rem',
             position: 'relative',
             overflow: 'hidden', // REQUIRED: Clips chips falling in from top and lifting out
             boxShadow: '0 15px 40px rgba(0, 113, 186, 0.08)',
@@ -757,32 +722,30 @@ export const AtplSplitComparison = memo(() => {
           }}
         >
           {/* Left Panel Heading Badge */}
-          <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '1.25rem', position: 'relative', zIndex: 10 }}>
+          <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '0.65rem', position: 'relative', zIndex: 10 }}>
             <div
               style={{
                 backgroundColor: '#eff6ff',
                 border: '1.5px solid #0071ba',
                 borderRadius: '999px',
-                padding: '0.38rem 1.25rem',
+                padding: '0.28rem 1rem',
                 display: 'inline-flex',
                 alignItems: 'center',
-                gap: '0.5rem',
-                fontSize: '0.84rem',
+                gap: '0.45rem',
+                fontSize: '0.8rem',
                 fontWeight: 800,
                 color: '#0071ba',
                 boxShadow: '0 2px 8px rgba(0, 113, 186, 0.12)'
               }}
             >
-              <span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#0071ba', boxShadow: '0 0 8px rgba(0, 113, 186, 0.6)' }} />
-              <span>The</span>
-              <span style={{ color: '#0284c7' }}>ATPL</span>
-              <span>way</span>
+              <span style={{ width: '7px', height: '7px', borderRadius: '50%', backgroundColor: '#0071ba', boxShadow: '0 0 8px rgba(10, 113, 186, 0.6)' }} />
+              <span>{activeComparison.name}</span>
             </div>
           </div>
 
-          {/* 10 Clean Symmetrical Comparison Rows */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', position: 'relative', zIndex: 10 }}>
-            {ROWS.map((row, idx) => {
+          {/* Product-wise Comparison Rows */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.24rem', position: 'relative', zIndex: 10 }}>
+            {activeRows.map((row, idx) => {
               const isHovered = activeHoverRow === row.id || (!prefersReduced && activeHoverRow === null && autoSweepRow === row.id);
 
               return (
@@ -790,7 +753,7 @@ export const AtplSplitComparison = memo(() => {
                   key={row.id}
                   className="split-chip-row"
                   style={{
-                    minHeight: '44px',
+                    minHeight: '30px',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
@@ -805,20 +768,20 @@ export const AtplSplitComparison = memo(() => {
                     ref={(el) => { atplRefs.current[row.id] = el; }}
                     className="chip-item"
                     style={{
-                      width: 'min(100%, 340px)',
+                      width: 'min(100%, 330px)',
                       transformOrigin: '50% 50%',
                       backgroundColor: isHovered ? '#0071ba' : '#ffffff',
                       color: isHovered ? '#ffffff' : '#0f172a',
                       border: isHovered ? '1.5px solid #005a96' : '1.5px solid #cbd5e1',
                       borderRadius: '9999px',
-                      padding: '0.45rem 1.05rem 0.45rem 0.6rem',
-                      fontSize: '0.84rem',
+                      padding: '0.3rem 0.95rem 0.3rem 0.48rem',
+                      fontSize: '0.81rem',
                       fontWeight: 800,
                       letterSpacing: '-0.01em',
                       whiteSpace: 'nowrap',
                       display: 'inline-flex',
                       alignItems: 'center',
-                      gap: '0.6rem',
+                      gap: '0.5rem',
                       cursor: 'pointer',
                       position: 'relative',
                       overflow: 'hidden',
@@ -834,8 +797,8 @@ export const AtplSplitComparison = memo(() => {
                     {/* Round Badge with Self-Drawing SVG ✓ Icon */}
                     <div
                       style={{
-                        width: '24px',
-                        height: '24px',
+                        width: '21px',
+                        height: '21px',
                         borderRadius: '50%',
                         backgroundColor: isHovered ? 'rgba(255, 255, 255, 0.2)' : '#eff6ff',
                         border: `1.2px solid ${isHovered ? '#ffffff' : '#0071ba'}`,
@@ -845,7 +808,7 @@ export const AtplSplitComparison = memo(() => {
                         flexShrink: 0
                       }}
                     >
-                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke={isHovered ? "#ffffff" : "#0071ba"} strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round">
+                      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke={isHovered ? "#ffffff" : "#0071ba"} strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round">
                         <path className="draw-check-path" d="M4 12l5 5L20 6" />
                       </svg>
                     </div>
@@ -865,8 +828,8 @@ export const AtplSplitComparison = memo(() => {
           ref={rightPanelRef}
           className="conic-border-right"
           style={{
-            borderRadius: '20px',
-            padding: '1.25rem 1.25rem 1.4rem 1.25rem',
+            borderRadius: '18px',
+            padding: '0.85rem 1rem 0.95rem 1rem',
             position: 'relative',
             overflow: 'hidden', // REQUIRED: Clips chips falling in from top and lifting out
             boxShadow: '0 15px 40px rgba(225, 29, 72, 0.08)',
@@ -876,30 +839,30 @@ export const AtplSplitComparison = memo(() => {
           }}
         >
           {/* Right Panel Heading Badge */}
-          <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '1.25rem', position: 'relative', zIndex: 10 }}>
+          <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '0.65rem', position: 'relative', zIndex: 10 }}>
             <div
               style={{
                 backgroundColor: '#fff1f2',
                 border: '1.5px solid #e11d48',
                 borderRadius: '999px',
-                padding: '0.38rem 1.25rem',
+                padding: '0.28rem 1rem',
                 display: 'inline-flex',
                 alignItems: 'center',
-                gap: '0.5rem',
-                fontSize: '0.84rem',
+                gap: '0.45rem',
+                fontSize: '0.8rem',
                 fontWeight: 800,
                 color: '#e11d48',
                 boxShadow: '0 2px 8px rgba(225, 29, 72, 0.12)'
               }}
             >
-              <span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#e11d48', boxShadow: '0 0 8px rgba(225, 29, 72, 0.6)' }} />
-              <span>Without ATPL</span>
+              <span style={{ width: '7px', height: '7px', borderRadius: '50%', backgroundColor: '#e11d48', boxShadow: '0 0 8px rgba(225, 29, 72, 0.6)' }} />
+              <span>Other solutions</span>
             </div>
           </div>
 
-          {/* 10 Clean Symmetrical Problem Rows */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', position: 'relative', zIndex: 10 }}>
-            {ROWS.map((row, idx) => {
+          {/* Product-wise Comparison Rows */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.24rem', position: 'relative', zIndex: 10 }}>
+            {activeRows.map((row, idx) => {
               const isHovered = activeHoverRow === row.id || (!prefersReduced && activeHoverRow === null && autoSweepRow === row.id);
 
               return (
@@ -907,7 +870,7 @@ export const AtplSplitComparison = memo(() => {
                   key={row.id}
                   className="split-chip-row"
                   style={{
-                    minHeight: '44px',
+                    minHeight: '30px',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
@@ -922,20 +885,20 @@ export const AtplSplitComparison = memo(() => {
                     ref={(el) => { probRefs.current[row.id] = el; }}
                     className="chip-item"
                     style={{
-                      width: 'min(100%, 340px)',
+                      width: 'min(100%, 330px)',
                       transformOrigin: '50% 50%',
                       backgroundColor: isHovered ? '#e11d48' : '#ffffff',
                       color: isHovered ? '#ffffff' : '#991b1b',
                       border: isHovered ? '1.5px solid #be123c' : '1.5px solid #fecdd3',
                       borderRadius: '9999px',
-                      padding: '0.45rem 1.05rem 0.45rem 0.6rem',
-                      fontSize: '0.84rem',
+                      padding: '0.3rem 0.95rem 0.3rem 0.48rem',
+                      fontSize: '0.81rem',
                       fontWeight: 700,
                       letterSpacing: '-0.01em',
                       whiteSpace: 'nowrap',
                       display: 'inline-flex',
                       alignItems: 'center',
-                      gap: '0.6rem',
+                      gap: '0.5rem',
                       cursor: 'pointer',
                       position: 'relative',
                       overflow: 'hidden',
@@ -951,8 +914,8 @@ export const AtplSplitComparison = memo(() => {
                     {/* Round Badge with Self-Drawing SVG ✕ Icon */}
                     <div
                       style={{
-                        width: '24px',
-                        height: '24px',
+                        width: '21px',
+                        height: '21px',
                         borderRadius: '50%',
                         backgroundColor: isHovered ? 'rgba(255, 255, 255, 0.2)' : '#fff1f2',
                         border: `1.2px solid ${isHovered ? '#ffffff' : '#e11d48'}`,
@@ -962,7 +925,7 @@ export const AtplSplitComparison = memo(() => {
                         flexShrink: 0
                       }}
                     >
-                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke={isHovered ? "#ffffff" : "#e11d48"} strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round">
+                      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke={isHovered ? "#ffffff" : "#e11d48"} strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round">
                         <line x1="5" y1="5" x2="19" y2="19" />
                         <line x1="19" y1="5" x2="5" y2="19" />
                       </svg>
@@ -1035,52 +998,6 @@ export const AtplSplitComparison = memo(() => {
           </div>
         </div>
       </div>
-
-      {/* =====================================================================
-          BOTTOM: 3 STAT CARDS COUNTING UP
-         ===================================================================== */}
-      {hasStarted && (
-        <div
-          style={{
-            marginTop: '2.5rem',
-            paddingTop: '2rem',
-            borderTop: '1px solid rgba(0, 113, 186, 0.15)',
-            display: 'flex',
-            flexWrap: 'wrap',
-            gap: '1.25rem',
-            justifyContent: 'space-between',
-            position: 'relative',
-            zIndex: 10,
-            animation: 'titleBlurIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards'
-          }}
-        >
-          <StatCard
-            label="Emergency Field SLA"
-            prefix="<"
-            targetValue={4}
-            suffix=" hr"
-            subtext="Guaranteed on-site engineer dispatch across South India corridors."
-            icon={Clock}
-            color="#00f0ff"
-          />
-          <StatCard
-            label="Turnkey In-House WMS"
-            targetValue={100}
-            suffix="%"
-            subtext="Native SAP & Oracle integration with zero third-party middleware."
-            icon={ShieldCheck}
-            color="#38bdf8"
-          />
-          <StatCard
-            label="Line Standstills"
-            targetValue={0}
-            // CONTENT_TODO: Unverified claim "Zero barcode escape guarantee with 99.985% first-pass verification yield"
-            subtext={`Zero barcode escape guarantee with ${ATPL_STATS.uptime.firstPassDisplay} first-pass verification yield.`}
-            icon={Zap}
-            color="#10b981"
-          />
-        </div>
-      )}
     </div>
   );
 });

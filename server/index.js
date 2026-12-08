@@ -13,6 +13,9 @@ const DB_URL = process.env.DATABASE_URL || process.env.VITE_NEON_DATABASE_URL ||
 const ADMIN_EMAIL = (process.env.ADMIN_EMAIL || 'admin@atplgroup.com').trim().toLowerCase();
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || '';
 const ADMIN_TOKEN = process.env.ADMIN_TOKEN || (ADMIN_PASSWORD ? crypto.createHash('sha256').update(`${ADMIN_EMAIL}:${ADMIN_PASSWORD}`).digest('hex') : '');
+const CRM_API_URL = (process.env.CRM_API_URL || '').trim();
+const CRM_API_KEY = (process.env.CRM_API_KEY || '').trim();
+const CRM_API_AUTH_HEADER = (process.env.CRM_API_AUTH_HEADER || 'Authorization').trim();
 
 app.use(cors());
 app.use(express.json({ limit: '10mb' }));
@@ -20,6 +23,7 @@ app.use(express.json({ limit: '10mb' }));
 // In-Memory store fallback for ultra-fast response and offline development
 let inMemoryPosts = [...INITIAL_INSIGHTS_POSTS];
 let inMemorySeo = null;
+const inMemoryLeads = [];
 
 let sql = null;
 try {
@@ -169,24 +173,101 @@ app.post('/api/admin/login', (req, res) => {
   });
 });
 
-// Public Lead, Inquiry, and Newsletter Endpoints (Server-Side DB Access)
+/**
+ * Forward submitted website enquiries to external CRM webhook/REST API when configured.
+ * Configure CRM_API_URL (and optional CRM_API_KEY / CRM_API_AUTH_HEADER) once credentials are ready.
+ */
+const forwardEnquiryToCrm = async (lead) => {
+  if (!CRM_API_URL) {
+    return { configured: false, synced: false };
+  }
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 8000);
+  try {
+    const headers = { 'Content-Type': 'application/json' };
+    if (CRM_API_KEY) {
+      headers[CRM_API_AUTH_HEADER] =
+        CRM_API_AUTH_HEADER.toLowerCase() === 'authorization' && !CRM_API_KEY.startsWith('Bearer ')
+          ? `Bearer ${CRM_API_KEY}`
+          : CRM_API_KEY;
+    }
+    const response = await fetch(CRM_API_URL, {
+      method: 'POST',
+      headers,
+      signal: controller.signal,
+      body: JSON.stringify({
+        fullName: lead.name || '',
+        email: lead.email || '',
+        phone: lead.phone || '',
+        source: lead.source || 'Website Enquiry',
+        solution: lead.solution || '',
+        submittedAt: new Date().toISOString()
+      })
+    });
+    if (!response.ok) {
+      return { configured: true, synced: false, status: response.status };
+    }
+    return { configured: true, synced: true };
+  } catch (err) {
+    return { configured: true, synced: false, error: err?.message || 'CRM request failed' };
+  } finally {
+    clearTimeout(timeout);
+  }
+};
+
+// Public Lead, Inquiry, and Newsletter Endpoints (Server-Side DB + CRM Forwarding)
 app.post('/api/leads', async (req, res) => {
   const lead = req.body || {};
-  if (!sql) return res.json({ success: false, fallback: true });
-  try {
-    const result = await sql`
-      INSERT INTO leads (name, company, email, phone, solution, industry, notes, status, source)
-      VALUES (
-        ${lead.name || 'Anonymous'}, ${lead.company || ''}, ${lead.email || ''},
-        ${lead.phone || ''}, ${lead.solution || ''}, ${lead.industry || ''},
-        ${lead.notes || ''}, 'New', ${lead.source || 'Website Modal'}
-      )
-      RETURNING id, created_at;
-    `;
-    return res.status(201).json({ success: true, id: result[0]?.id });
-  } catch (err) {
-    return res.status(500).json({ success: false, error: err.message });
+  const cleanName = String(lead.name || '').trim();
+  const cleanEmail = String(lead.email || '').trim();
+  const cleanPhone = String(lead.phone || '').trim();
+
+  if (!cleanName || !cleanEmail || !cleanPhone) {
+    return res.status(400).json({ success: false, error: 'Full name, email, and phone number are required.' });
   }
+
+  const normalizedLead = {
+    id: `LEAD-${Date.now()}`,
+    name: cleanName,
+    company: String(lead.company || '').trim(),
+    email: cleanEmail,
+    phone: cleanPhone,
+    solution: String(lead.solution || 'Website Enquiry').trim(),
+    industry: String(lead.industry || '').trim(),
+    notes: String(lead.notes || '').trim(),
+    source: String(lead.source || 'Website Enquiry').trim(),
+    createdAt: new Date().toISOString()
+  };
+
+  let dbId = normalizedLead.id;
+  if (sql) {
+    try {
+      const result = await sql`
+        INSERT INTO leads (name, company, email, phone, solution, industry, notes, status, source)
+        VALUES (
+          ${normalizedLead.name}, ${normalizedLead.company}, ${normalizedLead.email},
+          ${normalizedLead.phone}, ${normalizedLead.solution}, ${normalizedLead.industry},
+          ${normalizedLead.notes}, 'New', ${normalizedLead.source}
+        )
+        RETURNING id, created_at;
+      `;
+      if (result[0]?.id) dbId = result[0].id;
+    } catch (err) {
+      console.warn('PostgreSQL lead insert warning (stored in memory fallback):', err.message);
+      inMemoryLeads.unshift(normalizedLead);
+    }
+  } else {
+    inMemoryLeads.unshift(normalizedLead);
+  }
+
+  const crmResult = await forwardEnquiryToCrm(normalizedLead);
+
+  return res.status(201).json({
+    success: true,
+    id: dbId,
+    crmConfigured: crmResult.configured,
+    crmSynced: crmResult.synced
+  });
 });
 
 app.post('/api/inquiries', async (req, res) => {

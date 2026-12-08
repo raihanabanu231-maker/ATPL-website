@@ -382,6 +382,17 @@ html {
   -webkit-tap-highlight-color: transparent;
 }
 
+/* Disable native CSS smooth-scroll when Lenis drives wheel inertia to prevent double-easing/overshoot */
+html.lenis,
+html.lenis body {
+  scroll-behavior: auto !important;
+}
+
+/* Keep section top titles clear of the sticky navbar when scrolled to */
+section[id] {
+  scroll-margin-top: 72px;
+}
+
 body {
   padding-top: env(safe-area-inset-top);
   padding-bottom: env(safe-area-inset-bottom);

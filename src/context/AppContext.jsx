@@ -16,8 +16,7 @@ const normalizeView = (target) => {
   if (['demos', 'simulator', '3d-demos', 'digital-twin', 'live-demos', 'twin-demos', '3d-simulator'].includes(clean)) return 'demos';
   if (['factory-3d', 'factory-tour', 'factory', 'twin', 'tour', '3d', 'robot-tour', 'digitaltwin'].includes(clean)) return 'demos';
   if (['software', 'wms', 'trace', 'vision', 'mdm', 'pms', 'apps', 'products', 'product'].includes(clean)) return 'software';
-  if (['hardware', 'rfid', 'labeler', 'printers', 'scanners', 'devices', 'aidc'].includes(clean)) return 'hardware';
-  if (['solutions', 'solution', 'industry', 'industries', 'automotive', 'pharma', 'logistics', 'fmcg', 'heavy-engg'].includes(clean)) return 'solutions';
+  if (['hardware', 'rfid', 'labeler', 'printers', 'scanners', 'devices', 'aidc', 'hardware-3d-deck', 'hardware-deck', '3d-hardware', 'hardware-3d', 'deck', '3d-deck', 'tarot-deck'].includes(clean)) return 'hardware';
   if (['partners', 'partner', 'alliances', 'oem', 'certifications'].includes(clean)) return 'partners';
   if (['why-atpl', 'whyatpl', 'why', 'why-us', 'differentiation'].includes(clean)) return 'why-atpl';
   if (clean === 'insights') return 'insights';
@@ -42,6 +41,14 @@ const parseRouteFromURL = () => {
     // Check pathname first, then hash
     const target = rawPath || rawHash;
     const parts = target.split('/').filter(Boolean);
+
+    // Redirect deleted /solutions route cleanly to Home (/)
+    if (parts[0]?.toLowerCase() === 'solutions' || parts[0]?.toLowerCase() === 'solution') {
+      try {
+        window.history.replaceState({ view: 'home', atplInternal: true }, '', '/');
+      } catch (e) {}
+      return { view: 'home', slug: null };
+    }
 
     // Redirect legacy /blog or #blog to /insights
     if (parts[0] === 'blog') {
@@ -167,7 +174,9 @@ export const AppProvider = ({ children }) => {
     if (updateHistory && typeof window !== 'undefined') {
       try {
         const path = safeView === 'home' ? '/' : `/${safeView}`;
-        window.history.pushState({ view: safeView }, '', path);
+        if (window.location.pathname !== path) {
+          window.history.pushState({ view: safeView, atplInternal: true }, '', path);
+        }
       } catch (e) {
         // Fallback for isolated webviews
       }
@@ -179,7 +188,10 @@ export const AppProvider = ({ children }) => {
     setCurrentViewState('insight-detail');
     if (typeof window !== 'undefined') {
       try {
-        window.history.pushState({ view: 'insight-detail', slug }, '', `/insights/${slug}`);
+        const targetPath = `/insights/${slug}`;
+        if (window.location.pathname !== targetPath) {
+          window.history.pushState({ view: 'insight-detail', slug, atplInternal: true }, '', targetPath);
+        }
         window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
       } catch (e) {}
     }
@@ -189,8 +201,16 @@ export const AppProvider = ({ children }) => {
     setCurrentView('insights');
   };
 
-  // Listen for browser back / forward buttons and hash changes
+  // Seed Home (/) history fallback on direct deep-link arrival & handle browser Back/Forward cleanly
   useEffect(() => {
+    if (typeof window !== 'undefined' && initialRoute.view !== 'home' && !window.history.state?.atplInternal) {
+      try {
+        const currentUrl = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+        window.history.replaceState({ view: 'home', atplHomeGuard: true }, '', '/');
+        window.history.pushState({ view: initialRoute.view, slug: initialRoute.slug, atplInternal: true }, '', currentUrl);
+      } catch (e) {}
+    }
+
     const handleUrlChange = () => {
       const parsed = parseRouteFromURL();
       setCurrentViewState(parsed.view);
@@ -431,35 +451,39 @@ export const AppProvider = ({ children }) => {
   };
 
   // Lead actions
-  const addLead = (leadData) => {
+  const addLead = (leadData, options = {}) => {
     const newId = `LEAD-${1000 + leads.length + 1}`;
     const newLead = {
       id: newId,
       date: new Date().toISOString(),
       status: 'New',
       priority: leadData.priority || 'Medium',
-      source: leadData.source || 'Website Inquiry',
+      source: leadData.source || 'Website Enquiry',
       assignedTo: 'Unassigned',
       ...leadData
     };
     setLeads(prev => [newLead, ...prev]);
 
-    // Asynchronously synchronize lead to Neon PostgreSQL database
-    saveLeadToDatabase(newLead).catch((err) => {
-      console.warn('PostgreSQL lead sync deferred:', err);
-    });
+    // Synchronize lead to backend CRM / PostgreSQL API unless already dispatched by caller
+    if (!options.skipRemoteSync) {
+      saveLeadToDatabase(newLead).catch((err) => {
+        console.warn('CRM lead sync deferred:', err);
+      });
+    }
 
     // Log event
     const log = {
       id: `LOG-${Date.now()}`,
       time: 'Just now',
       user: newLead.name,
-      action: `New enterprise inquiry received from ${newLead.company || 'Direct Contact'} (${newLead.solution})`,
+      action: `New enquiry received from ${newLead.name} (${newLead.email || newLead.phone || 'Direct'})`,
       type: 'inquiry'
     };
     setAuditLogs(prev => [log, ...prev.slice(0, 25)]);
 
-    addToast('Enterprise Lead Captured', `Inquiry from ${newLead.company || newLead.name} logged into Admin CRM!`, 'success');
+    if (!options.silentToast) {
+      addToast('Enquiry Submitted', `Thank you, ${newLead.name}. We will contact you shortly.`, 'success');
+    }
     return newLead;
   };
 

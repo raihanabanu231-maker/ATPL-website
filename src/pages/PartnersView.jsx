@@ -340,7 +340,7 @@ export const PartnersView = () => {
 
   return (
     <div style={{ backgroundColor: 'transparent', color: '#0f172a', minHeight: '100vh', overflowX: 'clip', fontFamily: 'Inter, system-ui, sans-serif' }}>
-      
+
       <style>{`
         .partner-marquee-track {
           display: flex;
@@ -397,7 +397,7 @@ export const PartnersView = () => {
       }}>
 
         <div style={{ position: 'relative', zIndex: 2, textAlign: 'center', maxWidth: '960px', margin: '0 auto' }}>
-          
+
           {/* Eyebrow Badge */}
           <div style={{
             display: 'inline-flex',
@@ -524,7 +524,7 @@ export const PartnersView = () => {
          ===================================================================== */}
       <section style={{ maxWidth: '1200px', margin: '0 auto 2.5rem auto', padding: '0 1.5rem' }}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem', alignItems: 'center' }}>
-          
+
           {/* Chips */}
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', justifyContent: 'center' }}>
             {allCategories.map(cat => {
@@ -587,7 +587,7 @@ export const PartnersView = () => {
         onMouseLeave={() => { isHoveredRef.current = false; }}
       >
         <div style={{ maxWidth: '1280px', margin: '0 auto', padding: '0 1.5rem', textAlign: 'center' }}>
-          
+
           <div
             className="ring-3d-stage"
             onPointerDown={handlePointerDown}
@@ -757,7 +757,7 @@ export const PartnersView = () => {
             marginBottom: '1.75rem'
           }}>
             <div style={{ fontSize: '11.5px', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.08em', color: '#0071ba', marginBottom: '0.85rem' }}>
-              Verified Solutions &amp; Equipment Lineup
+              Hardware &amp; Partner Equipment Lineup
             </div>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: '8px' }}>
               {selectedPartner.p.map((prod, idx) => (

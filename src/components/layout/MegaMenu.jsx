@@ -345,7 +345,7 @@ export const MEGA_MENU_CONFIG = {
         ]
       },
       {
-        title: 'VERIFIED EVIDENCE',
+        title: 'CLIENT CASE STUDIES',
         items: [
           {
             id: 'directory-200',
@@ -354,7 +354,7 @@ export const MEGA_MENU_CONFIG = {
             link: 'customers',
             anchor: 'client-roster',
             img: '/assets/images/atpl_team_full_group.webp',
-            longDesc: `Explore our searchable database of ${ATPL_STATS.plants.display} enterprise customers with verified plant locations and case studies.`
+            longDesc: `Explore our searchable database of ${ATPL_STATS.plants.display} enterprise customers across plant locations and case studies.`
           },
           {
             id: 'case-studies',
@@ -378,7 +378,7 @@ export const MEGA_MENU_CONFIG = {
     ],
     cta: {
       text: 'Download Enterprise Case Studies Portfolio',
-      sub: `Verified production results and ROI metrics across ${ATPL_STATS.plants.display} industry leaders`,
+      sub: `Production deployments and ROI benchmarks across ${ATPL_STATS.plants.display} industry leaders`,
       action: 'demo-modal',
       solution: 'Enterprise Customer Case Studies Portfolio'
     }

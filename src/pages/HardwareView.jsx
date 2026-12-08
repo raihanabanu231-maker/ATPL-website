@@ -1,12 +1,8 @@
 import React from 'react';
 import { useApp } from '../context/AppContext';
-import { ArrowRight, Cpu, FileText, CheckCircle2 } from 'lucide-react';
+import { ArrowRight, Cpu } from 'lucide-react';
 import { HardwareVideoMatrixGrid } from '../components/hardware/HardwareVideoMatrixGrid';
 import { BentoCard } from '../components/ui/bento-card';
-import { ShineBadge } from '../components/ui/shine-badge';
-import { MagneticButton } from '../components/ui/magnetic-button';
-import { GlowEffect } from '../components/ui/glow-effect';
-import { JargonExplainer } from '../components/shared/JargonExplainer';
 import { HowBuyingWorksSection } from '../components/sections/EnterpriseTrustSections';
 
 export const HardwareView = () => {
@@ -17,7 +13,7 @@ export const HardwareView = () => {
       id="hardware"
       className="section"
       style={{
-        paddingTop: 'clamp(5.5rem, 8vw, 7.5rem)',
+        paddingTop: 'clamp(2.5rem, 4vw, 3.5rem)',
         paddingBottom: '6rem',
         backgroundColor: 'transparent',
         position: 'relative'
@@ -26,9 +22,9 @@ export const HardwareView = () => {
       <div className="container" style={{ maxWidth: '1360px', margin: '0 auto', padding: '0 clamp(1rem, 2.5vw, 2.5rem)' }}>
 
         {/* =========================================================================
-            1. PAGE HERO & SEO H1 (Audit Fix: Clarity, H1 & Instant Quotation CTA)
+            1. PAGE HERO & SEO H1
            ========================================================================= */}
-        <div style={{ textAlign: 'center', maxWidth: '920px', margin: '0 auto 3rem auto' }}>
+        <div style={{ textAlign: 'center', maxWidth: '920px', margin: '0 auto 1.75rem auto' }}>
           <div style={{
             display: 'inline-flex',
             alignItems: 'center',
@@ -64,63 +60,47 @@ export const HardwareView = () => {
             fontSize: 'clamp(1rem, 1.25vw, 1.15rem)',
             color: '#475569',
             lineHeight: 1.65,
-            margin: '0 auto 1.75rem auto',
+            margin: '0 auto 1.35rem auto',
             maxWidth: '760px'
           }}>
             ATPL-engineered portals, DPM vision imagers, and certified Honeywell, Zebra, HID Fargo, and Bradma industrial gear ready for your ERP.
           </p>
 
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '1.25rem', flexWrap: 'wrap' }}>
-            <button
-              type="button"
-              onClick={() => openDemoModal({ mode: 'quote', solution: 'Enterprise Hardware RFQ', notes: 'Requesting formal price quotation & SLA for hardware fleet' })}
-              style={{
-                backgroundColor: '#0071ba',
-                color: '#ffffff',
-                border: '1px solid #005a96',
-                borderRadius: '999px',
-                padding: '0.8rem 1.85rem',
-                fontSize: '0.92rem',
-                fontWeight: 800,
-                cursor: 'pointer',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '0.5rem',
-                boxShadow: '0 4px 14px rgba(0, 113, 186, 0.28)',
-                transition: 'all 0.15s ease'
-              }}
-              onMouseEnter={(e) => { e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.backgroundColor = '#005a96'; }}
-              onMouseLeave={(e) => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.backgroundColor = '#0071ba'; }}
-            >
-              <FileText size={16} />
-              <span>Request Hardware Quotation (RFQ)</span>
-            </button>
-
-            <a
-              href="#hardware-video-matrix"
-              style={{
-                color: '#0071ba',
-                fontSize: '0.92rem',
-                fontWeight: 700,
-                textDecoration: 'none',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '0.4rem'
-              }}
-            >
-              <span>Explore 360° Studio Models</span>
-              <ArrowRight size={15} />
-            </a>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px', flexWrap: 'wrap' }}>
+            {[
+              '20+ Studio Turntables',
+              '60 FPS Slow-Motion',
+              'Drop-Tested IP68 Hardware',
+              '<4-Hr Guaranteed Spare Dispatch'
+            ].map((chip, idx) => (
+              <span
+                key={idx}
+                style={{
+                  fontSize: '11.5px',
+                  fontWeight: 700,
+                  color: '#0f172a',
+                  backgroundColor: '#ffffff',
+                  border: '1.5px solid #e2e8f0',
+                  boxShadow: '0 1px 3px rgba(0, 0, 0, 0.04)',
+                  padding: '4px 12px',
+                  borderRadius: '999px',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '6px'
+                }}
+              >
+                <span style={{ width: '5px', height: '5px', borderRadius: '50%', backgroundColor: '#0071ba' }} />
+                <span>{chip}</span>
+              </span>
+            ))}
           </div>
-
-          <JargonExplainer terms={['AIDC', 'RAIN RFID', 'DPM', 'SCADA']} />
         </div>
 
         {/* =========================================================================
             2. AUTHENTIC 360° HARDWARE VIDEO MATRIX & INTERACTIVE FILTERABLE GRID
            ========================================================================= */}
         <div id="hardware-video-matrix">
-          <HardwareVideoMatrixGrid />
+          <HardwareVideoMatrixGrid hideHeader={true} />
         </div>
 
         {/* =========================================================================

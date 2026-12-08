@@ -5,7 +5,6 @@
 export const ROUTE_LOADERS = {
   software: () => import('../pages/SoftwareView'),
   hardware: () => import('../pages/HardwareView'),
-  solutions: () => import('../pages/SolutionsView'),
   partners: () => import('../pages/PartnersView'),
   demos: () => import('../pages/DigitalTwinDemosView'),
   resources: () => import('../pages/DigitalTwinDemosView'),

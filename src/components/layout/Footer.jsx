@@ -353,9 +353,6 @@ export const Footer = () => {
           <a href="/privacy" onClick={(e) => { e.preventDefault(); handleNav('privacy'); }} style={{ color: 'var(--color-slate-400, #94a3b8)', textDecoration: 'none', fontSize: '0.82rem' }}>
             Privacy Policy
           </a>
-          <a href="/admin" onClick={(e) => { e.preventDefault(); handleNav('admin'); }} style={{ color: 'var(--color-slate-400, #94a3b8)', textDecoration: 'none', fontSize: '0.82rem' }}>
-            Admin Login &amp; SEO Portal
-          </a>
         </div>
 
       </div>
@@ -370,7 +367,7 @@ export const Footer = () => {
         textAlign: 'center'
       }}>
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '0.75rem' }}>
-          <AtplLogo size={32} showText={true} lightText={true} onClick={() => handleNav('home')} />
+          <AtplLogo size={50} showText={true} lightText={true} onClick={() => handleNav('home')} />
 
           <div style={{ fontSize: '0.82rem', color: '#64748b', lineHeight: 1.5 }}>
             © 2026 Archery Technocrats Private Limited. All Rights Reserved.<br />

@@ -164,7 +164,7 @@ export const ClientLogo = ({ clientName, slug, height = 54, className = '', styl
           cursor: onClick ? 'pointer' : 'default',
           ...style 
         }}
-        title={`${displayName} — Verified ATPL Client`}
+        title={`${displayName} — ATPL Enterprise Client`}
       >
         {displayName}
       </div>

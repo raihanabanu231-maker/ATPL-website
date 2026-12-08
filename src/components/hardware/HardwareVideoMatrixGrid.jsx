@@ -1,17 +1,16 @@
 import React, { useState, useRef, useMemo, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useApp } from '../../context/AppContext';
-import { 
-  Sparkles, 
-  RotateCw, 
-  Play, 
-  Pause, 
-  Maximize2, 
-  X, 
-  ArrowRight, 
-  ShieldCheck, 
-  Cpu, 
-  Layers, 
+import {
+  Sparkles,
+  Play,
+  Pause,
+  Maximize2,
+  X,
+  ArrowRight,
+  ShieldCheck,
+  Cpu,
+  Layers,
   Search,
   Filter,
   Sliders,
@@ -642,13 +641,13 @@ const TurntableVideoPlayer = ({
             }
             setInView(true);
             if (videoRef.current && videoRef.current.paused) {
-              videoRef.current.play().catch(() => {});
+              videoRef.current.play().catch(() => { });
             }
           } else {
             if (videoRef.current && !videoRef.current.paused) {
               try {
                 videoRef.current.pause();
-              } catch (e) {}
+              } catch (e) { }
             }
             if (leaveTimeoutRef.current) {
               clearTimeout(leaveTimeoutRef.current);
@@ -725,20 +724,20 @@ const TurntableVideoPlayer = ({
 
     const playPromise = v.play();
     if (playPromise !== undefined) {
-      playPromise.catch(() => {});
+      playPromise.catch(() => { });
     }
 
     return () => {
       try {
         v.pause();
-      } catch (e) {}
+      } catch (e) { }
 
       setTimeout(() => {
         if (!v.isConnected) {
           try {
             v.removeAttribute('src');
             v.load();
-          } catch (e) {}
+          } catch (e) { }
         }
       }, 0);
     };
@@ -820,9 +819,10 @@ const TurntableVideoPlayer = ({
   );
 };
 
-export const HardwareVideoMatrixGrid = ({ 
-  activeCategory: externalCategory, 
-  onCategoryChange 
+export const HardwareVideoMatrixGrid = ({
+  activeCategory: externalCategory,
+  onCategoryChange,
+  hideHeader = false
 }) => {
   const { openDemoModal } = useApp();
   const [internalCategory, setInternalCategory] = useState('all');
@@ -852,7 +852,7 @@ export const HardwareVideoMatrixGrid = ({
   const filteredProducts = useMemo(() => {
     return ALL_HARDWARE_VIDEO_PRODUCTS.filter(item => {
       const matchesCat = selectedCategory === 'all' || item.category === selectedCategory;
-      const matchesSearch = !searchQuery || 
+      const matchesSearch = !searchQuery ||
         item.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
         item.subtitle.toLowerCase().includes(searchQuery.toLowerCase()) ||
         item.oem.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -863,8 +863,9 @@ export const HardwareVideoMatrixGrid = ({
 
   return (
     <div id="hardware-360-matrix" style={{ marginTop: '0.5rem', marginBottom: '4rem', position: 'relative' }}>
-      
+
       {/* SECTION HEADER & TELEMETRY BADGE */}
+      {!hideHeader && (
       <div style={{ textAlign: 'center', marginBottom: '2.5rem', position: 'relative' }}>
         {/* Soft Ambient Radial Lighting behind header */}
         <div
@@ -883,31 +884,23 @@ export const HardwareVideoMatrixGrid = ({
         />
 
         <div style={{ position: 'relative', zIndex: 1 }}>
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '6px 16px', borderRadius: '999px', backgroundColor: '#eff6ff', border: '1.5px solid #bfdbfe', marginBottom: '1rem' }}>
-            <span style={{ width: '7px', height: '7px', borderRadius: '50%', backgroundColor: '#0071ba', boxShadow: '0 0 8px rgba(0, 113, 186, 0.6)' }} />
-            <RotateCw size={13} color="#0071ba" style={{ animation: 'spin 12s linear infinite' }} />
-            <span style={{ fontSize: '11px', fontWeight: 800, letterSpacing: '0.08em', color: '#0071ba', textTransform: 'uppercase' }}>
-              AUTHENTIC 360° HARDWARE VIDEO MATRIX // 60 FPS SLOW-MO
-            </span>
-          </div>
-
-          <h2 style={{ 
-            fontSize: 'clamp(2.1rem, 4vw, 3.2rem)', 
-            fontWeight: 900, 
-            letterSpacing: '-0.03em', 
+          <h2 style={{
+            fontSize: 'clamp(2.1rem, 4vw, 3.2rem)',
+            fontWeight: 900,
+            letterSpacing: '-0.03em',
             color: '#0f172a',
             lineHeight: 1.15,
             margin: '0 0 0.85rem 0'
           }}>
-            Every Industrial Rig. <span style={{ 
+            Every Industrial Rig. <span style={{
               color: '#0071ba'
             }}>Full 360° Studio Showcase.</span>
           </h2>
 
-          <p style={{ 
-            color: '#475569', 
-            fontSize: 'clamp(0.95rem, 1.2vw, 1.08rem)', 
-            maxWidth: '820px', 
+          <p style={{
+            color: '#475569',
+            fontSize: 'clamp(0.95rem, 1.2vw, 1.08rem)',
+            maxWidth: '820px',
             margin: '0 auto 1.5rem auto',
             lineHeight: 1.6
           }}>
@@ -945,10 +938,11 @@ export const HardwareVideoMatrixGrid = ({
           </div>
         </div>
       </div>
+      )}
 
       {/* FILTER CONTROLS & SEARCH BAR */}
-      <div style={{ 
-        display: 'flex', 
+      <div style={{
+        display: 'flex',
         flexDirection: 'column',
         gap: '1rem',
         marginBottom: '2.5rem',
@@ -962,7 +956,7 @@ export const HardwareVideoMatrixGrid = ({
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem', alignItems: 'center' }}>
           {categories.map(cat => {
             const isSelected = selectedCategory === cat.id;
-            
+
             return (
               <button
                 key={cat.id}
@@ -978,8 +972,8 @@ export const HardwareVideoMatrixGrid = ({
                   cursor: 'pointer',
                   transition: 'all 0.22s cubic-bezier(0.16, 1, 0.3, 1)',
                   border: isSelected ? '1.5px solid #005a96' : '1px solid #e2e8f0',
-                  background: isSelected 
-                    ? '#0071ba' 
+                  background: isSelected
+                    ? '#0071ba'
                     : '#ffffff',
                   color: isSelected ? '#ffffff' : '#0f172a',
                   boxShadow: isSelected ? '0 4px 12px rgba(0, 113, 186, 0.25)' : '0 1px 3px rgba(0, 0, 0, 0.03)'
@@ -1058,8 +1052,8 @@ export const HardwareVideoMatrixGrid = ({
               exit={{ opacity: 0, scale: 0.96 }}
               transition={{ duration: 0.25, delay: Math.min(idx * 0.02, 0.2) }}
               whileHover={{ y: -6, transition: { duration: 0.2 } }}
-              style={{ 
-                display: 'flex', 
+              style={{
+                display: 'flex',
                 width: '100%'
               }}
             >
@@ -1092,11 +1086,11 @@ export const HardwareVideoMatrixGrid = ({
               >
                 {/* CARD HEADER: OEM & Category Badge */}
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem', marginBottom: '0.9rem', position: 'relative', zIndex: 2 }}>
-                  <span style={{ 
-                    fontSize: '0.70rem', 
-                    letterSpacing: '0.07em', 
-                    textTransform: 'uppercase', 
-                    fontWeight: 800, 
+                  <span style={{
+                    fontSize: '0.70rem',
+                    letterSpacing: '0.07em',
+                    textTransform: 'uppercase',
+                    fontWeight: 800,
                     color: '#0071ba',
                     backgroundColor: '#eff6ff',
                     padding: '3px 10px',
@@ -1125,7 +1119,7 @@ export const HardwareVideoMatrixGrid = ({
                 </div>
 
                 {/* 360° TURNTABLE VIDEO BOX (Clean Light-Framed Studio Viewport) */}
-                <div 
+                <div
                   onClick={() => setActiveModalProduct(product)}
                   style={{
                     width: '100%',
@@ -1288,9 +1282,9 @@ export const HardwareVideoMatrixGrid = ({
                   </button>
 
                   <button
-                    onClick={() => openDemoModal({ 
-                      solution: `${product.title} (${product.oem})`, 
-                      notes: `Direct inquiry from 360 Video Matrix. Requested unit: ${product.title}` 
+                    onClick={() => openDemoModal({
+                      solution: `${product.title} (${product.oem})`,
+                      notes: `Direct inquiry from 360 Video Matrix. Requested unit: ${product.title}`
                     })}
                     style={{
                       padding: '0.6rem 1.15rem',
@@ -1331,26 +1325,26 @@ export const HardwareVideoMatrixGrid = ({
       {/* FULLSCREEN 360 INSPECTION MODAL */}
       <AnimatePresence>
         {activeModalProduct && (
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setActiveModalProduct(null)}
-              style={{
-                position: 'fixed',
-                top: 0,
-                left: 0,
-                width: '100vw',
-                height: '100vh',
-                background: 'rgba(15, 23, 42, 0.55)',
-                backdropFilter: 'blur(12px)',
-                zIndex: 99999,
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                padding: '1.5rem'
-              }}
-            >
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setActiveModalProduct(null)}
+            style={{
+              position: 'fixed',
+              top: 0,
+              left: 0,
+              width: '100vw',
+              height: '100vh',
+              background: 'rgba(15, 23, 42, 0.55)',
+              backdropFilter: 'blur(12px)',
+              zIndex: 99999,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              padding: '1.5rem'
+            }}
+          >
             <motion.div
               initial={{ scale: 0.96, y: 12 }}
               animate={{ scale: 1, y: 0 }}
@@ -1393,7 +1387,7 @@ export const HardwareVideoMatrixGrid = ({
 
               {/* Modal Content Grid */}
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '2rem', alignItems: 'center' }}>
-                
+
                 {/* Left: Big Turntable Video Display */}
                 <div>
                   <div style={{
@@ -1421,10 +1415,10 @@ export const HardwareVideoMatrixGrid = ({
                 {/* Right: Technical Specifications & OEM Integration */}
                 <div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.5rem' }}>
-                    <span style={{ 
-                      fontSize: '0.72rem', 
-                      fontWeight: 800, 
-                      letterSpacing: '0.08em', 
+                    <span style={{
+                      fontSize: '0.72rem',
+                      fontWeight: 800,
+                      letterSpacing: '0.08em',
                       color: '#0071ba',
                       textTransform: 'uppercase'
                     }}>
@@ -1442,9 +1436,9 @@ export const HardwareVideoMatrixGrid = ({
                   </p>
 
                   {/* Blueprint Specifications */}
-                  <div style={{ 
-                    borderRadius: '12px', 
-                    background: '#f8fafc', 
+                  <div style={{
+                    borderRadius: '12px',
+                    background: '#f8fafc',
                     border: '1px solid #e2e8f0',
                     padding: '1rem',
                     marginBottom: '1.25rem'

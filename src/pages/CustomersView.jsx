@@ -130,7 +130,7 @@ export const CustomersView = () => {
               </div>
 
               <div style={{ marginBottom: '1.75rem' }}>
-                <h4 style={{ color: '#0f172a', fontSize: '0.92rem', marginBottom: '0.5rem' }}>Verified Results:</h4>
+                <h4 style={{ color: '#0f172a', fontSize: '0.92rem', marginBottom: '0.5rem' }}>Deployment Results:</h4>
                 <ul style={{ margin: 0, paddingLeft: '1.2rem', color: '#334155', fontSize: '0.88rem', lineHeight: 1.65 }}>
                   {selectedCaseStudy.results.map((r, i) => (
                     <li key={i} style={{ marginBottom: '0.35rem' }}>{r}</li>

@@ -21,7 +21,6 @@ const SearchModal = lazy(() => import('./components/overlays/SearchModal').then(
 // Code-split non-home views with shared preloader map for instant hover prefetching
 const SoftwareView = lazy(() => ROUTE_LOADERS.software().then(m => ({ default: m.SoftwareView })));
 const HardwareView = lazy(() => ROUTE_LOADERS.hardware().then(m => ({ default: m.HardwareView })));
-const SolutionsView = lazy(() => ROUTE_LOADERS.solutions().then(m => ({ default: m.SolutionsView })));
 const PartnersView = lazy(() => ROUTE_LOADERS.partners().then(m => ({ default: m.PartnersView })));
 const DigitalTwinDemosView = lazy(() => ROUTE_LOADERS.demos().then(m => ({ default: m.DigitalTwinDemosView })));
 const ServicesView = lazy(() => ROUTE_LOADERS.services().then(m => ({ default: m.ServicesView })));
@@ -95,54 +94,28 @@ const MainAppContent = () => {
   const { currentView, setCurrentView, authSession } = useApp();
   const [searchOpen, setSearchOpen] = useState(false);
 
-  // Synchronize URL path on initial load & popstate (supporting /privacy, /terms, /admin, etc.)
+  // Scroll smoothly to deep-linked hardware section anchors without mutating browser history on popstate
   useEffect(() => {
-    const handleLocation = () => {
+    const handleSectionScroll = () => {
       const path = window.location.pathname.replace(/^\//, '').toLowerCase();
       const hash = window.location.hash.replace(/^#\/?/, '').toLowerCase();
       const target = hash || path;
-
-      if (['admin', 'cms', 'control', 'dashboard'].includes(target) || target.startsWith('admin')) {
-        setCurrentView('admin');
-      } else if (['login', 'signin', 'auth', 'portal'].includes(target)) {
-        setCurrentView('login');
-      } else if (target === 'privacy') {
-        setCurrentView('privacy');
-      } else if (target === 'terms') {
-        setCurrentView('terms');
-      } else if (target === 'insights' || target === 'blog') {
-        setCurrentView('insights');
-      } else if (target.startsWith('insights/') || target.startsWith('blog/')) {
-        setCurrentView('insight-detail');
-      } else if (['why-atpl', 'whyatpl', 'why', 'why-us'].includes(target)) {
-        setCurrentView('why-atpl');
-      } else if (['demos', 'simulator', '3d-demos', 'digital-twin', 'live-demos'].includes(target)) {
-        setCurrentView('demos');
-      } else if (['factory-3d', 'factory-tour', 'factory', 'twin', 'tour', '3d', 'robot-tour', 'digitaltwin'].includes(target)) {
-        setCurrentView('demos');
-      } else if (['hardware-3d-deck', 'hardware-deck', '3d-hardware', 'hardware-3d', 'deck', '3d-deck', 'tarot-deck'].includes(target)) {
-        setCurrentView('hardware');
+      if (['hardware-3d-deck', 'hardware-deck', '3d-hardware', 'hardware-3d', 'deck', '3d-deck', 'tarot-deck'].includes(target)) {
         setTimeout(() => {
           const el = document.getElementById('hardware-3d-deck');
           if (el) el.scrollIntoView({ behavior: 'smooth' });
         }, 150);
-      } else if (['software', 'hardware', 'solutions', 'partners', 'resources', 'services', 'customers', 'about', 'contact', 'demos'].includes(target)) {
-        if (target === 'resources') {
-          setCurrentView('demos');
-        } else {
-          setCurrentView(target);
-        }
       }
     };
 
-    handleLocation();
-    window.addEventListener('popstate', handleLocation);
-    window.addEventListener('hashchange', handleLocation);
+    handleSectionScroll();
+    window.addEventListener('popstate', handleSectionScroll);
+    window.addEventListener('hashchange', handleSectionScroll);
     return () => {
-      window.removeEventListener('popstate', handleLocation);
-      window.removeEventListener('hashchange', handleLocation);
+      window.removeEventListener('popstate', handleSectionScroll);
+      window.removeEventListener('hashchange', handleSectionScroll);
     };
-  }, [setCurrentView]);
+  }, []);
 
   // Automatically scroll to top on every view switch
   useEffect(() => {
@@ -190,8 +163,6 @@ const MainAppContent = () => {
         return <SoftwareView />;
       case 'hardware':
         return <HardwareView />;
-      case 'solutions':
-        return <SolutionsView />;
       case 'partners':
         return <PartnersView />;
       case 'services':
@@ -262,7 +233,7 @@ const MainAppContent = () => {
               filter: 'none'
             }}
           >
-            <AnimatePresence mode="wait">
+            <AnimatePresence mode="wait" initial={false}>
               <motion.div
                 key={currentView}
                 initial={{ opacity: 0 }}

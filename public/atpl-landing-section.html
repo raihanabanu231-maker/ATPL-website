@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ATPL — Hardware and software, built to work together.</title>
+  <style>
+    :root {
+      --bg-page: #f4f6f9;
+      --bg-panel: #ffffff;
+      --border-subtle: #d8dfe9;
+      --text-main: #12233a;
+      --text-muted: #55657d;
+      --accent-hw: #0f766e;
+      --accent-sw: #1d4ed8;
+      --btn-hover-text: #ffffff;
+      --grid-line: rgba(18, 35, 58, 0.06);
+      --light-hw: rgba(15, 118, 110, 0.16);
+      --light-sw: rgba(29, 78, 216, 0.16);
+      --shape-hw: rgba(15, 118, 110, 0.2);
+      --shape-sw: rgba(29, 78, 216, 0.2);
+      --spotlight-hw: rgba(15, 118, 110, 0.13);
+      --spotlight-sw: rgba(29, 78, 216, 0.12);
+      --ring-hw: rgba(15, 118, 110, 0.38);
+      --ring-sw: rgba(29, 78, 216, 0.38);
+      --shadow-hw: rgba(15, 118, 110, 0.32);
+      --shadow-sw: rgba(29, 78, 216, 0.32);
+      --shine-streak: rgba(255, 255, 255, 0.72);
+      --ripple-hw: rgba(20, 184, 166, 0.55);
+      --ripple-sw: rgba(59, 130, 246, 0.55);
+      --logo-glow: rgba(29, 78, 216, 0.28);
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg-page: #0d1520;
+        --bg-panel: #142030;
+        --border-subtle: #25364d;
+        --text-main: #eef2f8;
+        --text-muted: #9eb0c7;
+        --accent-hw: #2dd4bf;
+        --accent-sw: #6ea0ff;
+        --btn-hover-text: #ffffff;
+        --grid-line: rgba(238, 242, 248, 0.06);
+        --light-hw: rgba(45, 212, 191, 0.16);
+        --light-sw: rgba(110, 160, 255, 0.16);
+        --shape-hw: rgba(45, 212, 191, 0.2);
+        --shape-sw: rgba(110, 160, 255, 0.2);
+        --spotlight-hw: rgba(45, 212, 191, 0.15);
+        --spotlight-sw: rgba(110, 160, 255, 0.15);
+        --ring-hw: rgba(45, 212, 191, 0.42);
+        --ring-sw: rgba(110, 160, 255, 0.42);
+        --shadow-hw: rgba(45, 212, 191, 0.28);
+        --shadow-sw: rgba(110, 160, 255, 0.3);
+        --shine-streak: rgba(238, 242, 248, 0.22);
+        --ripple-hw: rgba(45, 212, 191, 0.42);
+        --ripple-sw: rgba(110, 160, 255, 0.42);
+        --logo-glow: rgba(110, 160, 255, 0.36);
+      }
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      min-height: 100%;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
+    }
+
+    .landing {
+      position: relative;
+      min-height: 100svh;
+      width: 100%;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-top: max(1.5rem, env(safe-area-inset-top));
+      padding-right: max(1.25rem, env(safe-area-inset-right));
+      padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
+      padding-left: max(1.25rem, env(safe-area-inset-left));
+      background-color: var(--bg-page);
+    }
+
+    @media (min-width: 640px) {
+      .landing {
+        padding-top: max(2.25rem, env(safe-area-inset-top));
+        padding-right: max(3.25rem, env(safe-area-inset-right));
+        padding-bottom: max(2.25rem, env(safe-area-inset-bottom));
+        padding-left: max(3.25rem, env(safe-area-inset-left));
+      }
+    }
+
+    /* =====================================================================
+       BACKGROUND EFFECTS
+       ===================================================================== */
+    .bg-grid-wrap {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+      -webkit-mask-image: radial-gradient(ellipse 78% 72% at 50% 48%, var(--text-main) 28%, transparent 92%);
+      mask-image: radial-gradient(ellipse 78% 72% at 50% 48%, var(--text-main) 28%, transparent 92%);
+    }
+
+    .bg-grid {
+      position: absolute;
+      inset: -60px;
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 60px 60px;
+      will-change: transform;
+      animation: gridDrift 20s linear infinite;
+    }
+
+    .bg-light {
+      position: absolute;
+      border-radius: 9999px;
+      pointer-events: none;
+      filter: blur(88px);
+      will-change: transform;
+      z-index: 0;
+    }
+
+    .bg-light--teal {
+      width: clamp(300px, 42vw, 540px);
+      height: clamp(300px, 42vw, 540px);
+      top: -8%;
+      left: -6%;
+      background: radial-gradient(circle, var(--light-hw) 0%, transparent 70%);
+      animation: driftLightTeal 18s ease-in-out infinite alternate;
+    }
+
+    .bg-light--blue {
+      width: clamp(320px, 44vw, 580px);
+      height: clamp(320px, 44vw, 580px);
+      bottom: -10%;
+      right: -8%;
+      background: radial-gradient(circle, var(--light-sw) 0%, transparent 70%);
+      animation: driftLightBlue 22s ease-in-out infinite alternate;
+    }
+
+    .pointer-spotlight {
+      position: absolute;
+      top: -210px;
+      left: -210px;
+      width: 420px;
+      height: 420px;
+      border-radius: 9999px;
+      pointer-events: none;
+      background: radial-gradient(
+        circle at 38% 38%,
+        var(--spotlight-hw) 0%,
+        var(--spotlight-sw) 42%,
+        transparent 72%
+      );
+      opacity: 0;
+      will-change: transform, opacity;
+      transition: opacity 320ms var(--ease-out);
+      z-index: 1;
+    }
+
+    .bg-shapes {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .outline-shape {
+      position: absolute;
+      will-change: transform;
+    }
+
+    .outline-shape--circle {
+      width: 68px;
+      height: 68px;
+      top: 14%;
+      right: 9%;
+      border-radius: 9999px;
+      border: 1.5px solid var(--shape-hw);
+      animation: shapeFloatOne 24s ease-in-out infinite alternate;
+    }
+
+    .outline-shape--square-one {
+      width: 54px;
+      height: 54px;
+      bottom: 16%;
+      left: 7%;
+      border-radius: 14px;
+      border: 1.5px solid var(--shape-sw);
+      animation: shapeFloatTwo 28s ease-in-out infinite alternate;
+    }
+
+    .outline-shape--square-two {
+      width: 42px;
+      height: 42px;
+      bottom: 22%;
+      right: 16%;
+      border-radius: 11px;
+      border: 1.5px solid var(--shape-hw);
+      animation: shapeFloatThree 21s ease-in-out infinite alternate;
+    }
+
+    /* =====================================================================
+       TOP-LEFT BRAND LOCKUP
+       ===================================================================== */
+    .brand-bar {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      text-decoration: none;
+      color: var(--text-main);
+      padding: 0.25rem;
+      border-radius: 8px;
+    }
+
+    .brand-link:focus-visible {
+      outline: 2px solid var(--accent-sw);
+      outline-offset: 4px;
+    }
+
+    .logo-mark {
+      width: 34px;
+      height: 34px;
+      display: block;
+      flex-shrink: 0;
+      transform-origin: center;
+      animation: logoGentleTilt 6s ease-in-out 1.15s infinite alternate;
+    }
+
+    .logo-stroke {
+      fill: none;
+      stroke-width: 2.3;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 100;
+      stroke-dashoffset: 100;
+    }
+
+    .logo-frame {
+      stroke: var(--accent-sw);
+      animation:
+        drawLine 0.55s var(--ease-out) 0.05s forwards,
+        logoGlowPulse 5s ease-in-out 1.1s infinite alternate;
+    }
+
+    .logo-legs {
+      stroke: var(--text-main);
+      animation: drawLine 0.42s var(--ease-out) 0.42s forwards;
+    }
+
+    .logo-crossbar {
+      stroke: var(--accent-hw);
+      animation: drawLine 0.26s var(--ease-out) 0.72s forwards;
+    }
+
+    .brand-name {
+      font-size: 1.08rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--text-main);
+      opacity: 0;
+      animation: fadeSimple 0.4s var(--ease-out) 0.55s forwards;
+    }
+
+    /* =====================================================================
+       HERO CONTENT
+       ===================================================================== */
+    .hero-main {
+      position: relative;
+      z-index: 2;
+      max-width: 720px;
+      margin: auto 0;
+      padding: 2.5rem 0;
+    }
+
+    .headline {
+      max-width: 680px;
+      font-size: clamp(2.1rem, 5.4vw, 3.3rem);
+      font-weight: 650;
+      letter-spacing: -0.025em;
+      line-height: 1.13;
+      color: var(--text-main);
+      margin-bottom: 1rem;
+    }
+
+    .word-wrap {
+      display: inline-block;
+      margin-right: 0.22em;
+      opacity: 0;
+      transform: translateY(24px);
+      animation: wordRise 0.52s var(--ease-out) forwards;
+    }
+
+    .word-wrap:last-child {
+      margin-right: 0;
+    }
+
+    .word-text {
+      display: inline-block;
+      animation: wordShineCycle 7s var(--ease-out) infinite;
+    }
+
+    /* 90ms stagger between the 7 words, starting after logo draw; shine starts ~2.6s + stagger */
+    .word-wrap:nth-child(1) { animation-delay: 0.85s; }
+    .word-wrap:nth-child(2) { animation-delay: 0.94s; }
+    .word-wrap:nth-child(3) { animation-delay: 1.03s; }
+    .word-wrap:nth-child(4) { animation-delay: 1.12s; }
+    .word-wrap:nth-child(5) { animation-delay: 1.21s; }
+    .word-wrap:nth-child(6) { animation-delay: 1.30s; }
+    .word-wrap:nth-child(7) { animation-delay: 1.39s; }
+
+    .word-wrap:nth-child(1) .word-text { animation-delay: 2.60s; }
+    .word-wrap:nth-child(2) .word-text { animation-delay: 2.68s; }
+    .word-wrap:nth-child(3) .word-text { animation-delay: 2.76s; }
+    .word-wrap:nth-child(4) .word-text { animation-delay: 2.84s; }
+    .word-wrap:nth-child(5) .word-text { animation-delay: 2.92s; }
+    .word-wrap:nth-child(6) .word-text { animation-delay: 3.00s; }
+    .word-wrap:nth-child(7) .word-text { animation-delay: 3.08s; }
+
+    .subtext {
+      font-size: clamp(1rem, 1.5vw, 1.14rem);
+      color: var(--text-muted);
+      margin-bottom: 1.2rem;
+      opacity: 0;
+      animation: fadeSimple 0.45s var(--ease-out) 1.56s forwards;
+    }
+
+    /* 3px x 110px teal-to-blue gradient bar */
+    .accent-rule {
+      position: relative;
+      width: 110px;
+      height: 3px;
+      border-radius: 9999px;
+      overflow: hidden;
+      margin-bottom: 1.8rem;
+      transform: scaleX(0);
+      transform-origin: left center;
+      animation: ruleGrow 0.48s var(--ease-out) 1.72s forwards;
+    }
+
+    .accent-rule__flow {
+      position: absolute;
+      inset: 0;
+      width: 240%;
+      background: linear-gradient(
+        90deg,
+        var(--accent-hw) 0%,
+        var(--accent-sw) 35%,
+        var(--accent-hw) 70%,
+        var(--accent-sw) 100%
+      );
+      animation: ruleGradientFlow 3.4s linear 2.1s infinite;
+    }
+
+    /* =====================================================================
+       PILL BUTTONS
+       ===================================================================== */
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    @media (max-width: 480px) {
+      .actions {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.85rem;
+      }
+    }
+
+    .btn-reveal {
+      display: inline-flex;
+      opacity: 0;
+      transform: translateY(16px);
+      animation: wordRise 0.46s var(--ease-out) forwards;
+    }
+
+    .btn-reveal--hw {
+      --accent: var(--accent-hw);
+      --ring: var(--ring-hw);
+      --shadow: var(--shadow-hw);
+      --ripple: var(--ripple-hw);
+      animation-delay: 1.98s;
+    }
+
+    .btn-reveal--sw {
+      --accent: var(--accent-sw);
+      --ring: var(--ring-sw);
+      --shadow: var(--shadow-sw);
+      --ripple: var(--ripple-sw);
+      animation-delay: 2.13s;
+    }
+
+    .btn-magnetic {
+      position: relative;
+      display: inline-flex;
+      will-change: transform;
+      transition: transform 280ms var(--ease-out);
+    }
+
+    /* Outward pulsing ring (2.8s cycle) */
+    .btn-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      border: 1.5px solid var(--ring);
+      pointer-events: none;
+      opacity: 0;
+      z-index: 0;
+      animation: ringPulse 2.8s var(--ease-out) infinite;
+      transition: opacity 200ms ease;
+    }
+
+    .btn-reveal--hw .btn-ring {
+      animation-delay: 2.65s;
+    }
+
+    .btn-reveal--sw .btn-ring {
+      animation-delay: 3.15s;
+    }
+
+    .pill-btn {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.7rem 1.4rem;
+      border-radius: 9999px;
+      background-color: var(--bg-panel);
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.94rem;
+      font-weight: 550;
+      text-decoration: none;
+      white-space: nowrap;
+      overflow: hidden;
+      cursor: pointer;
+      transition:
+        transform 240ms var(--ease-out),
+        color 240ms var(--ease-out),
+        border-color 240ms var(--ease-out),
+        box-shadow 240ms var(--ease-out);
+    }
+
+    .pill-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    /* Left-to-right accent fill */
+    .btn-fill {
+      position: absolute;
+      inset: 0;
+      background-color: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 280ms var(--ease-out);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Light shine streak every 3.6s */
+    .btn-shine {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 44%;
+      background: linear-gradient(
+        105deg,
+        transparent 0%,
+        var(--shine-streak) 50%,
+        transparent 100%
+      );
+      transform: translateX(-160%) skewX(-18deg);
+      pointer-events: none;
+      z-index: 1;
+      animation: shineStreak 3.6s var(--ease-out) infinite;
+    }
+
+    .btn-reveal--hw .btn-shine {
+      animation-delay: 2.9s;
+    }
+
+    .btn-reveal--sw .btn-shine {
+      animation-delay: 3.5s;
+    }
+
+    /* Split characters for idle wave (4.5s) & hover jump (35ms stagger) */
+    .btn-label {
+      position: relative;
+      z-index: 2;
+      display: inline-flex;
+      align-items: baseline;
+    }
+
+    .char-hover {
+      display: inline-block;
+      transition: transform 220ms var(--ease-out);
+      transition-delay: 0ms;
+    }
+
+    .char-idle {
+      display: inline-block;
+      animation: charIdleWave 4.5s var(--ease-out) infinite;
+      animation-delay: calc(var(--btn-offset, 0s) + (var(--i, 0) * 40ms));
+    }
+
+    .char-space {
+      width: 0.28em;
+    }
+
+    .btn-reveal--hw .btn-label {
+      --btn-offset: 2.8s;
+    }
+
+    .btn-reveal--sw .btn-label {
+      --btn-offset: 3.4s;
+    }
+
+    /* Click ripple */
+    .btn-ripple {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      background-color: var(--ripple);
+      transform: translate(-50%, -50%) scale(0);
+      pointer-events: none;
+      z-index: 3;
+      animation: rippleSpread 520ms var(--ease-out) forwards;
+    }
+
+    /* Fine-pointer hover interactions */
+    @media (hover: hover) and (pointer: fine) {
+      .btn-magnetic:hover .btn-ring {
+        animation-play-state: paused;
+        opacity: 0;
+      }
+
+      .btn-magnetic:hover .pill-btn {
+        transform: translateY(-3px);
+        color: var(--btn-hover-text);
+        border-color: var(--accent);
+        box-shadow: 0 12px 26px -6px var(--shadow);
+      }
+
+      .btn-magnetic:hover .btn-fill {
+        transform: scaleX(1);
+      }
+
+      .btn-magnetic:hover .btn-shine {
+        animation-play-state: paused;
+        opacity: 0;
+      }
+
+      .btn-magnetic:hover .char-idle {
+        animation-play-state: paused;
+      }
+
+      .btn-magnetic:hover .char-hover {
+        transform: translateY(-6px) scale(1.12);
+        transition-delay: calc(var(--i, 0) * 35ms);
+      }
+    }
+
+    .footer-pad {
+      position: relative;
+      z-index: 2;
+      height: 1rem;
+    }
+
+    /* =====================================================================
+       KEYFRAMES
+       ===================================================================== */
+    @keyframes drawLine {
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    @keyframes logoGlowPulse {
+      from {
+        filter: drop-shadow(0 0 2px var(--logo-glow));
+      }
+      to {
+        filter: drop-shadow(0 0 8px var(--logo-glow));
+      }
+    }
+
+    @keyframes logoGentleTilt {
+      0% {
+        transform: rotate(-2deg);
+      }
+      100% {
+        transform: rotate(2deg);
+      }
+    }
+
+    @keyframes fadeSimple {
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes wordRise {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes wordShineCycle {
+      0%, 84%, 100% {
+        color: var(--text-main);
+      }
+      89% {
+        color: var(--accent-hw);
+      }
+      94% {
+        color: var(--accent-sw);
+      }
+    }
+
+    @keyframes ruleGrow {
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    @keyframes ruleGradientFlow {
+      from {
+        transform: translateX(0);
+      }
+      to {
+        transform: translateX(-50%);
+      }
+    }
+
+    @keyframes gridDrift {
+      from {
+        transform: translate3d(0, 0, 0);
+      }
+      to {
+        transform: translate3d(60px, 60px, 0);
+      }
+    }
+
+    @keyframes driftLightTeal {
+      from {
+        transform: translate3d(0, 0, 0);
+      }
+      to {
+        transform: translate3d(48px, 34px, 0);
+      }
+    }
+
+    @keyframes driftLightBlue {
+      from {
+        transform: translate3d(0, 0, 0);
+      }
+      to {
+        transform: translate3d(-50px, -36px, 0);
+      }
+    }
+
+    @keyframes shapeFloatOne {
+      from {
+        transform: translate3d(0, 0, 0) rotate(0deg);
+      }
+      to {
+        transform: translate3d(-18px, 16px, 0) rotate(24deg);
+      }
+    }
+
+    @keyframes shapeFloatTwo {
+      from {
+        transform: translate3d(0, 0, 0) rotate(0deg);
+      }
+      to {
+        transform: translate3d(20px, -18px, 0) rotate(-32deg);
+      }
+    }
+
+    @keyframes shapeFloatThree {
+      from {
+        transform: translate3d(0, 0, 0) rotate(12deg);
+      }
+      to {
+        transform: translate3d(-14px, -22px, 0) rotate(42deg);
+      }
+    }
+
+    @keyframes ringPulse {
+      0% {
+        transform: scale(1);
+        opacity: 0;
+      }
+      16% {
+        opacity: 0.72;
+      }
+      58% {
+        transform: scale(1.16, 1.38);
+        opacity: 0;
+      }
+      100% {
+        transform: scale(1.16, 1.38);
+        opacity: 0;
+      }
+    }
+
+    @keyframes shineStreak {
+      0%, 72% {
+        transform: translateX(-160%) skewX(-18deg);
+      }
+      100% {
+        transform: translateX(300%) skewX(-18deg);
+      }
+    }
+
+    @keyframes charIdleWave {
+      0%, 78%, 100% {
+        transform: translateY(0);
+      }
+      85% {
+        transform: translateY(-3px);
+      }
+    }
+
+    @keyframes rippleSpread {
+      0% {
+        transform: translate(-50%, -50%) scale(0);
+        opacity: 0.75;
+      }
+      100% {
+        transform: translate(-50%, -50%) scale(12);
+        opacity: 0;
+      }
+    }
+
+    /* =====================================================================
+       REDUCED MOTION — Disable all animation, hide spotlight & shapes
+       ===================================================================== */
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+
+      .pointer-spotlight,
+      .bg-shapes,
+      .btn-ring,
+      .btn-shine,
+      .btn-ripple {
+        display: none !important;
+      }
+
+      .logo-stroke {
+        stroke-dashoffset: 0 !important;
+      }
+
+      .brand-name,
+      .word-wrap,
+      .subtext,
+      .btn-reveal {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+
+      .accent-rule {
+        transform: scaleX(1) !important;
+      }
+
+      @media (hover: hover) and (pointer: fine) {
+        .btn-magnetic:hover .pill-btn,
+        .btn-magnetic:hover .char-hover {
+          transform: none !important;
+        }
+      }
+    }
+  </style>
+</head>
+<body>
+  <section class="landing" id="atpl-landing" aria-label="ATPL Product Overview">
+    <!-- Drifting grid, ambient lights, cursor spotlight, floating shapes -->
+    <div class="bg-grid-wrap" aria-hidden="true">
+      <div class="bg-grid"></div>
+    </div>
+    <div class="bg-light bg-light--teal" aria-hidden="true"></div>
+    <div class="bg-light bg-light--blue" aria-hidden="true"></div>
+    <div class="pointer-spotlight" id="pointer-spotlight" aria-hidden="true"></div>
+    <div class="bg-shapes" aria-hidden="true">
+      <div class="outline-shape outline-shape--circle"></div>
+      <div class="outline-shape outline-shape--square-one"></div>
+      <div class="outline-shape outline-shape--square-two"></div>
+    </div>
+
+    <!-- Top-left logo mark and ATPL name -->
+    <header class="brand-bar">
+      <a href="#top" class="brand-link" aria-label="ATPL home">
+        <svg
+          class="logo-mark"
+          viewBox="0 0 34 34"
+          width="34"
+          height="34"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+        >
+          <rect
+            class="logo-stroke logo-frame"
+            x="3"
+            y="3"
+            width="28"
+            height="28"
+            rx="7"
+            pathLength="100"
+          />
+          <path
+            class="logo-stroke logo-legs"
+            d="M10.5 24.5 L17 9.5 L23.5 24.5"
+            pathLength="100"
+          />
+          <path
+            class="logo-stroke logo-crossbar"
+            d="M13 19.5 H21"
+            pathLength="100"
+          />
+        </svg>
+        <span class="brand-name">ATPL</span>
+      </a>
+    </header>
+
+    <!-- Core headline, subtext, divider rule, pill actions -->
+    <main class="hero-main">
+      <h1 class="headline">
+        <span class="word-wrap"><span class="word-text">Hardware</span></span><span class="word-wrap"><span class="word-text">and</span></span><span class="word-wrap"><span class="word-text">software,</span></span><span class="word-wrap"><span class="word-text">built</span></span><span class="word-wrap"><span class="word-text">to</span></span><span class="word-wrap"><span class="word-text">work</span></span><span class="word-wrap"><span class="word-text">together.</span></span>
+      </h1>
+
+      <p class="subtext">Choose a product line to see what we offer.</p>
+
+      <div class="accent-rule" aria-hidden="true">
+        <div class="accent-rule__flow"></div>
+      </div>
+
+      <div class="actions">
+        <div class="btn-reveal btn-reveal--hw">
+          <div class="btn-magnetic">
+            <span class="btn-ring" aria-hidden="true"></span>
+            <a href="#hardware" class="pill-btn" data-split-label="Explore Hardware">
+              <span class="btn-fill" aria-hidden="true"></span>
+              <span class="btn-shine" aria-hidden="true"></span>
+              <span class="btn-label">Explore Hardware</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="btn-reveal btn-reveal--sw">
+          <div class="btn-magnetic">
+            <span class="btn-ring" aria-hidden="true"></span>
+            <a href="#software" class="pill-btn" data-split-label="Explore Software">
+              <span class="btn-fill" aria-hidden="true"></span>
+              <span class="btn-shine" aria-hidden="true"></span>
+              <span class="btn-label">Explore Software</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <div class="footer-pad" aria-hidden="true"></div>
+  </section>
+
+  <script>
+    (function () {
+      const reducedQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const finePointerQuery = window.matchMedia('(hover: hover) and (pointer: fine)');
+
+      // Split button labels into individual accessible character spans
+      document.querySelectorAll('.pill-btn').forEach((btn) => {
+        const labelEl = btn.querySelector('.btn-label');
+        const rawText = btn.dataset.splitLabel || labelEl?.textContent || '';
+        if (!labelEl || !rawText) return;
+
+        btn.setAttribute('aria-label', rawText);
+        labelEl.setAttribute('aria-hidden', 'true');
+        labelEl.textContent = '';
+
+        Array.from(rawText).forEach((ch, idx) => {
+          const hoverSpan = document.createElement('span');
+          hoverSpan.className = 'char-hover';
+          hoverSpan.style.setProperty('--i', idx);
+
+          if (ch === ' ') {
+            hoverSpan.classList.add('char-space');
+            hoverSpan.innerHTML = '&nbsp;';
+          } else {
+            const idleSpan = document.createElement('span');
+            idleSpan.className = 'char-idle';
+            idleSpan.style.setProperty('--i', idx);
+            idleSpan.textContent = ch;
+            hoverSpan.appendChild(idleSpan);
+          }
+          labelEl.appendChild(hoverSpan);
+        });
+      });
+
+      // Smooth pointer spotlight
+      const section = document.getElementById('atpl-landing');
+      const spotlight = document.getElementById('pointer-spotlight');
+      let targetX = 0;
+      let targetY = 0;
+      let currentX = 0;
+      let currentY = 0;
+      let rafId = null;
+
+      function animateSpotlight() {
+        currentX += (targetX - currentX) * 0.12;
+        currentY += (targetY - currentY) * 0.12;
+        spotlight.style.transform = `translate3d(${currentX}px, ${currentY}px, 0)`;
+
+        if (Math.abs(targetX - currentX) > 0.25 || Math.abs(targetY - currentY) > 0.25) {
+          rafId = requestAnimationFrame(animateSpotlight);
+        } else {
+          rafId = null;
+        }
+      }
+
+      if (section && spotlight) {
+        section.addEventListener('mousemove', (e) => {
+          if (reducedQuery.matches || !finePointerQuery.matches) return;
+          const rect = section.getBoundingClientRect();
+          targetX = e.clientX - rect.left;
+          targetY = e.clientY - rect.top;
+          spotlight.style.opacity = '1';
+          if (!rafId) rafId = requestAnimationFrame(animateSpotlight);
+        });
+
+        section.addEventListener('mouseleave', () => {
+          spotlight.style.opacity = '0';
+        });
+      }
+
+      // Magnetic button lean (up to 5px horizontal, 4px vertical) & click ripple
+      document.querySelectorAll('.btn-magnetic').forEach((wrap) => {
+        const btn = wrap.querySelector('.pill-btn');
+        if (!btn) return;
+
+        wrap.addEventListener('mousemove', (e) => {
+          if (reducedQuery.matches || !finePointerQuery.matches) return;
+          const rect = wrap.getBoundingClientRect();
+          const normX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+          const normY = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+          const moveX = Math.max(-5, Math.min(5, normX * 5));
+          const moveY = Math.max(-4, Math.min(4, normY * 4));
+          wrap.style.transform = `translate3d(${moveX.toFixed(2)}px, ${moveY.toFixed(2)}px, 0)`;
+        });
+
+        wrap.addEventListener('mouseleave', () => {
+          wrap.style.transform = 'translate3d(0, 0, 0)';
+        });
+
+        btn.addEventListener('click', (e) => {
+          if (reducedQuery.matches) return;
+          const rect = btn.getBoundingClientRect();
+          const hasPointer = e.clientX !== 0 || e.clientY !== 0;
+          const x = hasPointer ? e.clientX - rect.left : rect.width / 2;
+          const y = hasPointer ? e.clientY - rect.top : rect.height / 2;
+
+          const ripple = document.createElement('span');
+          ripple.className = 'btn-ripple';
+          ripple.style.left = `${x}px`;
+          ripple.style.top = `${y}px`;
+          btn.appendChild(ripple);
+          ripple.addEventListener('animationend', () => ripple.remove(), { once: true });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

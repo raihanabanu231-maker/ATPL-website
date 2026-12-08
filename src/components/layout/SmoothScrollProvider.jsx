@@ -36,13 +36,13 @@ export function SmoothScrollProvider({ children, currentView }) {
     try {
       lsInstance = new LocomotiveScroll({
         lenisOptions: {
-          duration: prefersReducedMotion ? 0.01 : 1.15,
+          duration: prefersReducedMotion ? 0.01 : 0.75,
           easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
           orientation: 'vertical',
           gestureOrientation: 'vertical',
           smoothWheel: !prefersReducedMotion,
-          wheelMultiplier: 1.0,
-          touchMultiplier: 1.25,
+          wheelMultiplier: 0.95,
+          touchMultiplier: 1.15,
           syncTouch: false, // native touch handling on mobile
           autoResize: true,
         },

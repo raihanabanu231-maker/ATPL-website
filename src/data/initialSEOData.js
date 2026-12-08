@@ -100,28 +100,6 @@ export const INITIAL_SEO_DATA = {
       ogImage: 'https://atplgroup.com/og-image.png',
       structuredDataType: 'Product'
     },
-    solutions: {
-      id: 'solutions',
-      name: 'Industry Solutions',
-      route: '/solutions',
-      title: 'Industry 4.0 Solutions | Automotive, Pharma, FMCG & Logistics | ATPL',
-      description: 'Tailored industrial automation solutions for Automotive Assembly, Pharmaceutical Compliance (21 CFR Part 11), FMCG High-Speed Packaging, and Heavy Engineering.',
-      keywords: [
-        'Automotive Automation',
-        'Pharma 21 CFR Part 11',
-        'FMCG High Speed Packaging',
-        'Logistics Automation',
-        'Cold Chain RFID',
-        'WIP Tracking',
-        'Poka-Yoke Systems'
-      ],
-      canonical: 'https://atplgroup.com/solutions',
-      robots: 'index, follow',
-      ogTitle: 'End-to-End Industrial Solutions | ATPL Group',
-      ogDescription: 'Turnkey automation engineered specifically for automotive tier-1 suppliers, pharmaceutical manufacturers, and warehouse logistics.',
-      ogImage: 'https://atplgroup.com/og-image.png',
-      structuredDataType: 'Service'
-    },
     customers: {
       id: 'customers',
       name: 'Customers & Case Studies',

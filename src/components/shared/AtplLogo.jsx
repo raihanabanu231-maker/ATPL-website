@@ -5,13 +5,50 @@ import React from 'react';
  * Incorporates:
  * - Official ATPL Emblem: Electric Sky Blue & Deep Teal Bow Facets, Charcoal Arrow & Signature Coral Arc
  */
-export const AtplLogo = ({ 
-  size = 38, 
-  className = '', 
-  showText = false, 
+export const AtplLogo = ({
+  size = 38,
+  className = '',
+  showText = false,
   lightText = false,
-  onClick = undefined 
+  onClick = undefined
 }) => {
+  if (showText) {
+    const imgHeight = Math.max(30, size);
+    return (
+      <div
+        onClick={onClick}
+        style={{
+          display: 'inline-flex',
+          alignItems: 'center',
+          cursor: onClick ? 'pointer' : 'default',
+          userSelect: 'none',
+          ...(lightText
+            ? {
+                backgroundColor: '#ffffff',
+                padding: '6px 12px',
+                borderRadius: '10px',
+                boxShadow: '0 2px 10px rgba(0, 0, 0, 0.25)'
+              }
+            : {})
+        }}
+        className={className}
+      >
+        <img
+          src="/atpl-official-logo.png"
+          alt="Archery Technocrats — Target Perfection"
+          style={{
+            height: `${imgHeight}px`,
+            width: 'auto',
+            maxWidth: '280px',
+            objectFit: 'contain',
+            display: 'block',
+            ...(lightText ? {} : { mixBlendMode: 'multiply', filter: 'brightness(1.04) contrast(1.05)' })
+          }}
+        />
+      </div>
+    );
+  }
+
   return (
     <div 
       onClick={onClick}

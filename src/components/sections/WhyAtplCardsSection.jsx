@@ -1191,7 +1191,7 @@ const ExpandedDetailModal = memo(({ card, onClose }) => {
             padding: '1rem'
           }}>
             <div style={{ fontSize: '11px', fontWeight: 700, color: '#64748b', textTransform: 'uppercase', marginBottom: '6px' }}>
-              Verified Production Stack
+              Production Deployment Stack
             </div>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
               {card.expandedData.techStack.map(tech => (

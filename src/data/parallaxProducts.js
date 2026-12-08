@@ -27,7 +27,7 @@ export const PARALLAX_PRODUCTS = [
     title: "Sub-8ms AI Computer Vision",
     category: "MACHINE VISION",
     badge: "DEEP LEARNING QC",
-    view: "solutions",
+    view: "software",
     thumbnail: "/assets/images/hw_electronics_qc.jpg",
     description: "Cognitive cameras verifying 2D DataMatrix grading, connector seating, and torque marks inline."
   },

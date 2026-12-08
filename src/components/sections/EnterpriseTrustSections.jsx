@@ -11,9 +11,7 @@ import {
   ShieldCheck,
   Award,
   ChevronDown,
-  Clock,
-  ArrowRight,
-  AlertCircle
+  ArrowRight
 } from 'lucide-react';
 
 /**
@@ -201,7 +199,7 @@ export const CertificationsAndSlaSection = () => {
       id="certifications-sla-faq"
       aria-label="Certifications, SLA terms and buyer FAQs"
       style={{
-        padding: 'clamp(3rem, 5vw, 4.5rem) clamp(1rem, 3vw, 2.5rem)',
+        padding: 'clamp(2.5rem, 4vw, 3.5rem) clamp(1rem, 3vw, 2.5rem)',
         backgroundColor: '#ffffff'
       }}
     >
@@ -228,37 +226,6 @@ export const CertificationsAndSlaSection = () => {
               </div>
               <p style={{ margin: 0, fontSize: '0.84rem', color: '#475569', lineHeight: 1.5 }}>
                 Quality system framework covering software engineering, AIDC staging, and plant commissioning.
-              </p>
-            </div>
-
-            {/* CONTENT_TODO: Verify 21 CFR Part 11 compliance status */}
-            <div style={{ padding: '1rem 1.15rem', borderRadius: '12px', backgroundColor: '#fffbeb', border: '1px solid #fde68a' }}>
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '0.35rem' }}>
-                <strong style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem', color: '#0f172a', fontSize: '0.95rem' }}>
-                  <AlertCircle size={16} color="#b45309" />
-                  <span>21 CFR Part 11 Electronic Audit Readiness</span>
-                </strong>
-                <span style={{ fontSize: '0.72rem', fontWeight: 700, padding: '2px 8px', borderRadius: '999px', backgroundColor: '#fef3c7', color: '#92400e', border: '1px solid #fcd34d' }}>
-                  Verification Required
-                </span>
-              </div>
-              <p style={{ margin: 0, fontSize: '0.84rem', color: '#78350f', lineHeight: 1.5 }}>
-                Placeholder capability notice: CSV validation packs for pharmaceutical electronic signatures are supplied only following formal audit review.
-              </p>
-            </div>
-
-            <div style={{ padding: '1rem 1.15rem', borderRadius: '12px', backgroundColor: '#f8fafc', border: '1px solid #cbd5e1' }}>
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '0.35rem' }}>
-                <strong style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem', color: '#0f172a', fontSize: '0.95rem' }}>
-                  <Clock size={16} color="#0071ba" />
-                  <span>Support &amp; AMC SLA Terms</span>
-                </strong>
-                <span style={{ fontSize: '0.72rem', fontWeight: 700, padding: '2px 8px', borderRadius: '999px', backgroundColor: '#ecfdf5', color: '#065f46', border: '1px solid #a7f3d0' }}>
-                  {ATPL_STATS.sla.shortBadgeDisplay} On-Site
-                </span>
-              </div>
-              <p style={{ margin: 0, fontSize: '0.84rem', color: '#475569', lineHeight: 1.5 }}>
-                {ATPL_STATS.sla.region} priority dispatch, preventive quarterly calibration, and standby loaner units per AMC tier.
               </p>
             </div>
           </div>
