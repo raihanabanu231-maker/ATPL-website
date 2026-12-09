@@ -1,38 +1,15 @@
-import React, { useState, useRef, useMemo, useEffect, useCallback } from 'react';
+import React, { useState, useRef, useMemo, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useApp } from '../../context/AppContext';
-import {
-  Sparkles,
-  Play,
-  Pause,
-  Maximize2,
-  X,
-  ArrowRight,
-  ShieldCheck,
-  Cpu,
-  Layers,
-  Search,
-  Filter,
-  Sliders,
-  CheckCircle2,
-  ExternalLink,
-  Wifi,
-  Zap,
-  Activity
-} from 'lucide-react';
-import { SpotlightCard } from '../ui/spotlight-card';
-import { ShineBadge } from '../ui/shine-badge';
-import { MagneticButton } from '../ui/magnetic-button';
-import { GlowEffect } from '../ui/glow-effect';
+import { ArrowRight, Maximize2, X, Search } from 'lucide-react';
 import { NumberTicker } from '../ui/number-ticker';
-import { ScrollReveal } from '../ui/scroll-reveal';
 
-// Master catalog of all 20 authentic 360° video products
+// Master catalog of all authentic 360° video products
 const ALL_HARDWARE_VIDEO_PRODUCTS = [
   // 1. SCANNERS
   {
     id: 'vid-hw-scanner-wired',
-    title: 'ATPL Wired Scanner 1D / 2D',
+    title: 'Honeywell Mobile Computer',
     subtitle: 'Superior High-Accuracy Workstation & Dispatch Imager',
     category: 'scanners',
     categoryName: 'Scanning',
@@ -57,7 +34,7 @@ const ALL_HARDWARE_VIDEO_PRODUCTS = [
   },
   {
     id: 'vid-hw-scanner-cordless',
-    title: 'ATPL Wireless Scanner with Smart Cradle',
+    title: 'Honeywell Wireless Scanner 1D / 2D',
     subtitle: 'Freedom of Movement for POS, Conveyors & Warehouses',
     category: 'scanners',
     categoryName: 'Scanning',
@@ -82,7 +59,7 @@ const ALL_HARDWARE_VIDEO_PRODUCTS = [
   },
   {
     id: 'vid-hw-scanner-dpm',
-    title: 'ATPL Industrial DPM Scanner',
+    title: 'Honeywell DPM Scanner',
     subtitle: 'Direct Part Mark Imager with Multi-Illumination Dome',
     category: 'scanners',
     categoryName: 'Scanning',
@@ -107,7 +84,7 @@ const ALL_HARDWARE_VIDEO_PRODUCTS = [
   },
   {
     id: 'vid-hw-scanner-conveyor',
-    title: 'ATPL Fixed Conveyor Vision Scanner',
+    title: 'Honeywell Fixed Conveyor Vision Scanner',
     subtitle: 'Built-in AI Technology & High-Speed In-Motion Reading',
     category: 'plc',
     categoryName: 'Machine Vision',
@@ -134,7 +111,7 @@ const ALL_HARDWARE_VIDEO_PRODUCTS = [
   // 2. PRINTERS
   {
     id: 'vid-hw-printer-industrial',
-    title: 'Industrial Heavy-Duty Barcode Printer',
+    title: 'Honeywell PD45',
     subtitle: '24/7 Precision Solid-Die-Cast Chassis & In-Line Verifier',
     category: 'printers',
     categoryName: 'Printers',
@@ -159,7 +136,7 @@ const ALL_HARDWARE_VIDEO_PRODUCTS = [
   },
   {
     id: 'vid-hw-printer-rfid',
-    title: 'ATPL RFID Industrial Printer & Encoder',
+    title: 'Printronix RFID Printer',
     subtitle: 'High-Speed Encoding for Standard Labels & On-Metal Tags',
     category: 'printers',
     categoryName: 'Printers',
@@ -184,7 +161,7 @@ const ALL_HARDWARE_VIDEO_PRODUCTS = [
   },
   {
     id: 'vid-hw-printer-mobile',
-    title: 'ATPL Portable Mobile Barcode Printer',
+    title: 'Honeywell Mobile Printer',
     subtitle: 'Point-of-Activity Belt-Clip Printing for Rugged Crews',
     category: 'printers',
     categoryName: 'Printers',
@@ -209,7 +186,7 @@ const ALL_HARDWARE_VIDEO_PRODUCTS = [
   },
   {
     id: 'vid-hw-printer-desktop',
-    title: 'ATPL Desktop Barcode Printer',
+    title: 'TSC Desktop Printer',
     subtitle: 'Affordable High-Volume Daily Identification & Shipping',
     category: 'printers',
     categoryName: 'Printers',
@@ -234,7 +211,7 @@ const ALL_HARDWARE_VIDEO_PRODUCTS = [
   },
   {
     id: 'vid-hw-printer-idcard',
-    title: 'ATPL Security Retransfer ID Card Printer',
+    title: 'HID Fargo HDP6600',
     subtitle: 'High-Security Dual-Sided RFID & Smart Badge Issuance',
     category: 'printers',
     categoryName: 'Printers',
@@ -261,7 +238,7 @@ const ALL_HARDWARE_VIDEO_PRODUCTS = [
   // 3. MOBILITY
   {
     id: 'vid-hw-mobility-rugged',
-    title: 'Android Enterprise Rugged Device',
+    title: 'Honeywell Rugged Device',
     subtitle: 'Full-Touch + Physical Keypad with 15.2m Read Range',
     category: 'mobility',
     categoryName: 'Mobility Edge',
@@ -286,7 +263,7 @@ const ALL_HARDWARE_VIDEO_PRODUCTS = [
   },
   {
     id: 'vid-hw-mobility-field',
-    title: 'Mobility Edge Enterprise Touch PDA',
+    title: 'Honeywell Field Mobility Device',
     subtitle: 'Qualcomm-Powered Ultra-Slim Scalable Mobile Platform',
     category: 'mobility',
     categoryName: 'Mobility Edge',
@@ -311,7 +288,7 @@ const ALL_HARDWARE_VIDEO_PRODUCTS = [
   },
   {
     id: 'vid-hw-mobility-cold-storage',
-    title: 'Cold Storage & Hazardous Zone Terminal',
+    title: 'Honeywell Cold Storage Device',
     subtitle: 'Built for -30°C Freezers & Explosive Atmospheres',
     category: 'mobility',
     categoryName: 'Mobility Edge',
@@ -337,7 +314,7 @@ const ALL_HARDWARE_VIDEO_PRODUCTS = [
   {
     id: 'vid-hw-mobility-tablet',
     title: 'ATPL Rugged Industrial Tablet',
-    subtitle: 'Supervisor & Shopfloor Workflow Tablet with Vehicle Docks',
+    subtitle: 'Honeywell Industrial Tablet',
     category: 'mobility',
     categoryName: 'Mobility Edge',
     oem: 'ATPL Solutions',
@@ -363,7 +340,7 @@ const ALL_HARDWARE_VIDEO_PRODUCTS = [
   // 4. RFID
   {
     id: 'vid-hw-rfid-antenna',
-    title: 'Industrial RFID Flat Panel Antenna & Tags',
+    title: 'Zebra RFID Antenna & Omni-ID Max Tags',
     subtitle: 'Vibration-Proof Antennas with Water & Chemical Resistant Tags',
     category: 'rfid',
     categoryName: 'RFID Portals',
@@ -390,7 +367,7 @@ const ALL_HARDWARE_VIDEO_PRODUCTS = [
   // 5. MARKING / DPM
   {
     id: 'vid-hw-marking-fiber',
-    title: 'Fiber Laser Marking Machine Galvo Head',
+    title: 'Fiber Laser Marking',
     subtitle: 'Chiller-Free High-Speed Traceability for Metals & Cast Iron',
     category: 'marking',
     categoryName: 'DPM Marking',
@@ -415,7 +392,7 @@ const ALL_HARDWARE_VIDEO_PRODUCTS = [
   },
   {
     id: 'vid-hw-marking-uv',
-    title: 'UV Cold Laser Hyperfine Marking Module',
+    title: 'UV Laser Marking',
     subtitle: 'Photochemical Cold Etch for Medical Devices & Polymers',
     category: 'marking',
     categoryName: 'DPM Marking',
@@ -440,7 +417,7 @@ const ALL_HARDWARE_VIDEO_PRODUCTS = [
   },
   {
     id: 'vid-hw-marking-dotpeen',
-    title: 'Industrial Dot Peen Pin Marking Station',
+    title: 'Pin Marking',
     subtitle: 'Deep Electromechanical Carbide Stylus Metal Indentation',
     category: 'marking',
     categoryName: 'DPM Marking',
@@ -467,7 +444,7 @@ const ALL_HARDWARE_VIDEO_PRODUCTS = [
   // 6. TOUCH & AUTOMATION
   {
     id: 'vid-hw-touch-industrial',
-    title: 'Heavy-Duty Industrial Fanless Touch PC',
+    title: 'Honeywell Industrial Touch System',
     subtitle: 'IP66 Waterproof Seamless Panel for Shopfloor MES & SCADA',
     category: 'touch',
     categoryName: 'Touch Systems',
@@ -492,7 +469,7 @@ const ALL_HARDWARE_VIDEO_PRODUCTS = [
   },
   {
     id: 'vid-hw-kiosk-modular',
-    title: 'ATPL Modular Smart Factory Kiosk System',
+    title: 'Kiosk System',
     subtitle: 'Gate Pass, Truck Weighbridge & Assembly Job Card Station',
     category: 'kiosk',
     categoryName: 'Kiosks',
@@ -519,7 +496,7 @@ const ALL_HARDWARE_VIDEO_PRODUCTS = [
   // 7. WEARABLE VOICE
   {
     id: 'vid-hw-voice-headset',
-    title: 'ATPL Voice Devices & Headset Solutions',
+    title: 'Honeywell Vocollect SRX3',
     subtitle: 'Hands-Free Multilingual Speech Picking for High-Rack Warehouses',
     category: 'voice',
     categoryName: 'Wearable Voice',
@@ -546,8 +523,7 @@ const ALL_HARDWARE_VIDEO_PRODUCTS = [
 
 /**
  * Global Hardware Decoder Manager
- * Chrome/Chromium has a strict hardware limit on concurrent active video decoder sessions (Direct3D11 / Media Foundation).
- * Retaining more than 6 active decoders causes subsequent video decoders to stall (paused=false, currentTime=0).
+ * Chrome/Chromium limits concurrent active video decoder sessions.
  * This manager caps concurrent mounted <video> elements to 6.
  * Off-screen or waiting cards display the static first-frame .jpg poster.
  */
@@ -584,18 +560,13 @@ function releaseDecoderSlot(id) {
 
 /**
  * TurntableVideoPlayer
- * High-performance 360° video turntable player:
- * - Pre-loads 300px before entering viewport (rootMargin: '300px', threshold: 0).
- * - 2-second grace period before unmounting out-of-view videos to prevent thrashing during scrolling.
- * - preload="auto" for smooth buffer-ahead playback without stalling.
- * - Isolated playbackSpeed updates without tearing down or reloading the video element.
- * - Clean composite stack with no backdrop blur over the playing video surface.
+ * 360° video turntable player with viewport-aware mounting,
+ * decoder slot limiting, and isolated playback speed updates.
  */
 const TurntableVideoPlayer = ({
   src = '/assets/videos/rotating_optimized.mp4',
   poster,
   playbackSpeed = 1,
-  accentColor = '#00f0ff',
   inModal = false,
   title = ''
 }) => {
@@ -604,21 +575,19 @@ const TurntableVideoPlayer = ({
   const videoRef = useRef(null);
   const leaveTimeoutRef = useRef(null);
 
-  // Store playbackSpeed in a ref updated on every render
   const speedRef = useRef(playbackSpeed);
   speedRef.current = playbackSpeed;
 
   const [inView, setInView] = useState(inModal);
   const [hasSlot, setHasSlot] = useState(inModal);
 
-  // Derive first-frame poster URL if not provided directly
   const posterUrl = useMemo(() => {
     if (poster) return poster;
     if (!src) return '';
     return src.replace('/assets/videos/', '/assets/videos/posters/').replace(/\.mp4$/, '.jpg');
   }, [poster, src]);
 
-  // Strict visible-only IntersectionObserver (plays video only when visible in viewport)
+  // Visible-only IntersectionObserver
   useEffect(() => {
     if (inModal) {
       setInView(true);
@@ -707,8 +676,7 @@ const TurntableVideoPlayer = ({
 
   const shouldMountVideo = inView && hasSlot;
 
-  // Video playback lifecycle: depends ONLY on [shouldMountVideo, src]
-  // StrictMode-safe cleanup: pauses immediately, but only frees src if element actually disconnected from DOM
+  // Video playback lifecycle
   useEffect(() => {
     if (!shouldMountVideo) return;
     const v = videoRef.current;
@@ -743,7 +711,7 @@ const TurntableVideoPlayer = ({
     };
   }, [shouldMountVideo, src]);
 
-  // Dynamic playback rate sync: only sets playbackRate without reloading
+  // Playback rate sync without reloading
   useEffect(() => {
     if (videoRef.current) {
       videoRef.current.playbackRate = playbackSpeed;
@@ -832,7 +800,7 @@ export const HardwareVideoMatrixGrid = ({
     if (onCategoryChange) onCategoryChange(catId);
   };
   const [searchQuery, setSearchQuery] = useState('');
-  const [playbackSpeed, setPlaybackSpeed] = useState(1);
+  const [playbackSpeed] = useState(1);
   const [activeModalProduct, setActiveModalProduct] = useState(null);
 
   const categories = [
@@ -848,15 +816,16 @@ export const HardwareVideoMatrixGrid = ({
     { id: 'voice', label: 'Wearable Voice' }
   ];
 
-  // Filter products by category and search
   const filteredProducts = useMemo(() => {
-    return ALL_HARDWARE_VIDEO_PRODUCTS.filter(item => {
+    const q = searchQuery.toLowerCase();
+    return ALL_HARDWARE_VIDEO_PRODUCTS.filter((item) => {
       const matchesCat = selectedCategory === 'all' || item.category === selectedCategory;
-      const matchesSearch = !searchQuery ||
-        item.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        item.subtitle.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        item.oem.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        item.tags.some(t => t.toLowerCase().includes(searchQuery.toLowerCase()));
+      const matchesSearch =
+        !q ||
+        item.title.toLowerCase().includes(q) ||
+        item.subtitle.toLowerCase().includes(q) ||
+        item.oem.toLowerCase().includes(q) ||
+        item.tags.some((t) => t.toLowerCase().includes(q));
       return matchesCat && matchesSearch;
     });
   }, [selectedCategory, searchQuery]);
@@ -864,80 +833,47 @@ export const HardwareVideoMatrixGrid = ({
   return (
     <div id="hardware-360-matrix" style={{ marginTop: '0.5rem', marginBottom: '4rem', position: 'relative' }}>
 
-      {/* SECTION HEADER & TELEMETRY BADGE */}
+      {/* SECTION HEADER */}
       {!hideHeader && (
-      <div style={{ textAlign: 'center', marginBottom: '2.5rem', position: 'relative' }}>
-        {/* Soft Ambient Radial Lighting behind header */}
-        <div
-          style={{
-            position: 'absolute',
-            top: '-50%',
-            left: '50%',
-            transform: 'translateX(-50%)',
-            width: 'min(90vw, 750px)',
-            height: '350px',
-            background: 'radial-gradient(ellipse at center, rgba(0, 113, 186, 0.12) 0%, rgba(2, 132, 199, 0.05) 45%, transparent 70%)',
-            filter: 'blur(50px)',
-            pointerEvents: 'none',
-            zIndex: 0
-          }}
-        />
+        <div style={{ textAlign: 'center', marginBottom: '2.5rem', position: 'relative' }}>
+          <div
+            style={{
+              position: 'absolute',
+              top: '-50%',
+              left: '50%',
+              transform: 'translateX(-50%)',
+              width: 'min(90vw, 750px)',
+              height: '350px',
+              background: 'radial-gradient(ellipse at center, rgba(0, 113, 186, 0.12) 0%, rgba(2, 132, 199, 0.05) 45%, transparent 70%)',
+              filter: 'blur(50px)',
+              pointerEvents: 'none',
+              zIndex: 0
+            }}
+          />
 
-        <div style={{ position: 'relative', zIndex: 1 }}>
-          <h2 style={{
-            fontSize: 'clamp(2.1rem, 4vw, 3.2rem)',
-            fontWeight: 900,
-            letterSpacing: '-0.03em',
-            color: '#0f172a',
-            lineHeight: 1.15,
-            margin: '0 0 0.85rem 0'
-          }}>
-            Every Industrial Rig. <span style={{
-              color: '#0071ba'
-            }}>Full 360° Studio Showcase.</span>
-          </h2>
+          <div style={{ position: 'relative', zIndex: 1 }}>
+            <h2 style={{
+              fontSize: 'clamp(2.1rem, 4vw, 3.2rem)',
+              fontWeight: 900,
+              letterSpacing: '-0.03em',
+              color: '#0f172a',
+              lineHeight: 1.15,
+              margin: '0 0 0.85rem 0'
+            }}>
+              Every Industrial Rig. <span style={{ color: '#0071ba' }}>Full 360° Studio Showcase.</span>
+            </h2>
 
-          <p style={{
-            color: '#475569',
-            fontSize: 'clamp(0.95rem, 1.2vw, 1.08rem)',
-            maxWidth: '820px',
-            margin: '0 auto 1.5rem auto',
-            lineHeight: 1.6
-          }}>
-            Inspect our flagship barcode scanners, industrial printers, rugged Android computers, RAIN RFID panels, and laser markers from every single angle in authentic 60 FPS slow-motion turntable capture.
-          </p>
-
-          {/* Quick Telemetry Trust Chips */}
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px', flexWrap: 'wrap' }}>
-            {[
-              '20+ Studio Turntables',
-              '60 FPS Slow-Motion',
-              'Drop-Tested IP68 Hardware',
-              '<4-Hr Guaranteed Spare Dispatch'
-            ].map((chip, idx) => (
-              <span
-                key={idx}
-                style={{
-                  fontSize: '11.5px',
-                  fontWeight: 700,
-                  color: '#0f172a',
-                  backgroundColor: '#ffffff',
-                  border: '1.5px solid #e2e8f0',
-                  boxShadow: '0 1px 3px rgba(0, 0, 0, 0.04)',
-                  padding: '4px 12px',
-                  borderRadius: '999px',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '6px'
-                }}
-              >
-                <span style={{ width: '5px', height: '5px', borderRadius: '50%', backgroundColor: '#0071ba' }} />
-                <span>{chip}</span>
-              </span>
-            ))}
+            <p style={{
+              color: '#475569',
+              fontSize: 'clamp(0.95rem, 1.2vw, 1.08rem)',
+              maxWidth: '820px',
+              margin: '0 auto 1.5rem auto',
+              lineHeight: 1.6
+            }}>
+              Inspect our flagship barcode scanners, industrial printers, rugged Android computers, RAIN RFID panels, and laser markers from every single angle in authentic 60 FPS slow-motion turntable capture.
+            </p>
           </div>
         </div>
-      </div>
       )}
 
       {/* FILTER CONTROLS & SEARCH BAR */}
@@ -952,9 +888,8 @@ export const HardwareVideoMatrixGrid = ({
         border: '1.5px solid #e2e8f0',
         boxShadow: '0 4px 20px rgba(0, 50, 100, 0.05)'
       }}>
-        {/* Category Pills Row */}
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem', alignItems: 'center' }}>
-          {categories.map(cat => {
+          {categories.map((cat) => {
             const isSelected = selectedCategory === cat.id;
 
             return (
@@ -972,9 +907,7 @@ export const HardwareVideoMatrixGrid = ({
                   cursor: 'pointer',
                   transition: 'all 0.22s cubic-bezier(0.16, 1, 0.3, 1)',
                   border: isSelected ? '1.5px solid #005a96' : '1px solid #e2e8f0',
-                  background: isSelected
-                    ? '#0071ba'
-                    : '#ffffff',
+                  background: isSelected ? '#0071ba' : '#ffffff',
                   color: isSelected ? '#ffffff' : '#0f172a',
                   boxShadow: isSelected ? '0 4px 12px rgba(0, 113, 186, 0.25)' : '0 1px 3px rgba(0, 0, 0, 0.03)'
                 }}
@@ -999,9 +932,7 @@ export const HardwareVideoMatrixGrid = ({
           })}
         </div>
 
-        {/* Search Bar */}
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '1rem', flexWrap: 'wrap', paddingTop: '0.75rem', borderTop: '1px solid #e2e8f0' }}>
-          {/* Search Input */}
           <div style={{ position: 'relative', display: 'flex', alignItems: 'center', flex: '1 1 260px', maxWidth: '420px' }}>
             <Search size={14} style={{ position: 'absolute', left: '12px', color: '#64748b' }} />
             <input
@@ -1052,10 +983,7 @@ export const HardwareVideoMatrixGrid = ({
               exit={{ opacity: 0, scale: 0.96 }}
               transition={{ duration: 0.25, delay: Math.min(idx * 0.02, 0.2) }}
               whileHover={{ y: -6, transition: { duration: 0.2 } }}
-              style={{
-                display: 'flex',
-                width: '100%'
-              }}
+              style={{ display: 'flex', width: '100%' }}
             >
               <div
                 data-card-index={idx}
@@ -1084,22 +1012,8 @@ export const HardwareVideoMatrixGrid = ({
                   e.currentTarget.style.transform = 'translateY(0)';
                 }}
               >
-                {/* CARD HEADER: OEM & Category Badge */}
+                {/* CARD HEADER */}
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem', marginBottom: '0.9rem', position: 'relative', zIndex: 2 }}>
-                  <span style={{
-                    fontSize: '0.70rem',
-                    letterSpacing: '0.07em',
-                    textTransform: 'uppercase',
-                    fontWeight: 800,
-                    color: '#0071ba',
-                    backgroundColor: '#eff6ff',
-                    padding: '3px 10px',
-                    borderRadius: '6px',
-                    border: '1px solid #bfdbfe'
-                  }}>
-                    {product.oem}
-                  </span>
-
                   <span style={{
                     fontSize: '0.70rem',
                     fontWeight: 700,
@@ -1118,7 +1032,7 @@ export const HardwareVideoMatrixGrid = ({
                   </span>
                 </div>
 
-                {/* 360° TURNTABLE VIDEO BOX (Clean Light-Framed Studio Viewport) */}
+                {/* 360° VIDEO BOX */}
                 <div
                   onClick={() => setActiveModalProduct(product)}
                   style={{
@@ -1151,7 +1065,6 @@ export const HardwareVideoMatrixGrid = ({
                     justifyContent: 'center',
                     filter: 'brightness(1.12) contrast(1.03)'
                   }}>
-                    {/* Top-Right Clean Glass Expand Button */}
                     <div style={{
                       position: 'absolute',
                       top: '8px',
@@ -1165,23 +1078,20 @@ export const HardwareVideoMatrixGrid = ({
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
-                      boxShadow: '0 2px 8px rgba(15, 23, 42, 0.14)',
-                      transition: 'all 0.2s ease'
+                      boxShadow: '0 2px 8px rgba(15, 23, 42, 0.14)'
                     }}>
                       <Maximize2 size={12} />
                     </div>
 
-                    {/* 360° Slow-Motion Authentic Video Player with Viewport Stream Optimization */}
                     <TurntableVideoPlayer
                       src={product.videoUrl}
                       playbackSpeed={playbackSpeed}
-                      accentColor={product.accentColor}
                       title={product.title}
                     />
                   </div>
                 </div>
 
-                {/* PRODUCT TITLE & SUBTITLE */}
+                {/* TITLE & SUBTITLE */}
                 <h3 style={{
                   fontSize: '1.18rem',
                   fontWeight: 900,
@@ -1202,7 +1112,7 @@ export const HardwareVideoMatrixGrid = ({
                   {product.subtitle}
                 </p>
 
-                {/* KEY TAG PILLS */}
+                {/* TAG PILLS */}
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem', marginBottom: '1.1rem' }}>
                   {product.tags.slice(0, 3).map((tag, tIdx) => (
                     <span
@@ -1222,7 +1132,7 @@ export const HardwareVideoMatrixGrid = ({
                   ))}
                 </div>
 
-                {/* TELEMETRY STATS GRID (NumberTicker powered) */}
+                {/* SPEC STATS */}
                 <div style={{
                   display: 'grid',
                   gridTemplateColumns: '1fr 1fr',
@@ -1315,7 +1225,6 @@ export const HardwareVideoMatrixGrid = ({
                     <ArrowRight size={13} />
                   </button>
                 </div>
-
               </div>
             </motion.div>
           ))}
@@ -1363,7 +1272,6 @@ export const HardwareVideoMatrixGrid = ({
                 overflowY: 'auto'
               }}
             >
-              {/* Close Button */}
               <button
                 onClick={() => setActiveModalProduct(null)}
                 style={{
@@ -1385,10 +1293,9 @@ export const HardwareVideoMatrixGrid = ({
                 <X size={18} />
               </button>
 
-              {/* Modal Content Grid */}
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '2rem', alignItems: 'center' }}>
 
-                {/* Left: Big Turntable Video Display */}
+                {/* Left: Big Turntable Video */}
                 <div>
                   <div style={{
                     width: '100%',
@@ -1405,14 +1312,13 @@ export const HardwareVideoMatrixGrid = ({
                     <TurntableVideoPlayer
                       src={activeModalProduct.videoUrl}
                       playbackSpeed={playbackSpeed}
-                      accentColor={activeModalProduct.accentColor}
                       inModal={true}
                       title={activeModalProduct.title}
                     />
                   </div>
                 </div>
 
-                {/* Right: Technical Specifications & OEM Integration */}
+                {/* Right: Specs */}
                 <div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.5rem' }}>
                     <span style={{
@@ -1435,7 +1341,6 @@ export const HardwareVideoMatrixGrid = ({
                     {activeModalProduct.subtitle}
                   </p>
 
-                  {/* Blueprint Specifications */}
                   <div style={{
                     borderRadius: '12px',
                     background: '#f8fafc',
@@ -1467,7 +1372,6 @@ export const HardwareVideoMatrixGrid = ({
                     </div>
                   </div>
 
-                  {/* Action Buttons */}
                   <div style={{ display: 'flex', gap: '0.75rem' }}>
                     <button
                       onClick={() => {
@@ -1492,21 +1396,18 @@ export const HardwareVideoMatrixGrid = ({
                         borderRadius: '10px'
                       }}
                     >
-                      <span>Request Enterprise Quote & Demo</span>
+                      <span>Request Enterprise Quote &amp; Demo</span>
                       <ArrowRight size={16} />
                     </button>
                   </div>
-
                 </div>
-
               </div>
-
             </motion.div>
           </motion.div>
         )}
       </AnimatePresence>
-
     </div>
   );
 };
 
+export default HardwareVideoMatrixGrid;

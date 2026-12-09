@@ -2,6 +2,7 @@ import express from 'express';
 import cors from 'cors';
 import crypto from 'crypto';
 import dotenv from 'dotenv';
+import { registerHardwareRoutes } from './hardwareRoutes.js';
 import { neon } from '@neondatabase/serverless';
 import { INITIAL_INSIGHTS_POSTS } from '../src/data/seedInsightsPosts.js';
 
@@ -13,17 +14,12 @@ const DB_URL = process.env.DATABASE_URL || process.env.VITE_NEON_DATABASE_URL ||
 const ADMIN_EMAIL = (process.env.ADMIN_EMAIL || 'admin@atplgroup.com').trim().toLowerCase();
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || '';
 const ADMIN_TOKEN = process.env.ADMIN_TOKEN || (ADMIN_PASSWORD ? crypto.createHash('sha256').update(`${ADMIN_EMAIL}:${ADMIN_PASSWORD}`).digest('hex') : '');
-const CRM_API_URL = (process.env.CRM_API_URL || '').trim();
-const CRM_API_KEY = (process.env.CRM_API_KEY || '').trim();
-const CRM_API_AUTH_HEADER = (process.env.CRM_API_AUTH_HEADER || 'Authorization').trim();
 
 app.use(cors());
 app.use(express.json({ limit: '10mb' }));
 
 // In-Memory store fallback for ultra-fast response and offline development
 let inMemoryPosts = [...INITIAL_INSIGHTS_POSTS];
-let inMemorySeo = null;
-const inMemoryLeads = [];
 
 let sql = null;
 try {
@@ -91,13 +87,6 @@ const initDatabase = async () => {
         id SERIAL PRIMARY KEY,
         email TEXT UNIQUE NOT NULL,
         created_at TIMESTAMPTZ DEFAULT NOW()
-      );
-    `;
-    await sql`
-      CREATE TABLE IF NOT EXISTS seo_settings (
-        id VARCHAR(64) PRIMARY KEY,
-        payload JSONB NOT NULL,
-        updated_at TIMESTAMPTZ DEFAULT NOW()
       );
     `;
     console.log('✅ PostgreSQL tables verified.');
@@ -173,101 +162,24 @@ app.post('/api/admin/login', (req, res) => {
   });
 });
 
-/**
- * Forward submitted website enquiries to external CRM webhook/REST API when configured.
- * Configure CRM_API_URL (and optional CRM_API_KEY / CRM_API_AUTH_HEADER) once credentials are ready.
- */
-const forwardEnquiryToCrm = async (lead) => {
-  if (!CRM_API_URL) {
-    return { configured: false, synced: false };
-  }
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 8000);
-  try {
-    const headers = { 'Content-Type': 'application/json' };
-    if (CRM_API_KEY) {
-      headers[CRM_API_AUTH_HEADER] =
-        CRM_API_AUTH_HEADER.toLowerCase() === 'authorization' && !CRM_API_KEY.startsWith('Bearer ')
-          ? `Bearer ${CRM_API_KEY}`
-          : CRM_API_KEY;
-    }
-    const response = await fetch(CRM_API_URL, {
-      method: 'POST',
-      headers,
-      signal: controller.signal,
-      body: JSON.stringify({
-        fullName: lead.name || '',
-        email: lead.email || '',
-        phone: lead.phone || '',
-        source: lead.source || 'Website Enquiry',
-        solution: lead.solution || '',
-        submittedAt: new Date().toISOString()
-      })
-    });
-    if (!response.ok) {
-      return { configured: true, synced: false, status: response.status };
-    }
-    return { configured: true, synced: true };
-  } catch (err) {
-    return { configured: true, synced: false, error: err?.message || 'CRM request failed' };
-  } finally {
-    clearTimeout(timeout);
-  }
-};
-
-// Public Lead, Inquiry, and Newsletter Endpoints (Server-Side DB + CRM Forwarding)
+// Public Lead, Inquiry, and Newsletter Endpoints (Server-Side DB Access)
 app.post('/api/leads', async (req, res) => {
   const lead = req.body || {};
-  const cleanName = String(lead.name || '').trim();
-  const cleanEmail = String(lead.email || '').trim();
-  const cleanPhone = String(lead.phone || '').trim();
-
-  if (!cleanName || !cleanEmail || !cleanPhone) {
-    return res.status(400).json({ success: false, error: 'Full name, email, and phone number are required.' });
+  if (!sql) return res.json({ success: false, fallback: true });
+  try {
+    const result = await sql`
+      INSERT INTO leads (name, company, email, phone, solution, industry, notes, status, source)
+      VALUES (
+        ${lead.name || 'Anonymous'}, ${lead.company || ''}, ${lead.email || ''},
+        ${lead.phone || ''}, ${lead.solution || ''}, ${lead.industry || ''},
+        ${lead.notes || ''}, 'New', ${lead.source || 'Website Modal'}
+      )
+      RETURNING id, created_at;
+    `;
+    return res.status(201).json({ success: true, id: result[0]?.id });
+  } catch (err) {
+    return res.status(500).json({ success: false, error: err.message });
   }
-
-  const normalizedLead = {
-    id: `LEAD-${Date.now()}`,
-    name: cleanName,
-    company: String(lead.company || '').trim(),
-    email: cleanEmail,
-    phone: cleanPhone,
-    solution: String(lead.solution || 'Website Enquiry').trim(),
-    industry: String(lead.industry || '').trim(),
-    notes: String(lead.notes || '').trim(),
-    source: String(lead.source || 'Website Enquiry').trim(),
-    createdAt: new Date().toISOString()
-  };
-
-  let dbId = normalizedLead.id;
-  if (sql) {
-    try {
-      const result = await sql`
-        INSERT INTO leads (name, company, email, phone, solution, industry, notes, status, source)
-        VALUES (
-          ${normalizedLead.name}, ${normalizedLead.company}, ${normalizedLead.email},
-          ${normalizedLead.phone}, ${normalizedLead.solution}, ${normalizedLead.industry},
-          ${normalizedLead.notes}, 'New', ${normalizedLead.source}
-        )
-        RETURNING id, created_at;
-      `;
-      if (result[0]?.id) dbId = result[0].id;
-    } catch (err) {
-      console.warn('PostgreSQL lead insert warning (stored in memory fallback):', err.message);
-      inMemoryLeads.unshift(normalizedLead);
-    }
-  } else {
-    inMemoryLeads.unshift(normalizedLead);
-  }
-
-  const crmResult = await forwardEnquiryToCrm(normalizedLead);
-
-  return res.status(201).json({
-    success: true,
-    id: dbId,
-    crmConfigured: crmResult.configured,
-    crmSynced: crmResult.synced
-  });
 });
 
 app.post('/api/inquiries', async (req, res) => {
@@ -318,11 +230,6 @@ const verifyAdminAuth = (req, res, next) => {
   return res.status(401).json({ success: false, error: 'Unauthorized: Valid admin token required.' });
 };
 
-// Admin Token Verification Endpoint
-app.get('/api/admin/verify', verifyAdminAuth, (req, res) => {
-  return res.json({ success: true });
-});
-
 // 1. GET /api/insights - List posts with search, category filter, and pagination
 app.get('/api/insights', async (req, res) => {
   try {
@@ -359,7 +266,7 @@ app.get('/api/insights', async (req, res) => {
           }
           if (search && search.trim()) {
             const q = search.trim().toLowerCase();
-            formatted = formatted.filter(p => 
+            formatted = formatted.filter(p =>
               p.title?.toLowerCase().includes(q) ||
               p.excerpt?.toLowerCase().includes(q) ||
               p.author?.name?.toLowerCase().includes(q) ||
@@ -396,7 +303,7 @@ app.get('/api/insights', async (req, res) => {
     }
     if (search && search.trim()) {
       const q = search.trim().toLowerCase();
-      filtered = filtered.filter(p => 
+      filtered = filtered.filter(p =>
         p.title?.toLowerCase().includes(q) ||
         p.excerpt?.toLowerCase().includes(q) ||
         p.author?.name?.toLowerCase().includes(q) ||
@@ -432,7 +339,7 @@ app.get('/api/insights/sitemap.xml', async (req, res) => {
         if (rows && rows.length > 0) {
           posts = rows;
         }
-      } catch (e) {}
+      } catch (e) { }
     }
 
     const xml = `<?xml version="1.0" encoding="UTF-8"?>
@@ -510,7 +417,7 @@ app.get('/api/insights/:slug', async (req, res) => {
             author: typeof rows[0].author === 'string' ? JSON.parse(rows[0].author) : rows[0].author
           };
           // Increment view counter async
-          sql`UPDATE insights_posts SET views = views + 1 WHERE slug = ${slug}`.catch(() => {});
+          sql`UPDATE insights_posts SET views = views + 1 WHERE slug = ${slug}`.catch(() => { });
           return res.json({ success: true, post });
         }
       } catch (dbErr) {
@@ -684,54 +591,9 @@ app.post('/api/insights/seed', verifyAdminAuth, async (req, res) => {
   }
 });
 
-// 7. GET /api/seo - Read website SEO & keyword configuration (Public)
-app.get('/api/seo', async (req, res) => {
-  try {
-    if (sql) {
-      try {
-        const rows = await sql`SELECT payload FROM seo_settings WHERE id = 'default' LIMIT 1;`;
-        if (rows?.[0]?.payload) {
-          inMemorySeo = rows[0].payload;
-          return res.json({ success: true, seo: rows[0].payload });
-        }
-      } catch (dbErr) {
-        console.warn('PostgreSQL SEO read fallback:', dbErr.message);
-      }
-    }
-    return res.json({ success: true, seo: inMemorySeo });
-  } catch (err) {
-    return res.status(500).json({ success: false, error: err.message });
-  }
-});
-
-// 8. PUT /api/seo - Persist website SEO & keywords (Protected)
-app.put('/api/seo', verifyAdminAuth, async (req, res) => {
-  try {
-    const payload = req.body?.seo;
-    if (!payload || typeof payload !== 'object' || !payload.pages) {
-      return res.status(400).json({ success: false, error: 'Valid seo payload with pages map is required.' });
-    }
-    inMemorySeo = payload;
-    if (sql) {
-      try {
-        await sql`
-          INSERT INTO seo_settings (id, payload, updated_at)
-          VALUES ('default', ${JSON.stringify(payload)}::jsonb, NOW())
-          ON CONFLICT (id) DO UPDATE SET
-            payload = EXCLUDED.payload,
-            updated_at = NOW();
-        `;
-      } catch (dbErr) {
-        console.warn('PostgreSQL SEO write warning:', dbErr.message);
-      }
-    }
-    return res.json({ success: true, seo: inMemorySeo });
-  } catch (err) {
-    return res.status(500).json({ success: false, error: err.message });
-  }
-});
-
 // Start Server
+registerHardwareRoutes(app, { sql, verifyAdminAuth });
+
 app.listen(PORT, () => {
   console.log(`🚀 ATPL Insights Express API server listening on http://localhost:${PORT}`);
   initDatabase();

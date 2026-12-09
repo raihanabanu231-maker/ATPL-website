@@ -1,47 +1,38 @@
 import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
-import { 
-  Globe, 
-  ArrowLeft, 
-  LogOut, 
-  Save, 
+import {
+  Globe,
+  ArrowLeft,
+  LogOut,
+  Save,
   ExternalLink,
   ShieldCheck,
   FileText,
   Sliders,
-  Sparkles
+  Sparkles,
+  Cpu
 } from 'lucide-react';
 import { AdminSEOManager } from './AdminSEOManager';
 import { AdminInsightsManager } from './AdminInsightsManager';
+import { AdminHardwareManager } from './AdminHardwareManager';
 
 export const AdminLayout = () => {
-  const { 
-    setCurrentView, 
-    adminTab,
+  const {
+    setCurrentView,
+    authSession,
     logoutAdmin,
-    saveSEOToServer,
     addToast
   } = useApp();
 
-  const [activeTab, setActiveTab] = useState(adminTab === 'insights' ? 'insights' : 'seo'); // 'seo' | 'insights'
-  const [isSavingSeo, setIsSavingSeo] = useState(false);
+  const [activeTab, setActiveTab] = useState('insights'); // 'insights' | 'seo'
 
-  const handleSaveNotification = async () => {
-    setIsSavingSeo(true);
-    const serverSaved = saveSEOToServer ? await saveSEOToServer() : false;
-    setIsSavingSeo(false);
-    addToast(
-      'SEO Saved',
-      serverSaved
-        ? 'All page titles, meta descriptions, and keywords are saved to server & live across the site.'
-        : 'All page titles, meta descriptions, and keywords are applied locally in browser storage.',
-      'success'
-    );
+  const handleSaveNotification = () => {
+    addToast('SEO Saved', 'All page titles, meta descriptions, and keywords are live across the site.', 'success');
   };
 
   return (
     <div style={{ minHeight: '100vh', background: '#040812', display: 'flex', flexDirection: 'column' }}>
-      
+
       {/* Clean, Focused Admin Header */}
       <header style={{
         height: '66px',
@@ -61,10 +52,10 @@ export const AdminLayout = () => {
           <button
             onClick={() => setCurrentView('home')}
             className="btn btn-secondary btn-sm"
-            style={{ 
-              display: 'flex', 
-              alignItems: 'center', 
-              gap: '0.45rem', 
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '0.45rem',
               padding: '0.45rem 0.85rem',
               fontWeight: 600,
               fontSize: '0.82rem'
@@ -72,7 +63,7 @@ export const AdminLayout = () => {
             title="Return to Public Website"
           >
             <ArrowLeft size={16} />
-            <span>Back to Public Site</span>
+            <span>← Back to Public Site</span>
           </button>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
@@ -129,6 +120,27 @@ export const AdminLayout = () => {
           </button>
 
           <button
+            onClick={() => setActiveTab('hardware')}
+            style={{
+              background: activeTab === 'hardware' ? 'linear-gradient(135deg, #0071ba 0%, #00f0ff 100%)' : 'transparent',
+              color: activeTab === 'hardware' ? '#040812' : '#94a3b8',
+              fontWeight: activeTab === 'hardware' ? 800 : 600,
+              border: 'none',
+              padding: '0.45rem 1.1rem',
+              borderRadius: '8px',
+              fontSize: '0.82rem',
+              cursor: 'pointer',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '0.4rem',
+              transition: 'all 0.2s ease'
+            }}
+          >
+            <Cpu size={15} />
+            <span>Hardware</span>
+          </button>
+
+          <button
             onClick={() => setActiveTab('seo')}
             style={{
               background: activeTab === 'seo' ? 'linear-gradient(135deg, #0071ba 0%, #00f0ff 100%)' : 'transparent',
@@ -152,7 +164,7 @@ export const AdminLayout = () => {
 
         {/* Right: Actions & User Info */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem' }}>
-          
+
           <div style={{
             display: 'none',
             alignItems: 'center',
@@ -177,21 +189,19 @@ export const AdminLayout = () => {
           {activeTab === 'seo' && (
             <button
               onClick={handleSaveNotification}
-              disabled={isSavingSeo}
               className="btn btn-cyan btn-sm"
-              style={{ 
-                display: 'flex', 
-                alignItems: 'center', 
-                gap: '0.45rem', 
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '0.45rem',
                 fontWeight: 700,
                 padding: '0.45rem 0.9rem',
-                fontSize: '0.82rem',
-                opacity: isSavingSeo ? 0.75 : 1
+                fontSize: '0.82rem'
               }}
               title="Publish current SEO changes"
             >
               <Save size={15} />
-              <span>{isSavingSeo ? 'Saving...' : 'Save All'}</span>
+              <span>Save All</span>
             </button>
           )}
 
@@ -199,34 +209,34 @@ export const AdminLayout = () => {
           <button
             onClick={logoutAdmin}
             className="btn btn-secondary btn-sm"
-            style={{ 
-              display: 'flex', 
-              alignItems: 'center', 
-              gap: '0.35rem', 
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '0.35rem',
               color: '#94a3b8',
               padding: '0.45rem 0.75rem',
               fontSize: '0.82rem'
             }}
-            title="Sign out and return to Admin Login"
+            title="Log out of Admin"
           >
             <LogOut size={14} />
-            <span>Log Out</span>
+            <span>Exit</span>
           </button>
 
         </div>
       </header>
 
       {/* Main Admin Workspace */}
-      <main style={{ 
-        flex: 1, 
-        padding: '1.75rem 2rem', 
+      <main style={{
+        flex: 1,
+        padding: '1.75rem 2rem',
         overflowY: 'auto',
         maxWidth: '1600px',
         width: '100%',
         margin: '0 auto',
         boxSizing: 'border-box'
       }}>
-        {activeTab === 'insights' ? <AdminInsightsManager /> : <AdminSEOManager />}
+        {activeTab === 'insights' ? <AdminInsightsManager /> : activeTab === 'hardware' ? <AdminHardwareManager /> : <AdminSEOManager />}
       </main>
 
     </div>
