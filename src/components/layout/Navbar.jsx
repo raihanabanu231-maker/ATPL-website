@@ -3,7 +3,6 @@ import { useApp } from '../../context/AppContext';
 import { AtplLogo } from '../shared/AtplLogo';
 import { MegaMenu } from './MegaMenu';
 import { preloadRoute } from '../../utils/routePreload';
-import { ATPL_STATS } from '../../config/stats';
 import {
   Sparkles,
   Menu,
@@ -16,13 +15,12 @@ import {
   Zap,
   Package,
   Layers,
-  Users,
   Handshake,
   Star,
   ShieldCheck
 } from 'lucide-react';
 
-const NAV_DROPDOWN_KEYS = ['hardware', 'software', 'customers', 'partners', 'why-atpl'];
+const NAV_DROPDOWN_KEYS = ['hardware', 'software', 'partners', 'why-atpl'];
 
 export const Navbar = ({ onOpenSearch }) => {
   const { currentView, setCurrentView, openDemoModal } = useApp();
@@ -328,7 +326,6 @@ export const Navbar = ({ onOpenSearch }) => {
             {[
               { id: 'hardware', label: 'Hardware' },
               { id: 'software', label: 'Software' },
-              { id: 'customers', label: 'Customers' },
               { id: 'partners', label: 'Partners' },
               { id: 'why-atpl', label: 'Why ATPL' }
             ].map((item) => {
@@ -764,52 +761,7 @@ export const Navbar = ({ onOpenSearch }) => {
                 )}
               </div>
 
-              {/* 3. Customers Accordion */}
-              <div>
-                <button
-                  onClick={() => setMobileExpandedSection(mobileExpandedSection === 'customers' ? null : 'customers')}
-                  style={{
-                    width: '100%',
-                    minHeight: '44px',
-                    background: '#f8fafc',
-                    border: '1px solid #e2e8f0',
-                    borderRadius: '8px',
-                    padding: '0.7rem 1rem',
-                    fontSize: '0.96rem',
-                    fontWeight: 700,
-                    color: '#0e1a2b',
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    alignItems: 'center',
-                    cursor: 'pointer'
-                  }}
-                >
-                  <span style={{ display: 'flex', alignItems: 'center', gap: '0.55rem' }}>
-                    <Users size={17} color="#0071ba" />
-                    <span>Customers &amp; Case Studies</span>
-                  </span>
-                  <ChevronDown
-                    size={18}
-                    color="#5b6a84"
-                    style={{
-                      transform: mobileExpandedSection === 'customers' ? 'rotate(180deg)' : 'none',
-                      transition: 'transform 0.2s ease'
-                    }}
-                  />
-                </button>
-                {mobileExpandedSection === 'customers' && (
-                  <div style={{ padding: '0.5rem 0.5rem 0.5rem 0.85rem', display: 'flex', flexDirection: 'column', gap: '0.4rem', borderLeft: '2px solid #0071ba', marginLeft: '0.5rem', marginTop: '0.35rem' }}>
-                    <button onClick={() => handleNavClick('customers')} style={{ minHeight: '44px', background: 'none', border: 'none', textAlign: 'left', padding: '0.5rem', color: '#0e1a2b', fontWeight: 600, fontSize: '0.9rem', cursor: 'pointer', display: 'flex', alignItems: 'center' }}>Automotive &amp; EV (Apollo, Ola, Bosch)</button>
-                    <button onClick={() => handleNavClick('customers')} style={{ minHeight: '44px', background: 'none', border: 'none', textAlign: 'left', padding: '0.5rem', color: '#0071ba', fontWeight: 600, fontSize: '0.9rem', cursor: 'pointer', display: 'flex', alignItems: 'center' }}>Heavy Engg &amp; Defense (L&amp;T, ABB, BEL)</button>
-                    <button onClick={() => handleNavClick('customers')} style={{ minHeight: '44px', background: 'none', border: 'none', textAlign: 'left', padding: '0.5rem', color: '#0e1a2b', fontWeight: 600, fontSize: '0.9rem', cursor: 'pointer', display: 'flex', alignItems: 'center' }}>FMCG &amp; Packaging (HUL, Hatsun, ITC)</button>
-                    <button onClick={() => handleNavClick('customers')} style={{ minHeight: '44px', background: '#f1f5f9', borderRadius: '6px', border: '1px solid #e2e8f0', textAlign: 'left', padding: '0.5rem 0.75rem', color: '#0071ba', fontWeight: 700, fontSize: '0.9rem', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                      <span>Explore {ATPL_STATS.plants.display} Enterprise Clients</span>
-                    </button>
-                  </div>
-                )}
-              </div>
-
-              {/* 4. Partners Accordion */}
+              {/* 3. Partners Accordion */}
               <div>
                 <button
                   onClick={() => setMobileExpandedSection(mobileExpandedSection === 'partners' ? null : 'partners')}
@@ -853,7 +805,7 @@ export const Navbar = ({ onOpenSearch }) => {
                 )}
               </div>
 
-              {/* 5. Why ATPL Accordion (Identical to Partners) */}
+              {/* 4. Why ATPL Accordion (Identical to Partners) */}
               <div>
                 <button
                   onClick={() => setMobileExpandedSection(mobileExpandedSection === 'why-atpl' ? null : 'why-atpl')}

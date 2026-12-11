@@ -519,64 +519,6 @@ export const PartnersView = () => {
         </div>
       </div>
 
-      {/* =====================================================================
-          3. CATEGORY FILTER CHIPS & LIVE SEARCH CONTROLS
-         ===================================================================== */}
-      <section style={{ maxWidth: '1200px', margin: '0 auto 2.5rem auto', padding: '0 1.5rem' }}>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem', alignItems: 'center' }}>
-
-          {/* Chips */}
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', justifyContent: 'center' }}>
-            {allCategories.map(cat => {
-              const isActive = activeCategory === cat;
-              return (
-                <button
-                  key={cat}
-                  type="button"
-                  onClick={() => setActiveCategory(cat)}
-                  style={{
-                    padding: '7px 18px',
-                    backgroundColor: isActive ? 'rgba(34, 211, 238, 0.14)' : 'rgba(8, 20, 42, 0.7)',
-                    border: isActive ? '1px solid #22d3ee' : '1px solid rgba(255, 255, 255, 0.1)',
-                    borderRadius: '999px',
-                    color: isActive ? '#22d3ee' : '#94a3b8',
-                    fontSize: '13px',
-                    fontWeight: 700,
-                    cursor: 'pointer',
-                    boxShadow: isActive ? '0 0 16px rgba(34, 211, 238, 0.35)' : 'none',
-                    transition: 'all 0.2s ease'
-                  }}
-                >
-                  {cat}
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Search Box */}
-          <div style={{ position: 'relative', width: '100%', maxWidth: '480px' }}>
-            <Search size={18} style={{ position: 'absolute', left: '16px', top: '50%', transform: 'translateY(-50%)', color: '#64748b' }} />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search partners, hardware models, solutions..."
-              style={{
-                width: '100%',
-                minHeight: '44px',
-                padding: '12px 18px 12px 46px',
-                backgroundColor: 'rgba(8, 20, 42, 0.85)',
-                border: '1px solid rgba(255, 255, 255, 0.12)',
-                borderRadius: '999px',
-                color: '#ffffff',
-                fontSize: '15px',
-                outline: 'none',
-                boxSizing: 'border-box'
-              }}
-            />
-          </div>
-        </div>
-      </section>
 
       {/* =====================================================================
           4. INTERACTIVE 3D AUTO-SPINNING RING OF LOGOS

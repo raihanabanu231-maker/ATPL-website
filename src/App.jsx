@@ -117,9 +117,14 @@ const MainAppContent = () => {
     };
   }, []);
 
-  // Automatically scroll to top on every view switch
+  // Automatically scroll to top on every view switch & toggle public chatbot visibility on admin routes
   useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    const chatRoot = document.getElementById('pf-chat-root');
+    if (chatRoot) {
+      const hideChat = currentView === 'admin' || currentView === 'login';
+      chatRoot.style.display = hideChat ? 'none' : '';
+    }
   }, [currentView]);
 
   // If in CRM Login View or unauthenticated Admin route

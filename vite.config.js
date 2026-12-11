@@ -42,7 +42,7 @@ export default defineConfig({
     open: false,
     host: true,
     watch: {
-      ignored: ['**/.agents/**', '**/.git/**', '**/dist/**']
+      ignored: ['**/.agents/**', '**/.git/**', '**/dist/**', '**/*.zip']
     },
     proxy: {
       '/api': {
