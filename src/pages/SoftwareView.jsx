@@ -1,42 +1,25 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { useApp } from '../context/AppContext';
 import { AnimatedTabs } from '../components/ui/animated-tabs';
-import { BentoCard } from '../components/ui/bento-card';
-import { ShineBadge } from '../components/ui/shine-badge';
 import { ParallaxTiltCard } from '../components/ui/parallax-tilt-card';
 import { MagneticButton } from '../components/ui/magnetic-button';
+import { ProductOrbitShowcase } from '../components/ui/product-orbit-showcase';
 import {
   Boxes,
-  Eye,
-  FileCheck,
   CheckCircle2,
   ArrowRight,
-  Sparkles,
   ShieldCheck,
   Download,
-  Smartphone,
   Printer,
   Activity,
   Play,
-  FileText,
-  ChevronRight,
   ExternalLink
 } from 'lucide-react';
-
-// Button label for each product's live portal link (e.g. "Explore MDM", "Explore Labeler")
-const EXPLORE_LABELS = {
-  mdm: 'Explore MDM',
-  labeler: 'Explore Labeler',
-  flow360: 'Explore Flow 360'
-};
-const getExploreLabel = (item) => EXPLORE_LABELS[item?.id] || 'Explore Portal';
-
 
 export const SoftwareView = () => {
   const { openDemoModal } = useApp();
   const [activeCategory, setActiveCategory] = useState('all');
-  const [focusedAppIndex, setFocusedAppIndex] = useState(0); // Defaults to PerfectEdge MDM (#1 Top Priority)
 
   const showcaseApps = [
     {
@@ -531,8 +514,6 @@ export const SoftwareView = () => {
     ? softwareProducts
     : softwareProducts.filter(p => p.id === activeCategory);
 
-
-
   const scrollToProductSection = (id) => {
     setActiveCategory('all');
     setTimeout(() => {
@@ -546,70 +527,8 @@ export const SoftwareView = () => {
   return (
     <div style={{ backgroundColor: '#ffffff', color: '#1e293b', minHeight: '100vh' }}>
 
-      {/* Dynamic 3D Styles */}
-      <style>{`
-        .software-card-3d {
-          transition: transform 0.5s cubic-bezier(0.2, 0.9, 0.3, 1),
-                      box-shadow 0.4s ease,
-                      opacity 0.4s ease,
-                      filter 0.3s ease;
-          transform-style: preserve-3d;
-          cursor: pointer;
-          user-select: none;
-          flex-shrink: 0;
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-        }
-        .software-card-3d:hover {
-          filter: brightness(1.08);
-        }
-        .software-card-inner {
-          width: 260px;
-          height: 365px;
-          background: #ffffff;
-          border-radius: 18px;
-          border: 1.5px solid #e2e8f0;
-          padding: 14px;
-          box-shadow: 0 12px 30px rgba(0, 50, 100, 0.06);
-          display: flex;
-          flex-direction: column;
-          justify-content: space-between;
-          position: relative;
-          overflow: hidden;
-          transition: all 0.35s ease;
-        }
-        .software-card-inner.focused {
-          background: linear-gradient(165deg, #ffffff 0%, #eff6ff 100%);
-          border-color: #0071ba;
-          box-shadow: 0 24px 55px -10px rgba(0, 113, 186, 0.25), 
-                      0 0 25px rgba(0, 113, 186, 0.15);
-        }
-        .software-card-shadow {
-          width: 210px;
-          height: 16px;
-          margin: 6px auto 0 auto;
-          background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.32) 0%, transparent 72%);
-          border-radius: 50%;
-          pointer-events: none;
-          transition: all 0.35s ease;
-        }
-        .software-card-shadow.focused {
-          width: 250px;
-          background: radial-gradient(ellipse at center, rgba(0, 113, 186, 0.45) 0%, transparent 72%);
-        }
-        @media (max-width: 900px) {
-          .software-stage-wrap {
-            overflow-x: auto;
-            padding-bottom: 2rem;
-            justify-content: flex-start !important;
-            padding-left: 2rem;
-          }
-        }
-      `}</style>
-
       {/* =========================================================================
-          1. OFFICIAL HEADER SECTION (100% Matching atplgroup.com/software/)
+          1. HEADER SECTION
          ========================================================================= */}
       <section style={{
         padding: 'clamp(4.5rem, 7vh, 6rem) 0 clamp(2rem, 3.5vh, 3rem) 0',
@@ -667,408 +586,79 @@ export const SoftwareView = () => {
               Our internal team of solution architects is committed to supervising the entire process, beginning with requirement gathering and concluding with the delivery of the finalized application to the customer. Simultaneously, our development team collaborates with service engineers for the integration of hardware components, specifically focusing on those who engage extensively with industry-leading OEMs.
             </p>
           </div>
+
+          <div style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+            gap: '1rem',
+            marginTop: '2.5rem',
+            paddingTop: '2rem',
+            borderTop: '1px solid #e2e8f0'
+          }}>
+            {[
+              { metric: '8+ Enterprise Modules', label: 'Proprietary Industrial Stack', icon: <Boxes size={18} color="#0071ba" /> },
+              { metric: '< 8ms Takt Time', label: 'Ultra-Fast Machine Vision Inspection', icon: <Activity size={18} color="#0071ba" /> },
+              { metric: '100% On-Prem & Cloud', label: 'Zero Extra Printer License Fees', icon: <Printer size={18} color="#0071ba" /> },
+              { metric: 'ISO & 21 CFR Compliant', label: 'IATF 16949 & DSCSA Verified', icon: <ShieldCheck size={18} color="#0071ba" /> }
+            ].map((item, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.3, delay: i * 0.05 }}
+                whileHover={{ y: -3, transition: { duration: 0.2 } }}
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '0.85rem',
+                  padding: '0.9rem 1.1rem',
+                  backgroundColor: '#f8fafc',
+                  border: '1px solid #e2e8f0',
+                  borderRadius: '12px',
+                  boxShadow: '0 2px 6px rgba(0,0,0,0.02)'
+                }}
+              >
+                <div style={{
+                  width: '38px',
+                  height: '38px',
+                  borderRadius: '10px',
+                  backgroundColor: '#eff6ff',
+                  border: '1px solid #bfdbfe',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  flexShrink: 0
+                }}>
+                  {item.icon}
+                </div>
+                <div>
+                  <div style={{ fontSize: '0.96rem', fontWeight: 800, color: '#0f172a', lineHeight: 1.2 }}>
+                    {item.metric}
+                  </div>
+                  <div style={{ fontSize: '0.74rem', color: '#64748b', fontWeight: 500, marginTop: '2px' }}>
+                    {item.label}
+                  </div>
+                </div>
+              </motion.div>
+            ))}
+          </div>
         </motion.div>
       </section>
 
       {/* =========================================================================
-          2. INTERACTIVE 3D FANNED DEVICE SHOWCASE & PRODUCT SELECTOR
-             (The exact interactive component requested by user)
+          2. RING SHOWCASE (scatter -> ring -> zoom animation)
          ========================================================================= */}
-      <section
-        id="software-interactive-showcase"
-        style={{
-          backgroundColor: '#f8fafc',
-          padding: 'clamp(3rem, 5vh, 4.5rem) 0 clamp(4rem, 6vh, 5.5rem) 0',
-          borderBottom: '1px solid #e2e8f0',
-          position: 'relative',
-          overflow: 'hidden'
-        }}
-      >
-        <div className="container" style={{ maxWidth: '1360px', margin: '0 auto', padding: '0 clamp(1rem, 2vw, 2.5rem)' }}>
-
-          {/* Header over Showcase */}
-          <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
-            <div style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '0.45rem',
-              backgroundColor: '#eff6ff',
-              border: '1px solid #bfdbfe',
-              color: '#0071ba',
-              padding: '0.35rem 1rem',
-              borderRadius: '999px',
-              fontSize: '0.8rem',
-              fontWeight: 700,
-              marginBottom: '0.75rem'
-            }}>
-              <span>Interactive Application Stack, Select Any Device to Explore</span>
-            </div>
-            <h3 style={{
-              fontSize: 'clamp(1.75rem, 3vw, 2.4rem)',
-              fontWeight: 900,
-              color: '#0f172a',
-              margin: '0 0 0.5rem 0',
-              fontFamily: 'var(--font-display, Inter, sans-serif)'
-            }}>
-              Featured ATPL <span style={{ color: '#0071ba' }}>Software Ecosystem</span>
-            </h3>
-            <p style={{ fontSize: '0.96rem', color: '#64748b', maxWidth: '750px', margin: '0 auto' }}>
-              Explore our brochure-featured enterprise platforms and factory-proven production systems. Click a product tab or device to view full operational details.
-            </p>
-          </div>
-
-          {/* 8 Product Navigation Pills with 21st.dev AnimatedTabs */}
-          <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '2.5rem', width: '100%' }}>
-            <AnimatedTabs
-              tabs={showcaseApps.map((app) => ({
-                id: app.id,
-                label: app.name
-              }))}
-              activeTab={showcaseApps[focusedAppIndex]?.id}
-              onSelectTab={(id) => {
-                const idx = showcaseApps.findIndex((a) => a.id === id);
-                if (idx !== -1) {
-                  if (focusedAppIndex === idx) {
-                    scrollToProductSection(id);
-                  } else {
-                    setFocusedAppIndex(idx);
-                  }
-                }
-              }}
-              layoutId="softwareShowcasePill"
-            />
-          </div>
-
-          {/* 3D Fanned Software Product Cards Showcase */}
-          <div
-            className="software-stage-wrap"
-            style={{
-              perspective: '1200px',
-              perspectiveOrigin: '50% 65%',
-              display: 'flex',
-              justifyContent: 'center',
-              alignItems: 'flex-end',
-              position: 'relative',
-              minHeight: '440px',
-              padding: '1.5rem 0 1rem 0'
-            }}
-          >
-            {showcaseApps.map((app, idx) => {
-              const diff = idx - focusedAppIndex;
-              let rotY = 0;
-              let transZ = 0;
-              let scale = 1;
-              let zIndex = 5;
-              let marginHorizontal = 0;
-
-              if (diff === 0) {
-                rotY = 0;
-                transZ = 60;
-                scale = 1.08;
-                zIndex = 10;
-                marginHorizontal = '12px';
-              } else if (diff === -1) {
-                rotY = 18;
-                transZ = -15;
-                scale = 0.96;
-                zIndex = 8;
-                marginHorizontal = '-35px';
-              } else if (diff === -2) {
-                rotY = 34;
-                transZ = -65;
-                scale = 0.86;
-                zIndex = 6;
-                marginHorizontal = '-30px';
-              } else if (diff === 1) {
-                rotY = -18;
-                transZ = -15;
-                scale = 0.96;
-                zIndex = 8;
-                marginHorizontal = '-35px';
-              } else if (diff === 2) {
-                rotY = -34;
-                transZ = -65;
-                scale = 0.86;
-                zIndex = 6;
-                marginHorizontal = '-30px';
-              }
-
-              const isFocused = diff === 0;
-
-              return (
-                <div
-                  key={app.id}
-                  className="software-card-3d"
-                  onClick={() => {
-                    if (isFocused) {
-                      scrollToProductSection(app.id);
-                    } else {
-                      setFocusedAppIndex(idx);
-                    }
-                  }}
-                  title={isFocused ? `Click to inspect full ${app.name} specifications` : `Click to view ${app.name}`}
-                  style={{
-                    transform: `perspective(1200px) rotateY(${rotY}deg) translateZ(${transZ}px) scale(${scale})`,
-                    zIndex: zIndex,
-                    marginLeft: marginHorizontal,
-                    marginRight: marginHorizontal,
-                    opacity: Math.abs(diff) > 2 ? 0.35 : 1
-                  }}
-                >
-                  {/* Card Container */}
-                  <div className={`software-card-inner ${isFocused ? 'focused' : ''}`}>
-                    {/* Card Top: Tag Badge & Live Pulse */}
-                    <div style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'space-between',
-                      marginBottom: '8px'
-                    }}>
-                      <span style={{
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: '5px',
-                        backgroundColor: isFocused ? 'rgba(56, 189, 248, 0.18)' : 'rgba(255, 255, 255, 0.08)',
-                        border: `1px solid ${isFocused ? 'rgba(56, 189, 248, 0.45)' : 'rgba(255, 255, 255, 0.12)'}`,
-                        color: isFocused ? '#38bdf8' : '#cbd5e1',
-                        padding: '3px 8px',
-                        borderRadius: '6px',
-                        fontSize: '0.66rem',
-                        fontWeight: 800,
-                        letterSpacing: '0.04em',
-                        textTransform: 'uppercase'
-                      }}>
-                        <span style={{
-                          width: '6px',
-                          height: '6px',
-                          borderRadius: '50%',
-                          backgroundColor: isFocused ? '#38bdf8' : '#10b981',
-                          boxShadow: isFocused ? '0 0 8px #38bdf8' : 'none'
-                        }} />
-                        {app.screenData?.tag || 'ENTERPRISE'}
-                      </span>
-
-                      <span style={{
-                        fontSize: '0.64rem',
-                        fontWeight: 700,
-                        color: '#64748b',
-                        letterSpacing: '0.06em',
-                        textTransform: 'uppercase',
-                        fontFamily: 'var(--font-mono, monospace)'
-                      }}>
-                        ATPL SUITE
-                      </span>
-                    </div>
-
-                    {/* Screenshot Preview Image */}
-                    <div style={{
-                      position: 'relative',
-                      height: '110px',
-                      borderRadius: '10px',
-                      overflow: 'hidden',
-                      marginBottom: '10px',
-                      border: `1px solid ${isFocused ? 'rgba(56, 189, 248, 0.35)' : 'rgba(255, 255, 255, 0.08)'}`,
-                      backgroundColor: '#050a14'
-                    }}>
-                      <img
-                        src={app.image}
-                        alt={app.name}
-                        onError={(e) => {
-                          e.currentTarget.onerror = null;
-                          e.currentTarget.src = '/assets/images/software_blueprint.svg';
-                        }}
-                        style={{
-                          width: '100%',
-                          height: '100%',
-                          objectFit: 'cover',
-                          display: 'block',
-                          transform: isFocused ? 'scale(1.04)' : 'scale(1)',
-                          transition: 'transform 0.4s ease'
-                        }}
-                      />
-                      <div style={{
-                        position: 'absolute',
-                        bottom: 0,
-                        left: 0,
-                        right: 0,
-                        height: '35px',
-                        background: 'linear-gradient(to top, rgba(6, 11, 20, 0.95), transparent)',
-                        pointerEvents: 'none'
-                      }} />
-                      {/* Metric Pill on Preview */}
-                      <div style={{
-                        position: 'absolute',
-                        bottom: '6px',
-                        left: '8px',
-                        backgroundColor: isFocused ? 'rgba(0, 113, 186, 0.92)' : 'rgba(15, 23, 42, 0.88)',
-                        backdropFilter: 'blur(4px)',
-                        border: `1px solid ${isFocused ? '#38bdf8' : 'rgba(255, 255, 255, 0.15)'}`,
-                        color: '#ffffff',
-                        fontSize: '0.66rem',
-                        fontWeight: 800,
-                        padding: '2px 7px',
-                        borderRadius: '4px',
-                        letterSpacing: '0.02em',
-                        boxShadow: isFocused ? '0 0 10px rgba(56, 189, 248, 0.4)' : 'none'
-                      }}>
-                        {app.screenData?.metric || 'READY'}
-                      </div>
-                    </div>
-
-                    {/* Product Name & Description */}
-                    <div style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
-                      <span style={{
-                        fontSize: '0.70rem',
-                        fontWeight: 800,
-                        letterSpacing: '0.08em',
-                        textTransform: 'uppercase',
-                        color: '#0071ba',
-                        fontFamily: 'var(--font-mono, monospace)',
-                        marginBottom: '2px'
-                      }}>
-                        {app.titlePrimary || 'PERFECT'}
-                      </span>
-
-                      <h4 style={{
-                        fontSize: '1.2rem',
-                        fontWeight: 900,
-                        color: '#0f172a',
-                        margin: '0 0 6px 0',
-                        lineHeight: 1.15,
-                        letterSpacing: '-0.02em',
-                        fontFamily: 'var(--font-display, Inter, sans-serif)'
-                      }}>
-                        {app.titleSecondary || app.name.replace(/^Perfect\s*/i, '')}
-                      </h4>
-
-                      <p style={{
-                        fontSize: '0.74rem',
-                        color: '#475569',
-                        lineHeight: 1.35,
-                        margin: 0,
-                        display: '-webkit-box',
-                        WebkitLineClamp: 2,
-                        WebkitBoxOrient: 'vertical',
-                        overflow: 'hidden'
-                      }}>
-                        {app.tagline || app.screenData?.sub}
-                      </p>
-                    </div>
-
-                    {/* Bottom Status & CTA Strip */}
-                    <div style={{
-                      marginTop: '10px',
-                      paddingTop: '8px',
-                      borderTop: `1px solid ${isFocused ? 'rgba(56, 189, 248, 0.25)' : 'rgba(255, 255, 255, 0.08)'}`,
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'space-between',
-                      fontSize: '0.70rem'
-                    }}>
-                      <span style={{
-                        color: isFocused ? '#38bdf8' : '#64748b',
-                        fontWeight: 700,
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: '4px'
-                      }}>
-                        <span style={{
-                          width: '5px',
-                          height: '5px',
-                          borderRadius: '50%',
-                          backgroundColor: isFocused ? '#38bdf8' : '#10b981',
-                          display: 'inline-block'
-                        }} />
-                        <span>{isFocused ? 'Explore Specifications' : (app.screenData?.status || 'Active')}</span>
-                      </span>
-
-                      <div style={{
-                        width: '22px',
-                        height: '22px',
-                        borderRadius: '50%',
-                        backgroundColor: isFocused ? '#0071ba' : 'rgba(255, 255, 255, 0.08)',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        color: '#ffffff',
-                        transition: 'all 0.2s ease',
-                        boxShadow: isFocused ? '0 0 8px rgba(0, 113, 186, 0.5)' : 'none'
-                      }}>
-                        <ChevronRight size={12} />
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Floor Shadow */}
-                  <div className={`software-card-shadow ${isFocused ? 'focused' : ''}`} />
-                </div>
-              );
-            })}
-          </div>
-          {/* Subtle Quick Jump Action to Focused Product's Full Specifications and Live Cloud Portal */}
-          <div style={{ textAlign: 'center', marginTop: '2.5rem', display: 'flex', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'center', gap: '0.85rem' }}>
-            <button
-              onClick={() => scrollToProductSection(showcaseApps[focusedAppIndex]?.id || 'mdm')}
-              style={{
-                backgroundColor: '#ffffff',
-                color: '#0071ba',
-                border: '1.5px solid #bfdbfe',
-                padding: '0.65rem 1.65rem',
-                borderRadius: '999px',
-                fontSize: '0.90rem',
-                fontWeight: 700,
-                cursor: 'pointer',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '0.5rem',
-                boxShadow: '0 2px 8px rgba(0, 113, 186, 0.12)',
-                transition: 'all 0.2s ease'
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.backgroundColor = '#0071ba';
-                e.currentTarget.style.color = '#ffffff';
-                e.currentTarget.style.borderColor = '#0071ba';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.backgroundColor = '#ffffff';
-                e.currentTarget.style.color = '#0071ba';
-                e.currentTarget.style.borderColor = '#bfdbfe';
-              }}
-            >
-              <span>Explore {showcaseApps[focusedAppIndex]?.name || 'Product'} Specifications</span>
-              <ChevronRight size={16} />
-            </button>
-
-            {showcaseApps[focusedAppIndex]?.portalUrl && (
-              <a
-                href={showcaseApps[focusedAppIndex].portalUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{
-                  backgroundColor: showcaseApps[focusedAppIndex]?.id === 'labeler' ? '#f59e0b' : '#2563eb',
-                  color: showcaseApps[focusedAppIndex]?.id === 'labeler' ? '#0f172a' : '#ffffff',
-                  border: 'none',
-                  padding: '0.65rem 1.65rem',
-                  borderRadius: '999px',
-                  fontSize: '0.90rem',
-                  fontWeight: 800,
-                  textDecoration: 'none',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '0.5rem',
-                  boxShadow: '0 4px 14px rgba(37, 99, 235, 0.35)',
-                  transition: 'all 0.2s ease'
-                }}
-                onMouseEnter={(e) => e.currentTarget.style.filter = 'brightness(1.1)'}
-                onMouseLeave={(e) => e.currentTarget.style.filter = 'none'}
-              >
-                <span>{getExploreLabel(showcaseApps[focusedAppIndex])}</span>
-                <ExternalLink size={15} />
-              </a>
-            )}
-          </div>
-        </div>
-      </section>
+      <ProductOrbitShowcase
+        products={showcaseApps}
+        onViewDetails={(id) => scrollToProductSection(id)}
+        onKnowMore={(app) =>
+          openDemoModal({
+            solution: `${app.titlePrimary} ${app.titleSecondary}`,
+            notes: `Inquiry for ${app.titlePrimary} ${app.titleSecondary} from Software page`
+          })
+        }
+      />
 
       {/* =========================================================================
           3. CATEGORY FILTER TABS FOR DEEP-DIVE SECTIONS
@@ -1116,7 +706,7 @@ export const SoftwareView = () => {
       </section>
 
       {/* =========================================================================
-          4. AUTHENTIC SOFTWARE PRODUCTS SHOWCASE (Alternating Dark / Light Blocks)
+          4. PRODUCT DEEP-DIVE SECTIONS (Alternating Dark / Light Blocks)
          ========================================================================= */}
       <section style={{ padding: 0 }}>
         {filteredProducts.map((prod) => {
@@ -1167,7 +757,7 @@ export const SoftwareView = () => {
                   viewport={{ once: true, margin: '-40px' }}
                   transition={{ duration: 0.35, ease: [0.23, 1, 0.32, 1] }}
                 >
-                  {/* Left Column: Image with 21st.dev ParallaxTiltCard */}
+                  {/* Left Column: Image */}
                   <div style={{ position: 'relative' }}>
                     <ParallaxTiltCard tiltFactor={6} style={{ width: '100%', borderRadius: '12px' }}>
                       <img
@@ -1183,10 +773,9 @@ export const SoftwareView = () => {
                     </ParallaxTiltCard>
                   </div>
 
-                  {/* Right Column: Title, Paragraphs, and Action Buttons */}
+                  {/* Right Column */}
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
 
-                    {/* Priority / Brochure Badge in Content */}
                     {prod.priorityBadge ? (
                       <div style={{
                         display: 'inline-flex',
@@ -1211,7 +800,6 @@ export const SoftwareView = () => {
                       </div>
                     ) : null}
 
-                    {/* Category Label */}
                     <div style={{
                       fontSize: '0.82rem',
                       fontWeight: 700,
@@ -1220,7 +808,6 @@ export const SoftwareView = () => {
                       {prod.category}
                     </div>
 
-                    {/* Headline */}
                     <h2 style={{
                       fontSize: 'clamp(2rem, 3.2vw, 2.85rem)',
                       fontWeight: 900,
@@ -1233,7 +820,6 @@ export const SoftwareView = () => {
                       {prod.titlePrimary} <strong style={{ color: isDark ? '#ffffff' : '#0f172a' }}>{prod.titleSecondary}</strong>
                     </h2>
 
-                    {/* Tagline */}
                     <div style={{
                       fontSize: '1rem',
                       fontWeight: 700,
@@ -1243,7 +829,6 @@ export const SoftwareView = () => {
                       {prod.tagline}
                     </div>
 
-                    {/* Authentic Paragraphs (matching atplgroup.com exact text) */}
                     <div style={{
                       display: 'flex',
                       flexDirection: 'column',
@@ -1260,7 +845,6 @@ export const SoftwareView = () => {
                       ))}
                     </div>
 
-                    {/* Key Bullet Points */}
                     <div style={{
                       display: 'flex',
                       flexDirection: 'column',
@@ -1278,10 +862,8 @@ export const SoftwareView = () => {
                       ))}
                     </div>
 
-                    {/* Buttons: Know More, Download Brochure, Watch Video, Open Live Portal */}
                     <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.9rem', marginTop: '0.5rem' }}>
 
-                      {/* Know More Button (Magnetic Spring) */}
                       <MagneticButton
                         onClick={() => openDemoModal({ solution: `${prod.titlePrimary} ${prod.titleSecondary}`, notes: `Inquiry for ${prod.titlePrimary} ${prod.titleSecondary} from Software page` })}
                         style={{
@@ -1304,7 +886,68 @@ export const SoftwareView = () => {
                         <ArrowRight size={16} />
                       </MagneticButton>
 
-                      {/* Portal Url */}
+                      {prod.brochureUrl && (
+                        <a
+                          href={prod.brochureUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          style={{
+                            backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : '#f1f5f9',
+                            color: isDark ? '#ffffff' : '#0f172a',
+                            border: `1.5px solid ${isDark ? 'rgba(255, 255, 255, 0.25)' : '#cbd5e1'}`,
+                            borderRadius: '6px',
+                            padding: '0.75rem 1.35rem',
+                            fontSize: '0.90rem',
+                            fontWeight: 700,
+                            textDecoration: 'none',
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: '0.45rem',
+                            transition: 'all 0.15s ease',
+                            minHeight: '44px'
+                          }}
+                          onMouseEnter={(e) => {
+                            e.currentTarget.style.borderColor = '#0071ba';
+                            e.currentTarget.style.color = '#0071ba';
+                          }}
+                          onMouseLeave={(e) => {
+                            e.currentTarget.style.borderColor = isDark ? 'rgba(255, 255, 255, 0.25)' : '#cbd5e1';
+                            e.currentTarget.style.color = isDark ? '#ffffff' : '#0f172a';
+                          }}
+                        >
+                          <Download size={16} />
+                          <span>Brochure (PDF)</span>
+                        </a>
+                      )}
+
+                      {prod.videoUrl && (
+                        <a
+                          href={prod.videoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          style={{
+                            backgroundColor: 'rgba(239, 68, 68, 0.1)',
+                            color: '#ef4444',
+                            border: '1px solid rgba(239, 68, 68, 0.35)',
+                            borderRadius: '6px',
+                            padding: '0.75rem 1.25rem',
+                            fontSize: '0.90rem',
+                            fontWeight: 700,
+                            textDecoration: 'none',
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: '0.45rem',
+                            transition: 'all 0.15s ease',
+                            minHeight: '44px'
+                          }}
+                          onMouseEnter={(e) => e.currentTarget.style.backgroundColor = 'rgba(239, 68, 68, 0.2)'}
+                          onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'rgba(239, 68, 68, 0.1)'}
+                        >
+                          <Play size={15} fill="#ef4444" color="#ef4444" />
+                          <span>Watch Video</span>
+                        </a>
+                      )}
+
                       {prod.portalUrl && (
                         <a
                           href={prod.portalUrl}
@@ -1330,7 +973,7 @@ export const SoftwareView = () => {
                           onMouseLeave={(e) => e.currentTarget.style.filter = 'none'}
                         >
                           <ExternalLink size={15} />
-                          <span>{getExploreLabel(prod)}</span>
+                          <span>Launch Live Cloud Portal</span>
                         </a>
                       )}
                     </div>
