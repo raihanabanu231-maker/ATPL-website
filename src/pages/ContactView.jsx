@@ -389,7 +389,7 @@ export const ContactView = () => {
         .atpl-contact-hero {
           position: relative;
           background: linear-gradient(135deg, #061322 0%, #0A2540 52%, #0071BA 100%);
-          padding: 4.25rem 0 6rem;
+          padding: clamp(3rem, 6vw, 4.25rem) 0 clamp(4.5rem, 8vw, 6rem);
           overflow: hidden;
           color: #ffffff;
         }
@@ -403,9 +403,9 @@ export const ContactView = () => {
           background: linear-gradient(90deg, #29A6E8 0%, #0E87A9 55%, #E8415F 100%);
         }
         .atpl-contact-wrap {
-          max-width: 1160px;
+          max-width: clamp(1160px, 74vw, 1520px);
           margin: 0 auto;
-          padding: 0 clamp(1.25rem, 3vw, 2rem);
+          padding: 0 clamp(0.9rem, 3vw, 2rem);
         }
         .atpl-desk-card {
           background: #ffffff;
@@ -435,7 +435,7 @@ export const ContactView = () => {
           background: #ffffff;
           border: 1px solid #e2e8f0;
           border-radius: 20px;
-          padding: 2.15rem;
+          padding: clamp(1.2rem, 3vw, 2.15rem);
           box-shadow: 0 10px 30px rgba(10, 37, 64, 0.05);
         }
         .atpl-contact-page .form-control {
@@ -596,7 +596,7 @@ export const ContactView = () => {
          ===================================================================== */}
       <section style={{ marginTop: '-3.25rem', position: 'relative', zIndex: 5, marginBottom: '2.75rem' }}>
         <div className="atpl-contact-wrap">
-          <div className="atpl-desk-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.25rem' }}>
+          <div className="atpl-desk-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(260px, 100%), 1fr))', gap: '1.25rem' }}>
             {whatsappDesks.map((desk) => {
               const Icon = desk.icon;
               return (

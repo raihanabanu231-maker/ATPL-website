@@ -504,7 +504,7 @@ export const AboutView = () => {
           position: relative;
           background-color: #071729;
           background-image: linear-gradient(125deg, #061322 0%, #0A2540 52%, #0071BA 100%);
-          padding: 6.5rem clamp(1.25rem, 4vw, 3rem) 6rem;
+          padding: clamp(3.25rem, 7vw, 6.5rem) clamp(1rem, 4vw, 3rem) clamp(3rem, 6.5vw, 6rem);
           overflow: hidden;
         }
 
@@ -519,9 +519,9 @@ export const AboutView = () => {
         }
 
         .atpl-about-wrap {
-          max-width: 1200px;
+          max-width: clamp(1180px, 74vw, 1520px);
           margin: 0 auto;
-          padding: 0 clamp(1.25rem, 3vw, 2rem);
+          padding: 0 clamp(0.9rem, 3vw, 2rem);
         }
 
         .atpl-about-pill {
@@ -966,7 +966,7 @@ export const AboutView = () => {
           background: #ffffff;
           border: 1.5px solid rgba(41, 166, 232, 0.24);
           border-radius: 20px;
-          padding: 2rem;
+          padding: clamp(1.2rem, 3vw, 2rem);
           box-shadow: 0 14px 36px rgba(10, 37, 64, 0.07);
           margin-bottom: 1.85rem;
           transition: transform 0.28s cubic-bezier(0.23, 1, 0.32, 1),
@@ -1011,7 +1011,7 @@ export const AboutView = () => {
           background: #ffffff;
           border: 1.5px solid rgba(41, 166, 232, 0.22);
           border-radius: 18px;
-          padding: 1.75rem;
+          padding: clamp(1.15rem, 3vw, 1.75rem);
           box-shadow: 0 8px 26px rgba(10, 37, 64, 0.06);
           transition: transform 0.28s cubic-bezier(0.23, 1, 0.32, 1),
                       border-color 0.28s ease,
@@ -1648,7 +1648,7 @@ export const AboutView = () => {
             </p>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(255px, 1fr))', gap: '1.5rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(255px, 100%), 1fr))', gap: '1.5rem' }}>
             {ATPL_CERTIFICATES.map((cert, idx) => (
               <div key={cert.title + cert.year} className="atpl-scroll-scale atpl-cursor-scale-sm" style={{ display: 'flex' }}>
                 <button
