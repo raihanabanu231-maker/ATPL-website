@@ -1,5 +1,19 @@
-import React, { useState, useEffect } from 'react';
-import { ArrowRight } from 'lucide-react';
+import React from 'react';
+import {
+  ArrowRight,
+  Radio,
+  ScanBarcode,
+  Smartphone,
+  Printer,
+  Zap,
+  Layers,
+  Eye,
+  Cpu,
+  ShieldCheck,
+  Award,
+  Handshake,
+  Boxes
+} from 'lucide-react';
 import { preloadRoute } from '../../utils/routePreload';
 import { ATPL_STATS } from '../../config/stats';
 
@@ -491,107 +505,6 @@ export const MEGA_MENU_CONFIG = {
       action: 'demo-modal',
       solution: 'OEM Hardware & Standards Integration Consultation'
     }
-  },
-
-  'why-atpl': {
-    id: 'why-atpl',
-    label: 'Why ATPL',
-    groups: [
-      {
-        title: 'CORE ADVANTAGES',
-        items: [
-          {
-            id: 'tech-easy',
-            name: 'Advanced Tech Made Easy',
-            desc: 'Complexity hidden, performance amplified',
-            link: 'why-atpl',
-            img: '/assets/images/atpl_isometric_factory.webp',
-            longDesc: 'Turnkey automation systems that conceal technical complexity while delivering maximum shopfloor productivity.'
-          },
-          {
-            id: 'perf-uncompromised',
-            name: 'Performance Without Compromise',
-            desc: 'Sub-8ms decode & zero line bottlenecks',
-            link: 'why-atpl',
-            img: '/assets/images/hw_handheld_scanner.jpg',
-            longDesc: 'High-speed industrial scanning, sorting, and serialization calibrated to run 24/7 at full factory line speeds.'
-          },
-          {
-            id: 'turnkey-ecosystem',
-            name: 'Single Engineering Authority',
-            desc: 'Turnkey hardware + software with zero finger-pointing',
-            link: 'why-atpl',
-            img: '/assets/images/atpl_team_full_group.webp',
-            longDesc: 'One accountable partner for mechanical gates, AIDC scanners, custom WMS, and bi-directional ERP integration.'
-          }
-        ]
-      },
-      {
-        title: 'ENTERPRISE CAPABILITIES',
-        items: [
-          {
-            id: 'erp-interop',
-            name: 'Native ERP Interoperability',
-            desc: 'Certified SAP S/4HANA & Oracle Cloud connectors',
-            link: 'why-atpl',
-            img: '/assets/images/software_blueprint.svg',
-            longDesc: 'Pre-built, certified connectors ensuring seamless two-way inventory and work-order sync with zero data loss.'
-          },
-          {
-            id: 'sla-guarantee',
-            name: 'Guaranteed 4-Hour On-Site SLA',
-            desc: 'Dedicated rapid-response teams across industrial hubs',
-            link: 'why-atpl',
-            img: '/assets/images/story_automotive.jpg',
-            longDesc: 'Field engineering squads strategically stationed near major manufacturing corridors in Tamil Nadu and India.'
-          },
-          {
-            id: 'compliance-audit',
-            name: 'Tested & Regulatory Compliant',
-            desc: 'AIS-156, FDA 21 CFR Part 11 & GS1 certified',
-            link: 'why-atpl',
-            img: '/assets/images/software_trace.jpg',
-            longDesc: 'Complete adherence to automotive EV battery safety, pharmaceutical serialization, and global GS1 standards.'
-          }
-        ]
-      },
-      {
-        title: 'BENCHMARKS & PROOF',
-        items: [
-          {
-            id: 'how-compares',
-            name: 'How ATPL Compares',
-            desc: 'Side-by-side benchmark vs traditional integrators',
-            link: 'why-atpl',
-            img: '/assets/images/atpl_factory_3d_interior.webp',
-            longDesc: 'Discover why leading OEMs switch to Archery Technocrats for lower TCO, faster rollouts, and proprietary software.'
-          },
-          {
-            id: 'track-record',
-            name: `${ATPL_STATS.years.display} Years Proven Track Record`,
-            desc: 'ISO 9001:2015 certified engineering heritage',
-            link: 'why-atpl',
-            img: '/assets/images/atpl_tech_campus_bg.jpg',
-            longDesc: 'Decades of deep domain experience delivering fail-safe automation for Fortune 500 manufacturing plants.'
-          },
-          {
-            id: 'roi-metrics',
-            name: 'Operational ROI & Metrics',
-            // CONTENT_TODO: Unverified claims "18% OEE uplift" and "99.98% inventory accuracy"
-            desc: `Average ${ATPL_STATS.uptime.oeeUpliftDisplay} OEE uplift & ${ATPL_STATS.uptime.display} inventory accuracy`,
-            link: 'why-atpl',
-            img: '/assets/images/hw_logistics_forklift.jpg',
-            longDesc: `Tangible productivity gains, reduced scrap rates, and rapid payback periods proven across ${ATPL_STATS.plants.display} enterprise clients.`
-          }
-        ]
-      }
-    ],
-    cta: {
-      text: 'Explore the Executive Difference',
-      sub: 'Detailed comparison matrix and full engineering capabilities report',
-      action: 'navigate',
-      target: 'why-atpl'
-    }
   }
 };
 
@@ -650,14 +563,14 @@ export const MegaMenu = ({
         style={{
           pointerEvents: 'auto',
           width: '100%',
-          maxWidth: '780px',
-          backgroundColor: 'rgba(255, 255, 255, 0.96)',
+          maxWidth: '720px',
+          backgroundColor: 'rgba(255, 255, 255, 0.98)',
           backdropFilter: 'saturate(180%) blur(24px)',
           WebkitBackdropFilter: 'saturate(180%) blur(24px)',
-          border: '1px solid rgba(203, 213, 225, 0.85)',
+          border: '1px solid rgba(41, 166, 232, 0.28)',
           borderRadius: '18px',
-          boxShadow: '0 22px 48px -12px rgba(15, 23, 42, 0.16), 0 4px 14px -4px rgba(0, 113, 186, 0.08)',
-          padding: '18px 22px 20px 22px',
+          boxShadow: '0 24px 52px -12px rgba(6, 19, 34, 0.18), 0 4px 16px -4px rgba(0, 113, 186, 0.12)',
+          overflow: 'hidden',
           animation: 'megaPanelReveal 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards',
           boxSizing: 'border-box'
         }}
@@ -677,7 +590,7 @@ export const MegaMenu = ({
           .mega-grid-compact {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 16px;
+            gap: 14px;
           }
 
           .mega-row-btn {
@@ -685,21 +598,43 @@ export const MegaMenu = ({
             text-align: left;
             background-color: transparent;
             border: 1px solid transparent;
-            padding: 8px 10px;
+            padding: 8px 9px;
             cursor: pointer;
-            transition: background-color 0.15s ease, border-color 0.15s ease;
+            transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
             display: flex;
-            flex-direction: column;
             align-items: flex-start;
+            gap: 10px;
             box-sizing: border-box;
-            border-radius: 10px;
+            border-radius: 12px;
+          }
+
+          .mega-row-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 9px;
+            background: rgba(41, 166, 232, 0.1);
+            color: #0071ba;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 1px;
+            transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease;
           }
 
           .mega-row-btn:hover,
           .mega-row-btn:focus-visible {
-            background-color: #f1f5f9;
-            border-color: #e2e8f0;
+            background-color: #f0f9ff;
+            border-color: #bae6fd;
+            transform: translateX(2px);
             outline: none;
+          }
+
+          .mega-row-btn:hover .mega-row-icon,
+          .mega-row-btn:focus-visible .mega-row-icon {
+            background: linear-gradient(135deg, #0071ba 0%, #29a6e8 100%);
+            color: #ffffff;
+            transform: scale(1.06);
           }
 
           .mega-row-btn:hover .mega-row-name,
@@ -708,10 +643,10 @@ export const MegaMenu = ({
           }
 
           .mega-row-name {
-            font-size: 13px;
+            font-size: 12.5px;
             font-weight: 700;
-            color: #0f172a;
-            line-height: 1.3;
+            color: #0a2540;
+            line-height: 1.25;
             margin: 0;
             transition: color 0.14s ease;
           }
@@ -720,7 +655,28 @@ export const MegaMenu = ({
             font-size: 11px;
             color: #64748b;
             margin-top: 2px;
-            line-height: 1.35;
+            line-height: 1.3;
+          }
+
+          .mega-explore-pill {
+            background: #f0f9ff;
+            border: 1px solid #bae6fd;
+            border-radius: 999px;
+            padding: 5px 12px;
+            color: #0071ba;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.18s ease;
+          }
+
+          .mega-explore-pill:hover {
+            background: linear-gradient(135deg, #071729 0%, #0071ba 100%);
+            border-color: #0071ba;
+            color: #ffffff;
           }
 
           @media (max-width: 760px) {
@@ -732,92 +688,114 @@ export const MegaMenu = ({
 
           @media (prefers-reduced-motion: reduce) {
             .mega-menu-panel,
-            .mega-row-btn {
+            .mega-row-btn,
+            .mega-row-icon {
               animation: none !important;
               transition: none !important;
             }
           }
         `}</style>
 
-        {/* Compact Top Header Row inside Popover */}
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            paddingBottom: '12px',
-            marginBottom: '14px',
-            borderBottom: '1px solid #e2e8f0'
-          }}
-        >
-          <span
-            style={{
-              fontSize: '13px',
-              fontWeight: 800,
-              color: '#0f172a',
-              letterSpacing: '-0.01em'
-            }}
-          >
-            {menuData.label}
-          </span>
+        {/* Top ATPL Brand Gradient Stripe */}
+        <div style={{ height: '3px', background: 'linear-gradient(90deg, #29A6E8 0%, #0071BA 55%, #E8415F 100%)' }} />
 
-          <button
-            type="button"
-            onMouseEnter={() => preloadRoute(menuData.id)}
-            onFocus={() => preloadRoute(menuData.id)}
-            onClick={handleViewAll}
+        <div style={{ padding: '16px 20px 18px 20px' }}>
+          {/* Clean Header Row inside Popover */}
+          <div
             style={{
-              background: 'none',
-              border: 'none',
-              padding: '2px 4px',
-              color: '#0071ba',
-              fontSize: '12px',
-              fontWeight: 700,
-              cursor: 'pointer',
-              display: 'inline-flex',
+              display: 'flex',
               alignItems: 'center',
-              gap: '4px'
+              justifyContent: 'space-between',
+              paddingBottom: '12px',
+              marginBottom: '14px',
+              borderBottom: '1px solid #e2e8f0'
             }}
           >
-            <span>Explore all {menuData.label}</span>
-            <ArrowRight size={13} />
-          </button>
-        </div>
-
-        {/* Clean 3-Column Link Grid */}
-        <div className="mega-grid-compact">
-          {menuData.groups.map((group, gIdx) => (
-            <div key={gIdx} style={{ display: 'flex', flexDirection: 'column', gap: '3px' }}>
-              <div style={{ marginBottom: '4px', paddingLeft: '10px', userSelect: 'none' }}>
-                <span
-                  style={{
-                    fontSize: '10px',
-                    fontWeight: 700,
-                    textTransform: 'uppercase',
-                    letterSpacing: '0.08em',
-                    color: '#64748b'
-                  }}
-                >
-                  {group.title}
-                </span>
-              </div>
-
-              {group.items.map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  className="mega-row-btn"
-                  onMouseEnter={() => preloadRoute(item.link)}
-                  onFocus={() => preloadRoute(item.link)}
-                  onClick={() => handleRowClick(item)}
-                  aria-label={`${item.name} - ${item.desc}`}
-                >
-                  <div className="mega-row-name">{item.name}</div>
-                  <div className="mega-row-desc">{item.desc}</div>
-                </button>
-              ))}
+            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+              <span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#E8415F' }} />
+              <span
+                style={{
+                  fontSize: '14px',
+                  fontWeight: 800,
+                  color: '#0a2540',
+                  letterSpacing: '-0.01em'
+                }}
+              >
+                {menuData.label}
+              </span>
             </div>
-          ))}
+
+            <button
+              type="button"
+              className="mega-explore-pill"
+              onMouseEnter={() => preloadRoute(menuData.id)}
+              onFocus={() => preloadRoute(menuData.id)}
+              onClick={handleViewAll}
+            >
+              <span>Explore all {menuData.label}</span>
+              <ArrowRight size={13} />
+            </button>
+          </div>
+
+          {/* Clean 3-Column Icon + Simple Details Grid */}
+          <div className="mega-grid-compact">
+            {menuData.groups.map((group, gIdx) => {
+              const pickIcon = (itemId) => {
+                if (itemId.includes('rfid')) return Radio;
+                if (itemId.includes('scanner') || itemId.includes('dpm')) return ScanBarcode;
+                if (itemId.includes('mobile') && itemId.includes('computer')) return Smartphone;
+                if (itemId.includes('printer')) return Printer;
+                if (itemId.includes('laser')) return Zap;
+                if (itemId.includes('vision')) return Eye;
+                if (itemId.includes('touch') || itemId.includes('edge')) return Cpu;
+                if (itemId.includes('wms') || itemId.includes('sap') || itemId.includes('erp')) return Boxes;
+                if (itemId.includes('partner') || itemId.includes('gs1')) return Award;
+                if (itemId.includes('sorting')) return Layers;
+                return menuData.id === 'partners' ? Handshake : ShieldCheck;
+              };
+
+              return (
+                <div key={gIdx} style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+                  <div style={{ marginBottom: '4px', paddingLeft: '9px', userSelect: 'none' }}>
+                    <span
+                      style={{
+                        fontSize: '10px',
+                        fontWeight: 800,
+                        textTransform: 'uppercase',
+                        letterSpacing: '0.08em',
+                        color: '#0e87a9'
+                      }}
+                    >
+                      {group.title}
+                    </span>
+                  </div>
+
+                  {group.items.map((item) => {
+                    const ItemIcon = pickIcon(item.id);
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        className="mega-row-btn"
+                        onMouseEnter={() => preloadRoute(item.link)}
+                        onFocus={() => preloadRoute(item.link)}
+                        onClick={() => handleRowClick(item)}
+                        aria-label={`${item.name} - ${item.desc}`}
+                      >
+                        <span className="mega-row-icon">
+                          <ItemIcon size={15} strokeWidth={2.1} />
+                        </span>
+                        <div>
+                          <div className="mega-row-name">{item.name}</div>
+                          <div className="mega-row-desc">{item.desc}</div>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              );
+            })}
+          </div>
         </div>
       </div>
     </div>

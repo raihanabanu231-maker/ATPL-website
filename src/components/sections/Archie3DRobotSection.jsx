@@ -4,7 +4,7 @@ import { AtplSplitComparison } from './AtplSplitComparison';
 export const Archie3DRobotSection = () => {
   return (
     <section
-      id="why-atpl"
+      id="software-comparison"
       style={{
         position: 'relative',
         backgroundColor: '#f8fafc',

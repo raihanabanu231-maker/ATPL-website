@@ -1221,7 +1221,7 @@ export const HardwareVideoMatrixGrid = ({
                       e.currentTarget.style.transform = 'translateY(0)';
                     }}
                   >
-                    <span>RFQ</span>
+                    <span>Enquiry Now</span>
                     <ArrowRight size={13} />
                   </button>
                 </div>

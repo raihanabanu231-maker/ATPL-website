@@ -154,7 +154,7 @@ export const PrivacyView = () => {
           
           <div style={{ backgroundColor: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '12px', padding: '1.5rem', marginTop: '1rem' }}>
             <p style={{ margin: '0 0 0.5rem 0', fontWeight: 700, color: '#0f172a' }}>Archery Technocrats Private Limited (ATPL Group)</p>
-            <p style={{ margin: '0 0 0.4rem 0', fontSize: '0.9rem' }}><strong>Address:</strong> TIDEL Park, G11 Ground Floor, No.4, Canal Bank Rd, Taramani, Chennai, Tamil Nadu 600113, India</p>
+            <p style={{ margin: '0 0 0.4rem 0', fontSize: '0.9rem' }}><strong>Address:</strong> Flat AF-3, A-Block, Sripathy Towers, Plot No 1-4, Syndicate Bank Colony, Pallavaram-Thoraipakkam Radial Road, Kovilambakkam, Chennai, Tamil Nadu 600117, India</p>
             <p style={{ margin: '0 0 0.4rem 0', fontSize: '0.9rem' }}><strong>Email:</strong> <a href="mailto:info@atplgroup.com" style={{ color: '#0071ba', textDecoration: 'none', fontWeight: 600 }}>info@atplgroup.com</a> | <a href="mailto:sales@atplgroup.com" style={{ color: '#0071ba', textDecoration: 'none', fontWeight: 600 }}>sales@atplgroup.com</a></p>
             <p style={{ margin: 0, fontSize: '0.9rem' }}><strong>Telephone:</strong> 044 3553 7618 / +91 63808 59963</p>
           </div>

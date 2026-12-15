@@ -153,7 +153,7 @@ export const TermsView = () => {
           {/* Contact Box */}
           <div style={{ backgroundColor: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '12px', padding: '1.5rem', marginTop: '2rem' }}>
             <p style={{ margin: '0 0 0.5rem 0', fontWeight: 700, color: '#0f172a' }}>Legal Department — Archery Technocrats Private Limited</p>
-            <p style={{ margin: '0 0 0.4rem 0', fontSize: '0.9rem' }}>TIDEL Park, G11 Ground Floor, No.4, Canal Bank Rd, Taramani, Chennai, TN 600113, India</p>
+            <p style={{ margin: '0 0 0.4rem 0', fontSize: '0.9rem' }}>Flat AF-3, A-Block, Sripathy Towers, Pallavaram-Thoraipakkam Radial Road, Kovilambakkam, Chennai, TN 600117, India</p>
             <p style={{ margin: 0, fontSize: '0.9rem' }}>Email inquiries: <a href="mailto:info@atplgroup.com" style={{ color: '#0071ba', textDecoration: 'none', fontWeight: 600 }}>info@atplgroup.com</a></p>
           </div>
 

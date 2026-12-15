@@ -1672,6 +1672,302 @@ export const REAL_CLIENTS_DATA = [
     "category": "Automotive Interior Door Trims",
     "logoUrl": "/assets/images/clients/seoyon-ehwa.webp",
     "approved": false
+  },
+  {
+    "id": "client-accurate",
+    "slug": "accurate",
+    "name": "Accurate",
+    "category": "Precision Engineering",
+    "logoUrl": "/assets/images/clients/accurate.webp",
+    "approved": true
+  },
+  {
+    "id": "client-amara-raja",
+    "slug": "amara-raja",
+    "name": "Amara Raja Batteries",
+    "category": "Energy & EV Batteries",
+    "logoUrl": "/assets/images/clients/amara-raja.webp",
+    "approved": true
+  },
+  {
+    "id": "client-apache-footwear",
+    "slug": "apache-footwear",
+    "name": "Apache Footwear",
+    "category": "Footwear Manufacturing",
+    "logoUrl": "/assets/images/clients/apache-footwear.webp",
+    "approved": true
+  },
+  {
+    "id": "client-appasamy-associates",
+    "slug": "appasamy-associates",
+    "name": "Appasamy Associates",
+    "category": "Medical Devices & Healthcare",
+    "logoUrl": "/assets/images/clients/appasamy-associates.webp",
+    "approved": true
+  },
+  {
+    "id": "client-aquasub",
+    "slug": "aquasub",
+    "name": "Aquasub Engineering",
+    "category": "Pumps & Industrial Motors",
+    "logoUrl": "/assets/images/clients/aquasub.webp",
+    "approved": true
+  },
+  {
+    "id": "client-ashirvad-pipes",
+    "slug": "ashirvad-pipes",
+    "name": "Ashirvad Pipes (Aliaxis)",
+    "category": "Building Materials & Pipes",
+    "logoUrl": "/assets/images/clients/ashirvad-pipes.webp",
+    "approved": true
+  },
+  {
+    "id": "client-ashok-leyland",
+    "slug": "ashok-leyland",
+    "name": "Ashok Leyland",
+    "category": "Commercial Vehicles & Auto",
+    "logoUrl": "/assets/images/clients/ashok-leyland.webp",
+    "approved": true
+  },
+  {
+    "id": "client-astal-coatings",
+    "slug": "astal-coatings",
+    "name": "Astal Coatings",
+    "category": "Industrial Coatings",
+    "logoUrl": "/assets/images/clients/astal-coatings.webp",
+    "approved": true
+  },
+  {
+    "id": "client-brakes-india",
+    "slug": "brakes-india",
+    "name": "Brakes India (TVS Group)",
+    "category": "Automotive Braking Systems",
+    "logoUrl": "/assets/images/clients/brakes-india.webp",
+    "approved": true
+  },
+  {
+    "id": "client-delta-electronics",
+    "slug": "delta-electronics",
+    "name": "Delta Electronics",
+    "category": "Power & Industrial Automation",
+    "logoUrl": "/assets/images/clients/delta-electronics.webp",
+    "approved": true
+  },
+  {
+    "id": "client-jk-fenner",
+    "slug": "jk-fenner",
+    "name": "JK Fenner (India)",
+    "category": "Power Transmission & Belts",
+    "logoUrl": "/assets/images/clients/jk-fenner.webp",
+    "approved": true
+  },
+  {
+    "id": "client-kyndryl",
+    "slug": "kyndryl",
+    "name": "Kyndryl",
+    "category": "Enterprise IT Infrastructure",
+    "logoUrl": "/assets/images/clients/kyndryl.webp",
+    "approved": true
+  },
+  {
+    "id": "client-lucas-tvs",
+    "slug": "lucas-tvs",
+    "name": "Lucas TVS",
+    "category": "Automotive Electricals",
+    "logoUrl": "/assets/images/clients/lucas-tvs.webp",
+    "approved": true
+  },
+  {
+    "id": "client-maya-appliances",
+    "slug": "maya-appliances",
+    "name": "Maya Appliances (Preethi)",
+    "category": "Consumer Appliances",
+    "logoUrl": "/assets/images/clients/maya-appliances.webp",
+    "approved": true
+  },
+  {
+    "id": "client-mei",
+    "slug": "mei",
+    "name": "MEI",
+    "category": "Industrial Manufacturing",
+    "logoUrl": "/assets/images/clients/mei.webp",
+    "approved": true
+  },
+  {
+    "id": "client-propel-industries",
+    "slug": "propel-industries",
+    "name": "Propel Industries",
+    "category": "Crushing & Screening Equipment",
+    "logoUrl": "/assets/images/clients/propel-industries.webp",
+    "approved": true
+  },
+  {
+    "id": "client-sanmina",
+    "slug": "sanmina",
+    "name": "Sanmina Corporation",
+    "category": "Electronics Manufacturing (EMS)",
+    "logoUrl": "/assets/images/clients/sanmina.webp",
+    "approved": true
+  },
+  {
+    "id": "client-sgd-pharma",
+    "slug": "sgd-pharma",
+    "name": "SGD Pharma",
+    "category": "Pharmaceutical Packaging",
+    "logoUrl": "/assets/images/clients/sgd-pharma.webp",
+    "approved": true
+  },
+  {
+    "id": "client-sharda-motor",
+    "slug": "sharda-motor",
+    "name": "Sharda Motor Industries",
+    "category": "Automotive Components",
+    "logoUrl": "/assets/images/clients/sharda-motor.webp",
+    "approved": true
+  },
+  {
+    "id": "client-simpson",
+    "slug": "simpson",
+    "name": "Simpson & Co. (Amalgamations)",
+    "category": "Diesel Engines & Power",
+    "logoUrl": "/assets/images/clients/simpson.webp",
+    "approved": true
+  },
+  {
+    "id": "client-sona-blw",
+    "slug": "sona-blw",
+    "name": "Sona BLW Precision Forgings",
+    "category": "EV & Precision Driveline",
+    "logoUrl": "/assets/images/clients/sona-blw.webp",
+    "approved": true
+  },
+  {
+    "id": "client-tafe",
+    "slug": "tafe",
+    "name": "TAFE (Tractors & Farm Equipment)",
+    "category": "Agricultural Machinery",
+    "logoUrl": "/assets/images/clients/tafe.webp",
+    "approved": true
+  },
+  {
+    "id": "client-tasmac",
+    "slug": "tasmac",
+    "name": "TASMAC (Govt. of Tamil Nadu)",
+    "category": "Govt & Beverage Excise",
+    "logoUrl": "/assets/images/clients/tasmac.webp",
+    "approved": true
+  },
+  {
+    "id": "client-tata-power-solar",
+    "slug": "tata-power-solar",
+    "name": "Tata Power Solar",
+    "category": "Renewable Energy & Solar",
+    "logoUrl": "/assets/images/clients/tata-power-solar.webp",
+    "approved": true
+  },
+  {
+    "id": "client-tel",
+    "slug": "tel",
+    "name": "TEL",
+    "category": "Engineering & Manufacturing",
+    "logoUrl": "/assets/images/clients/tel.webp",
+    "approved": true
+  },
+  {
+    "id": "client-titan-company",
+    "slug": "titan-company",
+    "name": "Titan Company Limited",
+    "category": "Precision Watches & Jewellery",
+    "logoUrl": "/assets/images/clients/titan-company.webp",
+    "approved": true
+  },
+  {
+    "id": "client-tmpv",
+    "slug": "tmpv",
+    "name": "Tata Motors Passenger Vehicles (TMPV)",
+    "category": "Automotive & EV",
+    "logoUrl": "/assets/images/clients/tmpv.webp",
+    "approved": true
+  },
+  {
+    "id": "client-tvs-srichakra",
+    "slug": "tvs-srichakra",
+    "name": "TVS Srichakra (Eurogrip)",
+    "category": "Automotive & Tyres",
+    "logoUrl": "/assets/images/clients/tvs-srichakra.webp",
+    "approved": true
+  },
+  {
+    "id": "client-tvs-supply-chain",
+    "slug": "tvs-supply-chain",
+    "name": "TVS Supply Chain Solutions",
+    "category": "Supply Chain & Logistics",
+    "logoUrl": "/assets/images/clients/tvs-supply-chain.webp",
+    "approved": true
+  },
+  {
+    "id": "client-ucal",
+    "slug": "ucal",
+    "name": "UCAL Limited",
+    "category": "Automotive Fuel Systems",
+    "logoUrl": "/assets/images/clients/ucal.webp",
+    "approved": true
+  },
+  {
+    "id": "client-vermeirin",
+    "slug": "vermeirin",
+    "name": "Vermeiren",
+    "category": "Medical & Mobility Equipment",
+    "logoUrl": "/assets/images/clients/vermeirin.webp",
+    "approved": true
+  },
+  {
+    "id": "client-vestas-wind",
+    "slug": "vestas-wind",
+    "name": "Vestas Wind Technology India",
+    "category": "Renewable Wind Energy",
+    "logoUrl": "/assets/images/clients/vestas-wind.webp",
+    "approved": true
+  },
+  {
+    "id": "client-visteon",
+    "slug": "visteon",
+    "name": "Visteon Electronics India",
+    "category": "Automotive Cockpit Electronics",
+    "logoUrl": "/assets/images/clients/visteon.webp",
+    "approved": true
+  },
+  {
+    "id": "client-waisl",
+    "slug": "waisl",
+    "name": "WAISL Limited",
+    "category": "Airport IT & Digital Infrastructure",
+    "logoUrl": "/assets/images/clients/waisl.webp",
+    "approved": true
+  },
+  {
+    "id": "client-wheels-india",
+    "slug": "wheels-india",
+    "name": "Wheels India (TVS Group)",
+    "category": "Automotive Wheels & Steel",
+    "logoUrl": "/assets/images/clients/wheels-india.webp",
+    "approved": true
+  },
+  {
+    "id": "client-zf-tvs",
+    "slug": "zf-tvs",
+    "name": "ZF Electronics TVS (India)",
+    "category": "Automotive Electronics",
+    "logoUrl": "/assets/images/clients/zf-tvs.webp",
+    "approved": true
+  },
+  {
+    "id": "client-zf-rane",
+    "slug": "zf-rane",
+    "name": "ZF Rane Automotive India",
+    "category": "Automotive Safety & Steering",
+    "logoUrl": "/assets/images/clients/zf-rane.webp",
+    "approved": true
   }
 ];
 
@@ -1707,5 +2003,19 @@ export const FEATURED_MARQUEE_CLIENTS = [
   'emerson',
   'harting-india',
   'marposs-india',
-  'cholayil'
+  'cholayil',
+  'ashok-leyland',
+  'titan-company',
+  'brakes-india',
+  'tafe',
+  'amara-raja',
+  'visteon',
+  'zf-rane',
+  'sanmina',
+  'delta-electronics',
+  'vestas-wind',
+  'tvs-supply-chain',
+  'tvs-srichakra',
+  'lucas-tvs',
+  'sona-blw'
 ];

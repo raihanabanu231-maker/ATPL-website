@@ -98,7 +98,7 @@ export const COMPARISON_DATA = [
     shortLabel: 'On-Site SLA',
     atpl: {
       headline: 'Guaranteed 4-Hour On-Site SLA',
-      description: 'Local engineering squads in Chennai, Hosur, Bangalore & Madurai.',
+      description: 'Local engineering squads operating out of Kovilambakkam (Chennai) & Hosur.',
     },
     resellers: {
       headline: 'Best-Effort Ticketing',

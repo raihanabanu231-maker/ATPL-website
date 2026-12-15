@@ -152,32 +152,22 @@ export const Footer = () => {
                 </a>
               </li>
               <li>
-                <a href="/why-atpl" onMouseEnter={(e) => { e.currentTarget.style.color = '#ffffff'; preloadRoute('why-atpl'); }} onMouseLeave={(e) => e.currentTarget.style.color = '#38bdf8'} onFocus={() => preloadRoute('why-atpl')} onClick={(e) => { e.preventDefault(); handleNav('why-atpl'); }} style={{ color: '#38bdf8', textDecoration: 'none', fontSize: '0.86rem', fontWeight: 700, transition: 'color 0.15s' }}>
-                  Why ATPL (Executive Difference)
-                </a>
-              </li>
-              <li>
                 <address itemScope itemType="https://schema.org/PostalAddress" style={{ fontStyle: 'normal', color: '#94a3b8', fontSize: '0.84rem', lineHeight: 1.55 }}>
                   <div style={{ color: '#ffffff', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '0.4rem', marginBottom: '0.2rem' }}>
-                    <MapPin size={14} color="#38bdf8" /> TIDEL Park Chennai HQ
+                    <MapPin size={14} color="#38bdf8" /> Chennai Office (Kovilambakkam)
                   </div>
-                  <span itemProp="streetAddress">G11 Ground Floor, No.4 Canal Bank Rd, Taramani</span>,<br />
-                  <span itemProp="addressLocality">Chennai</span>, <span itemProp="addressRegion">Tamil Nadu</span> <span itemProp="postalCode">600113</span>, <span itemProp="addressCountry">India</span>
+                  <span itemProp="streetAddress">Flat AF-3, A-Block, Sripathy Towers, Pallavaram-Thoraipakkam Radial Rd, Kovilambakkam</span>,<br />
+                  <span itemProp="addressLocality">Chennai</span>, <span itemProp="addressRegion">Tamil Nadu</span> <span itemProp="postalCode">600117</span>, <span itemProp="addressCountry">India</span>
                 </address>
               </li>
               <li>
                 <address itemScope itemType="https://schema.org/PostalAddress" style={{ fontStyle: 'normal', color: '#94a3b8', fontSize: '0.84rem', lineHeight: 1.55 }}>
                   <div style={{ color: '#ffffff', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '0.4rem', marginBottom: '0.2rem' }}>
-                    <Building2 size={14} color="#38bdf8" /> TCE-TBI Madurai R&amp;D
+                    <Building2 size={14} color="#38bdf8" /> Hosur Branch
                   </div>
-                  <span itemProp="streetAddress">Thiagarajar College of Engineering Campus</span>,<br />
-                  <span itemProp="addressLocality">Madurai</span>, <span itemProp="addressRegion">Tamil Nadu</span> <span itemProp="postalCode">625015</span>, <span itemProp="addressCountry">India</span>
+                  <span itemProp="streetAddress">Plot No-51, 2/749-6 MM Nagar, Mookandapalli</span>,<br />
+                  <span itemProp="addressLocality">Hosur</span>, <span itemProp="addressRegion">Tamil Nadu</span> <span itemProp="postalCode">635126</span>, <span itemProp="addressCountry">India</span>
                 </address>
-              </li>
-              <li>
-                <span style={{ color: '#94a3b8', fontSize: '0.84rem' }}>
-                  Regional Hubs: Hosur &amp; Bengaluru
-                </span>
               </li>
               <li>
                 <a href="/demos" onClick={(e) => { e.preventDefault(); handleNav('demos'); }} style={{ color: '#cbd5e1', textDecoration: 'none', fontSize: '0.86rem', transition: 'color 0.15s' }} onMouseEnter={(e) => e.currentTarget.style.color = '#38bdf8'} onMouseLeave={(e) => e.currentTarget.style.color = '#cbd5e1'}>
@@ -372,7 +362,7 @@ export const Footer = () => {
           <div style={{ fontSize: '0.82rem', color: '#64748b', lineHeight: 1.5 }}>
             © 2026 Archery Technocrats Private Limited. All Rights Reserved.<br />
             <span style={{ fontSize: '0.76rem', color: '#475569' }}>
-              Headquartered at TIDEL Park Chennai & R&D at TCE-TBI Madurai, Tamil Nadu, India.
+              Operating from Kovilambakkam (Chennai) &amp; Hosur, Tamil Nadu, India.
             </span>
           </div>
         </div>

@@ -183,7 +183,7 @@ export const ATPL_FACTORY_NODES = [
     id: 'node-dev',
     stepNumber: 12,
     name: 'SOFTWARE DEVELOPMENT',
-    category: 'R&D LABS (MADURAI & CHENNAI)',
+    category: 'R&D & ENGINEERING (CHENNAI & HOSUR)',
     icon: '💻',
     x: 19,
     y: 20,

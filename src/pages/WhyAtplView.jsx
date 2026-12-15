@@ -472,8 +472,8 @@ export const WhyAtplView = () => {
     {
       icon: Clock,
       title: 'Guaranteed 4-Hour On-Site SLA',
-      subtitle: 'Local field squads across India’s manufacturing corridors.',
-      description: 'With technical centers at TIDEL Park Chennai, TCE-TBI Madurai R&D Hub, Hosur Auto Corridor, and Bengaluru, our engineers guarantee sub-4-hour emergency on-site dispatch backed by local buffer hardware pools.'
+      subtitle: 'Local field squads across Chennai and Hosur industrial corridors.',
+      description: 'With offices at Kovilambakkam (Chennai) and Hosur Auto Corridor, our engineers guarantee sub-4-hour emergency on-site dispatch backed by local buffer hardware pools.'
     },
     {
       icon: Award,
@@ -1635,7 +1635,7 @@ export const WhyAtplView = () => {
                 cursor: 'pointer'
               }}
             >
-              Contact Chennai HQ (TIDEL Park)
+              Contact Chennai Office (Kovilambakkam)
             </button>
           </div>
         </div>

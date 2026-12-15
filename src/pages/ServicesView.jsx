@@ -55,7 +55,7 @@ export const ServicesView = () => {
     },
     {
       q: 'How fast is your emergency on-site engineer dispatch SLA?',
-      a: 'Under our Enterprise 24/7 AMC tier, we guarantee an on-site engineer response time of under 4 hours across major industrial corridors (Chennai, Bangalore, NCR, Pune, Ahmedabad). For plants running continuous 24/7 manufacturing operations, we provide Resident On-Site Engineers.'
+      a: 'Under our Enterprise 24/7 AMC tier, we guarantee an on-site engineer response time of under 4 hours across Chennai and Hosur industrial corridors. For plants running continuous 24/7 manufacturing operations, we provide Resident On-Site Engineers.'
     },
     {
       q: 'Do you support multi-vendor barcode and RFID hardware?',

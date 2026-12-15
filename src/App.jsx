@@ -32,7 +32,6 @@ const TermsView = lazy(() => ROUTE_LOADERS.terms().then(m => ({ default: m.Terms
 const Factory3DView = lazy(() => ROUTE_LOADERS['factory-3d']().then(m => ({ default: m.Factory3DView })));
 const InsightsListingView = lazy(() => ROUTE_LOADERS.insights().then(m => ({ default: m.InsightsListingView })));
 const InsightDetailView = lazy(() => ROUTE_LOADERS['insight-detail']().then(m => ({ default: m.InsightDetailView })));
-const WhyAtplView = lazy(() => ROUTE_LOADERS['why-atpl']().then(m => ({ default: m.WhyAtplView })));
 const AdminLogin = lazy(() => ROUTE_LOADERS.login().then(m => ({ default: m.AdminLogin })));
 const AdminLayout = lazy(() => ROUTE_LOADERS.admin().then(m => ({ default: m.AdminLayout })));
 
@@ -153,8 +152,6 @@ const MainAppContent = () => {
 
   const renderCurrentView = () => {
     switch (currentView) {
-      case 'why-atpl':
-        return <WhyAtplView />;
       case 'insights':
         return <InsightsListingView />;
       case 'insight-detail':

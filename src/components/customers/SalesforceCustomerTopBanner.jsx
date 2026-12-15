@@ -1,23 +1,23 @@
 import React, { useRef } from 'react';
 
 const TOP_CLIENT_LOGOS = [
-  { name: 'Ola Electric', logoUrl: '/assets/images/clients/ola-electric.svg' },
-  { name: 'Larsen & Toubro', logoUrl: '/assets/images/clients/larsen-toubro.svg' },
-  { name: 'Apollo Tyres', logoUrl: '/assets/images/clients/apollo-tyres.svg' },
-  { name: 'ABB Automation', logoUrl: '/assets/images/clients/abb.svg' },
+  { name: 'Ola Electric', logoUrl: '/assets/images/clients/ola-electric.webp' },
+  { name: 'Larsen & Toubro', logoUrl: '/assets/images/clients/larsen-toubro.webp' },
+  { name: 'Apollo Tyres', logoUrl: '/assets/images/clients/apollo-tyres.webp' },
+  { name: 'ABB Automation', logoUrl: '/assets/images/clients/abb.webp' },
   { name: 'Bosch', logoUrl: '/assets/images/clients/bosch.svg' },
   { name: 'Schneider Electric', logoUrl: '/assets/images/clients/schneider-electric.svg' },
-  { name: 'Tata Motors', logoUrl: '/assets/images/clients/tata-motors.svg' },
-  { name: 'Dell Technologies', logoUrl: '/assets/images/clients/dell-technologies.svg' },
-  { name: 'Pegatron Electronics', logoUrl: '/assets/images/clients/pegatron-electronics.svg' },
-  { name: 'Dixon Technologies', logoUrl: '/assets/images/clients/dixon-technologies.svg' },
-  { name: 'BorgWarner', logoUrl: '/assets/images/clients/borgwarner.svg' },
+  { name: 'Tata Motors', logoUrl: '/assets/images/clients/tmpv.webp' },
+  { name: 'Dell Technologies', logoUrl: '/assets/images/clients/dell-technologies.webp' },
+  { name: 'Pegatron Electronics', logoUrl: '/assets/images/clients/pegatron-electronics.webp' },
+  { name: 'Dixon Technologies', logoUrl: '/assets/images/clients/dixon-technologies.webp' },
+  { name: 'BorgWarner', logoUrl: '/assets/images/clients/borgwarner.webp' },
   { name: 'Godrej', logoUrl: '/assets/images/clients/godrej.svg' },
-  { name: 'Proconnect Logistics', logoUrl: '/assets/images/clients/proconnect-logistics.svg' },
+  { name: 'Proconnect Logistics', logoUrl: '/assets/images/clients/proconnect-logistics.webp' },
   { name: 'ArcelorMittal', logoUrl: '/assets/images/clients/arcelormittal.svg' },
-  { name: 'Bharat Electronics', logoUrl: '/assets/images/clients/bel-bharat-electronics.svg' },
-  { name: 'Hindustan Unilever', logoUrl: '/assets/images/clients/hindustan-unilever.svg' },
-  { name: 'GMR Airports', logoUrl: '/assets/images/clients/gmr-airports.svg' },
+  { name: 'Bharat Electronics', logoUrl: '/assets/images/clients/bel-bharat-electronics.webp' },
+  { name: 'Hindustan Unilever', logoUrl: '/assets/images/clients/hindustan-unilever.webp' },
+  { name: 'GMR Airports', logoUrl: '/assets/images/clients/gmr-airports.webp' },
   { name: 'Caplin Steriles', logoUrl: '/assets/images/clients/caplin-steriles.svg' }
 ];
 

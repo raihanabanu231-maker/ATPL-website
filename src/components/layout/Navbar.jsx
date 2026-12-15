@@ -17,10 +17,13 @@ import {
   Layers,
   Handshake,
   Star,
-  ShieldCheck
+  ShieldCheck,
+  Building2,
+  Home,
+  Phone
 } from 'lucide-react';
 
-const NAV_DROPDOWN_KEYS = ['hardware', 'software', 'partners', 'why-atpl'];
+const NAV_DROPDOWN_KEYS = ['hardware', 'software', 'partners'];
 
 export const Navbar = ({ onOpenSearch }) => {
   const { currentView, setCurrentView, openDemoModal } = useApp();
@@ -323,11 +326,53 @@ export const Navbar = ({ onOpenSearch }) => {
               }}
             />
 
+            <div
+              ref={(el) => { navItemRefs.current.home = el; }}
+              onMouseEnter={() => {
+                if (closeTimeoutRef.current) {
+                  clearTimeout(closeTimeoutRef.current);
+                  closeTimeoutRef.current = null;
+                }
+                setActiveDropdown(null);
+                setHoveredNav('home');
+                preloadRoute('home');
+              }}
+              onMouseLeave={() => setHoveredNav(null)}
+              style={{ position: 'relative', zIndex: 2 }}
+            >
+              <a
+                href="/"
+                onFocus={() => preloadRoute('home')}
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleNavClick('home');
+                }}
+                role="menuitem"
+                aria-current={currentView === 'home' ? 'page' : undefined}
+                style={{
+                  background: 'transparent',
+                  border: 'none',
+                  textDecoration: 'none',
+                  color: (hoveredNav === 'home' || currentView === 'home') ? '#0071ba' : '#0e1a2b',
+                  padding: '0.45rem 0.75rem',
+                  fontSize: '0.92rem',
+                  fontWeight: 600,
+                  cursor: 'pointer',
+                  display: 'flex',
+                  alignItems: 'center',
+                  borderRadius: '9999px',
+                  whiteSpace: 'nowrap',
+                  transition: 'color 0.15s ease'
+                }}
+              >
+                <span>Home</span>
+              </a>
+            </div>
+
             {[
               { id: 'hardware', label: 'Hardware' },
               { id: 'software', label: 'Software' },
-              { id: 'partners', label: 'Partners' },
-              { id: 'why-atpl', label: 'Why ATPL' }
+              { id: 'partners', label: 'Partners' }
             ].map((item) => {
               const isHighlighted = activeDropdown === item.id || hoveredNav === item.id || currentView === item.id;
               return (
@@ -382,129 +427,98 @@ export const Navbar = ({ onOpenSearch }) => {
                 </div>
               );
             })}
-          </nav>
 
-          {/* Right: Expandable Search, Language Selector, Admin Pill & Red "Talk to an Engineer" */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', flexShrink: 0 }}>
-
-            {/* Search Icon that expands into input field */}
+            {/* Direct Top-Level Header Link: About Us */}
             <div
-              ref={searchContainerRef}
-              className="nav-search-wrap"
-              style={{
-                position: 'relative',
-                display: 'flex',
-                alignItems: 'center',
-                height: '36px'
+              ref={(el) => { navItemRefs.current.about = el; }}
+              onMouseEnter={() => {
+                if (closeTimeoutRef.current) {
+                  clearTimeout(closeTimeoutRef.current);
+                  closeTimeoutRef.current = null;
+                }
+                setActiveDropdown(null);
+                setHoveredNav('about');
+                preloadRoute('about');
               }}
+              onMouseLeave={() => setHoveredNav(null)}
+              style={{ position: 'relative', zIndex: 2 }}
             >
-              <form
-                onSubmit={handleSearchSubmit}
+              <a
+                href="/about"
+                onFocus={() => preloadRoute('about')}
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleNavClick('about');
+                }}
+                role="menuitem"
+                aria-current={currentView === 'about' ? 'page' : undefined}
                 style={{
+                  background: 'transparent',
+                  border: 'none',
+                  textDecoration: 'none',
+                  color: (hoveredNav === 'about' || currentView === 'about') ? '#0071ba' : '#0e1a2b',
+                  padding: '0.45rem 0.75rem',
+                  fontSize: '0.92rem',
+                  fontWeight: 600,
+                  cursor: 'pointer',
                   display: 'flex',
                   alignItems: 'center',
-                  background: searchExpanded ? '#f8fafc' : 'transparent',
-                  border: searchExpanded ? '1px solid #cbd5e1' : '1px solid transparent',
                   borderRadius: '9999px',
-                  padding: searchExpanded ? '0 0.5rem 0 0.75rem' : '0',
-                  transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
-                  width: searchExpanded ? '200px' : '36px',
-                  overflow: 'hidden'
+                  whiteSpace: 'nowrap',
+                  transition: 'color 0.15s ease'
                 }}
               >
-                {searchExpanded && (
-                  <input
-                    ref={searchInputRef}
-                    type="text"
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder="Search catalog..."
-                    aria-label="Search ATPL products and solutions"
-                    style={{
-                      background: 'transparent',
-                      border: 'none',
-                      outline: 'none',
-                      color: '#0e1a2b',
-                      fontSize: '0.84rem',
-                      width: '100%',
-                      padding: '0.35rem 0'
-                    }}
-                  />
-                )}
-                <button
-                  type="button"
-                  onClick={() => {
-                    if (!searchExpanded) {
-                      setSearchExpanded(true);
-                    } else if (searchQuery.trim()) {
-                      handleSearchSubmit();
-                    } else {
-                      setSearchExpanded(false);
-                    }
-                  }}
-                  aria-label={searchExpanded ? "Execute Search" : "Open Search"}
-                  style={{
-                    background: 'transparent',
-                    border: 'none',
-                    color: searchExpanded ? '#0071ba' : '#5b6a84',
-                    cursor: 'pointer',
-                    width: '36px',
-                    height: '36px',
-                    minWidth: '36px',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    padding: 0,
-                    borderRadius: '50%',
-                    transition: 'color 0.15s ease'
-                  }}
-                  onMouseEnter={(e) => { e.currentTarget.style.color = '#0e1a2b'; }}
-                  onMouseLeave={(e) => { if (!searchExpanded) e.currentTarget.style.color = '#5b6a84'; }}
-                >
-                  <Search size={17} />
-                </button>
-              </form>
+                <span>About Us</span>
+              </a>
             </div>
 
-            {/* Unified Enterprise Primary CTA: "Talk to an Engineer" */}
-            <button
-              onClick={() => {
-                if (openDemoModal) {
-                  openDemoModal('Talk to an Automation Engineer');
-                } else {
-                  handleNavClick('contact');
+            {/* Direct Top-Level Header Link: Contact Us */}
+            <div
+              ref={(el) => { navItemRefs.current.contact = el; }}
+              onMouseEnter={() => {
+                if (closeTimeoutRef.current) {
+                  clearTimeout(closeTimeoutRef.current);
+                  closeTimeoutRef.current = null;
                 }
+                setActiveDropdown(null);
+                setHoveredNav('contact');
+                preloadRoute('contact');
               }}
-              className="talk-engineer-btn desktop-only-action"
-              title="Connect Directly with an ATPL Factory Automation Engineer"
-              style={{
-                backgroundColor: '#0071ba',
-                color: '#ffffff',
-                border: '1px solid #005a96',
-                borderRadius: '9999px',
-                fontWeight: 700,
-                fontSize: '0.84rem',
-                padding: '0.42rem 1.05rem',
-                cursor: 'pointer',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '0.45rem',
-                boxShadow: '0 2px 10px rgba(0, 113, 186, 0.25)',
-                position: 'relative',
-                overflow: 'hidden',
-                flexShrink: 0,
-                transition: 'background-color 0.2s ease, transform 0.15s ease'
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.backgroundColor = '#005a96';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.backgroundColor = '#0071ba';
-              }}
+              onMouseLeave={() => setHoveredNav(null)}
+              style={{ position: 'relative', zIndex: 2 }}
             >
-              <span style={{ position: 'relative', zIndex: 2 }}>Talk to an Engineer</span>
-              <ArrowRight size={14} className="talk-engineer-arrow" style={{ position: 'relative', zIndex: 2 }} />
-            </button>
+              <a
+                href="/contact"
+                onFocus={() => preloadRoute('contact')}
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleNavClick('contact');
+                }}
+                role="menuitem"
+                aria-current={currentView === 'contact' ? 'page' : undefined}
+                style={{
+                  background: 'transparent',
+                  border: 'none',
+                  textDecoration: 'none',
+                  color: (hoveredNav === 'contact' || currentView === 'contact') ? '#0071ba' : '#0e1a2b',
+                  padding: '0.45rem 0.75rem',
+                  fontSize: '0.92rem',
+                  fontWeight: 600,
+                  cursor: 'pointer',
+                  display: 'flex',
+                  alignItems: 'center',
+                  borderRadius: '9999px',
+                  whiteSpace: 'nowrap',
+                  transition: 'color 0.15s ease'
+                }}
+              >
+                <span>Contact Us</span>
+              </a>
+            </div>
+          </nav>
+
+          {/* Right: Mobile Navigation Toggle */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', flexShrink: 0 }}>
 
             {/* Mobile Hamburger Button (44x44px minimum tap target) */}
             <button
@@ -631,35 +645,30 @@ export const Navbar = ({ onOpenSearch }) => {
                 gap: '0.65rem'
               }}
             >
-              {/* Talk to an Engineer CTA (Mobile Priority #1) */}
+              {/* 0. Home Direct Link */}
               <button
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  if (openDemoModal) {
-                    openDemoModal('Talk to an Automation Engineer');
-                  } else {
-                    handleNavClick('contact');
-                  }
-                }}
+                onClick={() => handleNavClick('home')}
                 style={{
                   width: '100%',
-                  minHeight: '46px',
-                  background: '#0071ba',
-                  color: '#ffffff',
-                  border: '1px solid #005a96',
+                  minHeight: '44px',
+                  background: currentView === 'home' ? '#eff6ff' : '#f8fafc',
+                  border: currentView === 'home' ? '1px solid #bfdbfe' : '1px solid #e2e8f0',
                   borderRadius: '8px',
                   padding: '0.7rem 1rem',
                   fontSize: '0.96rem',
                   fontWeight: 700,
+                  color: currentView === 'home' ? '#0071ba' : '#0e1a2b',
                   display: 'flex',
                   justifyContent: 'space-between',
                   alignItems: 'center',
-                  cursor: 'pointer',
-                  boxShadow: '0 2px 10px rgba(0, 113, 186, 0.22)'
+                  cursor: 'pointer'
                 }}
               >
-                <span>Talk to an Engineer</span>
-                <ArrowRight size={18} />
+                <span style={{ display: 'flex', alignItems: 'center', gap: '0.55rem' }}>
+                  <Home size={17} color="#0071ba" />
+                  <span>Home</span>
+                </span>
+                <ArrowRight size={16} color="#5b6a84" />
               </button>
 
               {/* 1. Hardware Accordion */}
@@ -805,51 +814,57 @@ export const Navbar = ({ onOpenSearch }) => {
                 )}
               </div>
 
-              {/* 4. Why ATPL Accordion (Identical to Partners) */}
-              <div>
-                <button
-                  onClick={() => setMobileExpandedSection(mobileExpandedSection === 'why-atpl' ? null : 'why-atpl')}
-                  style={{
-                    width: '100%',
-                    minHeight: '44px',
-                    background: '#f8fafc',
-                    border: '1px solid #e2e8f0',
-                    borderRadius: '8px',
-                    padding: '0.7rem 1rem',
-                    fontSize: '0.96rem',
-                    fontWeight: 700,
-                    color: '#0e1a2b',
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    alignItems: 'center',
-                    cursor: 'pointer'
-                  }}
-                >
-                  <span style={{ display: 'flex', alignItems: 'center', gap: '0.55rem' }}>
-                    <Sparkles size={17} color="#0071ba" />
-                    <span>Why ATPL (Executive Difference)</span>
-                  </span>
-                  <ChevronDown
-                    size={18}
-                    color="#5b6a84"
-                    style={{
-                      transform: mobileExpandedSection === 'why-atpl' ? 'rotate(180deg)' : 'none',
-                      transition: 'transform 0.2s ease'
-                    }}
-                  />
-                </button>
-                {mobileExpandedSection === 'why-atpl' && (
-                  <div style={{ padding: '0.5rem 0.5rem 0.5rem 0.85rem', display: 'flex', flexDirection: 'column', gap: '0.4rem', borderLeft: '2px solid #0071ba', marginLeft: '0.5rem', marginTop: '0.35rem' }}>
-                    <button onClick={() => handleNavClick('why-atpl')} style={{ minHeight: '44px', background: 'none', border: 'none', textAlign: 'left', padding: '0.5rem', color: '#0e1a2b', fontWeight: 600, fontSize: '0.9rem', cursor: 'pointer', display: 'flex', alignItems: 'center' }}>Advanced Tech Made Easy</button>
-                    <button onClick={() => handleNavClick('why-atpl')} style={{ minHeight: '44px', background: 'none', border: 'none', textAlign: 'left', padding: '0.5rem', color: '#0071ba', fontWeight: 600, fontSize: '0.9rem', cursor: 'pointer', display: 'flex', alignItems: 'center' }}>Single Engineering Authority</button>
-                    <button onClick={() => handleNavClick('why-atpl')} style={{ minHeight: '44px', background: 'none', border: 'none', textAlign: 'left', padding: '0.5rem', color: '#0e1a2b', fontWeight: 600, fontSize: '0.9rem', cursor: 'pointer', display: 'flex', alignItems: 'center' }}>Guaranteed 4-Hour On-Site SLA</button>
-                    <button onClick={() => handleNavClick('why-atpl')} style={{ minHeight: '44px', background: 'none', border: 'none', textAlign: 'left', padding: '0.5rem', color: '#0071ba', fontWeight: 600, fontSize: '0.9rem', cursor: 'pointer', display: 'flex', alignItems: 'center' }}>35+ Years Proven Track Record</button>
-                    <button onClick={() => handleNavClick('why-atpl')} style={{ minHeight: '44px', background: '#f1f5f9', borderRadius: '6px', border: '1px solid #e2e8f0', textAlign: 'left', padding: '0.5rem 0.75rem', color: '#0071ba', fontWeight: 700, fontSize: '0.9rem', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                      <span>Explore Why ATPL Overview</span>
-                    </button>
-                  </div>
-                )}
-              </div>
+              {/* 4. About Us Direct Link */}
+              <button
+                onClick={() => handleNavClick('about')}
+                style={{
+                  width: '100%',
+                  minHeight: '44px',
+                  background: currentView === 'about' ? '#eff6ff' : '#f8fafc',
+                  border: currentView === 'about' ? '1px solid #bfdbfe' : '1px solid #e2e8f0',
+                  borderRadius: '8px',
+                  padding: '0.7rem 1rem',
+                  fontSize: '0.96rem',
+                  fontWeight: 700,
+                  color: currentView === 'about' ? '#0071ba' : '#0e1a2b',
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  cursor: 'pointer'
+                }}
+              >
+                <span style={{ display: 'flex', alignItems: 'center', gap: '0.55rem' }}>
+                  <Building2 size={17} color="#0071ba" />
+                  <span>About Us</span>
+                </span>
+                <ArrowRight size={16} color="#5b6a84" />
+              </button>
+
+              {/* 5. Contact Us Direct Link */}
+              <button
+                onClick={() => handleNavClick('contact')}
+                style={{
+                  width: '100%',
+                  minHeight: '44px',
+                  background: currentView === 'contact' ? '#eff6ff' : '#f8fafc',
+                  border: currentView === 'contact' ? '1px solid #bfdbfe' : '1px solid #e2e8f0',
+                  borderRadius: '8px',
+                  padding: '0.7rem 1rem',
+                  fontSize: '0.96rem',
+                  fontWeight: 700,
+                  color: currentView === 'contact' ? '#0071ba' : '#0e1a2b',
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  cursor: 'pointer'
+                }}
+              >
+                <span style={{ display: 'flex', alignItems: 'center', gap: '0.55rem' }}>
+                  <Phone size={17} color="#0071ba" />
+                  <span>Contact Us</span>
+                </span>
+                <ArrowRight size={16} color="#5b6a84" />
+              </button>
 
             </div>
           </div>

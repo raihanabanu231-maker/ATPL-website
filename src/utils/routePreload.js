@@ -17,7 +17,6 @@ export const ROUTE_LOADERS = {
   terms: () => import('../pages/TermsView'),
   insights: () => import('../pages/InsightsListingView'),
   'insight-detail': () => import('../pages/InsightDetailView'),
-  'why-atpl': () => import('../pages/WhyAtplView'),
   login: () => import('../components/admin/AdminLogin'),
   admin: () => import('../components/admin/AdminLayout'),
 };

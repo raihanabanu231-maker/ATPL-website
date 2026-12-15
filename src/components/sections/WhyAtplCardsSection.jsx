@@ -118,15 +118,15 @@ export const WHY_ATPL_CARDS = [
     id: 'on-site-sla',
     icon: Clock,
     title: 'Guaranteed 4-Hour On-Site SLA',
-    subtitle: "Local field squads across India's manufacturing corridors.",
-    description: 'With technical centers at TIDEL Park Chennai, TCE-TBI Madurai R&D Hub, Hosur Auto Corridor, and Bengaluru, our engineers guarantee sub-4-hour emergency on-site dispatch backed by local buffer hardware pools.',
+    subtitle: "Local field squads across Chennai & Hosur industrial corridors.",
+    description: 'With branches in Kovilambakkam (Chennai) and Hosur Auto Corridor, our engineers guarantee sub-4-hour emergency on-site dispatch backed by local buffer hardware pools.',
     visualType: 'sla-ring',
     bentoSpan: 'col-span-1',
     expandedData: {
       tag: 'EMERGENCY INDUSTRIAL SUPPORT',
       metric: '<4 Hours',
       metricLabel: 'Emergency on-site response across key hubs',
-      techStack: ['Chennai (TIDEL Park)', 'Madurai (TCE-TBI)', 'Hosur (Auto Corridor)', 'Bengaluru (Tech Core)'],
+      techStack: ['Chennai (Kovilambakkam)', 'Hosur (Auto Corridor)'],
       caseStudyTitle: 'Round-the-Clock Rapid Response for 24/7 Manufacturing Plants',
       caseStudyBody: 'An hour of stopped assembly can cost crores. ATPL maintains strategic buffer warehouses with pre-calibrated lenses, lasers, and PLCs within driving radius of India’s busiest industrial zones.',
       highlights: [
@@ -671,10 +671,8 @@ const VisualSlaRing = memo(({ isInView }) => {
   const radius = 22;
   const circumference = 2 * Math.PI * radius;
   const cities = [
-    { name: 'Chennai' },
-    { name: 'Madurai' },
-    { name: 'Hosur' },
-    { name: 'Bengaluru' }
+    { name: 'Chennai (Kovilambakkam)' },
+    { name: 'Hosur Branch' }
   ];
 
   return (

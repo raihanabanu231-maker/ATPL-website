@@ -18,7 +18,7 @@ const normalizeView = (target) => {
   if (['software', 'wms', 'trace', 'vision', 'mdm', 'pms', 'apps', 'products', 'product'].includes(clean)) return 'software';
   if (['hardware', 'rfid', 'labeler', 'printers', 'scanners', 'devices', 'aidc', 'hardware-3d-deck', 'hardware-deck', '3d-hardware', 'hardware-3d', 'deck', '3d-deck', 'tarot-deck'].includes(clean)) return 'hardware';
   if (['partners', 'partner', 'alliances', 'oem', 'certifications'].includes(clean)) return 'partners';
-  if (['why-atpl', 'whyatpl', 'why', 'why-us', 'differentiation'].includes(clean)) return 'why-atpl';
+  if (['why-atpl', 'whyatpl', 'why', 'why-us', 'differentiation'].includes(clean)) return 'about';
   if (clean === 'insights') return 'insights';
   if (clean.startsWith('insights/')) return 'insight-detail';
   if (clean === 'blog' || clean.startsWith('blog/')) return 'insights';

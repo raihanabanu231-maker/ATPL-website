@@ -34,7 +34,7 @@ const CLIENT_SLUG_ALIASES = {
   'l&t hydrocarbon': 'lt-hydrocarbon',
   'bel': 'bel-bharat-electronics',
   'bharat electronics': 'bel-bharat-electronics',
-  'ashok leyland': 'arun-automobiles',
+  'ashok leyland': 'ashok-leyland',
   'borgwarner': 'borgwarner',
   'pegatron': 'pegatron-electronics',
   'endress+hauser': 'endress-hauser',
@@ -46,7 +46,23 @@ const CLIENT_SLUG_ALIASES = {
   'hap': 'hatsun-agro',
   'swiggy': 'bundl-swiggy',
   'bundl': 'bundl-swiggy',
-  'titan': 'delta-jewellers',
+  'titan': 'titan-company',
+  'titan company': 'titan-company',
+  'brakes india': 'brakes-india',
+  'amara raja': 'amara-raja',
+  'tafe': 'tafe',
+  'delta electronics': 'delta-electronics',
+  'lucas tvs': 'lucas-tvs',
+  'zf rane': 'zf-rane',
+  'visteon': 'visteon',
+  'vestas': 'vestas-wind',
+  'sanmina': 'sanmina',
+  'kyndryl': 'kyndryl',
+  'sona blw': 'sona-blw',
+  'tata power solar': 'tata-power-solar',
+  'tvs srichakra': 'tvs-srichakra',
+  'tvs supply chain': 'tvs-supply-chain',
+  'waisl': 'waisl',
   'seoyon': 'seoyon-ehwa',
   'seoyon e-hwa': 'seoyon-ehwa',
   'magna': 'magna-cosma',
@@ -176,12 +192,9 @@ export const ClientLogo = ({ clientName, slug, height = 54, className = '', styl
   const webpSrc = `/assets/images/clients/${finalSlug}.webp`;
   const pngSrc = `/assets/images/clients/${finalSlug}.png`;
 
-  // Known vector SVG client logos for instant sharp rendering
+  // Known vector SVG client logos (only those without real raster logos)
   const KNOWN_SVG_SLUGS = [
-    'ola-electric', 'apollo-tyres', 'larsen-toubro', 'hindustan-unilever',
-    'proconnect-logistics', 'pegatron-electronics', 'bel-bharat-electronics',
-    'dixon-technologies', 'gmr-airports', 'arcelormittal', 'caplin-steriles',
-    'abb', 'dell-technologies', 'bosch'
+    'arcelormittal', 'caplin-steriles', 'bosch'
   ];
 
   const primarySrc = KNOWN_SVG_SLUGS.includes(finalSlug) ? svgSrc : webpSrc;
