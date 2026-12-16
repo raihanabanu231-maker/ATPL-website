@@ -95,17 +95,15 @@ const ProjectCard = ({ p, i, w, h, x, y, from, reduce, onKnowMore, onViewDetails
         setHovered(false);
     };
 
-    // idle: steady card (no bobbing). hover: lift, grow, glow.
+    // idle: steady card (no bobbing or 3D wobble). hover: subtle elevation.
     const innerAnimate = reduce
         ? { y: 0, scale: 1, boxShadow: CARD_SHADOW }
         : hovered
-            ? { y: -10, scale: 1.03, boxShadow: `0 30px 60px -20px ${accent}99` }
+            ? { y: -4, scale: 1.01, boxShadow: `0 20px 40px -16px ${accent}66` }
             : { y: 0, scale: 1, boxShadow: CARD_SHADOW };
     const innerTransition = reduce
         ? { duration: 0 }
-        : hovered
-            ? { default: { type: 'spring', stiffness: 300, damping: 22 } }
-            : { default: { duration: 0.35 } };
+        : { default: { duration: 0.22, ease: 'easeOut' } };
 
     return (
         <motion.div
@@ -118,11 +116,9 @@ const ProjectCard = ({ p, i, w, h, x, y, from, reduce, onKnowMore, onViewDetails
         >
             <motion.article
                 className="rs-pcard"
-                style={{ rotateX: rotX, rotateY: rotY, transformPerspective: 900 }}
                 animate={innerAnimate}
                 transition={innerTransition}
                 onMouseEnter={() => setHovered(true)}
-                onMouseMove={onMove}
                 onMouseLeave={onLeave}
             >
                 <motion.div
