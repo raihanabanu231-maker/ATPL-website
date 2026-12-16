@@ -3,7 +3,6 @@ import { motion } from 'framer-motion';
 import { useApp } from '../context/AppContext';
 import { FactoryBlueprintMap } from '../components/sections/FactoryBlueprintMap';
 import { ExplorePlatformsSection } from '../components/sections/ExplorePlatformsSection';
-import WhyChooseATPL from '../components/sections/WhyChooseATPL';
 import { AuthenticClientsMarquee } from '../components/shared/ClientBrandLogos';
 import { MadeInIndiaSection } from '../components/sections/MadeInIndiaSection';
 import { Archie3DRobotSection } from '../components/sections/Archie3DRobotSection';
@@ -255,17 +254,6 @@ export const HomeView = () => {
           2. HARDWARE & SOFTWARE EXPLORE SECTION
          ========================================================================= */}
       <ExplorePlatformsSection />
-
-      {/* =========================================================================
-          2B. WHY CHOOSE ATPL SOFTWARE SOLUTIONS (SELF-PLAYING COMPARISON)
-         ========================================================================= */}
-      <div style={{
-        backgroundColor: '#ffffff',
-        padding: 'clamp(2.5rem, 5vw, 4rem) clamp(1rem, 3vw, 2.5rem)',
-        borderTop: '1px solid #e2e8f0'
-      }}>
-        <WhyChooseATPL onCta={() => setCurrentView('contact')} />
-      </div>
 
       {/* =========================================================================
           3. REAL-TIME TELEMETRY & PRODUCTION METRICS RIBBON (21st.dev Animated Live Counter)
