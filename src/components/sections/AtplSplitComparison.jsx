@@ -398,7 +398,7 @@ export const AtplSplitComparison = memo(() => {
             linear-gradient(rgba(0, 240, 255, 0.05) 1px, transparent 1px),
             linear-gradient(90deg, rgba(0, 240, 255, 0.05) 1px, transparent 1px);
           background-size: 32px 32px;
-          animation: movingGrid 20s linear infinite;
+          animation: none;
           pointer-events: none;
           z-index: 1;
         }
@@ -425,12 +425,9 @@ export const AtplSplitComparison = memo(() => {
           100% { background-position: 200% 50%; }
         }
         .shimmer-text {
-          background: linear-gradient(90deg, #0071ba 0%, #29A6E8 35%, #0071ba 70%, #29A6E8 100%);
-          background-size: 200% auto;
+          background: linear-gradient(90deg, #0071ba 0%, #29A6E8 50%, #0071ba 100%);
           -webkit-background-clip: text;
           -webkit-text-fill-color: transparent;
-          animation: shimmerCyan 3.5s linear infinite;
-          filter: drop-shadow(0 0 16px rgba(41, 166, 232, 0.3));
         }
 
         /* 3. Panel Conic-Gradient Border Light Sweep (CSS @property --a) */
@@ -444,20 +441,12 @@ export const AtplSplitComparison = memo(() => {
           to { --a: 360deg; }
         }
         .conic-border-left {
-          --a: 0deg;
-          animation: rotateConicSweep 7s linear infinite;
-          background: 
-            linear-gradient(#f8fafc, #ffffff) padding-box,
-            conic-gradient(from var(--a), #0071ba 0%, transparent 30%, #0284c7 65%, #0071ba 100%) border-box;
-          border: 1.5px solid transparent;
+          background: #f8fafc;
+          border: 1.5px solid rgba(0, 113, 186, 0.35);
         }
         .conic-border-right {
-          --a: 0deg;
-          animation: rotateConicSweep 7s linear infinite;
-          background: 
-            linear-gradient(#fff5f5, #ffffff) padding-box,
-            conic-gradient(from var(--a), #E85874 0%, transparent 30%, #be123c 65%, #E85874 100%) border-box;
-          border: 1.5px solid transparent;
+          background: #fff5f5;
+          border: 1.5px solid rgba(232, 88, 116, 0.35);
         }
 
         /* 4. Impact Ring & Sparks on Landing */
@@ -498,15 +487,7 @@ export const AtplSplitComparison = memo(() => {
           55%, 100% { transform: translateX(260%) skewX(-20deg); }
         }
         .chip-shine-streak {
-          position: absolute;
-          top: 0;
-          left: 0;
-          width: 50%;
-          height: 100%;
-          background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.28) 50%, transparent 100%);
-          animation: chipLightSweep 5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-          pointer-events: none;
-          z-index: 3;
+          display: none;
         }
 
         /* 6. RGB Glitch Flicker on Red Chips */
@@ -529,7 +510,7 @@ export const AtplSplitComparison = memo(() => {
           }
         }
         .red-chip-glitch {
-          animation: redRgbGlitch 4.8s ease-in-out infinite;
+          animation: none;
         }
 
         /* 7. Center VS Badge Counter-Rotating Rings */
@@ -546,13 +527,13 @@ export const AtplSplitComparison = memo(() => {
           50% { box-shadow: 0 0 35px rgba(0, 240, 255, 0.85); }
         }
         .vs-ring-dashed-cyan {
-          animation: spinClockwise 12s linear infinite;
+          animation: none;
         }
         .vs-ring-thin-red {
-          animation: spinCounterClockwise 8s linear infinite;
+          animation: none;
         }
         .vs-badge-core {
-          animation: vsPulseGlow 2.5s ease-in-out infinite;
+          animation: none;
         }
 
         /* 8. Self-Drawing SVG Stroke */

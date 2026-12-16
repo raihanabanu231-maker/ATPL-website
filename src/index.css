@@ -860,7 +860,7 @@ select.form-control option {
 }
 
 .float-gentle {
-  animation: floatGentle 5s ease-in-out infinite;
+  animation: none;
 }
 
 @keyframes pulseDot {
