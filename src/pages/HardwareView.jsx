@@ -25,25 +25,6 @@ export const HardwareView = () => {
             1. PAGE HERO & SEO H1
            ========================================================================= */}
         <div style={{ textAlign: 'center', maxWidth: '920px', margin: '0 auto 1.75rem auto' }}>
-          <div style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: '0.45rem',
-            backgroundColor: '#eff6ff',
-            border: '1px solid #bfdbfe',
-            color: '#0071ba',
-            padding: '0.35rem 1rem',
-            borderRadius: '999px',
-            fontSize: '0.78rem',
-            fontWeight: 800,
-            textTransform: 'uppercase',
-            letterSpacing: '0.06em',
-            marginBottom: '1rem'
-          }}>
-            <Cpu size={14} color="#0071ba" />
-            <span>Enterprise Industrial AIDC &amp; RAIN RFID Systems</span>
-          </div>
-
           <h1 style={{
             fontSize: 'clamp(2.2rem, 4.4vw, 3.4rem)',
             fontWeight: 900,
@@ -53,7 +34,7 @@ export const HardwareView = () => {
             margin: '0 0 1rem 0',
             fontFamily: 'var(--font-display, Inter, sans-serif)'
           }}>
-            Enterprise AIDC, Barcode &amp; <span style={{ color: '#0071ba' }}>RAIN RFID Hardware</span>
+            Enterprise AIDC, Barcode &amp; <span style={{ color: '#0071ba' }}>RFID Hardware</span>
           </h1>
 
           <p style={{
@@ -65,35 +46,6 @@ export const HardwareView = () => {
           }}>
             ATPL-engineered portals, DPM vision imagers, and certified Honeywell, Zebra, HID Fargo, and Bradma industrial gear ready for your ERP.
           </p>
-
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px', flexWrap: 'wrap' }}>
-            {[
-              '20+ Studio Turntables',
-              '60 FPS Slow-Motion',
-              'Drop-Tested IP68 Hardware',
-              '<4-Hr Guaranteed Spare Dispatch'
-            ].map((chip, idx) => (
-              <span
-                key={idx}
-                style={{
-                  fontSize: '11.5px',
-                  fontWeight: 700,
-                  color: '#0f172a',
-                  backgroundColor: '#ffffff',
-                  border: '1.5px solid #e2e8f0',
-                  boxShadow: '0 1px 3px rgba(0, 0, 0, 0.04)',
-                  padding: '4px 12px',
-                  borderRadius: '999px',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '6px'
-                }}
-              >
-                <span style={{ width: '5px', height: '5px', borderRadius: '50%', backgroundColor: '#0071ba' }} />
-                <span>{chip}</span>
-              </span>
-            ))}
-          </div>
         </div>
 
         {/* =========================================================================

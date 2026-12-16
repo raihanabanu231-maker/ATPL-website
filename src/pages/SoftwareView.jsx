@@ -1,25 +1,27 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { useApp } from '../context/AppContext';
-import { AnimatedTabs } from '../components/ui/animated-tabs';
-import { ParallaxTiltCard } from '../components/ui/parallax-tilt-card';
 import { MagneticButton } from '../components/ui/magnetic-button';
 import { ProductOrbitShowcase } from '../components/ui/product-orbit-showcase';
 import {
-  Boxes,
   CheckCircle2,
   ArrowRight,
-  ShieldCheck,
-  Download,
-  Printer,
-  Activity,
-  Play,
-  ExternalLink
+  ExternalLink,
+  X
 } from 'lucide-react';
 
 export const SoftwareView = () => {
   const { openDemoModal } = useApp();
-  const [activeCategory, setActiveCategory] = useState('all');
+  const [selectedSpecProduct, setSelectedSpecProduct] = useState(null);
+
+  useEffect(() => {
+    if (!selectedSpecProduct) return undefined;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setSelectedSpecProduct(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [selectedSpecProduct]);
 
   const showcaseApps = [
     {
@@ -510,20 +512,6 @@ export const SoftwareView = () => {
     }
   ];
 
-  const filteredProducts = activeCategory === 'all'
-    ? softwareProducts
-    : softwareProducts.filter(p => p.id === activeCategory);
-
-  const scrollToProductSection = (id) => {
-    setActiveCategory('all');
-    setTimeout(() => {
-      const el = document.getElementById(`software-${id}`);
-      if (el) {
-        el.scrollIntoView({ behavior: 'smooth' });
-      }
-    }, 50);
-  };
-
   return (
     <div style={{ backgroundColor: '#ffffff', color: '#1e293b', minHeight: '100vh' }}>
 
@@ -587,62 +575,6 @@ export const SoftwareView = () => {
             </p>
           </div>
 
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
-            gap: '1rem',
-            marginTop: '2.5rem',
-            paddingTop: '2rem',
-            borderTop: '1px solid #e2e8f0'
-          }}>
-            {[
-              { metric: '8+ Enterprise Modules', label: 'Proprietary Industrial Stack', icon: <Boxes size={18} color="#0071ba" /> },
-              { metric: '< 8ms Takt Time', label: 'Ultra-Fast Machine Vision Inspection', icon: <Activity size={18} color="#0071ba" /> },
-              { metric: '100% On-Prem & Cloud', label: 'Zero Extra Printer License Fees', icon: <Printer size={18} color="#0071ba" /> },
-              { metric: 'ISO & 21 CFR Compliant', label: 'IATF 16949 & DSCSA Verified', icon: <ShieldCheck size={18} color="#0071ba" /> }
-            ].map((item, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 12 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.3, delay: i * 0.05 }}
-                whileHover={{ y: -3, transition: { duration: 0.2 } }}
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '0.85rem',
-                  padding: '0.9rem 1.1rem',
-                  backgroundColor: '#f8fafc',
-                  border: '1px solid #e2e8f0',
-                  borderRadius: '12px',
-                  boxShadow: '0 2px 6px rgba(0,0,0,0.02)'
-                }}
-              >
-                <div style={{
-                  width: '38px',
-                  height: '38px',
-                  borderRadius: '10px',
-                  backgroundColor: '#eff6ff',
-                  border: '1px solid #bfdbfe',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  flexShrink: 0
-                }}>
-                  {item.icon}
-                </div>
-                <div>
-                  <div style={{ fontSize: '0.96rem', fontWeight: 800, color: '#0f172a', lineHeight: 1.2 }}>
-                    {item.metric}
-                  </div>
-                  <div style={{ fontSize: '0.74rem', color: '#64748b', fontWeight: 500, marginTop: '2px' }}>
-                    {item.label}
-                  </div>
-                </div>
-              </motion.div>
-            ))}
-          </div>
         </motion.div>
       </section>
 
@@ -651,7 +583,10 @@ export const SoftwareView = () => {
          ========================================================================= */}
       <ProductOrbitShowcase
         products={showcaseApps}
-        onViewDetails={(id) => scrollToProductSection(id)}
+        onViewDetails={(id) => {
+          const match = softwareProducts.find((p) => p.id === id);
+          if (match) setSelectedSpecProduct(match);
+        }}
         onKnowMore={(app) =>
           openDemoModal({
             solution: `${app.titlePrimary} ${app.titleSecondary}`,
@@ -661,330 +596,229 @@ export const SoftwareView = () => {
       />
 
       {/* =========================================================================
-          3. CATEGORY FILTER TABS FOR DEEP-DIVE SECTIONS
+          3. COMPACT FULL-SPECS MODAL (SHOWN ONLY WHEN "FULL SPECS" IS CLICKED)
          ========================================================================= */}
-      <section style={{ backgroundColor: '#ffffff', padding: '2.5rem 0 1rem 0', borderBottom: '1px solid #f1f5f9' }}>
-        <div className="container" style={{ maxWidth: '1280px', margin: '0 auto', padding: '0 clamp(1rem, 2.5vw, 2.5rem)' }}>
-          <div style={{
-            display: 'flex',
-            flexWrap: 'wrap',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            gap: '1rem',
-            marginBottom: '1rem'
-          }}>
-            <div>
-              <span style={{ fontSize: '0.78rem', fontWeight: 800, color: '#0071ba', textTransform: 'uppercase', letterSpacing: '0.08em', fontFamily: 'var(--font-mono, monospace)' }}>
-                DETAILED ARCHITECTURE VIEW
-              </span>
-              <h3 style={{ fontSize: '1.5rem', fontWeight: 800, color: '#0f172a', margin: '0.25rem 0 0 0' }}>
-                All Software Modules & Specifications
-              </h3>
-            </div>
-            <div style={{ fontSize: '0.86rem', color: '#64748b' }}>
-              Showing {filteredProducts.length} of {softwareProducts.length} modules
-            </div>
-          </div>
-
-          <div style={{
-            display: 'flex',
-            paddingTop: '0.85rem',
-            borderTop: '1px solid #e2e8f0',
-            overflowX: 'auto',
-            paddingBottom: '0.4rem',
-            WebkitOverflowScrolling: 'touch'
-          }}>
-            <AnimatedTabs
-              tabs={categories}
-              activeTab={activeCategory}
-              onSelectTab={setActiveCategory}
-              layoutId="softwareCategoryPill"
-              size="sm"
-            />
-          </div>
-        </div>
-      </section>
-
-      {/* =========================================================================
-          4. PRODUCT DEEP-DIVE SECTIONS (Alternating Dark / Light Blocks)
-         ========================================================================= */}
-      <section style={{ padding: 0 }}>
-        {filteredProducts.map((prod) => {
-          const isDark = prod.theme === 'dark';
-          const isBrochureFeatured = ['mdm', 'labeler', 'flow360'].includes(prod.id);
-
-          return (
-            <div
-              key={prod.id}
-              id={`software-${prod.id}`}
+      {selectedSpecProduct && (() => {
+        const prod = selectedSpecProduct;
+        const isDark = prod.theme === 'dark';
+        const fullTitle = `${prod.titlePrimary} ${prod.titleSecondary}`;
+        return (
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="software-spec-modal-title"
+            onClick={() => setSelectedSpecProduct(null)}
+            style={{
+              position: 'fixed',
+              inset: 0,
+              zIndex: 2100,
+              backgroundColor: 'rgba(15, 23, 42, 0.72)',
+              backdropFilter: 'blur(6px)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              padding: '1rem',
+              overflowY: 'auto'
+            }}
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96, y: 12 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+              onClick={(e) => e.stopPropagation()}
               style={{
-                backgroundColor: isDark ? '#0b162c' : '#ffffff',
-                color: isDark ? '#ffffff' : '#1e293b',
-                padding: 'clamp(4rem, 6.5vh, 5.5rem) 0',
-                borderBottom: '1px solid rgba(0, 0, 0, 0.08)'
+                width: '100%',
+                maxWidth: '780px',
+                maxHeight: '90vh',
+                overflowY: 'auto',
+                borderRadius: '20px',
+                background: isDark
+                  ? 'linear-gradient(135deg, #061021 0%, #0b1d3a 60%, #102a54 100%)'
+                  : '#ffffff',
+                color: isDark ? '#ffffff' : '#0f172a',
+                border: isDark ? '1px solid rgba(56, 189, 248, 0.3)' : '1px solid #cbd5e1',
+                boxShadow: '0 24px 60px rgba(0, 0, 0, 0.35)',
+                padding: 'clamp(1.25rem, 3vw, 2rem)',
+                position: 'relative'
               }}
             >
-              <div className="container" style={{ maxWidth: '1280px', margin: '0 auto', padding: '0 clamp(1rem, 2.5vw, 2.5rem)' }}>
-                <style>{`
-                  .software-authentic-row {
-                    display: grid;
-                    grid-template-columns: 1fr;
-                    gap: 3rem;
-                    align-items: center;
-                  }
-                  @media (min-width: 992px) {
-                    .software-authentic-row {
-                      grid-template-columns: 1fr 1.15fr;
-                      gap: 4rem;
-                    }
-                  }
-                  .software-authentic-img {
-                    width: 100%;
-                    height: auto;
-                    max-height: 480px;
-                    object-fit: cover;
-                    border-radius: 12px;
-                    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
-                    display: block;
-                    border: 1px solid ${isDark ? 'rgba(255, 255, 255, 0.12)' : 'rgba(0, 0, 0, 0.1)'};
-                  }
-                `}</style>
+              <button
+                type="button"
+                aria-label="Close full specifications"
+                onClick={() => setSelectedSpecProduct(null)}
+                style={{
+                  position: 'absolute',
+                  top: '1rem',
+                  right: '1rem',
+                  width: '36px',
+                  height: '36px',
+                  borderRadius: '999px',
+                  border: isDark ? '1px solid rgba(255,255,255,0.2)' : '1px solid #cbd5e1',
+                  backgroundColor: isDark ? 'rgba(255,255,255,0.08)' : '#f8fafc',
+                  color: isDark ? '#ffffff' : '#0f172a',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  cursor: 'pointer'
+                }}
+              >
+                <X size={18} />
+              </button>
 
-                <motion.div
-                  className="software-authentic-row"
-                  initial={{ opacity: 0, y: 24 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: '-40px' }}
-                  transition={{ duration: 0.35, ease: [0.23, 1, 0.32, 1] }}
-                >
-                  {/* Left Column: Image */}
-                  <div style={{ position: 'relative' }}>
-                    <ParallaxTiltCard tiltFactor={6} style={{ width: '100%', borderRadius: '12px' }}>
-                      <img
-                        src={prod.image}
-                        alt={prod.imageAlt}
-                        className="software-authentic-img"
-                        loading="lazy"
-                        onError={(e) => {
-                          e.currentTarget.onerror = null;
-                          e.currentTarget.src = '/assets/images/software_blueprint.svg';
-                        }}
-                      />
-                    </ParallaxTiltCard>
+              <div style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))',
+                gap: '1.5rem',
+                alignItems: 'center'
+              }}>
+                <div>
+                  <img
+                    src={prod.image}
+                    alt={prod.imageAlt || fullTitle}
+                    onError={(e) => {
+                      e.currentTarget.onerror = null;
+                      e.currentTarget.src = '/assets/images/software_blueprint.svg';
+                    }}
+                    style={{
+                      width: '100%',
+                      borderRadius: '12px',
+                      border: isDark ? '1px solid rgba(255,255,255,0.16)' : '1px solid #e2e8f0',
+                      boxShadow: '0 10px 24px rgba(0,0,0,0.18)',
+                      display: 'block'
+                    }}
+                  />
+                </div>
+
+                <div>
+                  <div style={{
+                    fontSize: '0.76rem',
+                    fontWeight: 700,
+                    color: isDark ? '#38bdf8' : '#0071ba',
+                    marginBottom: '0.25rem',
+                    paddingRight: '2.25rem'
+                  }}>
+                    {prod.category}
                   </div>
-
-                  {/* Right Column */}
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-
-                    {prod.priorityBadge ? (
-                      <div style={{
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: '6px',
-                        backgroundColor: prod.id === 'mdm' ? '#dc2626' : prod.id === 'labeler' ? '#f59e0b' : '#10b981',
-                        color: prod.id === 'labeler' ? '#0f172a' : '#ffffff',
-                        padding: '5px 12px',
-                        borderRadius: '6px',
-                        fontSize: '0.78rem',
-                        fontWeight: 900,
-                        letterSpacing: '0.04em',
-                        marginBottom: '0.35rem',
-                        width: 'fit-content',
-                        boxShadow: '0 2px 8px rgba(0, 0, 0, 0.2)'
-                      }}>
-                        {prod.priorityBadge}
-                      </div>
-                    ) : isBrochureFeatured ? (
-                      <div style={{ fontSize: '0.82rem', fontWeight: 700, color: '#f59e0b', marginBottom: '0.5rem' }}>
-                        ATPL Proprietary Suite · 2026 Edition
-                      </div>
-                    ) : null}
-
-                    <div style={{
-                      fontSize: '0.82rem',
-                      fontWeight: 700,
-                      color: isDark ? 'var(--color-brand-cyan, #38bdf8)' : 'var(--color-brand-blue, #0071ba)'
-                    }}>
-                      {prod.category}
-                    </div>
-
-                    <h2 style={{
-                      fontSize: 'clamp(2rem, 3.2vw, 2.85rem)',
+                  <h2
+                    id="software-spec-modal-title"
+                    style={{
+                      fontSize: 'clamp(1.35rem, 2.4vw, 1.8rem)',
                       fontWeight: 900,
                       letterSpacing: '-0.02em',
-                      margin: 0,
-                      lineHeight: 1.15,
-                      color: isDark ? '#38bdf8' : '#0071ba',
-                      fontFamily: 'var(--font-display, Inter, sans-serif)'
-                    }}>
-                      {prod.titlePrimary} <strong style={{ color: isDark ? '#ffffff' : '#0f172a' }}>{prod.titleSecondary}</strong>
-                    </h2>
+                      margin: '0 0 0.3rem 0',
+                      paddingRight: '2.25rem',
+                      color: isDark ? '#38bdf8' : '#0071ba'
+                    }}
+                  >
+                    {prod.titlePrimary}{' '}
+                    <strong style={{ color: isDark ? '#ffffff' : '#0f172a' }}>{prod.titleSecondary}</strong>
+                  </h2>
 
-                    <div style={{
-                      fontSize: '1rem',
-                      fontWeight: 700,
-                      color: isDark ? '#94a3b8' : '#475569',
-                      marginTop: '-0.5rem'
-                    }}>
-                      {prod.tagline}
-                    </div>
+                  <p style={{
+                    fontSize: '0.92rem',
+                    fontWeight: 700,
+                    color: isDark ? '#93c5fd' : '#475569',
+                    margin: '0 0 0.75rem 0'
+                  }}>
+                    {prod.tagline}
+                  </p>
 
-                    <div style={{
+                  <p style={{
+                    fontSize: '0.88rem',
+                    lineHeight: 1.55,
+                    color: isDark ? '#cbd5e1' : '#475569',
+                    margin: '0 0 1rem 0'
+                  }}>
+                    {prod.paragraphs[0]}
+                  </p>
+
+                  {prod.bulletPoints && prod.bulletPoints.length > 0 && (
+                    <ul style={{
+                      listStyle: 'none',
+                      padding: '0.75rem 0.9rem',
+                      margin: '0 0 1.15rem 0',
+                      borderRadius: '12px',
+                      backgroundColor: isDark ? 'rgba(255,255,255,0.05)' : '#f8fafc',
+                      border: isDark ? '1px solid rgba(255,255,255,0.1)' : '1px solid #e2e8f0',
                       display: 'flex',
                       flexDirection: 'column',
-                      gap: '0.95rem',
-                      color: isDark ? '#f1f5f9' : '#334155',
-                      fontSize: 'clamp(0.96rem, 1.15vw, 1.05rem)',
-                      lineHeight: 1.75,
-                      textAlign: 'justify'
+                      gap: '0.45rem'
                     }}>
-                      {prod.paragraphs.map((p, idx) => (
-                        <p key={idx} style={{ margin: 0 }}>
-                          {p}
-                        </p>
-                      ))}
-                    </div>
-
-                    <div style={{
-                      display: 'flex',
-                      flexDirection: 'column',
-                      gap: '0.5rem',
-                      padding: '1rem',
-                      backgroundColor: isDark ? 'rgba(255, 255, 255, 0.04)' : '#f8fafc',
-                      border: `1px solid ${isDark ? 'rgba(255, 255, 255, 0.08)' : '#e2e8f0'}`,
-                      borderRadius: '10px'
-                    }}>
-                      {prod.bulletPoints.map((bp, bidx) => (
-                        <div key={bidx} style={{ display: 'flex', alignItems: 'flex-start', gap: '0.55rem', fontSize: '0.88rem', color: isDark ? '#cbd5e1' : '#475569', lineHeight: 1.45 }}>
-                          <CheckCircle2 size={15} color={isDark ? '#38bdf8' : '#0071ba'} style={{ flexShrink: 0, marginTop: '2px' }} />
+                      {prod.bulletPoints.map((bp, i) => (
+                        <li
+                          key={i}
+                          style={{
+                            display: 'flex',
+                            alignItems: 'flex-start',
+                            gap: '0.45rem',
+                            fontSize: '0.82rem',
+                            lineHeight: 1.4,
+                            color: isDark ? '#e2e8f0' : '#1e293b'
+                          }}
+                        >
+                          <CheckCircle2 size={14} color={isDark ? '#38bdf8' : '#0071ba'} style={{ marginTop: '2px', flexShrink: 0 }} />
                           <span>{bp}</span>
-                        </div>
+                        </li>
                       ))}
-                    </div>
+                    </ul>
+                  )}
 
-                    <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.9rem', marginTop: '0.5rem' }}>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.65rem' }}>
+                    <MagneticButton
+                      onClick={() => {
+                        setSelectedSpecProduct(null);
+                        openDemoModal({
+                          solution: fullTitle,
+                          notes: `Inquiry for ${fullTitle} from Full Specs modal`
+                        });
+                      }}
+                      style={{
+                        backgroundColor: prod.ctaColor || '#dc2626',
+                        color: '#ffffff',
+                        border: 'none',
+                        borderRadius: '8px',
+                        padding: '0.65rem 1.25rem',
+                        fontSize: '0.86rem',
+                        fontWeight: 700,
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '0.4rem',
+                        cursor: 'pointer'
+                      }}
+                    >
+                      <span>Know More</span>
+                      <ArrowRight size={15} />
+                    </MagneticButton>
 
-                      <MagneticButton
-                        onClick={() => openDemoModal({ solution: `${prod.titlePrimary} ${prod.titleSecondary}`, notes: `Inquiry for ${prod.titlePrimary} ${prod.titleSecondary} from Software page` })}
+                    {prod.portalUrl && (
+                      <a
+                        href={prod.portalUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
                         style={{
-                          backgroundColor: prod.ctaColor,
-                          color: '#ffffff',
-                          border: 'none',
+                          backgroundColor: prod.id === 'labeler' ? '#f59e0b' : '#2563eb',
+                          color: prod.id === 'labeler' ? '#0f172a' : '#ffffff',
                           borderRadius: '8px',
-                          padding: '0.75rem 1.65rem',
-                          fontSize: '0.92rem',
+                          padding: '0.65rem 1.2rem',
+                          fontSize: '0.86rem',
                           fontWeight: 800,
-                          cursor: 'pointer',
+                          textDecoration: 'none',
                           display: 'inline-flex',
                           alignItems: 'center',
-                          gap: '0.45rem',
-                          boxShadow: '0 4px 14px rgba(0, 0, 0, 0.25)',
-                          minHeight: '44px'
+                          gap: '0.4rem'
                         }}
                       >
-                        <span>Know More</span>
-                        <ArrowRight size={16} />
-                      </MagneticButton>
-
-                      {prod.brochureUrl && (
-                        <a
-                          href={prod.brochureUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          style={{
-                            backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : '#f1f5f9',
-                            color: isDark ? '#ffffff' : '#0f172a',
-                            border: `1.5px solid ${isDark ? 'rgba(255, 255, 255, 0.25)' : '#cbd5e1'}`,
-                            borderRadius: '6px',
-                            padding: '0.75rem 1.35rem',
-                            fontSize: '0.90rem',
-                            fontWeight: 700,
-                            textDecoration: 'none',
-                            display: 'inline-flex',
-                            alignItems: 'center',
-                            gap: '0.45rem',
-                            transition: 'all 0.15s ease',
-                            minHeight: '44px'
-                          }}
-                          onMouseEnter={(e) => {
-                            e.currentTarget.style.borderColor = '#0071ba';
-                            e.currentTarget.style.color = '#0071ba';
-                          }}
-                          onMouseLeave={(e) => {
-                            e.currentTarget.style.borderColor = isDark ? 'rgba(255, 255, 255, 0.25)' : '#cbd5e1';
-                            e.currentTarget.style.color = isDark ? '#ffffff' : '#0f172a';
-                          }}
-                        >
-                          <Download size={16} />
-                          <span>Brochure (PDF)</span>
-                        </a>
-                      )}
-
-                      {prod.videoUrl && (
-                        <a
-                          href={prod.videoUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          style={{
-                            backgroundColor: 'rgba(239, 68, 68, 0.1)',
-                            color: '#ef4444',
-                            border: '1px solid rgba(239, 68, 68, 0.35)',
-                            borderRadius: '6px',
-                            padding: '0.75rem 1.25rem',
-                            fontSize: '0.90rem',
-                            fontWeight: 700,
-                            textDecoration: 'none',
-                            display: 'inline-flex',
-                            alignItems: 'center',
-                            gap: '0.45rem',
-                            transition: 'all 0.15s ease',
-                            minHeight: '44px'
-                          }}
-                          onMouseEnter={(e) => e.currentTarget.style.backgroundColor = 'rgba(239, 68, 68, 0.2)'}
-                          onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'rgba(239, 68, 68, 0.1)'}
-                        >
-                          <Play size={15} fill="#ef4444" color="#ef4444" />
-                          <span>Watch Video</span>
-                        </a>
-                      )}
-
-                      {prod.portalUrl && (
-                        <a
-                          href={prod.portalUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          style={{
-                            backgroundColor: prod.id === 'labeler' ? '#f59e0b' : '#2563eb',
-                            color: prod.id === 'labeler' ? '#0f172a' : '#ffffff',
-                            border: 'none',
-                            borderRadius: '6px',
-                            padding: '0.75rem 1.45rem',
-                            fontSize: '0.90rem',
-                            fontWeight: 800,
-                            textDecoration: 'none',
-                            display: 'inline-flex',
-                            alignItems: 'center',
-                            gap: '0.45rem',
-                            transition: 'all 0.15s ease',
-                            minHeight: '44px',
-                            boxShadow: prod.id === 'labeler' ? '0 4px 14px rgba(245, 158, 11, 0.4)' : '0 4px 14px rgba(37, 99, 235, 0.35)'
-                          }}
-                          onMouseEnter={(e) => e.currentTarget.style.filter = 'brightness(1.1)'}
-                          onMouseLeave={(e) => e.currentTarget.style.filter = 'none'}
-                        >
-                          <ExternalLink size={15} />
-                          <span>Launch Live Cloud Portal</span>
-                        </a>
-                      )}
-                    </div>
-
+                        <ExternalLink size={14} />
+                        <span>Free Trial for 30 Days</span>
+                      </a>
+                    )}
                   </div>
-                </motion.div>
+                </div>
               </div>
-            </div>
-          );
-        })}
-      </section>
+            </motion.div>
+          </div>
+        );
+      })()}
 
     </div>
   );

@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { useApp } from '../context/AppContext';
 import { FactoryBlueprintMap } from '../components/sections/FactoryBlueprintMap';
 import { ExplorePlatformsSection } from '../components/sections/ExplorePlatformsSection';
+import WhyChooseATPL from '../components/sections/WhyChooseATPL';
 import { AuthenticClientsMarquee } from '../components/shared/ClientBrandLogos';
 import { MadeInIndiaSection } from '../components/sections/MadeInIndiaSection';
 import { Archie3DRobotSection } from '../components/sections/Archie3DRobotSection';
@@ -216,7 +217,7 @@ export const HomeView = () => {
                   marginBottom: 'clamp(1rem, 2.2vh, 1.75rem)'
                 }}
               >
-                Warehouse software, RAIN RFID portals, and machine vision integrated directly with SAP and Oracle ERP.
+                Warehouse software, RFID portals, and machine vision integrated directly with SAP and Oracle ERP.
               </motion.p>
 
               {/* Action CTAs: Clean side-by-side Primary + Secondary */}
@@ -254,6 +255,17 @@ export const HomeView = () => {
           2. HARDWARE & SOFTWARE EXPLORE SECTION
          ========================================================================= */}
       <ExplorePlatformsSection />
+
+      {/* =========================================================================
+          2B. WHY CHOOSE ATPL SOFTWARE SOLUTIONS (SELF-PLAYING COMPARISON)
+         ========================================================================= */}
+      <div style={{
+        backgroundColor: '#ffffff',
+        padding: 'clamp(2.5rem, 5vw, 4rem) clamp(1rem, 3vw, 2.5rem)',
+        borderTop: '1px solid #e2e8f0'
+      }}>
+        <WhyChooseATPL onCta={() => setCurrentView('contact')} />
+      </div>
 
       {/* =========================================================================
           3. REAL-TIME TELEMETRY & PRODUCTION METRICS RIBBON (21st.dev Animated Live Counter)
@@ -335,32 +347,6 @@ export const HomeView = () => {
           </p>
 
           <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center', gap: '1.25rem' }}>
-            {/* Luminous Magnetic Button */}
-            <div style={{ position: 'relative', display: 'inline-flex' }}>
-              <GlowEffect colors={['#38bdf8', '#0071ba', '#29A6E8', '#0284c7']} mode="breathe" blur="soft" duration={4} scale={1.15} />
-              <MagneticButton
-                onClick={() => openDemoModal({ mode: 'engineer', solution: 'Plant Walkthrough Audit', notes: 'Initiated from Final CTA' })}
-                style={{
-                  backgroundColor: '#0071ba',
-                  color: '#ffffff',
-                  border: '1px solid #38bdf8',
-                  padding: '1rem 2.2rem',
-                  fontSize: '1rem',
-                  fontWeight: 700,
-                  borderRadius: '8px',
-                  cursor: 'pointer',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '0.5rem',
-                  boxShadow: '0 8px 24px rgba(0, 113, 186, 0.45)',
-                  position: 'relative',
-                  zIndex: 1
-                }}
-              >
-                <span>Schedule a Plant Visit</span>
-              </MagneticButton>
-            </div>
-
             <MagneticButton
               onClick={() => setCurrentView('contact')}
               style={{
@@ -380,7 +366,7 @@ export const HomeView = () => {
               }}
             >
               <PhoneCall size={17} color="#38bdf8" />
-              <span>Contact Chennai HQ</span>
+              <span>Connect with Our Team</span>
             </MagneticButton>
           </div>
         </div>

@@ -21,6 +21,7 @@ import {
   ShieldCheck
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
+import contactHeroBg from '../assets/contact-hero-bg.jpg';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -453,19 +454,25 @@ export const ContactView = () => {
           display: grid;
           grid-template-columns: 0.9fr 1.15fr;
           gap: 2rem;
-          align-items: start;
+          align-items: stretch;
         }
         .atpl-map-sticky {
-          position: sticky;
-          top: 5.5rem;
+          position: relative;
           background: #ffffff;
           border: 1.5px solid rgba(41, 166, 232, 0.28);
           border-radius: 22px;
           padding: 0.75rem;
           box-shadow: 0 18px 44px rgba(6, 19, 34, 0.1);
+          display: flex;
+          flex-direction: column;
+          height: 100%;
         }
         .atpl-map-loc-card {
           width: 100%;
+          flex: 1;
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
           text-align: left;
           background: #ffffff;
           border: 1.5px solid #e2e8f0;
@@ -538,56 +545,45 @@ export const ContactView = () => {
           1. CLEAN CORPORATE HERO
          ===================================================================== */}
       <section className="atpl-contact-hero" aria-label="Contact Archery Technocrats">
-        <div
+        <img
+          src={contactHeroBg}
+          alt=""
+          aria-hidden="true"
           className="atpl-contact-parallax"
+          style={{
+            position: 'absolute',
+            inset: '-8% 0',
+            width: '100%',
+            height: '116%',
+            objectFit: 'cover',
+            objectPosition: 'center right',
+            opacity: 0.72,
+            pointerEvents: 'none'
+          }}
+        />
+        <div
           aria-hidden="true"
           style={{
             position: 'absolute',
-            inset: '-10% 0',
-            backgroundImage:
-              'radial-gradient(circle at 18% 20%, rgba(41, 166, 232, 0.22) 0%, transparent 42%), radial-gradient(circle at 85% 75%, rgba(232, 65, 95, 0.18) 0%, transparent 40%)',
+            inset: 0,
+            background: 'linear-gradient(90deg, rgba(6, 19, 34, 0.78) 0%, rgba(6, 19, 34, 0.55) 55%, rgba(6, 19, 34, 0.35) 100%)',
             pointerEvents: 'none'
           }}
         />
         <div className="atpl-contact-wrap" style={{ position: 'relative', zIndex: 2, textAlign: 'center', maxWidth: '820px' }}>
-          <span
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '0.5rem',
-              background: 'rgba(255, 255, 255, 0.08)',
-              border: '1px solid rgba(41, 166, 232, 0.4)',
-              borderRadius: '999px',
-              padding: '0.4rem 1.05rem',
-              fontSize: '0.78rem',
-              fontWeight: 700,
-              letterSpacing: '0.08em',
-              textTransform: 'uppercase',
-              color: '#e0f2fe',
-              marginBottom: '1rem'
-            }}
-          >
-            <span style={{ width: '7px', height: '7px', borderRadius: '50%', backgroundColor: ATPL_PALETTE.coral }} />
-            Engineering &amp; Sales Desk
-          </span>
-
           <h1
             className="atpl-contact-clip"
             style={{
               fontSize: 'clamp(2.25rem, 4.6vw, 3.35rem)',
               fontWeight: 800,
               color: '#ffffff',
-              margin: '0 0 0.85rem 0',
+              margin: 0,
               lineHeight: 1.12,
               letterSpacing: '-0.025em'
             }}
           >
-            Connect with <span style={{ color: ATPL_PALETTE.skyLight }}>Our Automation Engineers</span>
+            Contact <span style={{ color: ATPL_PALETTE.skyLight }}>Archery Technocrats</span>
           </h1>
-
-          <p style={{ color: '#cbd5e1', fontSize: 'clamp(1rem, 1.3vw, 1.12rem)', lineHeight: 1.65, maxWidth: '640px', margin: '0 auto' }}>
-            Direct engineering, hardware enquiry, and software support across Chennai, Hosur, and Madurai.
-          </p>
         </div>
       </section>
 
@@ -659,23 +655,6 @@ export const ContactView = () => {
                 <h2 style={{ fontSize: '1.55rem', fontWeight: 800, color: ATPL_PALETTE.navy, margin: 0 }}>
                   Send an Enquiry
                 </h2>
-                <span
-                  style={{
-                    fontSize: '0.74rem',
-                    fontWeight: 700,
-                    color: isOnline ? '#047857' : '#b45309',
-                    backgroundColor: isOnline ? '#ecfdf5' : '#fffbeb',
-                    border: `1px solid ${isOnline ? '#a7f3d0' : '#fde68a'}`,
-                    padding: '0.28rem 0.75rem',
-                    borderRadius: '999px',
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '0.4rem'
-                  }}
-                >
-                  <span style={{ width: 7, height: 7, borderRadius: '50%', backgroundColor: isOnline ? '#059669' : '#d97706' }} />
-                  {isOnline ? 'Direct CRM Sync' : 'Offline Queued'}
-                </span>
               </div>
 
               {isSuccess ? (
@@ -857,13 +836,9 @@ export const ContactView = () => {
               )}
             </motion.div>
 
-            {/* RIGHT: Concise Direct Channels & Support Hours */}
+            {/* RIGHT: Phone & Email Contacts */}
             <div className="atpl-contact-panel atpl-contact-scale" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: '1.5rem' }}>
               <div>
-                <h2 style={{ fontSize: '1.45rem', fontWeight: 800, color: ATPL_PALETTE.navy, margin: '0 0 1.25rem 0' }}>
-                  Direct Channels
-                </h2>
-
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
                   <div style={{ padding: '1.1rem 1.2rem', borderRadius: '14px', background: '#f8fafc', border: '1px solid #e2e8f0' }}>
                     <strong style={{ color: ATPL_PALETTE.navy, display: 'flex', alignItems: 'center', gap: '0.45rem', fontSize: '0.92rem', marginBottom: '0.6rem' }}>
@@ -910,23 +885,6 @@ export const ContactView = () => {
       <section id="contact-offices" style={{ padding: '4rem 0 5rem', backgroundColor: '#F3F9FE', borderTop: '1px solid rgba(41, 166, 232, 0.2)', scrollMarginTop: '5rem' }}>
         <div className="atpl-contact-wrap">
           <div style={{ textAlign: 'center', maxWidth: '720px', margin: '0 auto 2.5rem' }}>
-            <span
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '0.45rem',
-                background: 'rgba(41, 166, 232, 0.1)',
-                color: ATPL_PALETTE.teal,
-                border: '1px solid rgba(41, 166, 232, 0.35)',
-                borderRadius: '999px',
-                padding: '0.35rem 0.95rem',
-                fontSize: '0.78rem',
-                fontWeight: 700,
-                marginBottom: '0.85rem'
-              }}
-            >
-              <MapPin size={14} /> Our Offices &amp; Map
-            </span>
             <h2
               className="atpl-contact-clip"
               style={{ fontSize: 'clamp(1.85rem, 3.2vw, 2.4rem)', fontWeight: 800, color: ATPL_PALETTE.charcoal, margin: '0 0 0.7rem 0' }}
@@ -943,7 +901,7 @@ export const ContactView = () => {
           </div>
 
           <div className="atpl-map-grid">
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', height: '100%' }}>
               {offices.map((office, idx) => {
                 const Icon = office.icon;
                 const isActive = activeOfficeIdx === idx;
@@ -985,15 +943,15 @@ export const ContactView = () => {
               })}
             </div>
 
-            <div className="atpl-map-sticky atpl-contact-scale">
-              <div style={{ position: 'relative', borderRadius: '16px', overflow: 'hidden', backgroundColor: '#e2e8f0' }}>
+            <div className="atpl-map-sticky">
+              <div style={{ position: 'relative', borderRadius: '16px', overflow: 'hidden', backgroundColor: '#e2e8f0', flex: 1, minHeight: '420px', height: '100%' }}>
                 <iframe
                   key={offices[activeOfficeIdx].embedUrl}
                   title={`Map for ${offices[activeOfficeIdx].title}`}
                   src={offices[activeOfficeIdx].embedUrl}
                   width="100%"
-                  height="420"
-                  style={{ border: 0, display: 'block' }}
+                  height="100%"
+                  style={{ border: 0, display: 'block', minHeight: '420px', height: '100%' }}
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
                   allowFullScreen

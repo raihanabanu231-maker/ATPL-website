@@ -1,0 +1,479 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@300;500;600;700&display=swap');
+
+.vm-wrapper {
+  --vm-paper: #e3e8ee;
+  --vm-ink: #0b1f33;
+  --vm-muted: #51647a;
+  --vm-rule: #b9c4d1;
+  --vm-navy: #0b1f33;
+  --vm-accent: #ff5a3c;
+  --vm-vband: #0b1f33;
+  --vm-vtxt: #ffffff;
+  --vm-vmut: #9db2c8;
+  --vm-vrule: rgba(255, 255, 255, 0.22);
+  font-family: 'Barlow', system-ui, sans-serif;
+}
+
+.vm-band {
+  padding: 100px 32px;
+  position: relative;
+  overflow: hidden;
+}
+
+.vm-band--v {
+  background: var(--vm-vband);
+  color: var(--vm-vtxt);
+}
+
+.vm-band--m {
+  background: var(--vm-paper);
+  color: var(--vm-ink);
+}
+
+@media (max-width: 720px) {
+  .vm-band {
+    padding: 64px 20px;
+  }
+}
+
+.vm-inner {
+  max-width: 1160px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.vm-inner--rev {
+  grid-template-columns: 1fr 340px;
+}
+
+@media (max-width: 900px) {
+  .vm-inner,
+  .vm-inner--rev {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .vm-inner--rev .vm-rbox {
+    order: 2;
+  }
+  .vm-rbox {
+    max-width: 270px;
+    margin: 0 auto;
+    width: 100%;
+  }
+}
+
+.vm-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 6px;
+  font: 600 18px/1 'Barlow Semi Condensed', sans-serif;
+  letter-spacing: 0.02em;
+}
+
+.vm-label::before {
+  content: '';
+  width: 32px;
+  height: 3px;
+  background: var(--vm-accent);
+}
+
+.vm-h2 {
+  margin: 0 0 6px;
+  font: 300 clamp(56px, 8vw, 104px)/0.95 'Barlow Semi Condensed', sans-serif;
+  letter-spacing: -0.025em;
+}
+
+.vm-h2 b {
+  font-weight: 700;
+}
+
+.vm-band--v .vm-h2 {
+  color: var(--vm-vmut);
+}
+
+.vm-band--v .vm-h2 b {
+  color: #ffffff;
+}
+
+.vm-band--m .vm-h2 {
+  color: var(--vm-muted);
+}
+
+.vm-band--m .vm-h2 b {
+  color: var(--vm-ink);
+}
+
+.vm-sub {
+  margin: 0 0 44px;
+  font-size: 19px;
+}
+
+.vm-band--v .vm-sub {
+  color: var(--vm-vmut);
+}
+
+.vm-band--m .vm-sub {
+  color: var(--vm-muted);
+}
+
+/* Robot & Telescope */
+.vm-rbox {
+  position: relative;
+}
+
+.vm-rbox.go {
+  animation: vmEnter 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.vm-inner--rev .vm-rbox.go {
+  animation-name: vmEnterR;
+}
+
+@keyframes vmEnter {
+  from {
+    transform: translateX(-60px);
+    opacity: 0;
+  }
+}
+
+@keyframes vmEnterR {
+  from {
+    transform: translateX(60px);
+    opacity: 0;
+  }
+}
+
+.vm-rwrap {
+  position: relative;
+  width: 100%;
+}
+
+.vm-scope-img {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 88%;
+  margin: 0 auto;
+  filter: drop-shadow(0 22px 18px rgba(0, 0, 0, 0.3));
+  transition: transform 0.45s cubic-bezier(0.3, 1.5, 0.4, 1);
+}
+
+.vm-bino {
+  position: absolute;
+  left: 52%;
+  top: 29%;
+  width: 62%;
+  z-index: 4;
+  transform-origin: 4% 50%;
+  transform: translateY(-50%) rotate(4deg);
+  filter: drop-shadow(0 4px 5px rgba(0, 0, 0, 0.35));
+}
+
+.vm-bino svg {
+  display: block;
+  overflow: visible;
+  animation: vmSway 4.5s ease-in-out infinite;
+  transform-origin: 2% 50%;
+}
+
+@keyframes vmSway {
+  0%, 100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+
+/* Vision Stage */
+.vm-vstage {
+  position: relative;
+  min-height: 340px;
+}
+
+.vm-num {
+  position: absolute;
+  right: -6px;
+  top: -70px;
+  font: 700 clamp(150px, 22vw, 280px)/1 'Barlow Semi Condensed', sans-serif;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.28);
+  letter-spacing: -0.04em;
+  pointer-events: none;
+  font-variant-numeric: tabular-nums;
+  animation: vmNumin 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes vmNumin {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+}
+
+.vm-vtxt {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  max-width: 15ch;
+  font: 700 clamp(38px, 5vw, 64px)/1.04 'Barlow Semi Condensed', sans-serif;
+  letter-spacing: -0.015em;
+  min-height: 3.2em;
+  animation: vmSwap 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  text-wrap: balance;
+}
+
+@keyframes vmSwap {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+.vm-ticks {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: 6px;
+  margin: 36px 0 22px;
+  max-width: 520px;
+}
+
+.vm-tick {
+  flex: 1;
+  height: 18px;
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+  position: relative;
+}
+
+.vm-tick::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 8px;
+  height: 2px;
+  background: var(--vm-vrule);
+}
+
+.vm-tick.done::before {
+  background: #ffffff;
+}
+
+.vm-tick::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 8px;
+  height: 2px;
+  background: var(--vm-accent);
+  transform-origin: left;
+  transform: scaleX(0);
+}
+
+.vm-tick.on::after {
+  transform: scaleX(1);
+}
+
+.vm-tick.on.run::after {
+  animation: vmFill 2.8s linear forwards;
+}
+
+@keyframes vmFill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.vm-ctrls {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: 32px;
+  align-items: center;
+}
+
+.vm-lnk {
+  background: none;
+  border: 0;
+  border-bottom: 2px solid currentColor;
+  color: inherit;
+  font: 600 19px 'Barlow Semi Condensed', sans-serif;
+  letter-spacing: 0.02em;
+  padding: 6px 0;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.vm-lnk.main {
+  border-color: var(--vm-accent);
+}
+
+.vm-lnk:hover {
+  color: var(--vm-accent);
+}
+
+.vm-lnk:focus-visible,
+.vm-tick:focus-visible {
+  outline: 3px solid var(--vm-accent);
+  outline-offset: 4px;
+}
+
+/* Mission Rows */
+.vm-mstage {
+  position: relative;
+}
+
+.vm-goals {
+  border-bottom: 1px solid var(--vm-rule);
+}
+
+.vm-goal {
+  position: relative;
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  padding: 24px 18px;
+  border-top: 1px solid var(--vm-rule);
+  font: 600 clamp(22px, 2.5vw, 30px)/1.2 'Barlow Semi Condensed', sans-serif;
+  letter-spacing: -0.005em;
+  transition: color 0.35s;
+}
+
+.vm-goal::before {
+  content: '';
+  position: absolute;
+  inset: -1px 0 0;
+  background: var(--vm-navy);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.55s cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+.vm-goal > * {
+  position: relative;
+}
+
+.vm-goal svg {
+  flex: none;
+  width: 30px;
+  height: 30px;
+}
+
+.vm-goal .ring {
+  fill: none;
+  stroke: var(--vm-ink);
+  stroke-width: 1.8;
+  transition: stroke 0.3s;
+}
+
+.vm-goal .dotc {
+  fill: var(--vm-accent);
+}
+
+.vm-goal .chk {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+}
+
+.vm-goal.hit {
+  color: #ffffff;
+}
+
+.vm-goal.hit::before {
+  transform: scaleX(1);
+}
+
+.vm-goal.hit .ring {
+  stroke: #ffffff;
+}
+
+.vm-goal.hit .dotc {
+  opacity: 0;
+}
+
+.vm-goal.hit .chk {
+  opacity: 1;
+}
+
+.vm-mctrl {
+  display: flex;
+  gap: 28px;
+  align-items: center;
+  margin-top: 32px;
+  flex-wrap: wrap;
+}
+
+.vm-hint {
+  color: var(--vm-muted);
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+.vm-flying {
+  position: absolute;
+  pointer-events: none;
+  transform-origin: 0 50%;
+  z-index: 5;
+  width: 110px;
+  height: 8px;
+  color: var(--vm-accent);
+}
+
+.vm-archer {
+  cursor: pointer;
+  position: relative;
+}
+
+.vm-archer-img {
+  position: absolute;
+  left: 10%;
+  top: 5.2%;
+  width: 80%;
+  height: auto;
+  transform: scaleX(-1);
+  filter: drop-shadow(0 18px 14px rgba(11, 31, 51, 0.22));
+  pointer-events: none;
+  user-select: none;
+}
+
+.vm-archer svg {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+  color: var(--vm-ink);
+}
+
+.vm-archer .asv {
+  filter: drop-shadow(0 18px 14px rgba(11, 31, 51, 0.25));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vm-wrapper *,
+  .vm-wrapper *::before,
+  .vm-wrapper *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .vm-tick.on::after {
+    transform: scaleX(1);
+  }
+}

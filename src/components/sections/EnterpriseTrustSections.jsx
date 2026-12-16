@@ -24,38 +24,38 @@ export const HowBuyingWorksSection = () => {
   const steps = [
     {
       num: '01',
-      title: 'Enquiry & Bottleneck Brief',
-      desc: 'Share SKU count, barcode or RFID surface, ERP platform (SAP/Oracle), and shift targets.',
+      title: 'Requirement Brief',
+      desc: 'Share label volume, barcode/RFID media, ERP platform, and shift targets.',
       icon: ClipboardList
     },
     {
       num: '02',
-      title: 'On-Site Floor Study',
-      desc: 'ATPL automation engineers inspect lighting, mounting clearances, PLC signals, and RF interference.',
+      title: 'On-Site RF & Line Survey',
+      desc: 'Engineers inspect mounting clearances, lighting, Wi-Fi, and UHF RF zones.',
       icon: SearchCheck
     },
     {
       num: '03',
-      title: 'Live Hardware & Software Demo',
-      desc: 'Test scanning and edge software directly on your actual labels, parts, and cartons.',
+      title: 'Live Hardware Demo',
+      desc: 'Test printers, 2D/DPM scanners, and RFID portals on your actual labels and parts.',
       icon: PlayCircle
     },
     {
       num: '04',
-      title: 'Clear Engineering Quote',
-      desc: 'Bill of Materials separating ATPL-engineered systems, Partner OEM hardware, and ERP integration.',
+      title: 'Itemized BoM Quote',
+      desc: 'Clear Bill of Materials for OEM hardware, mounting kits, and consumables.',
       icon: FileSpreadsheet
     },
     {
       num: '05',
-      title: 'Staged Factory Deployment',
-      desc: 'Lab pre-staging, panel mounting, live ERP sync checks, and operator handover with zero downtime.',
+      title: 'Installation & Go-Live',
+      desc: 'Pre-staged setup, shopfloor mounting, ERP sync checks, and operator training.',
       icon: Truck
     },
     {
       num: '06',
-      title: 'AMC & Field Support',
-      desc: `Scheduled calibration, hot-swap standby hardware, and ${ATPL_STATS.sla.shortBadgeDisplay} on-site SLA support.`,
+      title: 'AMC & SLA Support',
+      desc: `Preventive maintenance, standby units, OEM spares, and ${ATPL_STATS.sla.shortBadgeDisplay} on-site SLA.`,
       icon: Headphones
     }
   ];
@@ -73,34 +73,32 @@ export const HowBuyingWorksSection = () => {
     >
       <div style={{ maxWidth: '1240px', margin: '0 auto' }}>
         <div style={{ textAlign: 'center', maxWidth: '720px', margin: '0 auto 2.5rem auto' }}>
-          <span style={{
-            display: 'inline-block',
-            fontSize: '0.75rem',
-            fontWeight: 800,
-            letterSpacing: '0.08em',
-            textTransform: 'uppercase',
-            color: '#005a96',
-            backgroundColor: '#eff6ff',
-            border: '1px solid #bfdbfe',
-            padding: '0.35rem 0.9rem',
-            borderRadius: '999px',
-            marginBottom: '0.85rem'
-          }}>
-            Transparent 6-Step Process
-          </span>
           <h2 style={{ fontSize: 'clamp(1.75rem, 3.2vw, 2.5rem)', fontWeight: 900, color: '#0f172a', margin: '0 0 0.75rem 0', letterSpacing: '-0.025em' }}>
-            How Buying &amp; Deployment Works
+            How Hardware Procurement &amp; Deployment Works
           </h2>
           <p style={{ fontSize: '1rem', color: '#475569', lineHeight: 1.6, margin: 0 }}>
-            Every project moves from physical floor study to staged handover with signed engineering checkpoints.
+            From hardware sizing and site survey to plant commissioning and SLA support.
           </p>
         </div>
 
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
-          gap: '1.15rem'
-        }}>
+        <style>{`
+          .atpl-buying-steps-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.25rem;
+          }
+          @media (max-width: 960px) {
+            .atpl-buying-steps-grid {
+              grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+          }
+          @media (max-width: 620px) {
+            .atpl-buying-steps-grid {
+              grid-template-columns: 1fr;
+            }
+          }
+        `}</style>
+        <div className="atpl-buying-steps-grid">
           {steps.map((s) => {
             const Icon = s.icon;
             return (
@@ -114,6 +112,7 @@ export const HowBuyingWorksSection = () => {
                   display: 'flex',
                   flexDirection: 'column',
                   gap: '0.65rem',
+                  height: '100%',
                   boxShadow: '0 2px 10px rgba(15, 23, 42, 0.04)'
                 }}
               >
@@ -143,7 +142,7 @@ export const HowBuyingWorksSection = () => {
         <div style={{ textAlign: 'center', marginTop: '2rem' }}>
           <button
             type="button"
-            onClick={() => openDemoModal({ mode: 'engineer', solution: 'Site Study & Step 01 Enquiry', notes: 'Initiated from How Buying Works section' })}
+            onClick={() => openDemoModal({ mode: 'hardware', solution: 'Hardware & AIDC Enquiry', notes: 'Initiated from Hardware Buying & Deployment section' })}
             style={{
               backgroundColor: '#0071ba',
               color: '#ffffff',
@@ -159,7 +158,7 @@ export const HowBuyingWorksSection = () => {
               boxShadow: '0 4px 14px rgba(0, 113, 186, 0.28)'
             }}
           >
-            <span>Start Step 01: Request a Site Study</span>
+            <span>Enquiry Now</span>
             <ArrowRight size={16} />
           </button>
         </div>
@@ -314,7 +313,7 @@ export const CaseStudyTemplatesSection = () => {
       sector: '3PL & Finished-Goods Dispatch',
       status: 'Template — Client Sign-Off Pending',
       problem: 'Manual pallet barcode checks forced forklift stops at dock doors and delayed SAP goods receipts.',
-      solution: 'Installed ATPL fixed RAIN RFID portals paired with Perfect Store™ WMS and handheld exceptions.',
+      solution: 'Installed ATPL fixed RFID portals paired with Perfect Store™ WMS and handheld exceptions.',
       result: 'Continuous drive-through pallet verification synced to ERP (insert audited dock time delta).'
     },
     {

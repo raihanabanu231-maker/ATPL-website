@@ -142,7 +142,7 @@ const ALL_HARDWARE_VIDEO_PRODUCTS = [
     categoryName: 'Printers',
     oem: 'ATPL Industrial',
     accentColor: '#fbbf24',
-    badgeText: 'RAIN RFID Encoded',
+    badgeText: 'RFID Encoded',
     videoUrl: '/assets/videos/printer_rfid_360.mp4',
     fpsTarget: 60,
     tags: ['EPC Gen2v2 Encoding', 'On-Metal Tag Support', 'Auto Void & Reprint', 'Supply Chain Pallets'],
@@ -155,7 +155,7 @@ const ALL_HARDWARE_VIDEO_PRODUCTS = [
     blueprint: {
       controller: 'Adaptive Antenna Array Engine with Auto-Pitch Calibration',
       connectivity: 'Industrial Ethernet, USB 2.0, Centronics, Wireless 802.11ac',
-      protocols: 'RAIN RFID Gen2, ZPL RFID Extensions, EPC Class 1 Gen 2',
+      protocols: 'RFID Gen2, ZPL RFID Extensions, EPC Class 1 Gen 2',
       roiMetric: 'Automated simultaneous print and verify on pallet-level assets'
     }
   },
@@ -344,7 +344,7 @@ const ALL_HARDWARE_VIDEO_PRODUCTS = [
     subtitle: 'Vibration-Proof Antennas with Water & Chemical Resistant Tags',
     category: 'rfid',
     categoryName: 'RFID Portals',
-    oem: 'ATPL RAIN RFID',
+    oem: 'ATPL RFID',
     accentColor: '#f59e0b',
     badgeText: '9 dBi Circular Gain',
     videoUrl: '/assets/videos/rfid_antenna_360.mp4',
@@ -359,7 +359,7 @@ const ALL_HARDWARE_VIDEO_PRODUCTS = [
     blueprint: {
       controller: 'UHF Circular Polarized Low-Axial-Ratio Planar Radome Array',
       connectivity: 'Low-Loss N-Type Coaxial Cable to 8-Port RAIN Reader Engine',
-      protocols: 'EPCglobal Gen2 (ISO 18000-63), RAIN RFID Standard',
+      protocols: 'EPCglobal Gen2 (ISO 18000-63), RFID Standard',
       roiMetric: 'Automated dock-door pallet verification with zero manual scan'
     }
   },
@@ -870,7 +870,7 @@ export const HardwareVideoMatrixGrid = ({
               margin: '0 auto 1.5rem auto',
               lineHeight: 1.6
             }}>
-              Inspect our flagship barcode scanners, industrial printers, rugged Android computers, RAIN RFID panels, and laser markers from every single angle in authentic 60 FPS slow-motion turntable capture.
+              Inspect our flagship barcode scanners, industrial printers, rugged Android computers, RFID panels, and laser markers from every single angle in authentic 60 FPS slow-motion turntable capture.
             </p>
           </div>
         </div>
@@ -930,40 +930,6 @@ export const HardwareVideoMatrixGrid = ({
               </button>
             );
           })}
-        </div>
-
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '1rem', flexWrap: 'wrap', paddingTop: '0.75rem', borderTop: '1px solid #e2e8f0' }}>
-          <div style={{ position: 'relative', display: 'flex', alignItems: 'center', flex: '1 1 260px', maxWidth: '420px' }}>
-            <Search size={14} style={{ position: 'absolute', left: '12px', color: '#64748b' }} />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search model, OEM, tags, specs..."
-              style={{
-                width: '100%',
-                padding: '0.45rem 2rem 0.45rem 2.25rem',
-                borderRadius: '10px',
-                background: '#f8fafc',
-                border: '1px solid #cbd5e1',
-                color: '#0f172a',
-                fontSize: '0.82rem',
-                outline: 'none',
-                transition: 'all 0.2s ease'
-              }}
-              onFocus={(e) => { e.target.style.borderColor = '#0071ba'; e.target.style.boxShadow = '0 0 8px rgba(0, 113, 186, 0.25)'; }}
-              onBlur={(e) => { e.target.style.borderColor = '#cbd5e1'; e.target.style.boxShadow = 'none'; }}
-            />
-            {searchQuery && (
-              <button
-                type="button"
-                onClick={() => setSearchQuery('')}
-                style={{ position: 'absolute', right: '10px', background: 'none', border: 'none', color: '#94a3b8', cursor: 'pointer', padding: 0 }}
-              >
-                <X size={13} />
-              </button>
-            )}
-          </div>
         </div>
       </div>
 
@@ -1187,13 +1153,15 @@ export const HardwareVideoMatrixGrid = ({
                       e.currentTarget.style.color = '#0f172a';
                     }}
                   >
-                    <span>Inspect 360° Rig</span>
+                    <span>View More</span>
                     <Maximize2 size={13} />
                   </button>
 
                   <button
                     onClick={() => openDemoModal({
+                      mode: 'hardware',
                       solution: `${product.title} (${product.oem})`,
+                      category: product.category || 'Industrial Hardware',
                       notes: `Direct inquiry from 360 Video Matrix. Requested unit: ${product.title}`
                     })}
                     style={{
@@ -1378,7 +1346,9 @@ export const HardwareVideoMatrixGrid = ({
                         const prod = activeModalProduct;
                         setActiveModalProduct(null);
                         openDemoModal({
+                          mode: 'hardware',
                           solution: `${prod.title} (${prod.oem})`,
+                          category: prod.category || 'Industrial Hardware',
                           notes: `Requesting enterprise quote & on-site deployment verification for ${prod.title}.`
                         });
                       }}

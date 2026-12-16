@@ -1,0 +1,476 @@
+.wcc-section {
+  position: relative;
+  padding: 4.5rem 1.25rem;
+  background: linear-gradient(180deg, #f3f7fd 0%, #eef4fc 100%);
+  overflow-x: hidden;
+}
+
+.wcc-container {
+  max-width: 1140px;
+  margin: 0 auto;
+  background: #ffffff;
+  border-radius: 28px;
+  border: 1px solid #e2eaf5;
+  box-shadow: 0 24px 60px rgba(14, 34, 68, 0.08);
+  padding: 2.5rem 2.25rem 2rem;
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.wcc-section.is-visible .wcc-container {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.wcc-header {
+  margin-bottom: 1.5rem;
+}
+
+.wcc-title {
+  margin: 0 0 0.4rem;
+  font-size: clamp(1.65rem, 3.1vw, 2.35rem);
+  font-weight: 800;
+  color: #0e1a2b;
+  letter-spacing: -0.025em;
+  line-height: 1.18;
+}
+
+.wcc-title-accent {
+  color: #1677d2;
+}
+
+.wcc-subtitle {
+  margin: 0;
+  font-size: 0.98rem;
+  color: #5b6a84;
+  line-height: 1.5;
+}
+
+/* Top Controls Bar */
+.wcc-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+
+.wcc-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  padding: 0.3rem;
+  background: #f1f5fb;
+  border-radius: 9999px;
+  border: 1px solid #e1e9f4;
+}
+
+.wcc-tab {
+  border: none;
+  background: transparent;
+  color: #475569;
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 0.48rem 1rem;
+  border-radius: 9999px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.wcc-tab:hover {
+  color: #0e1a2b;
+}
+
+.wcc-tab.is-active {
+  background: #1677d2;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(22, 119, 210, 0.28);
+}
+
+/* Segmented Mode Slider: Other solutions | Compare | ATPL */
+.wcc-mode-switch {
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: repeat(3, minmax(96px, 1fr));
+  align-items: center;
+  background: #f1f5fb;
+  border: 1px solid #dce5f2;
+  border-radius: 9999px;
+  padding: 0.25rem;
+}
+
+.wcc-mode-indicator {
+  position: absolute;
+  top: 0.25rem;
+  bottom: 0.25rem;
+  left: 0.25rem;
+  width: calc((100% - 0.5rem) / 3);
+  border-radius: 9999px;
+  background: #0c2340;
+  box-shadow: 0 4px 12px rgba(12, 35, 64, 0.24);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.wcc-mode-btn {
+  position: relative;
+  z-index: 1;
+  border: none;
+  background: transparent;
+  color: #475569;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.46rem 0.65rem;
+  border-radius: 9999px;
+  cursor: pointer;
+  white-space: nowrap;
+  text-align: center;
+  transition: color 0.2s ease;
+}
+
+.wcc-mode-btn.is-active {
+  color: #ffffff;
+}
+
+/* Comparison Stage */
+.wcc-stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.35rem;
+  align-items: stretch;
+}
+
+.wcc-stage.mode-atpl,
+.wcc-stage.mode-other {
+  grid-template-columns: 1fr;
+}
+
+.wcc-panel {
+  position: relative;
+  border-radius: 22px;
+  padding: 2.25rem 1.5rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.wcc-panel-atpl {
+  background: linear-gradient(145deg, #f4f8ff 0%, #ebf3ff 100%);
+  border: 1px solid #d5e5fb;
+}
+
+.wcc-panel-other {
+  background: linear-gradient(145deg, #fff7f8 0%, #ffeff2 100%);
+  border: 1px solid #fbd7de;
+}
+
+/* Top Pill Badges */
+.wcc-panel-pill {
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.44rem 1.1rem;
+  border-radius: 9999px;
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: #ffffff;
+  border: 2px solid #ffffff;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.14);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.wcc-panel-pill:hover {
+  transform: translateX(-50%) translateY(-2px);
+  box-shadow: 0 12px 24px rgba(15, 23, 42, 0.2);
+}
+
+.wcc-panel-pill--atpl {
+  background: linear-gradient(135deg, #1677d2 0%, #0d5bb5 100%);
+}
+
+.wcc-panel-pill--other {
+  background: linear-gradient(135deg, #e11d48 0%, #be123c 100%);
+}
+
+.wcc-panel-body {
+  display: grid;
+  grid-template-columns: minmax(150px, 0.92fr) 1.15fr;
+  gap: 1.1rem;
+  align-items: center;
+  flex: 1;
+}
+
+.wcc-stage.mode-atpl .wcc-panel-body,
+.wcc-stage.mode-other .wcc-panel-body {
+  grid-template-columns: minmax(210px, 0.85fr) 1.25fr;
+  max-width: 820px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* Sleek Sheen & Hover Zoom Artwork (no continuous bobbing) */
+.wcc-art-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem;
+  perspective: 700px;
+}
+
+.wcc-art-stage {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+}
+
+.wcc-panel:hover .wcc-art-stage {
+  transform: scale(1.035);
+}
+
+@keyframes wccSheen {
+  0% {
+    transform: translateX(-140%) skewX(-20deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.55;
+  }
+  45%, 100% {
+    transform: translateX(220%) skewX(-20deg);
+    opacity: 0;
+  }
+}
+
+.wcc-art-stage::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.65), transparent);
+  transform: translateX(-140%) skewX(-20deg);
+  animation: wccSheen 4.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.wcc-art-img {
+  width: 100%;
+  max-width: 225px;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  -webkit-mask-image: radial-gradient(ellipse 84% 82% at 50% 50%, #000 66%, transparent 100%);
+  mask-image: radial-gradient(ellipse 84% 82% at 50% 50%, #000 66%, transparent 100%);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Feature / Pain Points Lists */
+.wcc-points {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.32rem;
+}
+
+.wcc-point {
+  display: flex;
+  align-items: center;
+  gap: 0.58rem;
+  padding: 0.42rem 0.68rem;
+  border-radius: 10px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #1e293b;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color 0.18s ease,
+              border-color 0.18s ease,
+              transform 0.18s ease,
+              box-shadow 0.18s ease,
+              color 0.18s ease;
+}
+
+.wcc-point-icon {
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.wcc-point-icon--atpl {
+  background: #1677d2;
+  color: #ffffff;
+}
+
+.wcc-point-icon--other {
+  background: #e11d48;
+  color: #ffffff;
+}
+
+.wcc-panel-atpl .wcc-point.is-linked {
+  background: #dbeafe;
+  border-color: #93c5fd;
+  color: #0c2d5c;
+  transform: translateX(4px);
+  box-shadow: 0 4px 12px rgba(22, 119, 210, 0.14);
+}
+
+.wcc-panel-other .wcc-point.is-linked {
+  background: #ffe4e8;
+  border-color: #fda4af;
+  color: #881337;
+  transform: translateX(-4px);
+  box-shadow: 0 4px 12px rgba(225, 29, 72, 0.14);
+}
+
+/* Central VS Badge */
+.wcc-vs-badge {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0b2545 0%, #1677d2 100%);
+  color: #ffffff;
+  font-size: 0.92rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 4px solid #ffffff;
+  box-shadow: 0 10px 26px rgba(11, 37, 69, 0.28);
+  z-index: 4;
+  pointer-events: none;
+}
+
+.wcc-helper-note {
+  text-align: center;
+  margin: 1.1rem 0 1.45rem;
+  font-size: 0.78rem;
+  color: #64748b;
+  font-weight: 500;
+}
+
+/* Bottom 4-Item Trust Bar */
+.wcc-trust-bar {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.9rem;
+  padding: 1.15rem 1.25rem;
+  background: #f8fbff;
+  border: 1px solid #e2eaf5;
+  border-radius: 16px;
+}
+
+.wcc-trust-item {
+  display: flex;
+  align-items: center;
+  gap: 0.72rem;
+  min-width: 0;
+}
+
+.wcc-trust-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: #e6f0ff;
+  color: #1677d2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.wcc-trust-title {
+  display: block;
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: #0e1a2b;
+  line-height: 1.25;
+}
+
+.wcc-trust-sub {
+  display: block;
+  font-size: 0.74rem;
+  color: #64748b;
+  line-height: 1.3;
+}
+
+@media (max-width: 980px) {
+  .wcc-stage {
+    grid-template-columns: 1fr;
+    gap: 2.1rem;
+  }
+  .wcc-vs-badge {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    margin: -1.35rem auto;
+  }
+  .wcc-trust-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .wcc-section {
+    padding: 2.75rem 0.75rem;
+  }
+  .wcc-container {
+    padding: 1.5rem 1rem 1.25rem;
+    border-radius: 20px;
+  }
+  .wcc-panel-body {
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+  }
+  .wcc-art-img {
+    max-width: 175px;
+  }
+  .wcc-mode-switch {
+    width: 100%;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .wcc-trust-bar {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wcc-container {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .wcc-art-stage::after {
+    animation: none;
+  }
+  .wcc-art-img,
+  .wcc-mode-indicator,
+  .wcc-point {
+    transition: none;
+  }
+}

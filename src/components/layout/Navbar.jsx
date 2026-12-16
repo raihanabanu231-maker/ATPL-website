@@ -20,7 +20,10 @@ import {
   ShieldCheck,
   Building2,
   Home,
-  Phone
+  Phone,
+  ArrowUpRight,
+  MessageCircle,
+  Mail
 } from 'lucide-react';
 
 const NAV_DROPDOWN_KEYS = ['hardware', 'software', 'partners'];
@@ -40,6 +43,7 @@ export const Navbar = ({ onOpenSearch }) => {
 
   // Mobile drawer accordion state
   const [mobileExpandedSection, setMobileExpandedSection] = useState(null);
+  const [getInTouchOpen, setGetInTouchOpen] = useState(false);
 
   // Sliding pill highlight coordinates
   const [pillStyle, setPillStyle] = useState({ opacity: 0, left: 0, width: 0, height: 0, top: 0 });
@@ -51,6 +55,7 @@ export const Navbar = ({ onOpenSearch }) => {
   const closeTimeoutRef = useRef(null);
   const searchInputRef = useRef(null);
   const searchContainerRef = useRef(null);
+  const getInTouchRef = useRef(null);
 
   // Track scroll position: shrink navbar from 64px to 54px past 20px
   useEffect(() => {
@@ -133,12 +138,16 @@ export const Navbar = ({ onOpenSearch }) => {
       if (searchContainerRef.current && !searchContainerRef.current.contains(e.target) && !searchQuery) {
         setSearchExpanded(false);
       }
+      if (getInTouchRef.current && !getInTouchRef.current.contains(e.target)) {
+        setGetInTouchOpen(false);
+      }
     };
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') {
         setMobileMenuOpen(false);
         setActiveDropdown(null);
         setSearchExpanded(false);
+        setGetInTouchOpen(false);
       }
     };
     document.addEventListener('mousedown', handleClickOutside);
@@ -160,6 +169,7 @@ export const Navbar = ({ onOpenSearch }) => {
     setCurrentView(viewId);
     setMobileMenuOpen(false);
     setActiveDropdown(null);
+    setGetInTouchOpen(false);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -290,7 +300,7 @@ export const Navbar = ({ onOpenSearch }) => {
           {/* Left: Brand Logo with dark text for white navbar */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.2rem', flexShrink: 0 }}>
             <AtplLogo
-              size={isScrolled ? 48 : 58}
+              size={isScrolled ? 56 : 66}
               showText={true}
               lightText={false}
               onClick={() => handleNavClick('home')}
@@ -517,8 +527,164 @@ export const Navbar = ({ onOpenSearch }) => {
             </div>
           </nav>
 
-          {/* Right: Mobile Navigation Toggle */}
+          {/* Right: Get in Touch CTA + Mobile Navigation Toggle */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', flexShrink: 0 }}>
+            <div ref={getInTouchRef} className="desktop-only-action" style={{ position: 'relative', flexShrink: 0 }}>
+              <button
+                type="button"
+                aria-expanded={getInTouchOpen}
+                aria-haspopup="menu"
+                onClick={() => setGetInTouchOpen((prev) => !prev)}
+                className="talk-engineer-btn"
+                style={{
+                  background: 'linear-gradient(135deg, #071729 0%, #0071ba 100%)',
+                  color: '#ffffff',
+                  border: '1px solid rgba(41, 166, 232, 0.45)',
+                  borderRadius: '9999px',
+                  fontWeight: 700,
+                  fontSize: '0.86rem',
+                  padding: '0.4rem 0.48rem 0.4rem 1.05rem',
+                  cursor: 'pointer',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '0.55rem',
+                  boxShadow: '0 4px 14px rgba(0, 113, 186, 0.25)',
+                  position: 'relative',
+                  overflow: 'hidden',
+                  flexShrink: 0,
+                  transition: 'transform 0.18s ease, box-shadow 0.18s ease'
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.transform = 'translateY(-1px)';
+                  e.currentTarget.style.boxShadow = '0 8px 20px rgba(0, 113, 186, 0.34)';
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.transform = 'translateY(0)';
+                  e.currentTarget.style.boxShadow = '0 4px 14px rgba(0, 113, 186, 0.25)';
+                }}
+              >
+                <span className="talk-engineer-shine" aria-hidden="true" />
+                <span style={{ position: 'relative', zIndex: 2 }}>Get in Touch</span>
+                <span
+                  style={{
+                    width: '26px',
+                    height: '26px',
+                    borderRadius: '50%',
+                    backgroundColor: '#ffffff',
+                    color: '#0071ba',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    position: 'relative',
+                    zIndex: 2
+                  }}
+                >
+                  <ArrowUpRight size={14} strokeWidth={2.5} className="talk-engineer-arrow" />
+                </span>
+              </button>
+
+              {getInTouchOpen && (
+                <div
+                  role="menu"
+                  aria-label="Direct contact channels"
+                  style={{
+                    position: 'absolute',
+                    top: 'calc(100% + 10px)',
+                    right: 0,
+                    width: '255px',
+                    backgroundColor: '#ffffff',
+                    borderRadius: '16px',
+                    border: '1px solid #dbe4ef',
+                    boxShadow: '0 18px 38px rgba(7, 23, 41, 0.16)',
+                    padding: '0.45rem',
+                    zIndex: 1200,
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '0.25rem'
+                  }}
+                >
+                  <a
+                    role="menuitem"
+                    href="https://wa.me/916380859963?text=Hello%20ATPL%20Sales%20Team%2C%20I%20would%20like%20to%20inquire%20about%20Industry%204.0%20hardware%2Fsoftware%20solutions."
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => setGetInTouchOpen(false)}
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '0.7rem',
+                      padding: '0.62rem 0.75rem',
+                      borderRadius: '11px',
+                      textDecoration: 'none',
+                      color: '#0e1a2b',
+                      transition: 'background-color 0.15s ease'
+                    }}
+                    onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#f0fdf4'; }}
+                    onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'transparent'; }}
+                  >
+                    <span style={{ width: '32px', height: '32px', borderRadius: '9px', backgroundColor: '#dcfce7', color: '#15803d', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                      <MessageCircle size={16} />
+                    </span>
+                    <span style={{ display: 'flex', flexDirection: 'column', lineHeight: 1.25 }}>
+                      <strong style={{ fontSize: '0.84rem', color: '#0e1a2b' }}>WhatsApp Sales</strong>
+                      <span style={{ fontSize: '0.75rem', color: '#5b6a84' }}>+91 63808 59963</span>
+                    </span>
+                  </a>
+
+                  <a
+                    role="menuitem"
+                    href="tel:1800120774777"
+                    onClick={() => setGetInTouchOpen(false)}
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '0.7rem',
+                      padding: '0.62rem 0.75rem',
+                      borderRadius: '11px',
+                      textDecoration: 'none',
+                      color: '#0e1a2b',
+                      transition: 'background-color 0.15s ease'
+                    }}
+                    onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#eff6ff'; }}
+                    onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'transparent'; }}
+                  >
+                    <span style={{ width: '32px', height: '32px', borderRadius: '9px', backgroundColor: '#dbeafe', color: '#0071ba', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                      <Phone size={16} />
+                    </span>
+                    <span style={{ display: 'flex', flexDirection: 'column', lineHeight: 1.25 }}>
+                      <strong style={{ fontSize: '0.84rem', color: '#0e1a2b' }}>Call Toll-Free</strong>
+                      <span style={{ fontSize: '0.75rem', color: '#5b6a84' }}>1800 120 774777</span>
+                    </span>
+                  </a>
+
+                  <a
+                    role="menuitem"
+                    href="mailto:sales@atplgroup.com"
+                    onClick={() => setGetInTouchOpen(false)}
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '0.7rem',
+                      padding: '0.62rem 0.75rem',
+                      borderRadius: '11px',
+                      textDecoration: 'none',
+                      color: '#0e1a2b',
+                      transition: 'background-color 0.15s ease'
+                    }}
+                    onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#f8fafc'; }}
+                    onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'transparent'; }}
+                  >
+                    <span style={{ width: '32px', height: '32px', borderRadius: '9px', backgroundColor: '#e0f2fe', color: '#0e87a9', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                      <Mail size={16} />
+                    </span>
+                    <span style={{ display: 'flex', flexDirection: 'column', lineHeight: 1.25 }}>
+                      <strong style={{ fontSize: '0.84rem', color: '#0e1a2b' }}>Email Sales</strong>
+                      <span style={{ fontSize: '0.75rem', color: '#5b6a84' }}>sales@atplgroup.com</span>
+                    </span>
+                  </a>
+                </div>
+              )}
+            </div>
 
             {/* Mobile Hamburger Button (44x44px minimum tap target) */}
             <button

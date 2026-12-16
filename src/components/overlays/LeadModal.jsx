@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useApp } from '../../context/AppContext';
 import { saveLeadToDatabase } from '../../services/dbService';
-import { X, CheckCircle2, Mail, Phone, User, Send, MessageSquare } from 'lucide-react';
+import { X, CheckCircle2, Mail, Phone, User, Send, MessageSquare, Cpu, Layers } from 'lucide-react';
 
 /**
  * Simplified website-wide Enquiry modal aligned with ATPL light blue branding.
@@ -13,11 +13,15 @@ export const LeadModal = () => {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
-    phone: ''
+    phone: '',
+    hardwareCategory: 'Industrial Barcode Printers',
+    hardwareQuantity: ''
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
+
+  const isHardwareEnquiry = typeof demoModalPrefill === 'object' && demoModalPrefill?.mode === 'hardware';
 
   useEffect(() => {
     if (demoModalOpen) {
@@ -52,20 +56,31 @@ export const LeadModal = () => {
     setErrorMessage('');
     setIsSubmitting(true);
 
+    const hardwareDetails = isHardwareEnquiry
+      ? `Category: ${formData.hardwareCategory}${formData.hardwareQuantity.trim() ? ` | Qty/Timeline: ${formData.hardwareQuantity.trim()}` : ''}`
+      : '';
+    const combinedNotes = [hardwareDetails, contextNotes].filter(Boolean).join(' | ');
+
     const payload = {
       name: cleanName,
       email: cleanEmail,
       phone: cleanPhone,
-      solution: sourceContext,
-      notes: contextNotes,
+      solution: isHardwareEnquiry ? `${sourceContext} (${formData.hardwareCategory})` : sourceContext,
+      notes: combinedNotes,
       priority: 'High',
-      source: 'Website Enquiry'
+      source: isHardwareEnquiry ? 'Hardware Enquiry' : 'Website Enquiry'
     };
 
     try {
       await saveLeadToDatabase(payload);
       addLead(payload, { skipRemoteSync: true, silentToast: true });
-      setFormData({ name: '', email: '', phone: '' });
+      setFormData({
+        name: '',
+        email: '',
+        phone: '',
+        hardwareCategory: 'Industrial Barcode Printers',
+        hardwareQuantity: ''
+      });
       setIsSuccess(true);
     } catch (err) {
       setErrorMessage('Unable to submit right now. Please try again.');
@@ -184,8 +199,8 @@ export const LeadModal = () => {
             marginBottom: '1rem'
           }}
         >
-          <MessageSquare size={14} />
-          <span>Enquiry</span>
+          {isHardwareEnquiry ? <Cpu size={14} /> : <MessageSquare size={14} />}
+          <span>{isHardwareEnquiry ? 'Hardware Enquiry' : 'Enquiry'}</span>
         </div>
 
         {isSuccess ? (
@@ -260,18 +275,41 @@ export const LeadModal = () => {
                 letterSpacing: '-0.02em'
               }}
             >
-              Send an Enquiry
+              {isHardwareEnquiry ? 'Hardware & AIDC Enquiry' : 'Send an Enquiry'}
             </h2>
             <p
               style={{
                 fontSize: '0.9rem',
                 color: '#475569',
                 lineHeight: 1.5,
-                marginBottom: '1.35rem'
+                marginBottom: isHardwareEnquiry && sourceContext !== 'Hardware & AIDC Enquiry' ? '0.85rem' : '1.35rem'
               }}
             >
-              Share your contact details and our engineering team will reach out to you.
+              {isHardwareEnquiry
+                ? 'Select your hardware category and share your contact details for an engineering quote.'
+                : 'Share your contact details and our engineering team will reach out to you.'}
             </p>
+
+            {isHardwareEnquiry && sourceContext !== 'Hardware & AIDC Enquiry' && (
+              <div
+                style={{
+                  backgroundColor: '#eff6ff',
+                  border: '1px solid #bfdbfe',
+                  borderRadius: '10px',
+                  padding: '0.6rem 0.85rem',
+                  fontSize: '0.84rem',
+                  fontWeight: 700,
+                  color: '#005a96',
+                  marginBottom: '1.15rem',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '0.45rem'
+                }}
+              >
+                <Cpu size={15} />
+                <span>Selected Unit: {sourceContext}</span>
+              </div>
+            )}
 
             {errorMessage && (
               <div
@@ -360,6 +398,57 @@ export const LeadModal = () => {
                   />
                 </div>
               </div>
+
+              {isHardwareEnquiry && (
+                <>
+                  <div>
+                    <label
+                      htmlFor="enquiry-hardware-category"
+                      style={{ display: 'block', fontSize: '0.84rem', fontWeight: 600, color: '#1e293b', marginBottom: '0.4rem' }}
+                    >
+                      Hardware Category
+                    </label>
+                    <div style={{ position: 'relative' }}>
+                      <Layers size={16} style={{ position: 'absolute', left: '0.85rem', top: '50%', transform: 'translateY(-50%)', color: '#64748b', pointerEvents: 'none' }} />
+                      <select
+                        id="enquiry-hardware-category"
+                        value={formData.hardwareCategory}
+                        onChange={(e) => setFormData({ ...formData, hardwareCategory: e.target.value })}
+                        onFocus={handleInputFocus}
+                        onBlur={handleInputBlur}
+                        style={{ ...inputStyle, cursor: 'pointer' }}
+                      >
+                        <option value="Industrial Barcode Printers">Industrial Barcode Printers</option>
+                        <option value="Industrial 2D & DPM Scanners">Industrial 2D &amp; DPM Scanners</option>
+                        <option value="Fixed UHF RFID Portals">Fixed UHF RFID Portals</option>
+                        <option value="Rugged Mobile Computers">Rugged Mobile Computers</option>
+                        <option value="Laser & DPM Marking">Laser &amp; DPM Marking</option>
+                        <option value="Machine Vision Sensors">Machine Vision Sensors</option>
+                        <option value="Touch Panel PCs & Kiosks">Touch Panel PCs &amp; Kiosks</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="enquiry-hardware-qty"
+                      style={{ display: 'block', fontSize: '0.84rem', fontWeight: 600, color: '#1e293b', marginBottom: '0.4rem' }}
+                    >
+                      Approx. Units / Plant Requirement
+                    </label>
+                    <input
+                      id="enquiry-hardware-qty"
+                      type="text"
+                      placeholder="e.g. 10 printers + 2 RFID dock gates"
+                      value={formData.hardwareQuantity}
+                      onChange={(e) => setFormData({ ...formData, hardwareQuantity: e.target.value })}
+                      onFocus={handleInputFocus}
+                      onBlur={handleInputBlur}
+                      style={{ ...inputStyle, paddingLeft: '0.9rem' }}
+                    />
+                  </div>
+                </>
+              )}
 
               <button
                 type="submit"

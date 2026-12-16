@@ -51,7 +51,7 @@ const CSS = `
 .rs-pname{margin:0;font-size:1.12rem;font-weight:900;line-height:1.2}
 .rs-ptag{font-size:.82rem;font-weight:700;color:#475569;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .rs-ppara{margin:0;font-size:.8rem;color:#475569;line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.rs-pbtns{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:auto}
+.rs-pbtns{display:flex;flex-wrap:wrap;justify-content:center;gap:.45rem;margin-top:auto}
 .rs-pbtn{display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:.4rem .75rem;border-radius:8px;border:none;font-size:.76rem;font-weight:800;cursor:pointer;text-decoration:none;white-space:nowrap}
 `;
 
@@ -95,20 +95,17 @@ const ProjectCard = ({ p, i, w, h, x, y, from, reduce, onKnowMore, onViewDetails
         setHovered(false);
     };
 
-    // idle: slow float, each card on its own rhythm. hover: lift, grow, glow.
+    // idle: steady card (no bobbing). hover: lift, grow, glow.
     const innerAnimate = reduce
         ? { y: 0, scale: 1, boxShadow: CARD_SHADOW }
         : hovered
             ? { y: -10, scale: 1.03, boxShadow: `0 30px 60px -20px ${accent}99` }
-            : { y: [0, -7, 0], scale: 1, boxShadow: CARD_SHADOW };
+            : { y: 0, scale: 1, boxShadow: CARD_SHADOW };
     const innerTransition = reduce
         ? { duration: 0 }
         : hovered
             ? { default: { type: 'spring', stiffness: 300, damping: 22 } }
-            : {
-                y: { duration: 4 + (i % 3) * 0.8, repeat: Infinity, ease: 'easeInOut', delay: base + 0.9 + i * 0.12 },
-                default: { duration: 0.4 }
-            };
+            : { default: { duration: 0.35 } };
 
     return (
         <motion.div
@@ -152,8 +149,8 @@ const ProjectCard = ({ p, i, w, h, x, y, from, reduce, onKnowMore, onViewDetails
                         alt={p.name}
                         draggable={false}
                         initial={{ scale: 1.04 }}
-                        animate={reduce ? { scale: 1.04 } : { scale: [1.04, 1.14] }}
-                        transition={{ duration: 6 + (i % 4) * 0.6, repeat: Infinity, repeatType: 'reverse', ease: 'easeInOut' }}
+                        animate={{ scale: 1.04 }}
+                        transition={{ duration: 0.3 }}
                         onError={(e) => {
                             e.currentTarget.onerror = null;
                             e.currentTarget.src = FALLBACK_IMG;
@@ -214,13 +211,9 @@ const ProjectCard = ({ p, i, w, h, x, y, from, reduce, onKnowMore, onViewDetails
                                 onClick={() => onKnowMore(p)}
                             >
                                 Know More
-                                <motion.span
-                                    style={{ display: 'inline-flex' }}
-                                    animate={reduce ? undefined : { x: [0, 4, 0] }}
-                                    transition={{ duration: 1.3, repeat: Infinity, ease: 'easeInOut', delay: i * 0.1 }}
-                                >
+                                <span style={{ display: 'inline-flex' }}>
                                     <ArrowRight size={14} />
-                                </motion.span>
+                                </span>
                             </motion.button>
                         ) : null}
                         {p.portalUrl ? (
@@ -267,10 +260,10 @@ export const ProductOrbitShowcase = ({
     products = [],
     onViewDetails,
     onKnowMore,
-    eyebrow = 'Interactive Application Stack',
+    eyebrow = '',
     title = 'Featured ATPL',
     titleAccent = 'Software Ecosystem',
-    subtitle = 'Watch our platforms assemble, then split into full project cards.'
+    subtitle = ''
 }) => {
     const n = products.length;
     const reduce = useReducedMotion();
@@ -388,30 +381,22 @@ export const ProductOrbitShowcase = ({
             <div className="rs-bigword" aria-hidden="true">ATPL</div>
             <div className="rs-wrap">
                 <div className="rs-head">
-                    <div className="rs-pill">
-                        {eyebrow}
-                    </div>
+                    {eyebrow && (
+                        <div className="rs-pill">
+                            {eyebrow}
+                        </div>
+                    )}
                     <h3 className="rs-title">
                         {title}{' '}
                         <span style={{ color: '#0071ba' }}>
                             {titleAccent}
                         </span>
                     </h3>
-                    <p className="rs-sub">
-                        {subtitle}
-                    </p>
-                    {phase === 'split' ? (
-                        <motion.button
-                            type="button"
-                            className="rs-replay"
-                            initial={{ opacity: 0, y: 8 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ delay: 1.2 }}
-                            onClick={() => setPhase('collapse')}
-                        >
-                            <RotateCcw size={14} /> Replay animation
-                        </motion.button>
-                    ) : null}
+                    {subtitle && (
+                        <p className="rs-sub">
+                            {subtitle}
+                        </p>
+                    )}
                 </div>
 
                 <motion.div

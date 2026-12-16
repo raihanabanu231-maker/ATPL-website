@@ -21,6 +21,8 @@ import {
   X
 } from 'lucide-react';
 import { ATPL_STATS } from '../config/stats';
+import atplRobotMascot from '../assets/atpl-robot-mascot.png';
+import { VisionMissionSection } from '../components/sections/VisionMissionSection';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -147,7 +149,7 @@ const ATPL_CERTIFICATES = [
 
 const WELCOME_PARAGRAPHS = [
   'Archery Technocrats Private Limited (ATPL) is an industrial automation company from South India, founded by professionals with more than 35+ years of combined experience across the AIDC and enterprise IT industry.',
-  'We deliver practical, cost-effective systems across Warehouse Management (WMS), WIP automation, Supply Chain Traceability, RTLS, Machine Vision, Enterprise Printing, and fixed RAIN RFID portals—engineered directly around your shopfloor throughput requirements.',
+  'We deliver practical, cost-effective systems across Warehouse Management (WMS), WIP automation, Supply Chain Traceability, RTLS, Machine Vision, Enterprise Printing, and fixed RFID portals—engineered directly around your shopfloor throughput requirements.',
   'As a vertically integrated technology partner to Honeywell, Zebra, TSC Printronix, and CSL, ATPL pairs certified industrial hardware with our in-house Perfect software suite to deliver reliable end-to-end plant solutions.'
 ];
 
@@ -555,8 +557,7 @@ export const AboutView = () => {
         }
 
         .atpl-float-visual {
-          animation: atplFloatY 2.1s ease-in-out infinite alternate;
-          will-change: transform;
+          animation: none;
         }
 
         .atpl-visual-stage {
@@ -1206,7 +1207,6 @@ export const AboutView = () => {
         <div className="atpl-about-wrap">
           <div className="atpl-welcome-grid">
             <div className="atpl-fade-left">
-              <span className="atpl-about-pill atpl-cursor-scale-sm">About Us</span>
               <h2
                 className="atpl-clip-reveal atpl-cursor-scale"
                 style={{ fontSize: 'clamp(1.85rem, 3.4vw, 2.5rem)', fontWeight: 800, color: ATPL_THEME.charcoal, lineHeight: 1.18, margin: '0 0 1.25rem 0' }}
@@ -1248,23 +1248,21 @@ export const AboutView = () => {
                 <div className="atpl-hub-ring" />
                 <div className="atpl-hub-bow-ring" />
                 <div className="atpl-hub-core">
-                  <span style={{
-                    width: '10px',
-                    height: '10px',
-                    borderRadius: '50%',
-                    backgroundColor: ATPL_THEME.coral,
-                    boxShadow: '0 0 0 4px rgba(232, 65, 95, 0.16)',
-                    marginBottom: '0.35rem'
-                  }} />
-                  <span style={{ fontSize: '0.66rem', letterSpacing: '0.16em', color: ATPL_THEME.blue, fontWeight: 800, textTransform: 'uppercase', marginBottom: '0.15rem' }}>
-                    ATPL CORE
-                  </span>
-                  <strong style={{ fontSize: '0.9rem', lineHeight: 1.18, letterSpacing: '0.01em', color: ATPL_THEME.navy }}>
-                    ARCHERY TECHNOCRATS
-                  </strong>
-                  <span style={{ fontSize: '0.66rem', color: ATPL_THEME.coral, fontWeight: 700, marginTop: '0.25rem' }}>
-                    Target Perfection
-                  </span>
+                  <img
+                    src={atplRobotMascot}
+                    alt="ATPL Smart Automation Robot Mascot"
+                    style={{
+                      width: '92%',
+                      height: '92%',
+                      borderRadius: '50%',
+                      objectFit: 'contain',
+                      mixBlendMode: 'multiply',
+                      WebkitMaskImage: 'radial-gradient(circle, #000 64%, transparent 96%)',
+                      maskImage: 'radial-gradient(circle, #000 64%, transparent 96%)',
+                      userSelect: 'none',
+                      pointerEvents: 'none'
+                    }}
+                  />
                 </div>
 
                 <div className="atpl-hub-orbit">
@@ -1359,48 +1357,6 @@ export const AboutView = () => {
          ===================================================================== */}
       <section style={{ padding: '4.5rem 0 5rem', backgroundColor: '#F3F9FE', borderTop: '1px solid rgba(41, 166, 232, 0.2)', borderBottom: '1px solid rgba(41, 166, 232, 0.2)' }}>
         <div className="atpl-about-wrap">
-          <div className="atpl-values-header">
-            <div>
-              <span className="atpl-about-pill atpl-about-pill--soft">• Our Values</span>
-              <h2
-                className="atpl-clip-reveal atpl-cursor-scale"
-                style={{ fontSize: 'clamp(1.75rem, 3vw, 2.35rem)', fontWeight: 800, color: ATPL_THEME.charcoal, margin: '0.25rem 0 0 0', lineHeight: 1.18 }}
-              >
-                Story, Vision &amp; Mission
-              </h2>
-            </div>
-
-            <div className="atpl-value-tabs" role="tablist" aria-label="Our Values navigation">
-              {[
-                { key: 'story', label: 'Our Story' },
-                { key: 'vision', label: 'Our Vision' },
-                { key: 'mission', label: 'Our Mission' }
-              ].map((tab) => {
-                const isActive = activeValueCard === tab.key;
-                return (
-                  <button
-                    key={tab.key}
-                    type="button"
-                    role="tab"
-                    aria-selected={isActive}
-                    onClick={() => handleValueTabClick(tab.key)}
-                    className={`atpl-value-tab-btn atpl-cursor-scale-sm ${isActive ? 'is-active' : ''}`}
-                  >
-                    <span
-                      style={{
-                        width: '7px',
-                        height: '7px',
-                        borderRadius: '50%',
-                        backgroundColor: isActive ? ATPL_THEME.coral : ATPL_THEME.sky
-                      }}
-                    />
-                    <span>{tab.label}</span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
           {/* Featured Big Card: Our Story (Full-Width 2-Column Showcase) */}
           <div id="atpl-value-story" className="atpl-scroll-scale">
             <div className={`atpl-story-hero atpl-fade-left ${activeValueCard === 'story' ? 'is-highlighted' : ''}`}>
@@ -1478,95 +1434,13 @@ export const AboutView = () => {
               </div>
             </div>
           </div>
-
-          {/* Balanced 2-Column Grid: Our Vision + Our Mission */}
-          <div className="atpl-vm-grid">
-            <div id="atpl-value-vision" className="atpl-scroll-scale">
-              <div className={`atpl-vm-card atpl-fade-top ${activeValueCard === 'vision' ? 'is-highlighted' : ''}`} style={{ borderTop: `4px solid ${ATPL_THEME.teal}` }}>
-                <div>
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.85rem' }}>
-                    <h3 style={{ fontSize: '1.55rem', fontWeight: 800, color: ATPL_THEME.charcoal, margin: 0 }}>
-                      Our Vision
-                    </h3>
-                    <span style={{ fontSize: '0.74rem', fontWeight: 800, color: ATPL_THEME.teal, background: 'rgba(14, 135, 169, 0.1)', padding: '0.25rem 0.65rem', borderRadius: '999px' }}>
-                      Future-Ready
-                    </span>
-                  </div>
-                  <div className="atpl-visual-stage" style={{ padding: '0.85rem' }}>
-                    <div className="atpl-float-visual" style={{ animationDelay: '0.4s' }}>
-                      <img
-                        src="/assets/images/atpl_rfid_portal_showcase.webp"
-                        alt="ATPL RAIN RFID smart dock gate portal tracking pallet throughput in real time"
-                        loading="lazy"
-                        onLoad={() => ScrollTrigger.refresh()}
-                        style={{
-                          width: '100%',
-                          aspectRatio: '16 / 9',
-                          objectFit: 'cover',
-                          borderRadius: '10px',
-                          display: 'block',
-                          border: '1px solid rgba(41, 166, 232, 0.25)',
-                          boxShadow: '0 10px 24px rgba(10, 37, 64, 0.14)'
-                        }}
-                      />
-                    </div>
-                  </div>
-                </div>
-                <ul className="atpl-checklist">
-                  {VISION_BULLETS.map((point) => (
-                    <li key={point}>
-                      <Check size={16} color={ATPL_THEME.teal} style={{ marginTop: '3px', flexShrink: 0 }} />
-                      <span>{point}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-
-            <div id="atpl-value-mission" className="atpl-scroll-scale">
-              <div className={`atpl-vm-card atpl-fade-bottom ${activeValueCard === 'mission' ? 'is-highlighted' : ''}`} style={{ borderTop: `4px solid ${ATPL_THEME.blue}` }}>
-                <div>
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.85rem' }}>
-                    <h3 style={{ fontSize: '1.55rem', fontWeight: 800, color: ATPL_THEME.charcoal, margin: 0 }}>
-                      Our Mission
-                    </h3>
-                    <span style={{ fontSize: '0.74rem', fontWeight: 800, color: ATPL_THEME.blue, background: 'rgba(0, 113, 186, 0.1)', padding: '0.25rem 0.65rem', borderRadius: '999px' }}>
-                      Execution
-                    </span>
-                  </div>
-                  <div className="atpl-visual-stage" style={{ padding: '0.85rem' }}>
-                    <div className="atpl-float-visual" style={{ animationDelay: '0.8s' }}>
-                      <img
-                        src="/assets/images/atpl_ai_vision_inspection.webp"
-                        alt="ATPL AI machine vision inspection station operating on a live manufacturing line"
-                        loading="lazy"
-                        onLoad={() => ScrollTrigger.refresh()}
-                        style={{
-                          width: '100%',
-                          aspectRatio: '16 / 9',
-                          objectFit: 'cover',
-                          borderRadius: '10px',
-                          display: 'block',
-                          border: '1px solid rgba(41, 166, 232, 0.25)',
-                          boxShadow: '0 10px 24px rgba(10, 37, 64, 0.14)'
-                        }}
-                      />
-                    </div>
-                  </div>
-                </div>
-                <ul className="atpl-checklist">
-                  {MISSION_BULLETS.map((point) => (
-                    <li key={point}>
-                      <Check size={16} color={ATPL_THEME.blue} style={{ marginTop: '3px', flexShrink: 0 }} />
-                      <span>{point}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </div>
         </div>
       </section>
+
+      {/* =====================================================================
+          3B. EDITORIAL VISION & MISSION (TELESCOPE + ROBOT ARCHER)
+         ===================================================================== */}
+      <VisionMissionSection />
 
       {/* =====================================================================
           4. OUR OFFICES (CLEAN ADDRESS CARDS — ACTIVE LOCATIONS ONLY)
@@ -1648,9 +1522,19 @@ export const AboutView = () => {
             </p>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(255px, 100%), 1fr))', gap: '1.5rem' }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '1.5rem' }}>
             {ATPL_CERTIFICATES.map((cert, idx) => (
-              <div key={cert.title + cert.year} className="atpl-scroll-scale atpl-cursor-scale-sm" style={{ display: 'flex' }}>
+              <div
+                key={cert.title + cert.year}
+                className="atpl-scroll-scale atpl-cursor-scale-sm"
+                style={{
+                  display: 'flex',
+                  flex: '0 1 245px',
+                  width: '100%',
+                  maxWidth: '260px',
+                  minWidth: 'min(230px, 100%)'
+                }}
+              >
                 <button
                   type="button"
                   onClick={() => setSelectedCert(cert)}

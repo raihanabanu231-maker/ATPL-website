@@ -36,10 +36,11 @@ export const AtplLogo = ({
         <img
           src="/atpl-official-logo.png"
           alt="Archery Technocrats — Target Perfection"
+          className="atpl-navbar-logo-img"
           style={{
             height: `${imgHeight}px`,
             width: 'auto',
-            maxWidth: '280px',
+            maxWidth: 'clamp(170px, 44vw, 340px)',
             objectFit: 'contain',
             display: 'block',
             ...(lightText ? {} : { mixBlendMode: 'multiply', filter: 'brightness(1.04) contrast(1.05)' })
