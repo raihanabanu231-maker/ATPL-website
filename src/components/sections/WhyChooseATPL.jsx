@@ -228,7 +228,6 @@ export default function WhyChooseATPL({ onCta, ctaHref = "/contact" }) {
         <p className="wc-count">
           <strong>{n} of {total}</strong> headaches removed
         </p>
-        <a className="wc-cta" href={ctaHref} onClick={cta}>Talk to an Engineer</a>
       </footer>
     </section>
   );
