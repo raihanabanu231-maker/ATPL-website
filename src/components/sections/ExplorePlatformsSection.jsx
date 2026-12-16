@@ -432,7 +432,7 @@ export const ExplorePlatformsSection = () => {
           pointer-events: none;
           opacity: 0;
           z-index: 0;
-          animation: exRingPulse 2.8s var(--ex-ease) infinite;
+          animation: none;
           transition: opacity 200ms ease;
         }
 
@@ -525,8 +525,7 @@ export const ExplorePlatformsSection = () => {
 
         #home-explore-solutions .atpl-ex-char-idle {
           display: inline-block;
-          animation: exCharWave 4.5s var(--ex-ease) infinite;
-          animation-delay: calc(var(--btn-offset, 0s) + (var(--ci, 0) * 40ms));
+          animation: none;
         }
 
         #home-explore-solutions .atpl-ex-reveal--hw .atpl-ex-label {

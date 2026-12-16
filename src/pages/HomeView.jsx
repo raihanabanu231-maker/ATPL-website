@@ -6,7 +6,6 @@ import { ExplorePlatformsSection } from '../components/sections/ExplorePlatforms
 import { AuthenticClientsMarquee } from '../components/shared/ClientBrandLogos';
 import { MadeInIndiaSection } from '../components/sections/MadeInIndiaSection';
 import { Archie3DRobotSection } from '../components/sections/Archie3DRobotSection';
-import { GlowEffect } from '../components/ui/glow-effect';
 import { MagneticButton } from '../components/ui/magnetic-button';
 import { LiveMetricsRibbon } from '../components/ui/live-metrics-ribbon';
 import { ATPL_STATS } from '../config/stats';
@@ -227,17 +226,14 @@ export const HomeView = () => {
                 style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '1rem', marginBottom: '0.5rem' }}
               >
                 <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.75rem' }}>
-                  <div style={{ position: 'relative', display: 'inline-flex' }}>
-                    <GlowEffect colors={['#0071ba', '#0284c7', '#38bdf8']} mode="breathe" blur="soft" duration={4.5} scale={1.08} />
-                    <MagneticButton
-                      onClick={() => openDemoModal({ mode: 'enquiry', solution: 'Home Hero Enquiry', notes: 'Initiated from Homepage Hero' })}
-                      className="hero-cta-btn-primary"
-                      style={{ position: 'relative', zIndex: 1, padding: '0.8rem 1.35rem', fontSize: '0.92rem' }}
-                    >
-                      <PhoneCall size={16} />
-                      <span>Enquiry Now</span>
-                    </MagneticButton>
-                  </div>
+                  <MagneticButton
+                    onClick={() => openDemoModal({ mode: 'enquiry', solution: 'Home Hero Enquiry', notes: 'Initiated from Homepage Hero' })}
+                    className="hero-cta-btn-primary"
+                    style={{ position: 'relative', zIndex: 1, padding: '0.8rem 1.35rem', fontSize: '0.92rem' }}
+                  >
+                    <PhoneCall size={16} />
+                    <span>Enquiry Now</span>
+                  </MagneticButton>
                 </div>
               </motion.div>
             </motion.div>
