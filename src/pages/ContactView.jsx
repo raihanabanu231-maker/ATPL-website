@@ -884,22 +884,6 @@ export const ContactView = () => {
          ===================================================================== */}
       <section id="contact-offices" style={{ padding: '4rem 0 5rem', backgroundColor: '#F3F9FE', borderTop: '1px solid rgba(41, 166, 232, 0.2)', scrollMarginTop: '5rem' }}>
         <div className="atpl-contact-wrap">
-          <div style={{ textAlign: 'center', maxWidth: '720px', margin: '0 auto 2.5rem' }}>
-            <h2
-              className="atpl-contact-clip"
-              style={{ fontSize: 'clamp(1.85rem, 3.2vw, 2.4rem)', fontWeight: 800, color: ATPL_PALETTE.charcoal, margin: '0 0 0.7rem 0' }}
-            >
-              Visit Our Tamil Nadu Hubs
-            </h2>
-            <p className="atpl-contact-scroll-color" style={{ fontSize: '1.02rem', lineHeight: 1.6, margin: 0, color: '#475569' }}>
-              {'Select or scroll through Chennai HQ, Hosur Branch, or Madurai Branch to view directions live on the map.'.split(' ').map((w, i, arr) => (
-                <span key={i} className="atpl-word">
-                  {w}{i < arr.length - 1 ? ' ' : ''}
-                </span>
-              ))}
-            </p>
-          </div>
-
           <div className="atpl-map-grid">
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', height: '100%' }}>
               {offices.map((office, idx) => {
