@@ -1496,67 +1496,6 @@ export const SalesforceCustomerStories: React.FC<SalesforceCustomerStoriesProps>
 
 
       </div>
-
-      {/* Fixed floating "Ask AI" pill matching Salesforce's "Ask Piper" */}
-      <div
-        className="salesforce-ask-ai-pill"
-        onClick={() => {
-          if (onRequestAssessment) {
-            onRequestAssessment();
-          } else {
-            const contactEl = document.getElementById('contact');
-            if (contactEl) contactEl.scrollIntoView({ behavior: 'smooth' });
-          }
-        }}
-        style={{
-          position: 'fixed',
-          bottom: '28px',
-          right: '28px',
-          zIndex: 99999,
-          display: 'flex',
-          alignItems: 'center',
-          gap: '10px',
-          padding: '11px 22px',
-          borderRadius: '999px',
-          background: 'linear-gradient(135deg, #014486 0%, #0176D3 60%, #00b4d8 100%)',
-          border: '1.5px solid rgba(0, 240, 255, 0.65)',
-          boxShadow: '0 8px 30px rgba(0, 118, 211, 0.5), 0 0 20px rgba(0, 240, 255, 0.4)',
-          color: '#ffffff',
-          cursor: 'pointer',
-          userSelect: 'none',
-          transition: 'all 0.25s cubic-bezier(0.22, 1, 0.36, 1)'
-        }}
-        onMouseEnter={(e) => {
-          e.currentTarget.style.transform = 'translateY(-3px) scale(1.03)';
-          e.currentTarget.style.boxShadow = '0 12px 35px rgba(0, 118, 211, 0.7), 0 0 30px rgba(0, 240, 255, 0.6)';
-        }}
-        onMouseLeave={(e) => {
-          e.currentTarget.style.transform = 'translateY(0) scale(1)';
-          e.currentTarget.style.boxShadow = '0 8px 30px rgba(0, 118, 211, 0.5), 0 0 20px rgba(0, 240, 255, 0.4)';
-        }}
-        role="button"
-        aria-label="Ask AI Assistant"
-      >
-        <div style={{
-          width: '24px',
-          height: '24px',
-          borderRadius: '50%',
-          backgroundColor: 'rgba(255, 255, 255, 0.2)',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center'
-        }}>
-          <Sparkles size={14} color="#00f0ff" />
-        </div>
-        <span style={{
-          fontSize: '13px',
-          fontWeight: 800,
-          letterSpacing: '0.03em',
-          whiteSpace: 'nowrap'
-        }}>
-          Ask AI
-        </span>
-      </div>
     </section>
   );
 };

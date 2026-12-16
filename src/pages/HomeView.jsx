@@ -67,7 +67,7 @@ export const HomeView = () => {
             .hero-master-split-grid {
               display: grid;
               grid-template-columns: 1fr;
-              gap: 2rem;
+              gap: 1.25rem;
               align-items: center;
             }
             @media (min-width: 1080px) {

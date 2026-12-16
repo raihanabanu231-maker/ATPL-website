@@ -292,7 +292,7 @@ img, video, canvas, svg {
    Mobile Optimization: Tightened Section Vertical Spacing (Reduces Empty Gaps)
    ========================================================================= */
 @media (max-width: 768px) {
-  section,
+  main section,
   .section,
   [data-section] {
     padding-top: 2rem !important;
@@ -301,7 +301,7 @@ img, video, canvas, svg {
 }
 
 @media (max-width: 480px) {
-  section,
+  main section,
   .section,
   [data-section] {
     padding-top: 1.65rem !important;
@@ -1186,11 +1186,17 @@ body.lenis,
 }
 
 @media (max-width: 768px) {
-  /* Sections vertical padding on mobile */
+  /* Sections vertical padding on mobile (scoped to main so notification regions stay 0px) */
   .section,
-  section {
+  main section {
     padding-top: 2.75rem !important;
     padding-bottom: 3rem !important;
+  }
+
+  section[aria-label*="Notifications"],
+  #root > section {
+    padding: 0 !important;
+    margin: 0 !important;
   }
 
   /* Hero & Headings on mobile */
