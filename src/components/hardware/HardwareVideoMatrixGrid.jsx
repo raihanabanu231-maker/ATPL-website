@@ -1156,42 +1156,6 @@ export const HardwareVideoMatrixGrid = ({
                     <span>View More</span>
                     <Maximize2 size={13} />
                   </button>
-
-                  <button
-                    onClick={() => openDemoModal({
-                      mode: 'hardware',
-                      solution: `${product.title} (${product.oem})`,
-                      category: product.category || 'Industrial Hardware',
-                      notes: `Direct inquiry from 360 Video Matrix. Requested unit: ${product.title}`
-                    })}
-                    style={{
-                      padding: '0.6rem 1.15rem',
-                      fontSize: '0.82rem',
-                      fontWeight: 800,
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      gap: '0.45rem',
-                      cursor: 'pointer',
-                      borderRadius: '10px',
-                      background: '#0071ba',
-                      border: '1px solid #005a96',
-                      color: '#ffffff',
-                      boxShadow: '0 4px 12px rgba(0, 113, 186, 0.25)',
-                      transition: 'all 0.18s ease'
-                    }}
-                    onMouseEnter={(e) => {
-                      e.currentTarget.style.backgroundColor = '#005a96';
-                      e.currentTarget.style.transform = 'translateY(-1px)';
-                    }}
-                    onMouseLeave={(e) => {
-                      e.currentTarget.style.backgroundColor = '#0071ba';
-                      e.currentTarget.style.transform = 'translateY(0)';
-                    }}
-                  >
-                    <span>Enquiry Now</span>
-                    <ArrowRight size={13} />
-                  </button>
                 </div>
               </div>
             </motion.div>
