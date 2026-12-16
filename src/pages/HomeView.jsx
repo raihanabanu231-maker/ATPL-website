@@ -332,25 +332,24 @@ export const HomeView = () => {
 
           <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center', gap: '1.25rem' }}>
             <MagneticButton
-              onClick={() => setCurrentView('contact')}
+              onClick={() => openDemoModal({ mode: 'enquiry', solution: 'Home Final CTA Enquiry', notes: 'Initiated from Final CTA' })}
               style={{
-                backgroundColor: 'rgba(255, 255, 255, 0.1)',
+                backgroundColor: '#0071ba',
                 color: '#ffffff',
-                border: '1.5px solid rgba(148, 163, 184, 0.45)',
-                padding: '1rem 2rem',
+                border: '1px solid #38bdf8',
+                padding: '1rem 2.2rem',
                 fontSize: '1rem',
-                fontWeight: 600,
+                fontWeight: 700,
                 borderRadius: '8px',
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '0.5rem',
-                backdropFilter: 'blur(8px)',
-                boxShadow: '0 4px 14px rgba(0, 0, 0, 0.2)',
+                boxShadow: '0 8px 24px rgba(0, 113, 186, 0.4)',
                 textDecoration: 'none'
               }}
             >
-              <PhoneCall size={17} color="#38bdf8" />
-              <span>Connect with Our Team</span>
+              <PhoneCall size={17} color="#ffffff" />
+              <span>Enquiry Now</span>
             </MagneticButton>
           </div>
         </div>
