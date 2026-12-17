@@ -55,7 +55,7 @@ export const ContactView = () => {
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
-  const [submittedWaUrl, setSubmittedWaUrl] = useState('');
+  const [formError, setFormError] = useState('');
   const [isOnline, setIsOnline] = useState(typeof navigator !== 'undefined' ? navigator.onLine : true);
   const [isOfflineSaved, setIsOfflineSaved] = useState(false);
 
@@ -256,13 +256,36 @@ export const ContactView = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    const cleanName = formData.name.trim();
+    const cleanCompany = formData.company.trim();
+    const cleanEmail = formData.email.trim();
+    const cleanPhone = formData.phone.replace(/\D/g, '');
+
+    if (cleanName.length < 2 || !/[a-zA-Z]/.test(cleanName)) {
+      setFormError('Please enter a valid full name.');
+      return;
+    }
+    if (cleanCompany.length < 2) {
+      setFormError('Please enter your company name.');
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+      setFormError('Please enter a valid corporate email address.');
+      return;
+    }
+    if (cleanPhone.length < 10 || cleanPhone.length > 15) {
+      setFormError('Please enter a valid phone number (10–15 digits, numbers only).');
+      return;
+    }
+
+    setFormError('');
     setIsSubmitting(true);
 
     const leadPayload = {
-      name: formData.name,
-      company: formData.company,
-      email: formData.email,
-      phone: formData.phone,
+      name: cleanName,
+      company: cleanCompany,
+      email: cleanEmail,
+      phone: cleanPhone,
       solution: formData.solution,
       industry: formData.industry,
       notes: formData.notes,
@@ -282,28 +305,6 @@ export const ContactView = () => {
       } else {
         addLead(leadPayload);
         setIsOfflineSaved(false);
-
-        const waLines = [
-          `*🔔 NEW ATPL SHOPFLOOR INQUIRY*`,
-          `━━━━━━━━━━━━━━━━━━━━━━`,
-          `👤 *Name:* ${leadPayload.name || 'Not provided'}`,
-          `🏢 *Company:* ${leadPayload.company || 'Not provided'}`,
-          `📞 *Phone / WhatsApp:* ${leadPayload.phone || 'Not provided'}`,
-          `📧 *Email:* ${leadPayload.email || 'Not provided'}`,
-          `⚙️ *Solution:* ${leadPayload.solution || 'Factory Automation'}`,
-          `🏭 *Industry:* ${leadPayload.industry || 'Manufacturing'}`,
-          leadPayload.notes ? `📝 *Requirements:* ${leadPayload.notes}` : '',
-          `━━━━━━━━━━━━━━━━━━━━━━`,
-          `🌐 *Source:* ATPL Contact Page`,
-          `🕒 *Submitted At:* ${new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })}`
-        ].filter(Boolean);
-
-        const generatedWaUrl = `https://wa.me/916380859963?text=${encodeURIComponent(waLines.join('\n'))}`;
-        setSubmittedWaUrl(generatedWaUrl);
-
-        try {
-          window.open(generatedWaUrl, '_blank');
-        } catch (err) {}
       }
 
       try {
@@ -439,16 +440,32 @@ export const ContactView = () => {
           padding: clamp(1.2rem, 3vw, 2.15rem);
           box-shadow: 0 10px 30px rgba(10, 37, 64, 0.05);
         }
+        .atpl-contact-page .form-group label {
+          color: #1e293b;
+          font-weight: 700;
+          font-size: 0.84rem;
+        }
         .atpl-contact-page .form-control {
+          background: #ffffff;
+          color: #0f172a;
           border-radius: 10px;
           border: 1.5px solid #cbd5e1;
           padding: 0.72rem 0.9rem;
+          font-size: 0.92rem;
           transition: border-color 0.2s ease, box-shadow 0.2s ease;
         }
+        .atpl-contact-page .form-control::placeholder {
+          color: #94a3b8;
+        }
         .atpl-contact-page .form-control:focus {
-          border-color: #29A6E8;
-          box-shadow: 0 0 0 3px rgba(41, 166, 232, 0.16);
+          background: #ffffff;
+          border-color: #0071ba;
+          box-shadow: 0 0 0 3px rgba(0, 113, 186, 0.14);
           outline: none;
+        }
+        .atpl-contact-page select.form-control option {
+          background: #ffffff;
+          color: #0f172a;
         }
         .atpl-map-grid {
           display: grid;
@@ -682,29 +699,6 @@ export const ContactView = () => {
                       ? 'Your enquiry is stored safely and will sync automatically when you reconnect.'
                       : 'Our automation engineering team will reach out shortly.'}
                   </p>
-                  {submittedWaUrl && (
-                    <a
-                      href={submittedWaUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      style={{
-                        background: '#16a34a',
-                        color: '#ffffff',
-                        fontWeight: 700,
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: '0.5rem',
-                        padding: '0.7rem 1.4rem',
-                        borderRadius: '999px',
-                        textDecoration: 'none',
-                        fontSize: '0.88rem',
-                        marginBottom: '1rem'
-                      }}
-                    >
-                      <MessageSquare size={16} />
-                      <span>Send via WhatsApp (+91 63808 59963)</span>
-                    </a>
-                  )}
                   <div>
                     <button onClick={() => setIsSuccess(false)} className="btn btn-secondary btn-sm">
                       Send Another Enquiry
@@ -713,6 +707,23 @@ export const ContactView = () => {
                 </div>
               ) : (
                 <form onSubmit={handleSubmit}>
+                  {formError && (
+                    <div
+                      role="alert"
+                      style={{
+                        backgroundColor: '#fef2f2',
+                        border: '1px solid #fecaca',
+                        color: '#b91c1c',
+                        fontSize: '0.84rem',
+                        fontWeight: 600,
+                        padding: '0.65rem 0.85rem',
+                        borderRadius: '8px',
+                        marginBottom: '1rem'
+                      }}
+                    >
+                      {formError}
+                    </div>
+                  )}
                   <div className="grid-2" style={{ gap: '1rem' }}>
                     <div className="form-group">
                       <label>Full Name *</label>
@@ -754,11 +765,13 @@ export const ContactView = () => {
                       <label>Phone Number *</label>
                       <input
                         type="tel"
+                        inputMode="numeric"
+                        maxLength={15}
                         className="form-control"
-                        placeholder="+91 98765 43210"
+                        placeholder="9876543210"
                         required
                         value={formData.phone}
-                        onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                        onChange={(e) => setFormData({ ...formData, phone: e.target.value.replace(/\D/g, '').slice(0, 15) })}
                       />
                     </div>
                   </div>

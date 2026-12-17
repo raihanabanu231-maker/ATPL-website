@@ -344,6 +344,7 @@ export const LeadModal = () => {
     email: '',
     phone: '',
     product: '',
+    location: '',
     requirements: ''
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -395,10 +396,22 @@ export const LeadModal = () => {
     const cleanName = formData.name.trim();
     const cleanCompany = formData.company.trim();
     const cleanEmail = formData.email.trim();
-    const cleanPhone = formData.phone.trim();
+    const cleanPhone = formData.phone.replace(/\D/g, '');
 
-    if (!cleanName || !cleanCompany || !cleanEmail || !cleanPhone) {
-      setErrorMessage('Please fill in Full Name, Company, Corporate Email, and Phone Number.');
+    if (cleanName.length < 2 || !/[a-zA-Z]/.test(cleanName)) {
+      setErrorMessage('Please enter a valid full name.');
+      return;
+    }
+    if (cleanCompany.length < 2) {
+      setErrorMessage('Please enter your company name.');
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+      setErrorMessage('Please enter a valid corporate email address.');
+      return;
+    }
+    if (cleanPhone.length < 10 || cleanPhone.length > 15) {
+      setErrorMessage('Please enter a valid phone number (10–15 digits, numbers only).');
       return;
     }
 
@@ -407,6 +420,7 @@ export const LeadModal = () => {
 
     const combinedNotes = [
       formData.requirements.trim(),
+      formData.location.trim() ? `Location: ${formData.location.trim()}` : '',
       `Category: ${productGroup === 'software' ? 'Software' : 'Hardware'}`,
       contextNotes
     ].filter(Boolean).join(' | ');
@@ -435,6 +449,7 @@ export const LeadModal = () => {
         email: '',
         phone: '',
         product: isSoftwareOnly ? SOFTWARE_PRODUCTS[0] : isHardwareOnly ? HARDWARE_PRODUCTS[0] : '',
+        location: '',
         requirements: ''
       });
       setIsSuccess(true);
@@ -681,10 +696,12 @@ export const LeadModal = () => {
                   <input
                     id="enquiry-phone"
                     type="tel"
+                    inputMode="numeric"
+                    maxLength={15}
                     required
-                    placeholder="+91 98765 43210"
+                    placeholder="9876543210"
                     value={formData.phone}
-                    onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                    onChange={(e) => setFormData({ ...formData, phone: e.target.value.replace(/\D/g, '').slice(0, 15) })}
                     onFocus={onFocus}
                     onBlur={onBlur}
                     style={fieldStyle}
@@ -692,25 +709,40 @@ export const LeadModal = () => {
                 </div>
               </div>
 
-              <div>
-                <label htmlFor="enquiry-product" style={labelStyle}>
-                  {isHardwareOnly
-                    ? 'Hardware Product'
-                    : isSoftwareOnly
-                    ? 'Software Product'
-                    : 'Our Products'}
-                </label>
-                <ProductMultiDropdown
-                  isHardwareOnly={isHardwareOnly}
-                  isSoftwareOnly={isSoftwareOnly}
-                  productGroup={productGroup}
-                  selectedProduct={formData.product}
-                  fieldStyle={fieldStyle}
-                  onSelect={(grp, item) => {
-                    setProductGroup(grp);
-                    setFormData((prev) => ({ ...prev, product: item }));
-                  }}
-                />
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '0.9rem' }}>
+                <div>
+                  <label htmlFor="enquiry-product" style={labelStyle}>
+                    {isHardwareOnly
+                      ? 'Hardware Product'
+                      : isSoftwareOnly
+                      ? 'Software Product'
+                      : 'Our Products'}
+                  </label>
+                  <ProductMultiDropdown
+                    isHardwareOnly={isHardwareOnly}
+                    isSoftwareOnly={isSoftwareOnly}
+                    productGroup={productGroup}
+                    selectedProduct={formData.product}
+                    fieldStyle={fieldStyle}
+                    onSelect={(grp, item) => {
+                      setProductGroup(grp);
+                      setFormData((prev) => ({ ...prev, product: item }));
+                    }}
+                  />
+                </div>
+                <div>
+                  <label htmlFor="enquiry-location" style={labelStyle}>City / Location</label>
+                  <input
+                    id="enquiry-location"
+                    type="text"
+                    placeholder="e.g. Chennai, Tamil Nadu"
+                    value={formData.location}
+                    onChange={(e) => setFormData({ ...formData, location: e.target.value })}
+                    onFocus={onFocus}
+                    onBlur={onBlur}
+                    style={fieldStyle}
+                  />
+                </div>
               </div>
 
               <div>

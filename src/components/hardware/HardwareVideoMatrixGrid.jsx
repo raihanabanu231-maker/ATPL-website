@@ -803,6 +803,37 @@ export const HardwareVideoMatrixGrid = ({
   const [playbackSpeed] = useState(1);
   const [activeModalProduct, setActiveModalProduct] = useState(null);
 
+  useEffect(() => {
+    const applyTarget = (target) => {
+      if (!target) return;
+      handleCategorySelect(target);
+      setTimeout(() => {
+        const el = document.getElementById('hardware-video-matrix');
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 120);
+    };
+
+    try {
+      const raw = sessionStorage.getItem('atpl_nav_target');
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed?.view === 'hardware' && parsed?.target) {
+          sessionStorage.removeItem('atpl_nav_target');
+          applyTarget(parsed.target);
+        }
+      }
+    } catch {}
+
+    const onSelectFilter = (e) => {
+      if (e.detail?.view === 'hardware' && e.detail?.target) {
+        try { sessionStorage.removeItem('atpl_nav_target'); } catch {}
+        applyTarget(e.detail.target);
+      }
+    };
+    window.addEventListener('atpl:select-filter', onSelectFilter);
+    return () => window.removeEventListener('atpl:select-filter', onSelectFilter);
+  }, []);
+
   const categories = [
     { id: 'all', label: 'All Equipment' },
     { id: 'scanners', label: 'Scanning' },

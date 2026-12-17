@@ -93,15 +93,14 @@
     <div id="root">
       <div id="app-init-loader" style="min-height:100vh;background-color:#ffffff;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#0071ba;font-family:'Outfit',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;padding:2rem;text-align:center;">
         <style>
-          @keyframes atplSpinRing { to { transform: rotate(360deg); } }
-          @keyframes atplPulseGlow { 0%, 100% { opacity: 0.8; transform: scale(1); } 50% { opacity: 1; transform: scale(1.05); } }
+          @keyframes atplLoadBar { 0% { transform: translateX(-100%); } 100% { transform: translateX(220%); } }
+          @keyframes atplLogoFade { 0%, 100% { opacity: 0.85; transform: scale(1); } 50% { opacity: 1; transform: scale(1.02); } }
         </style>
-        <div style="position:relative;width:56px;height:56px;margin-bottom:1.5rem;display:flex;align-items:center;justify-content:center;">
-          <div style="position:absolute;inset:0;border-radius:50%;border:2.5px solid rgba(0,113,186,0.18);border-top-color:#0071ba;animation:atplSpinRing 0.8s linear infinite;"></div>
-          <div style="width:24px;height:24px;background:linear-gradient(135deg,#0071ba,#0284c7);border-radius:6px;animation:atplPulseGlow 2s ease-in-out infinite;"></div>
+        <img src="/atpl-official-logo.png" alt="Archery Technocrats — Target Perfection" style="height:52px;width:auto;max-width:260px;object-fit:contain;mix-blend-mode:multiply;margin-bottom:1.25rem;animation:atplLogoFade 1.8s ease-in-out infinite;" />
+        <div style="width:160px;height:3px;border-radius:999px;background:#e2e8f0;overflow:hidden;position:relative;">
+          <div style="width:45%;height:100%;border-radius:999px;background:linear-gradient(90deg,#0071ba,#38bdf8);animation:atplLoadBar 1.1s ease-in-out infinite;"></div>
         </div>
-        <div style="font-size:1.25rem;font-weight:800;color:#0f172a;letter-spacing:-0.02em;">Archery Technocrats</div>
-        <div style="font-size:0.85rem;color:#64748b;margin-top:0.35rem;font-weight:500;">Connecting Factory Automation &amp; Enterprise Platforms...</div>
+        <div style="font-size:0.84rem;color:#64748b;margin-top:0.75rem;font-weight:500;">Connecting Factory Automation &amp; Enterprise Platforms...</div>
       </div>
     </div>
 

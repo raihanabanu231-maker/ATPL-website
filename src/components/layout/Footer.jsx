@@ -2,37 +2,34 @@ import React from 'react';
 import { useApp } from '../../context/AppContext';
 import { AtplLogo } from '../shared/AtplLogo';
 import { preloadRoute } from '../../utils/routePreload';
-import { MapPin, Building2, Mail, Phone, ExternalLink, Star } from 'lucide-react';
+import {
+  MapPin,
+  Mail,
+  Phone,
+  ShieldCheck,
+  ArrowUpRight,
+  Cpu,
+  Code2
+} from 'lucide-react';
 
-// Clean SVG Social Icons
 const SocialIcons = {
-  X: () => (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-    </svg>
-  ),
-  Facebook: () => (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-      <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
-    </svg>
-  ),
-  YouTube: () => (
-    <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
-      <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
-    </svg>
-  ),
   LinkedIn: () => (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
       <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
     </svg>
   ),
-  Instagram: () => (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-      <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+  YouTube: () => (
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+    </svg>
+  ),
+  Facebook: () => (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
     </svg>
   ),
   WhatsApp: () => (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
       <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.007c.106.005.249-.04.39.299.144.35.49 1.196.533 1.284.043.088.072.19.014.305-.058.115-.087.19-.174.289-.087.101-.183.226-.262.304-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86.174.086.275.072.376-.044.101-.116.433-.506.549-.68.116-.173.231-.144.39-.086s1.011.477 1.184.564.289.13.332.202c.043.073.043.419-.101.824zM12 2C6.477 2 2 6.477 2 12c0 1.891.524 3.662 1.435 5.178L2 22l4.957-1.408C8.423 21.493 10.153 22 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2z" />
     </svg>
   )
@@ -49,325 +46,308 @@ export const Footer = () => {
   return (
     <footer
       style={{
-        backgroundColor: '#0a0f1d',
-        color: '#94a3b8',
-        borderTop: '1px solid #1e293b',
-        padding: '4.5rem 0 0 0',
+        backgroundColor: '#f8fafc',
+        color: '#334155',
+        borderTop: '1px solid #e2e8f0',
         position: 'relative',
-        zIndex: 10,
-        fontSize: '0.88rem'
+        zIndex: 10
       }}
     >
-      <div className="container" style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 1.5rem' }}>
+      <style>{`
+        .atpl-pro-footer-grid {
+          display: grid;
+          grid-template-columns: 1.25fr 0.85fr 1.35fr 1.05fr;
+          gap: 2.5rem;
+          padding: clamp(2.5rem, 5vw, 3.75rem) 0 clamp(2rem, 4vw, 3rem);
+        }
+        .atpl-pro-heading {
+          font-size: 0.72rem;
+          font-weight: 800;
+          text-transform: uppercase;
+          letter-spacing: 0.09em;
+          color: #64748b;
+          margin-bottom: 1.1rem;
+        }
+        .atpl-pro-link {
+          color: #1e293b;
+          text-decoration: none;
+          font-size: 0.86rem;
+          font-weight: 600;
+          display: inline-flex;
+          align-items: center;
+          gap: 0.4rem;
+          transition: color 0.16s ease;
+        }
+        .atpl-pro-link:hover {
+          color: #0071ba;
+        }
+        .atpl-pro-pill {
+          width: 100%;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          padding: 0.58rem 0.85rem;
+          border-radius: 10px;
+          background-color: #ffffff;
+          border: 1px solid #e2e8f0;
+          color: #0f172a;
+          font-size: 0.86rem;
+          font-weight: 700;
+          cursor: pointer;
+          transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.16s ease;
+        }
+        .atpl-pro-pill:hover {
+          border-color: #93c5fd;
+          background-color: #eff6ff;
+          color: #0071ba;
+          transform: translateX(2px);
+        }
+        .atpl-pro-social {
+          width: 36px;
+          height: 36px;
+          border-radius: 9px;
+          background-color: #ffffff;
+          border: 1px solid #e2e8f0;
+          color: #475569;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          text-decoration: none;
+          transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+        }
+        .atpl-pro-social:hover {
+          border-color: #0071ba;
+          color: #0071ba;
+          background-color: #eff6ff;
+        }
+        @media (max-width: 1024px) {
+          .atpl-pro-footer-grid {
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+          }
+        }
+        @media (max-width: 640px) {
+          .atpl-pro-footer-grid {
+            grid-template-columns: 1fr;
+            gap: 1.75rem;
+            padding: 2rem 0 1.75rem;
+          }
+          .atpl-pro-bottom {
+            flex-direction: column;
+            align-items: flex-start !important;
+            gap: 0.75rem !important;
+          }
+        }
+      `}</style>
 
-        {/* =========================================================================
-            1. TOP DIRECTORY NAVIGATION COLUMNS
-           ========================================================================= */}
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))',
-          gap: '2.5rem 3rem',
-          paddingBottom: '3.5rem'
-        }}>
+      <div style={{ maxWidth: '1320px', margin: '0 auto', padding: '0 clamp(1rem, 3vw, 2rem)' }}>
+        <div className="atpl-pro-footer-grid">
 
-          {/* Col 1: Software Products */}
+          {/* Column 1: Corporate Brand & Social */}
           <div>
-            <div style={{ color: '#ffffff', fontSize: '0.9rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '1.2rem' }}>
-              Software Products
+            <div style={{ marginBottom: '1rem' }}>
+              <AtplLogo size={42} showText={true} />
             </div>
-            <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-              <li>
-                <a href="/software" onMouseEnter={() => preloadRoute('software')} onFocus={() => preloadRoute('software')} onClick={(e) => { e.preventDefault(); handleNav('software'); }} style={{ color: '#38bdf8', fontSize: '0.86rem', fontWeight: 700, textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '0.35rem', transition: 'color 0.15s' }}>
-                  <Star size={12} fill="#38bdf8" color="#38bdf8" />
-                  <span>PerfectEdge MDM™</span>
-                </a>
-              </li>
-              <li>
-                <a href="/software" onMouseEnter={() => preloadRoute('software')} onFocus={() => preloadRoute('software')} onClick={(e) => { e.preventDefault(); handleNav('software'); }} style={{ color: '#f59e0b', fontSize: '0.86rem', fontWeight: 700, textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '0.35rem', transition: 'color 0.15s' }}>
-                  <Star size={12} fill="#f59e0b" color="#f59e0b" />
-                  <span>Perfect Labeler™</span>
-                </a>
-              </li>
+
+            <p style={{
+              margin: '0 0 1.1rem 0',
+              fontSize: '0.86rem',
+              lineHeight: 1.65,
+              color: '#475569',
+              maxWidth: '300px'
+            }}>
+              Industrial automation, AIDC hardware, RFID portals, and enterprise shopfloor software engineered for mission-critical manufacturing.
+            </p>
+
+            <div style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '0.4rem',
+              padding: '0.32rem 0.75rem',
+              borderRadius: '999px',
+              backgroundColor: '#ffffff',
+              border: '1px solid #cbd5e1',
+              fontSize: '0.74rem',
+              fontWeight: 700,
+              color: '#0f172a',
+              marginBottom: '1.25rem'
+            }}>
+              <ShieldCheck size={14} color="#0071ba" />
+              <span>ISO 9001:2015 Certified Enterprise</span>
+            </div>
+
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
               {[
-                { label: 'Perfect Flow 360 (CRM & Ops)', view: 'software' },
-                { label: 'Perfect Audit (Digital ISO SaaS)', view: 'software' },
-                { label: 'Perfect Store (Enterprise WMS)', view: 'software' },
-                { label: 'Perfect Trace (Packaging GS1)', view: 'software' },
-                { label: 'Perfect Vision AI (Defect QC)', view: 'software' }
-              ].map((item) => (
-                <li key={item.label}>
+                { name: 'LinkedIn', icon: SocialIcons.LinkedIn, href: 'https://www.linkedin.com/company/66312167/' },
+                { name: 'YouTube', icon: SocialIcons.YouTube, href: 'https://www.youtube.com/@archerytechnocrats3794' },
+                { name: 'Facebook', icon: SocialIcons.Facebook, href: 'https://www.facebook.com/ATPL-GROUP-103740024727332' },
+                { name: 'WhatsApp', icon: SocialIcons.WhatsApp, href: 'https://wa.me/916380859963?text=Hello%20ATPL%20Team%2C%20I%20would%20like%20to%20connect%20with%20your%20engineering%20team.' }
+              ].map((soc) => {
+                const Icon = soc.icon;
+                return (
                   <a
-                    href={`/${item.view}`}
-                    onMouseEnter={(e) => { e.currentTarget.style.color = '#38bdf8'; preloadRoute(item.view); }}
-                    onMouseLeave={(e) => e.currentTarget.style.color = '#cbd5e1'}
-                    onFocus={() => preloadRoute(item.view)}
-                    onClick={(e) => { e.preventDefault(); handleNav(item.view); }}
-                    style={{ color: '#cbd5e1', textDecoration: 'none', fontSize: '0.86rem', transition: 'color 0.15s' }}
+                    key={soc.name}
+                    href={soc.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={soc.name}
+                    className="atpl-pro-social"
                   >
-                    {item.label}
+                    <Icon />
                   </a>
-                </li>
-              ))}
-            </ul>
+                );
+              })}
+            </div>
           </div>
 
-          {/* Col 2: Shopfloor Hardware */}
+          {/* Column 2: Solutions */}
           <div>
-            <div style={{ color: '#ffffff', fontSize: '0.9rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '1.2rem' }}>
-              Shopfloor Hardware
-            </div>
-            <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+            <div className="atpl-pro-heading">Solutions</div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
               {[
-                { label: 'Fixed UHF RFID Dock Portals', view: 'hardware' },
-                { label: 'Industrial 2D Barcode Scanners', view: 'hardware' },
-                { label: 'Thermal Barcode & RFID Printers', view: 'hardware' },
-                { label: 'Rugged Forklift & Handheld Terminals', view: 'hardware' },
-                { label: 'Strategic Alliances (Honeywell, Zebra, TSC)', view: 'partners' }
-              ].map((item) => (
-                <li key={item.label}>
-                  <a
-                    href={`/${item.view}`}
-                    onMouseEnter={(e) => { e.currentTarget.style.color = '#38bdf8'; preloadRoute(item.view); }}
-                    onMouseLeave={(e) => e.currentTarget.style.color = '#cbd5e1'}
-                    onFocus={() => preloadRoute(item.view)}
-                    onClick={(e) => { e.preventDefault(); handleNav(item.view); }}
-                    style={{ color: '#cbd5e1', textDecoration: 'none', fontSize: '0.86rem', transition: 'color 0.15s' }}
-                  >
-                    {item.label}
-                  </a>
-                </li>
+                { label: 'Hardware', view: 'hardware', Icon: Cpu },
+                { label: 'Software', view: 'software', Icon: Code2 }
+              ].map(({ label, view, Icon }) => (
+                <button
+                  key={view}
+                  type="button"
+                  className="atpl-pro-pill"
+                  onMouseEnter={() => preloadRoute(view)}
+                  onFocus={() => preloadRoute(view)}
+                  onClick={() => handleNav(view)}
+                >
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.55rem' }}>
+                    <Icon size={16} color="#0071ba" />
+                    <span>{label}</span>
+                  </span>
+                </button>
               ))}
-            </ul>
-          </div>
-
-          {/* Col 3: Company & Facilities */}
-          <div>
-            <div style={{ color: '#ffffff', fontSize: '0.9rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '1.2rem' }}>
-              Company &amp; Hubs
             </div>
-            <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-              <li>
-                <a href="/about" onMouseEnter={(e) => { e.currentTarget.style.color = '#38bdf8'; preloadRoute('about'); }} onMouseLeave={(e) => e.currentTarget.style.color = '#cbd5e1'} onFocus={() => preloadRoute('about')} onClick={(e) => { e.preventDefault(); handleNav('about'); }} style={{ color: '#cbd5e1', textDecoration: 'none', fontSize: '0.86rem', transition: 'color 0.15s' }}>
-                  About Archery Technocrats
-                </a>
-              </li>
-              <li>
-                <address itemScope itemType="https://schema.org/PostalAddress" style={{ fontStyle: 'normal', color: '#94a3b8', fontSize: '0.84rem', lineHeight: 1.55 }}>
-                  <div style={{ color: '#ffffff', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '0.4rem', marginBottom: '0.2rem' }}>
-                    <MapPin size={14} color="#38bdf8" /> Chennai Office (Kovilambakkam)
-                  </div>
-                  <span itemProp="streetAddress">Flat AF-3, A-Block, Sripathy Towers, Pallavaram-Thoraipakkam Radial Rd, Kovilambakkam</span>,<br />
-                  <span itemProp="addressLocality">Chennai</span>, <span itemProp="addressRegion">Tamil Nadu</span> <span itemProp="postalCode">600117</span>, <span itemProp="addressCountry">India</span>
-                </address>
-              </li>
-              <li>
-                <address itemScope itemType="https://schema.org/PostalAddress" style={{ fontStyle: 'normal', color: '#94a3b8', fontSize: '0.84rem', lineHeight: 1.55 }}>
-                  <div style={{ color: '#ffffff', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '0.4rem', marginBottom: '0.2rem' }}>
-                    <Building2 size={14} color="#38bdf8" /> Hosur Branch
-                  </div>
-                  <span itemProp="streetAddress">Plot No-51, 2/749-6 MM Nagar, Mookandapalli</span>,<br />
-                  <span itemProp="addressLocality">Hosur</span>, <span itemProp="addressRegion">Tamil Nadu</span> <span itemProp="postalCode">635126</span>, <span itemProp="addressCountry">India</span>
-                </address>
-              </li>
-              <li>
-                <a href="/demos" onClick={(e) => { e.preventDefault(); handleNav('demos'); }} style={{ color: '#cbd5e1', textDecoration: 'none', fontSize: '0.86rem', transition: 'color 0.15s' }} onMouseEnter={(e) => e.currentTarget.style.color = '#38bdf8'} onMouseLeave={(e) => e.currentTarget.style.color = '#cbd5e1'}>
-                  3D Twin Simulator &amp; Demos
-                </a>
-              </li>
-              <li>
-                <a href="/insights" onClick={(e) => { e.preventDefault(); handleNav('insights'); }} style={{ color: '#38bdf8', textDecoration: 'none', fontSize: '0.86rem', fontWeight: 600, transition: 'color 0.15s' }} onMouseEnter={(e) => e.currentTarget.style.color = '#ffffff'} onMouseLeave={(e) => e.currentTarget.style.color = '#38bdf8'}>
-                  Insights &amp; Plant Teardowns
-                </a>
-              </li>
-            </ul>
           </div>
 
-          {/* Col 4: Quick Helplines */}
+          {/* Column 3: Regional Hubs */}
           <div>
-            <div style={{ color: '#ffffff', fontSize: '0.9rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '1.2rem' }}>
-              Direct Helplines
+            <div className="atpl-pro-heading">Regional Hubs</div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+              <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.55rem' }}>
+                <MapPin size={15} color="#0071ba" style={{ flexShrink: 0, marginTop: '3px' }} />
+                <div>
+                  <div style={{ fontSize: '0.86rem', fontWeight: 700, color: '#0f172a', marginBottom: '2px' }}>
+                    Chennai Headquarters (Kovilambakkam)
+                  </div>
+                  <div style={{ fontSize: '0.8rem', color: '#475569', lineHeight: 1.5 }}>
+                    Flat AF-3, A-Block, Sripathy Towers, Pallavaram-Thoraipakkam Radial Rd, Kovilambakkam, Chennai, Tamil Nadu 600117, India
+                  </div>
+                </div>
+              </div>
+
+              <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.55rem' }}>
+                <MapPin size={15} color="#0071ba" style={{ flexShrink: 0, marginTop: '3px' }} />
+                <div>
+                  <div style={{ fontSize: '0.86rem', fontWeight: 700, color: '#0f172a', marginBottom: '2px' }}>
+                    Hosur Branch
+                  </div>
+                  <div style={{ fontSize: '0.8rem', color: '#475569', lineHeight: 1.5 }}>
+                    Plot No-51, 2/749-6 MM Nagar, Mookandapalli, Hosur, Tamil Nadu 635126, India
+                  </div>
+                </div>
+              </div>
+
+              <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.55rem' }}>
+                <MapPin size={15} color="#0071ba" style={{ flexShrink: 0, marginTop: '3px' }} />
+                <div>
+                  <div style={{ fontSize: '0.86rem', fontWeight: 700, color: '#0f172a', marginBottom: '2px' }}>
+                    Madurai Branch
+                  </div>
+                  <div style={{ fontSize: '0.8rem', color: '#475569', lineHeight: 1.5 }}>
+                    TCE-TBI, Thiagarajar College of Engineering, Thiruparankundram, Madurai, Tamil Nadu 625015, India
+                  </div>
+                </div>
+              </div>
             </div>
-            <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-              <li>
-                <a href="tel:04435537618" itemProp="telephone" style={{ color: '#cbd5e1', textDecoration: 'none', fontSize: '0.86rem', display: 'flex', alignItems: 'center', gap: '0.45rem', transition: 'color 0.15s' }} onMouseEnter={(e) => e.currentTarget.style.color = '#38bdf8'} onMouseLeave={(e) => e.currentTarget.style.color = '#cbd5e1'}>
-                  <Phone size={14} color="#38bdf8" /> 044 3553 7618 (Chennai Desk)
-                </a>
-              </li>
-              <li>
-                <a href="tel:1800120774777" itemProp="telephone" style={{ color: '#cbd5e1', textDecoration: 'none', fontSize: '0.86rem', display: 'flex', alignItems: 'center', gap: '0.45rem', transition: 'color 0.15s' }} onMouseEnter={(e) => e.currentTarget.style.color = '#38bdf8'} onMouseLeave={(e) => e.currentTarget.style.color = '#cbd5e1'}>
-                  <Phone size={14} color="#38bdf8" /> 1800-120-774777 (Toll Free)
-                </a>
-              </li>
-              <li>
-                <a href="mailto:info@atplgroup.com" itemProp="email" style={{ color: '#cbd5e1', textDecoration: 'none', fontSize: '0.86rem', display: 'flex', alignItems: 'center', gap: '0.45rem', transition: 'color 0.15s' }} onMouseEnter={(e) => e.currentTarget.style.color = '#38bdf8'} onMouseLeave={(e) => e.currentTarget.style.color = '#cbd5e1'}>
-                  <Mail size={14} color="#38bdf8" /> info@atplgroup.com
-                </a>
-              </li>
-              <li style={{ marginTop: '0.65rem' }}>
-                <a
-                  href="https://perfectedgemdm.atplgroup.org/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '0.4rem',
-                    color: '#38bdf8',
-                    fontSize: '0.84rem',
-                    fontWeight: 800,
-                    textDecoration: 'none'
-                  }}
-                >
-                  <span>PerfectEdge MDM Portal</span>
-                  <ExternalLink size={13} />
-                </a>
-              </li>
-              <li style={{ marginTop: '0.35rem' }}>
-                <a
-                  href="https://perfectlabeler.atplgroup.org/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '0.4rem',
-                    color: '#f59e0b',
-                    fontSize: '0.84rem',
-                    fontWeight: 800,
-                    textDecoration: 'none'
-                  }}
-                >
-                  <span>Perfect Labeler Cloud</span>
-                  <ExternalLink size={13} />
-                </a>
-              </li>
-              <li style={{ marginTop: '0.35rem' }}>
-                <a
-                  href="https://perfectflow360.atplgroup.org"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '0.4rem',
-                    color: '#10b981',
-                    fontSize: '0.84rem',
-                    fontWeight: 700,
-                    textDecoration: 'none'
-                  }}
-                >
-                  <span>Perfect Flow 360 Portal</span>
-                  <ExternalLink size={13} />
-                </a>
-              </li>
-            </ul>
           </div>
 
-        </div>
-
-        {/* =========================================================================
-            2. CENTERED SOCIAL MEDIA ICONS (Zoho Screenshot 2 Style)
-           ========================================================================= */}
-        <div style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          gap: '1.25rem',
-          padding: '2rem 0 1.5rem 0',
-          borderTop: '1px solid rgba(255, 255, 255, 0.08)'
-        }}>
-          {[
-            { name: 'LinkedIn', icon: SocialIcons.LinkedIn, href: 'https://www.linkedin.com/company/66312167/' },
-            { name: 'Facebook', icon: SocialIcons.Facebook, href: 'https://www.facebook.com/ATPL-GROUP-103740024727332' },
-            { name: 'YouTube', icon: SocialIcons.YouTube, href: 'https://www.youtube.com/@archerytechnocrats3794' },
-            { name: 'WhatsApp', icon: SocialIcons.WhatsApp, href: 'https://wa.me/916380859963?text=Hello%20ATPL%20Team%2C%20I%20would%20like%20to%20connect%20with%20your%20engineering%20team.' }
-          ].map((soc) => {
-            const Icon = soc.icon;
-            return (
-              <a
-                key={soc.name}
-                href={soc.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={soc.name}
-                style={{
-                  width: '44px',
-                  height: '44px',
-                  borderRadius: '50%',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  color: '#94a3b8',
-                  backgroundColor: 'rgba(255, 255, 255, 0.05)',
-                  transition: 'all 0.15s ease',
-                  textDecoration: 'none'
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.color = '#ffffff';
-                  e.currentTarget.style.backgroundColor = '#0071ba';
-                  e.currentTarget.style.transform = 'translateY(-2px)';
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.color = '#94a3b8';
-                  e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 0.05)';
-                  e.currentTarget.style.transform = 'translateY(0)';
-                }}
-              >
-                <Icon />
+          {/* Column 4: Direct Helplines & Portals */}
+          <div>
+            <div className="atpl-pro-heading">Support &amp; Portals</div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.68rem' }}>
+              <a href="tel:04435537618" className="atpl-pro-link">
+                <Phone size={14} color="#0071ba" style={{ flexShrink: 0 }} />
+                <span>044 3553 7618 (Chennai Desk)</span>
               </a>
-            );
-          })}
+              <a href="tel:1800120774777" className="atpl-pro-link">
+                <Phone size={14} color="#0071ba" style={{ flexShrink: 0 }} />
+                <span>1800-120-774777 (Toll Free)</span>
+              </a>
+              <a href="mailto:info@atplgroup.com" className="atpl-pro-link">
+                <Mail size={14} color="#0071ba" style={{ flexShrink: 0 }} />
+                <span>info@atplgroup.com</span>
+              </a>
+
+              <div style={{ borderTop: '1px solid #e2e8f0', marginTop: '0.45rem', paddingTop: '0.75rem', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+                {[
+                  { label: 'PerfectEdge MDM Portal', href: 'https://perfectedgemdm.atplgroup.org/' },
+                  { label: 'Perfect Labeler Cloud', href: 'https://perfectlabeler.atplgroup.org/' },
+                  { label: 'Perfect Flow 360 Portal', href: 'https://perfectflow360.atplgroup.org' }
+                ].map((portal) => (
+                  <a
+                    key={portal.label}
+                    href={portal.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="atpl-pro-link"
+                    style={{ fontSize: '0.82rem', color: '#0071ba' }}
+                  >
+                    <span>{portal.label}</span>
+                    <ArrowUpRight size={13} />
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
+
         </div>
 
-        {/* =========================================================================
-            3. CENTERED LEGAL LINKS ROW (Zoho Screenshot 2 Style)
-           ========================================================================= */}
-        <div style={{
-          display: 'flex',
-          flexWrap: 'wrap',
-          alignItems: 'center',
-          justifyContent: 'center',
-          gap: '0.75rem 1.75rem',
-          fontSize: '0.82rem',
-          color: 'var(--color-slate-400, #94a3b8)',
-          paddingBottom: '2.5rem'
-        }}>
-          <a href="/contact" onClick={(e) => { e.preventDefault(); handleNav('contact'); }} style={{ color: 'var(--color-slate-400, #94a3b8)', textDecoration: 'none', fontSize: '0.82rem' }}>
-            Contact Us
-          </a>
-          <span style={{ color: 'var(--color-slate-400, #94a3b8)' }}>Security &amp; 21 CFR Part 11</span>
-          <span style={{ color: 'var(--color-slate-400, #94a3b8)' }}>ISO 9001:2015 Compliance</span>
-          <a href="/terms" onClick={(e) => { e.preventDefault(); handleNav('terms'); }} style={{ color: 'var(--color-slate-400, #94a3b8)', textDecoration: 'none', fontSize: '0.82rem' }}>
-            Terms of Service
-          </a>
-          <a href="/privacy" onClick={(e) => { e.preventDefault(); handleNav('privacy'); }} style={{ color: 'var(--color-slate-400, #94a3b8)', textDecoration: 'none', fontSize: '0.82rem' }}>
-            Privacy Policy
-          </a>
-        </div>
+        {/* Bottom Legal & Copyright Bar */}
+        <div
+          className="atpl-pro-bottom"
+          style={{
+            borderTop: '1px solid #e2e8f0',
+            padding: '1.15rem 0',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            flexWrap: 'wrap',
+            gap: '0.75rem 1.5rem',
+            fontSize: '0.78rem',
+            color: '#64748b'
+          }}
+        >
+          <div>
+            © {new Date().getFullYear()} Archery Technocrats Private Limited. All rights reserved.
+          </div>
 
-      </div>
-
-      {/* =========================================================================
-          4. BOTTOM DARK COPYRIGHT BAR (Zoho Screenshot 2 Style)
-         ========================================================================= */}
-      <div style={{
-        backgroundColor: '#060a14',
-        borderTop: '1px solid rgba(255, 255, 255, 0.06)',
-        padding: '2rem 1.5rem',
-        textAlign: 'center'
-      }}>
-        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '0.75rem' }}>
-          <AtplLogo size={50} showText={true} lightText={true} onClick={() => handleNav('home')} />
-
-          <div style={{ fontSize: '0.82rem', color: '#64748b', lineHeight: 1.5 }}>
-            © 2026 Archery Technocrats Private Limited. All Rights Reserved.<br />
-            <span style={{ fontSize: '0.76rem', color: '#475569' }}>
-              Operating from Kovilambakkam (Chennai) &amp; Hosur, Tamil Nadu, India.
-            </span>
+          <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem 1rem' }}>
+            {[
+              { label: 'Security & 21 CFR Part 11', view: 'privacy' },
+              { label: 'Terms of Service', view: 'terms' },
+              { label: 'Privacy Policy', view: 'privacy' }
+            ].map((item, idx, arr) => (
+              <React.Fragment key={item.label}>
+                <a
+                  href={`/${item.view}`}
+                  className="atpl-pro-link"
+                  onClick={(e) => { e.preventDefault(); handleNav(item.view); }}
+                  style={{ fontSize: '0.78rem', fontWeight: 500, color: '#475569' }}
+                >
+                  {item.label}
+                </a>
+                {idx < arr.length - 1 && <span style={{ color: '#cbd5e1' }}>·</span>}
+              </React.Fragment>
+            ))}
           </div>
         </div>
       </div>
-
     </footer>
   );
 };

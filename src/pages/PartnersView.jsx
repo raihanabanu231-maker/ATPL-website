@@ -260,6 +260,31 @@ export const PartnersView = () => {
   const [modalPartner, setModalPartner] = useState(null);
 
   useEffect(() => {
+    const applyPartnerTarget = (target) => {
+      if (!target) return;
+      setActiveCategory(target);
+    };
+    try {
+      const raw = sessionStorage.getItem('atpl_nav_target');
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed?.view === 'partners' && parsed?.target) {
+          sessionStorage.removeItem('atpl_nav_target');
+          applyPartnerTarget(parsed.target);
+        }
+      }
+    } catch {}
+    const onSelectFilter = (e) => {
+      if (e.detail?.view === 'partners' && e.detail?.target) {
+        try { sessionStorage.removeItem('atpl_nav_target'); } catch {}
+        applyPartnerTarget(e.detail.target);
+      }
+    };
+    window.addEventListener('atpl:select-filter', onSelectFilter);
+    return () => window.removeEventListener('atpl:select-filter', onSelectFilter);
+  }, []);
+
+  useEffect(() => {
     if (!modalPartner) return undefined;
     const onKeyDown = (e) => {
       if (e.key === 'Escape') setModalPartner(null);

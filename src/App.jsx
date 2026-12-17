@@ -42,49 +42,40 @@ const ViewLoadingFallback = () => (
     style={{
       maxWidth: '1280px',
       margin: '0 auto',
-      padding: '3.5rem clamp(1rem, 2.5vw, 2.5rem) 5rem',
+      padding: '4rem clamp(1rem, 2.5vw, 2.5rem) 5rem',
       display: 'flex',
       flexDirection: 'column',
-      gap: '2rem',
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: '1.1rem',
       minHeight: '58vh'
     }}
   >
     <style>{`
-      @keyframes atplSkeletonPulse {
-        0%, 100% { opacity: 0.6; }
-        50% { opacity: 1; }
-      }
-      .atpl-skel-bar {
-        background: linear-gradient(90deg, #e2e8f0 0%, #f1f5f9 50%, #e2e8f0 100%);
-        border-radius: 10px;
-        animation: atplSkeletonPulse 1.4s ease-in-out infinite;
+      @keyframes atplRouteBar {
+        0% { transform: translateX(-100%); }
+        100% { transform: translateX(220%); }
       }
     `}</style>
-    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.85rem' }}>
-      <div className="atpl-skel-bar" style={{ width: '180px', height: '26px', borderRadius: '999px' }} />
-      <div className="atpl-skel-bar" style={{ width: 'min(560px, 90%)', height: '44px' }} />
-      <div className="atpl-skel-bar" style={{ width: 'min(420px, 80%)', height: '20px' }} />
-    </div>
-    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 290px), 1fr))', gap: '1.5rem' }}>
-      {[0, 1, 2].map((item) => (
-        <div
-          key={item}
-          style={{
-            backgroundColor: '#ffffff',
-            border: '1px solid #e2e8f0',
-            borderRadius: '18px',
-            padding: '1.5rem',
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '1rem'
-          }}
-        >
-          <div className="atpl-skel-bar" style={{ width: '100%', height: '160px', borderRadius: '12px' }} />
-          <div className="atpl-skel-bar" style={{ width: '70%', height: '22px' }} />
-          <div className="atpl-skel-bar" style={{ width: '100%', height: '14px' }} />
-          <div className="atpl-skel-bar" style={{ width: '55%', height: '14px' }} />
-        </div>
-      ))}
+    <img
+      src="/atpl-official-logo.png"
+      alt="Archery Technocrats"
+      style={{
+        height: '46px',
+        width: 'auto',
+        maxWidth: '240px',
+        objectFit: 'contain',
+        mixBlendMode: 'multiply'
+      }}
+    />
+    <div style={{ width: '150px', height: '3px', borderRadius: '999px', backgroundColor: '#e2e8f0', overflow: 'hidden' }}>
+      <div style={{
+        width: '45%',
+        height: '100%',
+        borderRadius: '999px',
+        background: 'linear-gradient(90deg, #0071ba, #38bdf8)',
+        animation: 'atplRouteBar 1.1s ease-in-out infinite'
+      }} />
     </div>
   </div>
 );

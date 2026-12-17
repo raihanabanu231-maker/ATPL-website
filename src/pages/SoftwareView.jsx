@@ -23,6 +23,34 @@ export const SoftwareView = () => {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [selectedSpecProduct]);
 
+  useEffect(() => {
+    const applySoftwareTarget = (target) => {
+      if (!target) return;
+      const match = softwareProducts.find((p) => p.id === target);
+      if (match) setSelectedSpecProduct(match);
+    };
+
+    try {
+      const raw = sessionStorage.getItem('atpl_nav_target');
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed?.view === 'software' && parsed?.target) {
+          sessionStorage.removeItem('atpl_nav_target');
+          applySoftwareTarget(parsed.target);
+        }
+      }
+    } catch {}
+
+    const onSelectFilter = (e) => {
+      if (e.detail?.view === 'software' && e.detail?.target) {
+        try { sessionStorage.removeItem('atpl_nav_target'); } catch {}
+        applySoftwareTarget(e.detail.target);
+      }
+    };
+    window.addEventListener('atpl:select-filter', onSelectFilter);
+    return () => window.removeEventListener('atpl:select-filter', onSelectFilter);
+  }, []);
+
   const showcaseApps = [
     {
       id: 'mdm',

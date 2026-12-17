@@ -239,24 +239,16 @@ export const AtplSplitComparison = memo(() => {
     });
   }, [activeProduct, launchCascadeAnimation]);
 
-  // 3D Tilt calculation & cursor glow on mouse move
+  // Cursor glow on mouse move (no 3D tilt/dancing)
   const handleMouseMove = (e) => {
     if (!containerRef.current) return;
     const rect = containerRef.current.getBoundingClientRect();
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
-    const centerX = rect.width / 2;
-    const centerY = rect.height / 2;
-
-    const rotX = -((y - centerY) / centerY) * ANIM_CONFIG.maxTiltX;
-    const rotY = ((x - centerX) / centerX) * ANIM_CONFIG.maxTiltY;
-
-    setTilt({ x: rotX, y: rotY });
     setMousePos({ x: (x / rect.width) * 100, y: (y / rect.height) * 100 });
   };
 
   const handleMouseLeave = () => {
-    setTilt({ x: 0, y: 0 });
     setActiveHoverRow(null);
   };
 
@@ -658,11 +650,6 @@ export const AtplSplitComparison = memo(() => {
          ===================================================================== */}
       <div
         className="split-comp-layout"
-        style={{
-          transform: `rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`,
-          transition: tilt.x === 0 ? 'transform 0.5s cubic-bezier(0.16, 1, 0.3, 1)' : 'transform 0.1s ease-out',
-          transformStyle: 'preserve-3d'
-        }}
       >
         {/* Soft Radial Cursor Glow following --mx and --my */}
         <div

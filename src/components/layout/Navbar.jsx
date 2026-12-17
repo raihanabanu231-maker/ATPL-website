@@ -1,7 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { useApp } from '../../context/AppContext';
 import { AtplLogo } from '../shared/AtplLogo';
-import { MegaMenu } from './MegaMenu';
 import { preloadRoute } from '../../utils/routePreload';
 import {
   Sparkles,
@@ -26,7 +25,100 @@ import {
   Mail
 } from 'lucide-react';
 
+// Mobile menu row: tapping the LABEL goes to the page,
+// tapping the CHEVRON only opens or closes the dropdown.
+const MobileAccordionHeader = ({ icon, label, isOpen, onGo, onToggle }) => (
+  <div
+    style={{
+      width: '100%',
+      minHeight: '44px',
+      background: '#f8fafc',
+      border: '1px solid #e2e8f0',
+      borderRadius: '8px',
+      padding: '0 0.5rem 0 1rem',
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'space-between'
+    }}
+  >
+    <button
+      type="button"
+      onClick={onGo}
+      style={{
+        flex: 1,
+        minHeight: '44px',
+        display: 'flex',
+        alignItems: 'center',
+        gap: '0.55rem',
+        background: 'none',
+        border: 'none',
+        padding: 0,
+        fontSize: '0.96rem',
+        fontWeight: 700,
+        color: '#0e1a2b',
+        cursor: 'pointer',
+        textAlign: 'left'
+      }}
+    >
+      {icon}
+      <span>{label}</span>
+    </button>
+    <button
+      type="button"
+      onClick={onToggle}
+      aria-label={`Toggle ${label} menu`}
+      aria-expanded={isOpen}
+      style={{
+        width: '44px',
+        minHeight: '44px',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        background: 'none',
+        border: 'none',
+        padding: 0,
+        cursor: 'pointer'
+      }}
+    >
+      <ChevronDown
+        size={18}
+        color="#5b6a84"
+        style={{
+          transform: isOpen ? 'rotate(180deg)' : 'none',
+          transition: 'transform 0.2s ease'
+        }}
+      />
+    </button>
+  </div>
+);
+
 const NAV_DROPDOWN_KEYS = ['hardware', 'software', 'partners'];
+
+const NAV_DROPDOWN_ITEMS = {
+  hardware: [
+    { label: 'Barcode Scanners & Imagers', target: 'scanners' },
+    { label: 'Barcode & RFID Printers', target: 'printers' },
+    { label: 'Mobile Computers & PDAs', target: 'mobility' },
+    { label: 'UHF RFID Portals & Antennas', target: 'rfid' },
+    { label: 'DPM & Laser Marking', target: 'marking' },
+    { label: 'Machine Vision & Kiosks', target: 'plc' }
+  ],
+  software: [
+    { label: 'PerfectEdge MDM', target: 'mdm' },
+    { label: 'Perfect Labeler', target: 'labeler' },
+    { label: 'Perfect Flow 360', target: 'flow360' },
+    { label: 'Perfect Store (WMS)', target: 'warehouse' },
+    { label: 'Perfect Trace', target: 'trace' },
+    { label: 'Perfect Vision AI', target: 'vision' }
+  ],
+  partners: [
+    { label: 'AIDC & Barcode OEMs', target: 'Scanning' },
+    { label: 'Vision & Laser Marking', target: 'Vision' },
+    { label: 'RFID & Mobility Alliances', target: 'RFID' },
+    { label: 'ERP & GS1 Standards', target: 'Traceability' },
+    { label: 'View All Partners', target: 'All' }
+  ]
+};
 
 export const Navbar = ({ onOpenSearch }) => {
   const { currentView, setCurrentView, openDemoModal } = useApp();
@@ -434,6 +526,69 @@ export const Navbar = ({ onOpenSearch }) => {
                       }}
                     />
                   </a>
+
+                  {activeDropdown === item.id && (
+                    <div
+                      role="menu"
+                      style={{
+                        position: 'absolute',
+                        top: 'calc(100% + 6px)',
+                        left: 0,
+                        minWidth: '250px',
+                        backgroundColor: '#ffffff',
+                        border: '1px solid #e2e8f0',
+                        borderRadius: '12px',
+                        boxShadow: '0 14px 36px rgba(15, 23, 42, 0.14)',
+                        padding: '0.4rem',
+                        zIndex: 1200,
+                        display: 'flex',
+                        flexDirection: 'column',
+                        gap: '2px'
+                      }}
+                    >
+                      {(NAV_DROPDOWN_ITEMS[item.id] || []).map((sub) => (
+                        <button
+                          key={sub.label}
+                          type="button"
+                          onClick={() => {
+                            try {
+                              sessionStorage.setItem('atpl_nav_target', JSON.stringify({ view: item.id, target: sub.target }));
+                            } catch {}
+                            window.dispatchEvent(new CustomEvent('atpl:select-filter', { detail: { view: item.id, target: sub.target } }));
+                            setActiveDropdown(null);
+                            handleNavClick(item.id);
+                          }}
+                          style={{
+                            width: '100%',
+                            textAlign: 'left',
+                            padding: '0.55rem 0.85rem',
+                            borderRadius: '8px',
+                            border: 'none',
+                            backgroundColor: 'transparent',
+                            color: '#0f172a',
+                            fontSize: '0.86rem',
+                            fontWeight: 600,
+                            cursor: 'pointer',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'space-between',
+                            transition: 'background-color 0.15s ease, color 0.15s ease'
+                          }}
+                          onMouseEnter={(e) => {
+                            e.currentTarget.style.backgroundColor = '#eff6ff';
+                            e.currentTarget.style.color = '#0071ba';
+                          }}
+                          onMouseLeave={(e) => {
+                            e.currentTarget.style.backgroundColor = 'transparent';
+                            e.currentTarget.style.color = '#0f172a';
+                          }}
+                        >
+                          <span>{sub.label}</span>
+                          <ArrowRight size={13} opacity={0.6} />
+                        </button>
+                      ))}
+                    </div>
+                  )}
                 </div>
               );
             })}
@@ -608,29 +763,6 @@ export const Navbar = ({ onOpenSearch }) => {
           </div>
         </div>
 
-        {/* 3) Reusable Compact MegaMenu Component */}
-        <MegaMenu
-          menuKey={activeDropdown}
-          isOpen={Boolean(activeDropdown && NAV_DROPDOWN_KEYS.includes(activeDropdown))}
-          onClose={() => setActiveDropdown(null)}
-          onNavigate={(view, anchor) => {
-            handleNavClick(view);
-            if (anchor) {
-              setTimeout(() => {
-                const el = document.getElementById(anchor);
-                if (el) el.scrollIntoView({ behavior: 'smooth' });
-              }, 120);
-            }
-          }}
-          onOpenDemo={openDemoModal}
-          onMouseEnter={() => {
-            if (closeTimeoutRef.current) {
-              clearTimeout(closeTimeoutRef.current);
-            }
-          }}
-          onMouseLeave={handleDropdownLeave}
-        />
-
         {/* 4) Mobile Full-Screen Navigation Drawer */}
         {mobileMenuOpen && (
           <div
@@ -733,37 +865,13 @@ export const Navbar = ({ onOpenSearch }) => {
 
               {/* 1. Hardware Accordion */}
               <div>
-                <button
-                  onClick={() => setMobileExpandedSection(mobileExpandedSection === 'hardware' ? null : 'hardware')}
-                  style={{
-                    width: '100%',
-                    minHeight: '44px',
-                    background: '#f8fafc',
-                    border: '1px solid #e2e8f0',
-                    borderRadius: '8px',
-                    padding: '0.7rem 1rem',
-                    fontSize: '0.96rem',
-                    fontWeight: 700,
-                    color: '#0e1a2b',
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    alignItems: 'center',
-                    cursor: 'pointer'
-                  }}
-                >
-                  <span style={{ display: 'flex', alignItems: 'center', gap: '0.55rem' }}>
-                    <Package size={17} color="#0071ba" />
-                    <span>Hardware</span>
-                  </span>
-                  <ChevronDown
-                    size={18}
-                    color="#5b6a84"
-                    style={{
-                      transform: mobileExpandedSection === 'hardware' ? 'rotate(180deg)' : 'none',
-                      transition: 'transform 0.2s ease'
-                    }}
-                  />
-                </button>
+                <MobileAccordionHeader
+                  icon={<Package size={17} color="#0071ba" />}
+                  label="Hardware"
+                  isOpen={mobileExpandedSection === 'hardware'}
+                  onGo={() => handleNavClick('hardware')}
+                  onToggle={() => setMobileExpandedSection(mobileExpandedSection === 'hardware' ? null : 'hardware')}
+                />
                 {mobileExpandedSection === 'hardware' && (
                   <div style={{ padding: '0.5rem 0.5rem 0.5rem 0.85rem', display: 'flex', flexDirection: 'column', gap: '0.4rem', borderLeft: '2px solid #0071ba', marginLeft: '0.5rem', marginTop: '0.35rem' }}>
                     <button onClick={() => handleNavClick('hardware')} style={{ minHeight: '44px', background: 'none', border: 'none', textAlign: 'left', padding: '0.5rem', color: '#0e1a2b', fontWeight: 600, fontSize: '0.9rem', cursor: 'pointer', display: 'flex', alignItems: 'center' }}>Fixed UHF RFID Portals & Antennas</button>
@@ -779,37 +887,13 @@ export const Navbar = ({ onOpenSearch }) => {
 
               {/* 2. Software Accordion */}
               <div>
-                <button
-                  onClick={() => setMobileExpandedSection(mobileExpandedSection === 'software' ? null : 'software')}
-                  style={{
-                    width: '100%',
-                    minHeight: '44px',
-                    background: '#f8fafc',
-                    border: '1px solid #e2e8f0',
-                    borderRadius: '8px',
-                    padding: '0.7rem 1rem',
-                    fontSize: '0.96rem',
-                    fontWeight: 700,
-                    color: '#0e1a2b',
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    alignItems: 'center',
-                    cursor: 'pointer'
-                  }}
-                >
-                  <span style={{ display: 'flex', alignItems: 'center', gap: '0.55rem' }}>
-                    <Layers size={17} color="#0071ba" />
-                    <span>Software</span>
-                  </span>
-                  <ChevronDown
-                    size={18}
-                    color="#5b6a84"
-                    style={{
-                      transform: mobileExpandedSection === 'software' ? 'rotate(180deg)' : 'none',
-                      transition: 'transform 0.2s ease'
-                    }}
-                  />
-                </button>
+                <MobileAccordionHeader
+                  icon={<Layers size={17} color="#0071ba" />}
+                  label="Software"
+                  isOpen={mobileExpandedSection === 'software'}
+                  onGo={() => handleNavClick('software')}
+                  onToggle={() => setMobileExpandedSection(mobileExpandedSection === 'software' ? null : 'software')}
+                />
                 {mobileExpandedSection === 'software' && (
                   <div style={{ padding: '0.5rem 0.5rem 0.5rem 0.85rem', display: 'flex', flexDirection: 'column', gap: '0.4rem', borderLeft: '2px solid #0071ba', marginLeft: '0.5rem', marginTop: '0.35rem' }}>
                     <button onClick={() => handleNavClick('software')} style={{ minHeight: '44px', background: 'rgba(0, 113, 186, 0.08)', borderRadius: '6px', border: '1px solid rgba(0, 113, 186, 0.25)', textAlign: 'left', padding: '0.5rem 0.65rem', color: '#0071ba', fontWeight: 800, fontSize: '0.9rem', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
@@ -832,37 +916,13 @@ export const Navbar = ({ onOpenSearch }) => {
 
               {/* 3. Partners Accordion */}
               <div>
-                <button
-                  onClick={() => setMobileExpandedSection(mobileExpandedSection === 'partners' ? null : 'partners')}
-                  style={{
-                    width: '100%',
-                    minHeight: '44px',
-                    background: '#f8fafc',
-                    border: '1px solid #e2e8f0',
-                    borderRadius: '8px',
-                    padding: '0.7rem 1rem',
-                    fontSize: '0.96rem',
-                    fontWeight: 700,
-                    color: '#0e1a2b',
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    alignItems: 'center',
-                    cursor: 'pointer'
-                  }}
-                >
-                  <span style={{ display: 'flex', alignItems: 'center', gap: '0.55rem' }}>
-                    <Handshake size={17} color="#0071ba" />
-                    <span>Partners</span>
-                  </span>
-                  <ChevronDown
-                    size={18}
-                    color="#5b6a84"
-                    style={{
-                      transform: mobileExpandedSection === 'partners' ? 'rotate(180deg)' : 'none',
-                      transition: 'transform 0.2s ease'
-                    }}
-                  />
-                </button>
+                <MobileAccordionHeader
+                  icon={<Handshake size={17} color="#0071ba" />}
+                  label="Partners"
+                  isOpen={mobileExpandedSection === 'partners'}
+                  onGo={() => handleNavClick('partners')}
+                  onToggle={() => setMobileExpandedSection(mobileExpandedSection === 'partners' ? null : 'partners')}
+                />
                 {mobileExpandedSection === 'partners' && (
                   <div style={{ padding: '0.5rem 0.5rem 0.5rem 0.85rem', display: 'flex', flexDirection: 'column', gap: '0.4rem', borderLeft: '2px solid #0071ba', marginLeft: '0.5rem', marginTop: '0.35rem' }}>
                     <button onClick={() => handleNavClick('partners')} style={{ minHeight: '44px', background: 'none', border: 'none', textAlign: 'left', padding: '0.5rem', color: '#0e1a2b', fontWeight: 600, fontSize: '0.9rem', cursor: 'pointer', display: 'flex', alignItems: 'center' }}>Hardware OEMs (Honeywell, Zebra, TSC, Impinj)</button>

@@ -10,20 +10,31 @@ export const CookieConsent = () => {
     try {
       const consent = localStorage.getItem('atpl_cookie_consent');
       if (!consent) {
-        // Show after a subtle delay so it doesn't block initial LCP render
         const timer = setTimeout(() => setIsVisible(true), 2000);
         return () => clearTimeout(timer);
       }
-    } catch (e) {
-      // In case localStorage is blocked
-    }
+    } catch (e) { }
   }, []);
+
+  // Add / remove bottom padding on body so content is never covered
+  useEffect(() => {
+    if (isVisible) {
+      document.body.style.paddingBottom = '110px';
+    } else {
+      document.body.style.paddingBottom = '';
+    }
+
+    // Cleanup when component unmounts
+    return () => {
+      document.body.style.paddingBottom = '';
+    };
+  }, [isVisible]);
 
   const handleAcceptAll = () => {
     try {
       localStorage.setItem('atpl_cookie_consent', 'accepted_all');
       localStorage.setItem('atpl_cookie_consent_timestamp', new Date().toISOString());
-    } catch (e) {}
+    } catch (e) { }
     setIsVisible(false);
   };
 
@@ -31,14 +42,14 @@ export const CookieConsent = () => {
     try {
       localStorage.setItem('atpl_cookie_consent', 'essential_only');
       localStorage.setItem('atpl_cookie_consent_timestamp', new Date().toISOString());
-    } catch (e) {}
+    } catch (e) { }
     setIsVisible(false);
   };
 
   const handleDismiss = () => {
     try {
       localStorage.setItem('atpl_cookie_consent', 'dismissed');
-    } catch (e) {}
+    } catch (e) { }
     setIsVisible(false);
   };
 
@@ -96,11 +107,14 @@ export const CookieConsent = () => {
           gap: 0.45rem;
           flex-shrink: 0;
         }
+
+        /* ===== MOBILE FIX ===== */
         @media (max-width: 640px) {
           .cookie-consent-bar {
             width: calc(100% - 1rem) !important;
             padding: 0.55rem 0.75rem !important;
-            bottom: calc(env(safe-area-inset-bottom, 0px) + 5.5rem) !important;
+            /* Push above the chat button */
+            bottom: calc(env(safe-area-inset-bottom, 0px) + 5.8rem) !important;
           }
           .cookie-consent-text {
             font-size: 0.74rem !important;
@@ -155,8 +169,8 @@ export const CookieConsent = () => {
               minHeight: '36px',
               transition: 'background 0.15s ease'
             }}
-            onMouseEnter={(e) => e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 0.14)'}
-            onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 0.08)'}
+            onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 0.14)')}
+            onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 0.08)')}
           >
             Essential Only
           </button>
@@ -179,8 +193,8 @@ export const CookieConsent = () => {
               boxShadow: '0 2px 8px rgba(0, 113, 186, 0.4)',
               transition: 'background 0.15s ease'
             }}
-            onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#005a96'}
-            onMouseLeave={(e) => e.currentTarget.style.backgroundColor = '#0071ba'}
+            onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = '#005a96')}
+            onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = '#0071ba')}
           >
             <Check size={13} />
             <span>Accept All</span>
@@ -202,8 +216,8 @@ export const CookieConsent = () => {
               minWidth: '36px',
               minHeight: '36px'
             }}
-            onMouseEnter={(e) => e.currentTarget.style.color = '#ffffff'}
-            onMouseLeave={(e) => e.currentTarget.style.color = '#94a3b8'}
+            onMouseEnter={(e) => (e.currentTarget.style.color = '#ffffff')}
+            onMouseLeave={(e) => (e.currentTarget.style.color = '#94a3b8')}
           >
             <X size={15} />
           </button>
