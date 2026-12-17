@@ -554,26 +554,17 @@ export const AtplSplitComparison = memo(() => {
           position: relative;
           z-index: 10;
         }
+        .split-comp-mobile {
+          display: none;
+        }
         @media (max-width: 760px) {
           .split-comp-layout {
-            grid-template-columns: 1fr;
-            gap: 36px;
+            display: none !important;
           }
-          .vs-badge-container {
-            position: relative !important;
-            top: auto !important;
-            left: auto !important;
-            transform: none !important;
-            margin: -8px auto !important;
-            display: flex !important;
-            justify-content: center !important;
-          }
-          .split-chip-row {
-            height: 42px !important;
-          }
-          .chip-item {
-            font-size: 0.74rem !important;
-            padding: 0.35rem 0.75rem !important;
+          .split-comp-mobile {
+            display: block !important;
+            position: relative;
+            z-index: 10;
           }
         }
 
@@ -976,6 +967,155 @@ export const AtplSplitComparison = memo(() => {
             }}
           >
             VS
+          </div>
+        </div>
+      </div>
+
+      {/* =====================================================================
+          MOBILE SIDE-BY-SIDE COMPARISON (<= 760px)
+          Shows both ATPL & Other solutions together without extra scrolling
+         ===================================================================== */}
+      <div className="split-comp-mobile">
+        <div
+          style={{
+            borderRadius: '16px',
+            border: '1px solid #cbd5e1',
+            backgroundColor: '#ffffff',
+            overflow: 'hidden',
+            boxShadow: '0 10px 28px rgba(15, 23, 42, 0.08)'
+          }}
+        >
+          {/* Sticky-style Dual Column Header */}
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: '1fr auto 1fr',
+              alignItems: 'center',
+              gap: '6px',
+              padding: '0.6rem 0.55rem',
+              background: 'linear-gradient(90deg, rgba(239,246,255,0.95) 0%, rgba(255,255,255,0.98) 50%, rgba(255,241,242,0.95) 100%)',
+              borderBottom: '1px solid #e2e8f0'
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '5px', fontSize: '0.73rem', fontWeight: 800, color: '#0071ba' }}>
+              <span style={{ width: '6px', height: '6px', borderRadius: '50%', backgroundColor: '#0071ba', flexShrink: 0 }} />
+              <span>{activeComparison.name}</span>
+            </div>
+
+            <span
+              style={{
+                width: '26px',
+                height: '26px',
+                borderRadius: '50%',
+                backgroundColor: '#ffffff',
+                border: '1.5px solid #0071ba',
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                fontSize: '0.62rem',
+                fontWeight: 900,
+                color: '#0071ba',
+                boxShadow: '0 2px 6px rgba(0, 113, 186, 0.16)'
+              }}
+            >
+              VS
+            </span>
+
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '5px', fontSize: '0.73rem', fontWeight: 800, color: '#e11d48' }}>
+              <span style={{ width: '6px', height: '6px', borderRadius: '50%', backgroundColor: '#e11d48', flexShrink: 0 }} />
+              <span>Other solutions</span>
+            </div>
+          </div>
+
+          {/* 1-to-1 Paired Comparison Rows */}
+          <div>
+            {activeRows.map((row, idx) => {
+              const isActive = activeHoverRow === row.id || (!prefersReduced && activeHoverRow === null && autoSweepRow === row.id);
+              return (
+                <div
+                  key={row.id}
+                  onClick={() => setActiveHoverRow(activeHoverRow === row.id ? null : row.id)}
+                  style={{
+                    display: 'grid',
+                    gridTemplateColumns: '1fr 1fr',
+                    borderBottom: idx < activeRows.length - 1 ? '1px solid #e2e8f0' : 'none',
+                    cursor: 'pointer'
+                  }}
+                >
+                  {/* Left: ATPL Advantage */}
+                  <div
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '6px',
+                      padding: '0.52rem 0.5rem',
+                      backgroundColor: isActive ? '#0071ba' : 'rgba(239, 246, 255, 0.45)',
+                      color: isActive ? '#ffffff' : '#0f172a',
+                      borderRight: '1px solid #e2e8f0',
+                      fontSize: '0.71rem',
+                      fontWeight: 700,
+                      lineHeight: 1.25,
+                      transition: 'background-color 0.2s ease, color 0.2s ease'
+                    }}
+                  >
+                    <span
+                      style={{
+                        width: '16px',
+                        height: '16px',
+                        borderRadius: '50%',
+                        backgroundColor: isActive ? 'rgba(255,255,255,0.22)' : '#e0f2fe',
+                        border: `1px solid ${isActive ? '#ffffff' : '#0071ba'}`,
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        flexShrink: 0
+                      }}
+                    >
+                      <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke={isActive ? '#ffffff' : '#0071ba'} strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M4 12l5 5L20 6" />
+                      </svg>
+                    </span>
+                    <span>{row.atpl}</span>
+                  </div>
+
+                  {/* Right: Other Solutions */}
+                  <div
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '6px',
+                      padding: '0.52rem 0.5rem',
+                      backgroundColor: isActive ? '#e11d48' : 'rgba(255, 241, 242, 0.42)',
+                      color: isActive ? '#ffffff' : '#475569',
+                      fontSize: '0.71rem',
+                      fontWeight: 600,
+                      lineHeight: 1.25,
+                      transition: 'background-color 0.2s ease, color 0.2s ease'
+                    }}
+                  >
+                    <span
+                      style={{
+                        width: '16px',
+                        height: '16px',
+                        borderRadius: '50%',
+                        backgroundColor: isActive ? 'rgba(255,255,255,0.22)' : '#ffe4e6',
+                        border: `1px solid ${isActive ? '#ffffff' : '#e11d48'}`,
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        flexShrink: 0
+                      }}
+                    >
+                      <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke={isActive ? '#ffffff' : '#e11d48'} strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round">
+                        <line x1="5" y1="5" x2="19" y2="19" />
+                        <line x1="19" y1="5" x2="5" y2="19" />
+                      </svg>
+                    </span>
+                    <span>{row.problem}</span>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>

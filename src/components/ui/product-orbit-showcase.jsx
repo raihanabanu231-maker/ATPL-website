@@ -42,6 +42,15 @@ const CSS = `
 .rs-pbar{height:4px;flex-shrink:0}
 .rs-pimg{position:relative;overflow:hidden;flex-shrink:0;background:#e2e8f0}
 .rs-pimg img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+@media (max-width:700px){
+  .rs-section{padding:1.75rem 0 2rem}
+  .rs-wrap{padding:0 .85rem}
+  .rs-bigword{display:none}
+  .rs-stage{height:auto!important;overflow:visible!important}
+  .rs-ringlayer{display:none!important}
+  .rs-mobile-grid{display:grid;grid-template-columns:1fr;gap:1rem}
+  .rs-pwrap--mobile{position:relative!important;left:auto!important;top:auto!important;width:100%!important;height:auto!important}
+}
 .rs-shine{position:absolute;top:0;bottom:0;left:0;width:35%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);pointer-events:none}
 .rs-chip{position:absolute;left:10px;top:10px;display:inline-flex;align-items:center;font-size:.68rem;font-weight:800;color:#fff;padding:.2rem .55rem;border-radius:999px}
 .rs-chipdot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#fff;margin-right:5px;animation:rsPulse 1.6s ease-in-out infinite}
@@ -62,7 +71,7 @@ const rise = {
 const riseReduced = { hidden: { opacity: 0 }, show: { opacity: 1 } };
 
 // One full project card. Outer layer = flies out of the ring. Inner layer = float, tilt, glare.
-const ProjectCard = ({ p, i, w, h, x, y, from, reduce, onKnowMore, onViewDetails }) => {
+const ProjectCard = ({ p, i, w, h, x, y, from, reduce, mobile, onKnowMore, onViewDetails }) => {
     const accent = p.color || '#0071ba';
     const isLabeler = p.id === 'labeler';
     const exploreLabel = LABELS[p.id] || 'Explore Portal';
@@ -107,12 +116,12 @@ const ProjectCard = ({ p, i, w, h, x, y, from, reduce, onKnowMore, onViewDetails
 
     return (
         <motion.div
-            className="rs-pwrap"
-            style={{ width: w, height: h, zIndex: hovered ? 20 : 5 }}
-            initial={fly}
-            animate={{ x, y, scale: 1, opacity: 1, rotate: 0 }}
-            exit={{ ...fly, transition: { duration: 0.45, delay: i * 0.02 } }}
-            transition={{ type: 'spring', stiffness: 90, damping: 16, delay: 0.15 + i * 0.09 }}
+            className={mobile ? 'rs-pwrap rs-pwrap--mobile' : 'rs-pwrap'}
+            style={mobile ? { width: '100%', height: 'auto', zIndex: 5 } : { width: w, height: h, zIndex: hovered ? 20 : 5 }}
+            initial={mobile ? { opacity: 0, y: 12 } : fly}
+            animate={mobile ? { opacity: 1, y: 0 } : { x, y, scale: 1, opacity: 1, rotate: 0 }}
+            exit={mobile ? { opacity: 0 } : { ...fly, transition: { duration: 0.45, delay: i * 0.02 } }}
+            transition={mobile ? { duration: 0.25, delay: i * 0.05 } : { type: 'spring', stiffness: 90, damping: 16, delay: 0.15 + i * 0.09 }}
         >
             <motion.article
                 className="rs-pcard"
@@ -139,7 +148,7 @@ const ProjectCard = ({ p, i, w, h, x, y, from, reduce, onKnowMore, onViewDetails
                         backgroundPositionX: { duration: 3.2, repeat: Infinity, ease: 'linear' }
                     }}
                 />
-                <div className="rs-pimg" style={{ height: Math.round(h * 0.36) }}>
+                <div className="rs-pimg" style={{ height: mobile ? 175 : Math.round(h * 0.36) }}>
                     <motion.img
                         src={p.image}
                         alt={p.name}
@@ -197,7 +206,7 @@ const ProjectCard = ({ p, i, w, h, x, y, from, reduce, onKnowMore, onViewDetails
                             <motion.button
                                 type="button"
                                 className="rs-pbtn"
-                                style={{ background: p.ctaColor || '#dc2626', color: '#fff' }}
+                                style={{ background: '#0071ba', color: '#fff' }}
                                 variants={item}
                                 initial="hidden"
                                 animate="show"
@@ -206,28 +215,11 @@ const ProjectCard = ({ p, i, w, h, x, y, from, reduce, onKnowMore, onViewDetails
                                 whileTap={{ scale: 0.95 }}
                                 onClick={() => onKnowMore(p)}
                             >
-                                Know More
+                                Enquiry Now
                                 <span style={{ display: 'inline-flex' }}>
                                     <ArrowRight size={14} />
                                 </span>
                             </motion.button>
-                        ) : null}
-                        {p.portalUrl ? (
-                            <motion.a
-                                className="rs-pbtn"
-                                style={{ background: isLabeler ? '#f59e0b' : '#2563eb', color: isLabeler ? '#0f172a' : '#fff' }}
-                                href={p.portalUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                variants={item}
-                                initial="hidden"
-                                animate="show"
-                                transition={text(4)}
-                                whileHover={reduce ? undefined : { y: -2, scale: 1.06 }}
-                                whileTap={{ scale: 0.95 }}
-                            >
-                                <ExternalLink size={13} /> {exploreLabel}
-                            </motion.a>
                         ) : null}
                         {onViewDetails ? (
                             <motion.button
@@ -292,9 +284,14 @@ export const ProductOrbitShowcase = ({
     const gridH = rows * cardH + (rows - 1) * GAP + 24;
     const ringCenter = { x: width / 2, y: ringH / 2 };
 
-    // collapse -> ring -> split (and stay split). Starts only once the section is on screen.
+    // collapse -> ring -> split (and stay split). Starts only once the section is on screen; skip ring on mobile/reduced motion.
     useEffect(() => {
-        if (!n || !inView) return undefined;
+        if (!n) return undefined;
+        if (mobile || reduce) {
+            setPhase('split');
+            return undefined;
+        }
+        if (!inView) return undefined;
         let t;
         if (phase === 'collapse') {
             t = setTimeout(() => setPhase('ring'), 700);
@@ -302,7 +299,7 @@ export const ProductOrbitShowcase = ({
             t = setTimeout(() => setPhase('split'), RING_MS);
         }
         return () => clearTimeout(t);
-    }, [phase, n, inView]);
+    }, [phase, n, inView, mobile, reduce]);
 
     const sizes = useMemo(
         () =>
@@ -399,7 +396,7 @@ export const ProductOrbitShowcase = ({
                     ref={stageRef}
                     className="rs-stage"
                     initial={false}
-                    animate={{ height: phase === 'split' ? gridH : ringH }}
+                    animate={mobile ? { height: 'auto' } : { height: phase === 'split' ? gridH : ringH }}
                     transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
                 >
                     <div
@@ -409,25 +406,47 @@ export const ProductOrbitShowcase = ({
                         {ringCards}
                     </div>
 
-                    <AnimatePresence>
-                        {phase === 'split'
-                            ? products.map((p, i) => (
+                    {mobile ? (
+                        <div className="rs-mobile-grid">
+                            {products.map((p, i) => (
                                 <ProjectCard
                                     key={p.id}
                                     p={p}
                                     i={i}
                                     w={cardW}
                                     h={cardH}
-                                    x={(i % cols) * (cardW + GAP)}
-                                    y={Math.floor(i / cols) * (cardH + GAP)}
+                                    x={0}
+                                    y={0}
                                     from={ringCenter}
                                     reduce={reduce}
+                                    mobile={true}
                                     onKnowMore={onKnowMore}
                                     onViewDetails={onViewDetails}
                                 />
-                            ))
-                            : null}
-                    </AnimatePresence>
+                            ))}
+                        </div>
+                    ) : (
+                        <AnimatePresence>
+                            {phase === 'split'
+                                ? products.map((p, i) => (
+                                    <ProjectCard
+                                        key={p.id}
+                                        p={p}
+                                        i={i}
+                                        w={cardW}
+                                        h={cardH}
+                                        x={(i % cols) * (cardW + GAP)}
+                                        y={Math.floor(i / cols) * (cardH + GAP)}
+                                        from={ringCenter}
+                                        reduce={reduce}
+                                        mobile={false}
+                                        onKnowMore={onKnowMore}
+                                        onViewDetails={onViewDetails}
+                                    />
+                                ))
+                                : null}
+                        </AnimatePresence>
+                    )}
                 </motion.div>
             </div>
         </section>

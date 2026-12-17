@@ -163,6 +163,20 @@ export const ExplorePlatformsSection = () => {
           }
         }
 
+        @media (max-width: 639px) {
+          #home-explore-solutions {
+            padding-top: 2.25rem;
+            padding-bottom: 2.5rem;
+          }
+          #home-explore-solutions .atpl-ex-headline {
+            font-size: clamp(1.72rem, 6.8vw, 2.25rem);
+            margin-bottom: 0.75rem;
+          }
+          #home-explore-solutions .atpl-ex-rule {
+            margin-bottom: 1.35rem;
+          }
+        }
+
         @media (prefers-color-scheme: dark) {
           #home-explore-solutions {
             --ex-bg: #0d1520;

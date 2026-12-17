@@ -753,7 +753,7 @@ export const Navbar = ({ onOpenSearch }) => {
                 >
                   <span style={{ display: 'flex', alignItems: 'center', gap: '0.55rem' }}>
                     <Package size={17} color="#0071ba" />
-                    <span>Hardware Solutions</span>
+                    <span>Hardware</span>
                   </span>
                   <ChevronDown
                     size={18}
@@ -799,7 +799,7 @@ export const Navbar = ({ onOpenSearch }) => {
                 >
                   <span style={{ display: 'flex', alignItems: 'center', gap: '0.55rem' }}>
                     <Layers size={17} color="#0071ba" />
-                    <span>Software Suites (ATPL One™)</span>
+                    <span>Software</span>
                   </span>
                   <ChevronDown
                     size={18}
@@ -852,7 +852,7 @@ export const Navbar = ({ onOpenSearch }) => {
                 >
                   <span style={{ display: 'flex', alignItems: 'center', gap: '0.55rem' }}>
                     <Handshake size={17} color="#0071ba" />
-                    <span>Partners &amp; OEM Alliances</span>
+                    <span>Partners</span>
                   </span>
                   <ChevronDown
                     size={18}
@@ -924,6 +924,39 @@ export const Navbar = ({ onOpenSearch }) => {
                   <span>Contact Us</span>
                 </span>
                 <ArrowRight size={16} color="#5b6a84" />
+              </button>
+
+              {/* 6. Enquiry Now CTA */}
+              <button
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  openDemoModal({
+                    mode: 'enquiry',
+                    solution: 'Mobile Navbar Enquiry',
+                    notes: 'Initiated from Mobile Navigation Drawer'
+                  });
+                }}
+                style={{
+                  width: '100%',
+                  minHeight: '46px',
+                  marginTop: '0.5rem',
+                  background: '#0071ba',
+                  border: 'none',
+                  borderRadius: '10px',
+                  padding: '0.75rem 1rem',
+                  fontSize: '0.96rem',
+                  fontWeight: 800,
+                  color: '#ffffff',
+                  display: 'flex',
+                  justifyContent: 'center',
+                  alignItems: 'center',
+                  gap: '0.5rem',
+                  cursor: 'pointer',
+                  boxShadow: '0 6px 18px rgba(0, 113, 186, 0.25)'
+                }}
+              >
+                <Phone size={16} />
+                <span>Enquiry Now</span>
               </button>
 
             </div>

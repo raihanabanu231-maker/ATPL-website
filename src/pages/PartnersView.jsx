@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useApp } from '../context/AppContext';
 import {
@@ -256,6 +257,16 @@ export const PartnersView = () => {
   const [activeCategory, setActiveCategory] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedPartner, setSelectedPartner] = useState(PARTNERS_DATA[0]);
+  const [modalPartner, setModalPartner] = useState(null);
+
+  useEffect(() => {
+    if (!modalPartner) return undefined;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setModalPartner(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [modalPartner]);
 
   // Dynamic Cycling Word in Hero
   const cyclingWords = ['Scanning', 'RFID', 'Machine Vision', 'Industrial Printing', 'Mobility', 'Automation'];
@@ -490,21 +501,21 @@ export const PartnersView = () => {
               type="button"
               onClick={() => {
                 setSelectedPartner(p);
-                const el = document.getElementById('details-section');
-                if (el) el.scrollIntoView({ behavior: 'smooth' });
+                setModalPartner(p);
               }}
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
                 justifyContent: 'center',
                 backgroundColor: '#ffffff',
-                border: '1.5px solid rgba(255, 255, 255, 0.25)',
+                border: '1.5px solid #e2e8f0',
                 borderRadius: '999px',
                 height: '48px',
-                padding: '4px 22px',
+                minWidth: '96px',
+                padding: '6px 20px',
                 margin: '0 8px',
                 cursor: 'pointer',
-                boxShadow: '0 4px 14px rgba(0, 0, 0, 0.35)',
+                boxShadow: '0 4px 14px rgba(15, 23, 42, 0.08)',
                 flexShrink: 0
               }}
               title={p.full}
@@ -512,7 +523,7 @@ export const PartnersView = () => {
               <img
                 src={p.img}
                 alt={p.full}
-                style={{ maxHeight: '30px', maxWidth: '120px', objectFit: 'contain', pointerEvents: 'none' }}
+                style={{ height: '28px', width: 'auto', maxWidth: '120px', objectFit: 'contain', display: 'block', pointerEvents: 'none' }}
               />
             </button>
           ))}
@@ -566,8 +577,7 @@ export const PartnersView = () => {
                     onClick={(e) => {
                       e.stopPropagation();
                       setSelectedPartner(partner);
-                      const el = document.getElementById('details-section');
-                      if (el) el.scrollIntoView({ behavior: 'smooth' });
+                      setModalPartner(partner);
                     }}
                     style={{
                       position: 'absolute',
@@ -592,7 +602,7 @@ export const PartnersView = () => {
                     <img
                       src={partner.img}
                       alt={partner.full}
-                      style={{ maxHeight: '46px', maxWidth: '100%', objectFit: 'contain', pointerEvents: 'none' }}
+                      style={{ height: '42px', width: 'auto', maxWidth: '100%', objectFit: 'contain', display: 'block', pointerEvents: 'none' }}
                     />
                   </div>
                 );
@@ -607,181 +617,242 @@ export const PartnersView = () => {
       </section>
 
       {/* =====================================================================
-          5. ACTIVE PARTNER DETAILS PANEL
+          5. PARTNER DETAILS POPUP MODAL (Opened on Logo Click)
          ===================================================================== */}
-      <section id="details-section" style={{ maxWidth: '980px', margin: '0 auto 4.5rem auto', padding: '0 1.5rem' }}>
-        <motion.div
-          key={selectedPartner.id}
-          initial={{ opacity: 0, y: 15 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.35 }}
-          style={{
-            background: '#ffffff',
-            border: '1.5px solid #e2e8f0',
-            borderRadius: '20px',
-            padding: 'clamp(1.5rem, 3vw, 2.5rem)',
-            boxShadow: '0 20px 45px -15px rgba(15, 23, 42, 0.08)',
-            position: 'relative'
-          }}
-        >
-          {/* Header Row */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem', marginBottom: '1.5rem', flexWrap: 'wrap' }}>
-            <div style={{
-              width: '160px',
-              height: '78px',
-              backgroundColor: '#f8fafc',
-              border: '1px solid #e2e8f0',
-              borderRadius: '12px',
+      {typeof document !== 'undefined' && createPortal(
+        <AnimatePresence>
+          {modalPartner && (
+          <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label={`${modalPartner.full} details`}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setModalPartner(null)}
+            style={{
+              position: 'fixed',
+              inset: 0,
+              zIndex: 99999,
+              backgroundColor: 'rgba(15, 23, 42, 0.72)',
+              backdropFilter: 'blur(8px)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              padding: '10px 18px',
-              flexShrink: 0
-            }}>
-              <img
-                src={selectedPartner.img}
-                alt={selectedPartner.full}
-                style={{ maxHeight: '50px', maxWidth: '100%', objectFit: 'contain' }}
-              />
-            </div>
-
-            <div style={{ flex: 1, minWidth: '260px' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px', flexWrap: 'wrap' }}>
-                {selectedPartner.s && (
-                  <span style={{
-                    padding: '3px 10px',
-                    fontSize: '11px',
-                    fontWeight: 800,
-                    textTransform: 'uppercase',
-                    letterSpacing: '0.06em',
-                    borderRadius: '999px',
-                    backgroundColor: '#fff1f2',
-                    border: '1px solid #fecdd3',
-                    color: '#be123c'
-                  }}>
-                    {selectedPartner.s}
-                  </span>
-                )}
-                {selectedPartner.r && (
-                  <span style={{
-                    padding: '3px 10px',
-                    fontSize: '11px',
-                    fontWeight: 700,
-                    textTransform: 'uppercase',
-                    letterSpacing: '0.05em',
-                    borderRadius: '999px',
-                    backgroundColor: '#eff6ff',
-                    border: '1px solid #bfdbfe',
-                    color: '#0071ba'
-                  }}>
-                    {selectedPartner.r}
-                  </span>
-                )}
-              </div>
-
-              <h2 style={{ fontSize: 'clamp(1.5rem, 2.4vw, 2rem)', fontWeight: 800, color: '#0f172a', margin: 0 }}>
-                {selectedPartner.full}
-              </h2>
-            </div>
-          </div>
-
-          {/* Description */}
-          <p style={{ fontSize: '1.02rem', color: '#475569', lineHeight: 1.65, marginBottom: '1.75rem' }}>
-            {selectedPartner.d}
-          </p>
-
-          {/* Verified Products Grid */}
-          <div style={{
-            backgroundColor: '#f8fafc',
-            border: '1px solid #e2e8f0',
-            borderRadius: '14px',
-            padding: '1.25rem 1.5rem',
-            marginBottom: '1.75rem'
-          }}>
-            <div style={{ fontSize: '11.5px', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.08em', color: '#0071ba', marginBottom: '0.85rem' }}>
-              Hardware &amp; Partner Equipment Lineup
-            </div>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: '8px' }}>
-              {selectedPartner.p.map((prod, idx) => (
-                <div
-                  key={idx}
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '8px',
-                    padding: '8px 12px',
-                    backgroundColor: '#ffffff',
-                    border: '1px solid #e2e8f0',
-                    borderRadius: '8px',
-                    fontSize: '13px',
-                    fontWeight: 600,
-                    color: '#0f172a'
-                  }}
-                >
-                  <Sparkles size={13} color="#0071ba" style={{ flexShrink: 0 }} />
-                  <span>{prod}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Footer Action Bar */}
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1rem' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
-              {selectedPartner.c.map(cat => (
-                <span
-                  key={cat}
-                  style={{
-                    fontSize: '11px',
-                    padding: '3px 9px',
-                    backgroundColor: '#f1f5f9',
-                    border: '1px solid #e2e8f0',
-                    borderRadius: '999px',
-                    color: '#475569',
-                    fontWeight: 600
-                  }}
-                >
-                  {cat}
-                </span>
-              ))}
-            </div>
-
-            <button
-              type="button"
-              onClick={() => openDemoModal({
-                solution: `${selectedPartner.full} Integration`,
-                notes: `Request certified technical architecture walkthrough and equipment distribution details for ${selectedPartner.full}.`
-              })}
+              padding: 'clamp(0.75rem, 3vw, 1.5rem)',
+              overflowY: 'auto'
+            }}
+          >
+            <motion.div
+              key={modalPartner.id}
+              initial={{ opacity: 0, scale: 0.96, y: 14 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96, y: 14 }}
+              transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+              onClick={(e) => e.stopPropagation()}
               style={{
-                backgroundColor: '#0071ba',
-                color: '#ffffff',
-                border: 'none',
-                padding: '11px 24px',
-                borderRadius: '999px',
-                fontSize: '13.5px',
-                fontWeight: 800,
-                cursor: 'pointer',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '8px',
-                boxShadow: '0 4px 18px rgba(0, 113, 186, 0.45)',
-                transition: 'all 0.2s ease'
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.backgroundColor = '#299fe0';
-                e.currentTarget.style.transform = 'translateY(-2px)';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.backgroundColor = '#0071ba';
-                e.currentTarget.style.transform = 'translateY(0)';
+                width: '100%',
+                maxWidth: '860px',
+                maxHeight: '88vh',
+                overflowY: 'auto',
+                background: '#ffffff',
+                border: '1.5px solid #e2e8f0',
+                borderRadius: '20px',
+                padding: 'clamp(1.25rem, 3vw, 2.25rem)',
+                boxShadow: '0 25px 60px rgba(15, 23, 42, 0.28)',
+                position: 'relative'
               }}
             >
-              <span>Consult Integration Engineer</span>
-              <ArrowRight size={15} />
-            </button>
-          </div>
-        </motion.div>
-      </section>
+              <button
+                type="button"
+                aria-label="Close partner details"
+                onClick={() => setModalPartner(null)}
+                style={{
+                  position: 'absolute',
+                  top: '1rem',
+                  right: '1rem',
+                  width: '36px',
+                  height: '36px',
+                  borderRadius: '50%',
+                  border: '1px solid #e2e8f0',
+                  backgroundColor: '#f8fafc',
+                  color: '#0f172a',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  cursor: 'pointer'
+                }}
+              >
+                <X size={18} />
+              </button>
+
+              {/* Header Row */}
+              <div style={{ display: 'flex', alignItems: 'center', gap: '1.25rem', marginBottom: '1.25rem', paddingRight: '2.5rem', flexWrap: 'wrap' }}>
+                <div style={{
+                  width: '150px',
+                  height: '72px',
+                  backgroundColor: '#f8fafc',
+                  border: '1px solid #e2e8f0',
+                  borderRadius: '12px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  padding: '10px 16px',
+                  flexShrink: 0
+                }}>
+                  <img
+                    src={modalPartner.img}
+                    alt={modalPartner.full}
+                    style={{ height: '42px', width: 'auto', maxWidth: '100%', objectFit: 'contain', display: 'block' }}
+                  />
+                </div>
+
+                <div style={{ flex: 1, minWidth: '220px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px', flexWrap: 'wrap' }}>
+                    {modalPartner.s && (
+                      <span style={{
+                        padding: '3px 10px',
+                        fontSize: '11px',
+                        fontWeight: 800,
+                        textTransform: 'uppercase',
+                        letterSpacing: '0.06em',
+                        borderRadius: '999px',
+                        backgroundColor: '#fff1f2',
+                        border: '1px solid #fecdd3',
+                        color: '#be123c'
+                      }}>
+                        {modalPartner.s}
+                      </span>
+                    )}
+                    {modalPartner.r && (
+                      <span style={{
+                        padding: '3px 10px',
+                        fontSize: '11px',
+                        fontWeight: 700,
+                        textTransform: 'uppercase',
+                        letterSpacing: '0.05em',
+                        borderRadius: '999px',
+                        backgroundColor: '#eff6ff',
+                        border: '1px solid #bfdbfe',
+                        color: '#0071ba'
+                      }}>
+                        {modalPartner.r}
+                      </span>
+                    )}
+                  </div>
+
+                  <h2 style={{ fontSize: 'clamp(1.35rem, 2.4vw, 1.85rem)', fontWeight: 800, color: '#0f172a', margin: 0 }}>
+                    {modalPartner.full}
+                  </h2>
+                </div>
+              </div>
+
+              {/* Description */}
+              <p style={{ fontSize: '0.98rem', color: '#475569', lineHeight: 1.65, marginBottom: '1.35rem' }}>
+                {modalPartner.d}
+              </p>
+
+              {/* Verified Products Grid */}
+              <div style={{
+                backgroundColor: '#f8fafc',
+                border: '1px solid #e2e8f0',
+                borderRadius: '14px',
+                padding: '1.1rem 1.25rem',
+                marginBottom: '1.35rem'
+              }}>
+                <div style={{ fontSize: '11.5px', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.08em', color: '#0071ba', marginBottom: '0.75rem' }}>
+                  Hardware &amp; Partner Equipment Lineup
+                </div>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 230px), 1fr))', gap: '8px' }}>
+                  {modalPartner.p.map((prod, idx) => (
+                    <div
+                      key={idx}
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '8px',
+                        padding: '8px 12px',
+                        backgroundColor: '#ffffff',
+                        border: '1px solid #e2e8f0',
+                        borderRadius: '8px',
+                        fontSize: '13px',
+                        fontWeight: 600,
+                        color: '#0f172a'
+                      }}
+                    >
+                      <Sparkles size={13} color="#0071ba" style={{ flexShrink: 0 }} />
+                      <span>{prod}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Footer Action Bar */}
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1rem' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
+                  {modalPartner.c.map(cat => (
+                    <span
+                      key={cat}
+                      style={{
+                        fontSize: '11px',
+                        padding: '3px 9px',
+                        backgroundColor: '#f1f5f9',
+                        border: '1px solid #e2e8f0',
+                        borderRadius: '999px',
+                        color: '#475569',
+                        fontWeight: 600
+                      }}
+                    >
+                      {cat}
+                    </span>
+                  ))}
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    const partnerName = modalPartner.full;
+                    setModalPartner(null);
+                    openDemoModal({
+                      mode: 'enquiry',
+                      solution: `${partnerName} Integration`,
+                      notes: `Request certified technical architecture walkthrough and equipment distribution details for ${partnerName}.`
+                    });
+                  }}
+                  style={{
+                    backgroundColor: '#0071ba',
+                    color: '#ffffff',
+                    border: 'none',
+                    padding: '11px 24px',
+                    borderRadius: '999px',
+                    fontSize: '13.5px',
+                    fontWeight: 800,
+                    cursor: 'pointer',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '8px',
+                    boxShadow: '0 4px 18px rgba(0, 113, 186, 0.45)',
+                    transition: 'all 0.2s ease'
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.backgroundColor = '#299fe0';
+                    e.currentTarget.style.transform = 'translateY(-2px)';
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.backgroundColor = '#0071ba';
+                    e.currentTarget.style.transform = 'translateY(0)';
+                  }}
+                >
+                  <span>Enquiry Now</span>
+                  <ArrowRight size={15} />
+                </button>
+              </div>
+            </motion.div>
+          </motion.div>
+          )}
+        </AnimatePresence>,
+        document.body
+      )}
 
     </div>
   );

@@ -877,7 +877,67 @@ export const HardwareVideoMatrixGrid = ({
       )}
 
       {/* FILTER CONTROLS & SEARCH BAR */}
-      <div style={{
+      <style>{`
+        .hw-filter-scroll::-webkit-scrollbar { display: none; }
+        @media (max-width: 768px) {
+          .hw-filter-bar {
+            padding: 0.65rem 0.75rem !important;
+            margin-bottom: 1.25rem !important;
+            border-radius: 14px !important;
+          }
+          .hw-filter-scroll {
+            flex-wrap: nowrap !important;
+            overflow-x: auto !important;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+            gap: 0.4rem !important;
+            padding-bottom: 2px;
+          }
+          .hw-filter-pill {
+            white-space: nowrap !important;
+            flex-shrink: 0 !important;
+            padding: 0.4rem 0.85rem !important;
+            font-size: 0.76rem !important;
+          }
+          .hw-matrix-grid {
+            gap: 1rem !important;
+          }
+          .hw-product-card {
+            padding: 0.95rem !important;
+            border-radius: 16px !important;
+          }
+          .hw-media-box {
+            height: 175px !important;
+            margin-bottom: 0.75rem !important;
+          }
+          .hw-card-title {
+            font-size: 1.05rem !important;
+          }
+          .hw-modal-backdrop {
+            padding: 0.65rem !important;
+          }
+          .hw-modal-card {
+            padding: 1.15rem !important;
+            border-radius: 18px !important;
+          }
+          .hw-modal-close {
+            top: 0.75rem !important;
+            right: 0.75rem !important;
+            z-index: 20 !important;
+          }
+          .hw-modal-grid {
+            gap: 1rem !important;
+          }
+          .hw-modal-media {
+            height: 210px !important;
+            border-radius: 12px !important;
+          }
+          .hw-modal-title {
+            font-size: 1.28rem !important;
+          }
+        }
+      `}</style>
+      <div className="hw-filter-bar" style={{
         display: 'flex',
         flexDirection: 'column',
         gap: '1rem',
@@ -888,13 +948,14 @@ export const HardwareVideoMatrixGrid = ({
         border: '1.5px solid #e2e8f0',
         boxShadow: '0 4px 20px rgba(0, 50, 100, 0.05)'
       }}>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem', alignItems: 'center' }}>
+        <div className="hw-filter-scroll" style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem', alignItems: 'center' }}>
           {categories.map((cat) => {
             const isSelected = selectedCategory === cat.id;
 
             return (
               <button
                 key={cat.id}
+                className="hw-filter-pill"
                 onClick={() => handleCategorySelect(cat.id)}
                 style={{
                   display: 'inline-flex',
@@ -934,7 +995,7 @@ export const HardwareVideoMatrixGrid = ({
       </div>
 
       {/* PRODUCT VIDEO MATRIX GRID */}
-      <div style={{
+      <div className="hw-matrix-grid" style={{
         display: 'grid',
         gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 310px), 1fr))',
         gap: '1.75rem',
@@ -952,6 +1013,7 @@ export const HardwareVideoMatrixGrid = ({
               style={{ display: 'flex', width: '100%' }}
             >
               <div
+                className="hw-product-card"
                 data-card-index={idx}
                 data-card-title={product.title}
                 style={{
@@ -1000,6 +1062,7 @@ export const HardwareVideoMatrixGrid = ({
 
                 {/* 360° VIDEO BOX */}
                 <div
+                  className="hw-media-box"
                   onClick={() => setActiveModalProduct(product)}
                   style={{
                     width: '100%',
@@ -1058,7 +1121,7 @@ export const HardwareVideoMatrixGrid = ({
                 </div>
 
                 {/* TITLE & SUBTITLE */}
-                <h3 style={{
+                <h3 className="hw-card-title" style={{
                   fontSize: '1.18rem',
                   fontWeight: 900,
                   color: '#0f172a',
@@ -1167,6 +1230,7 @@ export const HardwareVideoMatrixGrid = ({
       <AnimatePresence>
         {activeModalProduct && (
           <motion.div
+            className="hw-modal-backdrop"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -1187,6 +1251,7 @@ export const HardwareVideoMatrixGrid = ({
             }}
           >
             <motion.div
+              className="hw-modal-card"
               initial={{ scale: 0.96, y: 12 }}
               animate={{ scale: 1, y: 0 }}
               exit={{ scale: 0.96, y: 12 }}
@@ -1205,6 +1270,7 @@ export const HardwareVideoMatrixGrid = ({
               }}
             >
               <button
+                className="hw-modal-close"
                 onClick={() => setActiveModalProduct(null)}
                 style={{
                   position: 'absolute',
@@ -1225,11 +1291,11 @@ export const HardwareVideoMatrixGrid = ({
                 <X size={18} />
               </button>
 
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '2rem', alignItems: 'center' }}>
+              <div className="hw-modal-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '2rem', alignItems: 'center' }}>
 
                 {/* Left: Big Turntable Video */}
                 <div>
-                  <div style={{
+                  <div className="hw-modal-media" style={{
                     width: '100%',
                     height: '380px',
                     borderRadius: '16px',
@@ -1266,7 +1332,7 @@ export const HardwareVideoMatrixGrid = ({
                     <span style={{ fontSize: '0.75rem', color: '#64748b', fontWeight: 600 }}>{activeModalProduct.categoryName}</span>
                   </div>
 
-                  <h3 style={{ fontSize: '1.65rem', fontWeight: 900, color: '#0f172a', marginBottom: '0.5rem', lineHeight: 1.2 }}>
+                  <h3 className="hw-modal-title" style={{ fontSize: '1.65rem', fontWeight: 900, color: '#0f172a', marginBottom: '0.5rem', lineHeight: 1.2 }}>
                     {activeModalProduct.title}
                   </h3>
                   <p style={{ color: '#475569', fontSize: '0.92rem', lineHeight: 1.6, marginBottom: '1.25rem' }}>
@@ -1284,23 +1350,42 @@ export const HardwareVideoMatrixGrid = ({
                       FACTORY INTEGRATION SPECS
                     </div>
 
-                    <div style={{ display: 'grid', gap: '0.5rem', fontSize: '0.82rem' }}>
-                      <div>
-                        <span style={{ color: '#64748b' }}>Controller: </span>
-                        <span style={{ color: '#0f172a', fontWeight: 600 }}>{activeModalProduct.blueprint.controller}</span>
-                      </div>
-                      <div>
-                        <span style={{ color: '#64748b' }}>Connectivity: </span>
-                        <span style={{ color: '#0f172a', fontWeight: 600 }}>{activeModalProduct.blueprint.connectivity}</span>
-                      </div>
-                      <div>
-                        <span style={{ color: '#64748b' }}>Protocols: </span>
-                        <span style={{ color: '#0f172a', fontWeight: 600 }}>{activeModalProduct.blueprint.protocols}</span>
-                      </div>
-                      <div>
-                        <span style={{ color: '#64748b' }}>ROI Impact: </span>
-                        <span style={{ color: '#047857', fontWeight: 700 }}>{activeModalProduct.blueprint.roiMetric}</span>
-                      </div>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem', fontSize: '0.82rem' }}>
+                      {[
+                        { label: 'Controller', value: activeModalProduct.blueprint.controller, isRoi: false },
+                        { label: 'Connectivity', value: activeModalProduct.blueprint.connectivity, isRoi: false },
+                        { label: 'Protocols', value: activeModalProduct.blueprint.protocols, isRoi: false },
+                        { label: 'ROI Impact', value: activeModalProduct.blueprint.roiMetric, isRoi: true }
+                      ].map((row, rIdx, arr) => (
+                        <div
+                          key={row.label}
+                          style={{
+                            display: 'grid',
+                            gridTemplateColumns: '104px 1fr',
+                            gap: '0.65rem',
+                            alignItems: 'baseline',
+                            paddingBottom: rIdx < arr.length - 1 ? '0.55rem' : 0,
+                            borderBottom: rIdx < arr.length - 1 ? '1px solid #e2e8f0' : 'none'
+                          }}
+                        >
+                          <span style={{
+                            color: row.isRoi ? '#047857' : '#0071ba',
+                            fontWeight: 800,
+                            fontSize: '0.76rem',
+                            textTransform: 'uppercase',
+                            letterSpacing: '0.03em'
+                          }}>
+                            {row.label}
+                          </span>
+                          <span style={{
+                            color: row.isRoi ? '#047857' : '#0f172a',
+                            fontWeight: row.isRoi ? 700 : 600,
+                            lineHeight: 1.45
+                          }}>
+                            {row.value}
+                          </span>
+                        </div>
+                      ))}
                     </div>
                   </div>
 
@@ -1330,7 +1415,7 @@ export const HardwareVideoMatrixGrid = ({
                         borderRadius: '10px'
                       }}
                     >
-                      <span>Request Enterprise Quote &amp; Demo</span>
+                      <span>Enquiry Now</span>
                       <ArrowRight size={16} />
                     </button>
                   </div>

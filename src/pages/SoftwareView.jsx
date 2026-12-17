@@ -51,7 +51,7 @@ export const SoftwareView = () => {
         metric: '100% KIOSK LOCK',
         sub: 'Multi-Location Fleet',
         status: 'Unauthorized Apps: Blocked',
-        tag: 'PRIORITY #1',
+        tag: 'MDM PORTAL',
         color: '#38bdf8'
       }
     },
@@ -82,7 +82,7 @@ export const SoftwareView = () => {
         metric: 'AI TEMPLATE GEN',
         sub: 'Zero Extra Printer Fee',
         status: 'Multi-Branch: Cloud Sync',
-        tag: 'PRIORITY #2',
+        tag: 'CLOUD LABELING',
         color: '#f59e0b'
       }
     },
@@ -271,8 +271,8 @@ export const SoftwareView = () => {
 
   const categories = [
     { id: 'all', label: 'All Software Suites' },
-    { id: 'mdm', label: '★ PERFECTEDGE MDM [PRIORITY #1]' },
-    { id: 'labeler', label: '★ PERFECT LABELER [PRIORITY #2]' },
+    { id: 'mdm', label: 'PERFECTEDGE MDM' },
+    { id: 'labeler', label: 'PERFECT LABELER' },
     { id: 'flow360', label: 'PERFECT FLOW 360' },
     { id: 'warehouse', label: 'PERFECT WAREHOUSE' },
     { id: 'trace', label: 'PERFECT TRACE' },
@@ -519,36 +519,36 @@ export const SoftwareView = () => {
           1. HEADER SECTION
          ========================================================================= */}
       <section style={{
-        padding: 'clamp(4.5rem, 7vh, 6rem) 0 clamp(2rem, 3.5vh, 3rem) 0',
+        padding: 'clamp(1.5rem, 4vw, 4.5rem) 0 clamp(1.5rem, 3vw, 2.5rem) 0',
         backgroundColor: '#ffffff',
         borderBottom: '1px solid #e2e8f0',
         position: 'relative'
       }}>
         <motion.div
           className="container"
-          style={{ maxWidth: '1280px', margin: '0 auto', padding: '0 clamp(1rem, 2.5vw, 2.5rem)' }}
+          style={{ maxWidth: '1280px', margin: '0 auto', padding: '0 clamp(0.85rem, 2.5vw, 2.5rem)' }}
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.35, ease: [0.23, 1, 0.32, 1] }}
         >
           <h1 style={{
-            fontSize: 'clamp(2rem, 3.8vw, 3.2rem)',
+            fontSize: 'clamp(1.65rem, 3.8vw, 3.2rem)',
             fontWeight: 800,
             color: '#0f172a',
             letterSpacing: '-0.025em',
-            margin: '0 0 1rem 0',
-            lineHeight: 1.2,
+            margin: '0 0 0.75rem 0',
+            lineHeight: 1.18,
             fontFamily: 'var(--font-display, Inter, sans-serif)'
           }}>
             Enterprise Shopfloor Software Suites: <strong style={{ color: '#0071ba' }}>WMS, MDM &amp; Serialization</strong>
           </h1>
 
           <h2 style={{
-            fontSize: 'clamp(1.2rem, 2vw, 1.65rem)',
+            fontSize: 'clamp(1.05rem, 2vw, 1.55rem)',
             fontWeight: 700,
             color: '#334155',
             lineHeight: 1.4,
-            marginBottom: '1.75rem',
+            marginBottom: '1.15rem',
             maxWidth: '1100px'
           }}>
             Developing targeted software applications that connect directly into shopfloor hardware.
@@ -557,12 +557,12 @@ export const SoftwareView = () => {
           <div style={{
             display: 'flex',
             flexDirection: 'column',
-            gap: '1rem',
+            gap: '0.85rem',
             color: '#475569',
-            fontSize: 'clamp(0.95rem, 1.15vw, 1.05rem)',
-            lineHeight: 1.75,
+            fontSize: 'clamp(0.9rem, 1.15vw, 1.05rem)',
+            lineHeight: 1.65,
             maxWidth: '1150px',
-            textAlign: 'justify'
+            textAlign: 'left'
           }}>
             <p style={{ margin: 0 }}>
               As an industrial automation provider, we specialize in diagnosing plant bottlenecks and building targeted software systems that eliminate manual errors.
@@ -589,6 +589,8 @@ export const SoftwareView = () => {
         }}
         onKnowMore={(app) =>
           openDemoModal({
+            mode: 'software',
+            product: app.name,
             solution: `${app.titlePrimary} ${app.titleSecondary}`,
             notes: `Inquiry for ${app.titlePrimary} ${app.titleSecondary} from Software page`
           })
@@ -611,13 +613,13 @@ export const SoftwareView = () => {
             style={{
               position: 'fixed',
               inset: 0,
-              zIndex: 2100,
+              zIndex: 99999,
               backgroundColor: 'rgba(15, 23, 42, 0.72)',
               backdropFilter: 'blur(6px)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              padding: '1rem',
+              padding: 'clamp(1rem, 3vw, 2rem)',
               overflowY: 'auto'
             }}
           >
@@ -628,8 +630,8 @@ export const SoftwareView = () => {
               onClick={(e) => e.stopPropagation()}
               style={{
                 width: '100%',
-                maxWidth: '780px',
-                maxHeight: '90vh',
+                maxWidth: '980px',
+                maxHeight: '88vh',
                 overflowY: 'auto',
                 borderRadius: '20px',
                 background: isDark
@@ -768,6 +770,8 @@ export const SoftwareView = () => {
                       onClick={() => {
                         setSelectedSpecProduct(null);
                         openDemoModal({
+                          mode: 'software',
+                          product: prod.name || fullTitle,
                           solution: fullTitle,
                           notes: `Inquiry for ${fullTitle} from Full Specs modal`
                         });
@@ -786,7 +790,7 @@ export const SoftwareView = () => {
                         cursor: 'pointer'
                       }}
                     >
-                      <span>Know More</span>
+                      <span>Enquiry Now</span>
                       <ArrowRight size={15} />
                     </MagneticButton>
 

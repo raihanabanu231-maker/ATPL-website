@@ -64,9 +64,10 @@ export const MadeInIndiaSection = () => {
               gap: '0.45rem',
               backgroundColor: 'rgba(56, 189, 248, 0.12)',
               border: '1px solid rgba(56, 189, 248, 0.35)',
-              padding: '0.35rem 0.95rem',
+              padding: '0.35rem 0.85rem',
               borderRadius: '999px',
-              fontSize: '0.8rem',
+              fontSize: 'clamp(0.7rem, 2.7vw, 0.8rem)',
+              lineHeight: 1.35,
               fontWeight: 700,
               color: '#7dd3fc',
               boxShadow: '0 2px 10px rgba(0, 113, 186, 0.2)'

@@ -100,7 +100,7 @@ export const CookieConsent = () => {
           .cookie-consent-bar {
             width: calc(100% - 1rem) !important;
             padding: 0.55rem 0.75rem !important;
-            bottom: calc(env(safe-area-inset-bottom, 0px) + 4.75rem) !important;
+            bottom: calc(env(safe-area-inset-bottom, 0px) + 5.5rem) !important;
           }
           .cookie-consent-text {
             font-size: 0.74rem !important;
