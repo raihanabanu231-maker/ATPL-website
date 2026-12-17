@@ -471,9 +471,53 @@ export const Navbar = ({ onOpenSearch }) => {
               </a>
             </div>
 
+            {/* Direct Top-Level Header Link: About Us */}
+            <div
+              ref={(el) => { navItemRefs.current.about = el; }}
+              onMouseEnter={() => {
+                if (closeTimeoutRef.current) {
+                  clearTimeout(closeTimeoutRef.current);
+                  closeTimeoutRef.current = null;
+                }
+                setActiveDropdown(null);
+                setHoveredNav('about');
+                preloadRoute('about');
+              }}
+              onMouseLeave={() => setHoveredNav(null)}
+              style={{ position: 'relative', zIndex: 2 }}
+            >
+              <a
+                href="/about"
+                onFocus={() => preloadRoute('about')}
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleNavClick('about');
+                }}
+                role="menuitem"
+                aria-current={currentView === 'about' ? 'page' : undefined}
+                style={{
+                  background: 'transparent',
+                  border: 'none',
+                  textDecoration: 'none',
+                  color: (hoveredNav === 'about' || currentView === 'about') ? '#0071ba' : '#0e1a2b',
+                  padding: '0.45rem 0.75rem',
+                  fontSize: '0.92rem',
+                  fontWeight: 600,
+                  cursor: 'pointer',
+                  display: 'flex',
+                  alignItems: 'center',
+                  borderRadius: '9999px',
+                  whiteSpace: 'nowrap',
+                  transition: 'color 0.15s ease'
+                }}
+              >
+                <span>About Us</span>
+              </a>
+            </div>
+
             {[
-              { id: 'hardware', label: 'Hardware' },
               { id: 'software', label: 'Software' },
+              { id: 'hardware', label: 'Hardware' },
               { id: 'partners', label: 'Partners' }
             ].map((item) => {
               const isHighlighted = activeDropdown === item.id || hoveredNav === item.id || currentView === item.id;
@@ -594,50 +638,6 @@ export const Navbar = ({ onOpenSearch }) => {
                 </div>
               );
             })}
-
-            {/* Direct Top-Level Header Link: About Us */}
-            <div
-              ref={(el) => { navItemRefs.current.about = el; }}
-              onMouseEnter={() => {
-                if (closeTimeoutRef.current) {
-                  clearTimeout(closeTimeoutRef.current);
-                  closeTimeoutRef.current = null;
-                }
-                setActiveDropdown(null);
-                setHoveredNav('about');
-                preloadRoute('about');
-              }}
-              onMouseLeave={() => setHoveredNav(null)}
-              style={{ position: 'relative', zIndex: 2 }}
-            >
-              <a
-                href="/about"
-                onFocus={() => preloadRoute('about')}
-                onClick={(e) => {
-                  e.preventDefault();
-                  handleNavClick('about');
-                }}
-                role="menuitem"
-                aria-current={currentView === 'about' ? 'page' : undefined}
-                style={{
-                  background: 'transparent',
-                  border: 'none',
-                  textDecoration: 'none',
-                  color: (hoveredNav === 'about' || currentView === 'about') ? '#0071ba' : '#0e1a2b',
-                  padding: '0.45rem 0.75rem',
-                  fontSize: '0.92rem',
-                  fontWeight: 600,
-                  cursor: 'pointer',
-                  display: 'flex',
-                  alignItems: 'center',
-                  borderRadius: '9999px',
-                  whiteSpace: 'nowrap',
-                  transition: 'color 0.15s ease'
-                }}
-              >
-                <span>About Us</span>
-              </a>
-            </div>
 
             {/* Direct Top-Level Header Link: Contact Us */}
             <div
@@ -865,27 +865,31 @@ export const Navbar = ({ onOpenSearch }) => {
                 <ArrowRight size={16} color="#5b6a84" />
               </button>
 
-              {/* 1. Hardware Accordion */}
-              <div>
-                <MobileAccordionHeader
-                  icon={<Package size={17} color="#0071ba" />}
-                  label="Hardware"
-                  isOpen={mobileExpandedSection === 'hardware'}
-                  onGo={() => handleNavClick('hardware')}
-                  onToggle={() => setMobileExpandedSection(mobileExpandedSection === 'hardware' ? null : 'hardware')}
-                />
-                {mobileExpandedSection === 'hardware' && (
-                  <div style={{ padding: '0.5rem 0.5rem 0.5rem 0.85rem', display: 'flex', flexDirection: 'column', gap: '0.4rem', borderLeft: '2px solid #0071ba', marginLeft: '0.5rem', marginTop: '0.35rem' }}>
-                    <button onClick={() => handleNavClick('hardware')} style={{ minHeight: '44px', background: 'none', border: 'none', textAlign: 'left', padding: '0.5rem', color: '#0e1a2b', fontWeight: 600, fontSize: '0.9rem', cursor: 'pointer', display: 'flex', alignItems: 'center' }}>Fixed UHF RFID Portals & Antennas</button>
-                    <button onClick={() => handleNavClick('hardware')} style={{ minHeight: '44px', background: 'none', border: 'none', textAlign: 'left', padding: '0.5rem', color: '#0071ba', fontWeight: 600, fontSize: '0.9rem', cursor: 'pointer', display: 'flex', alignItems: 'center' }}>Industrial 2D & DPM Barcode Scanners</button>
-                    <button onClick={() => handleNavClick('hardware')} style={{ minHeight: '44px', background: 'none', border: 'none', textAlign: 'left', padding: '0.5rem', color: '#0e1a2b', fontWeight: 600, fontSize: '0.9rem', cursor: 'pointer', display: 'flex', alignItems: 'center' }}>Industrial Barcode & RFID Printers</button>
-                    <button onClick={() => handleNavClick('hardware')} style={{ minHeight: '44px', background: 'none', border: 'none', textAlign: 'left', padding: '0.5rem', color: '#0071ba', fontWeight: 600, fontSize: '0.9rem', cursor: 'pointer', display: 'flex', alignItems: 'center' }}>Rugged Handheld Computers & PDAs</button>
-                    <button onClick={() => handleNavClick('hardware')} style={{ minHeight: '44px', background: '#f1f5f9', borderRadius: '6px', border: '1px solid #e2e8f0', textAlign: 'left', padding: '0.5rem 0.75rem', color: '#0071ba', fontWeight: 700, fontSize: '0.9rem', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                      <span>Explore All Hardware Catalog</span>
-                    </button>
-                  </div>
-                )}
-              </div>
+              {/* 1. About Us Direct Link */}
+              <button
+                onClick={() => handleNavClick('about')}
+                style={{
+                  width: '100%',
+                  minHeight: '44px',
+                  background: currentView === 'about' ? '#eff6ff' : '#f8fafc',
+                  border: currentView === 'about' ? '1px solid #bfdbfe' : '1px solid #e2e8f0',
+                  borderRadius: '8px',
+                  padding: '0.7rem 1rem',
+                  fontSize: '0.96rem',
+                  fontWeight: 700,
+                  color: currentView === 'about' ? '#0071ba' : '#0e1a2b',
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  cursor: 'pointer'
+                }}
+              >
+                <span style={{ display: 'flex', alignItems: 'center', gap: '0.55rem' }}>
+                  <Building2 size={17} color="#0071ba" />
+                  <span>About Us</span>
+                </span>
+                <ArrowRight size={16} color="#5b6a84" />
+              </button>
 
               {/* 2. Software Accordion */}
               <div>
@@ -916,7 +920,29 @@ export const Navbar = ({ onOpenSearch }) => {
                 )}
               </div>
 
-              {/* 3. Partners Accordion */}
+              {/* 3. Hardware Accordion */}
+              <div>
+                <MobileAccordionHeader
+                  icon={<Package size={17} color="#0071ba" />}
+                  label="Hardware"
+                  isOpen={mobileExpandedSection === 'hardware'}
+                  onGo={() => handleNavClick('hardware')}
+                  onToggle={() => setMobileExpandedSection(mobileExpandedSection === 'hardware' ? null : 'hardware')}
+                />
+                {mobileExpandedSection === 'hardware' && (
+                  <div style={{ padding: '0.5rem 0.5rem 0.5rem 0.85rem', display: 'flex', flexDirection: 'column', gap: '0.4rem', borderLeft: '2px solid #0071ba', marginLeft: '0.5rem', marginTop: '0.35rem' }}>
+                    <button onClick={() => handleNavClick('hardware')} style={{ minHeight: '44px', background: 'none', border: 'none', textAlign: 'left', padding: '0.5rem', color: '#0e1a2b', fontWeight: 600, fontSize: '0.9rem', cursor: 'pointer', display: 'flex', alignItems: 'center' }}>Fixed UHF RFID Portals & Antennas</button>
+                    <button onClick={() => handleNavClick('hardware')} style={{ minHeight: '44px', background: 'none', border: 'none', textAlign: 'left', padding: '0.5rem', color: '#0071ba', fontWeight: 600, fontSize: '0.9rem', cursor: 'pointer', display: 'flex', alignItems: 'center' }}>Industrial 2D & DPM Barcode Scanners</button>
+                    <button onClick={() => handleNavClick('hardware')} style={{ minHeight: '44px', background: 'none', border: 'none', textAlign: 'left', padding: '0.5rem', color: '#0e1a2b', fontWeight: 600, fontSize: '0.9rem', cursor: 'pointer', display: 'flex', alignItems: 'center' }}>Industrial Barcode & RFID Printers</button>
+                    <button onClick={() => handleNavClick('hardware')} style={{ minHeight: '44px', background: 'none', border: 'none', textAlign: 'left', padding: '0.5rem', color: '#0071ba', fontWeight: 600, fontSize: '0.9rem', cursor: 'pointer', display: 'flex', alignItems: 'center' }}>Rugged Handheld Computers & PDAs</button>
+                    <button onClick={() => handleNavClick('hardware')} style={{ minHeight: '44px', background: '#f1f5f9', borderRadius: '6px', border: '1px solid #e2e8f0', textAlign: 'left', padding: '0.5rem 0.75rem', color: '#0071ba', fontWeight: 700, fontSize: '0.9rem', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                      <span>Explore All Hardware Catalog</span>
+                    </button>
+                  </div>
+                )}
+              </div>
+
+              {/* 4. Partners Accordion */}
               <div>
                 <MobileAccordionHeader
                   icon={<Handshake size={17} color="#0071ba" />}
@@ -935,32 +961,6 @@ export const Navbar = ({ onOpenSearch }) => {
                   </div>
                 )}
               </div>
-
-              {/* 4. About Us Direct Link */}
-              <button
-                onClick={() => handleNavClick('about')}
-                style={{
-                  width: '100%',
-                  minHeight: '44px',
-                  background: currentView === 'about' ? '#eff6ff' : '#f8fafc',
-                  border: currentView === 'about' ? '1px solid #bfdbfe' : '1px solid #e2e8f0',
-                  borderRadius: '8px',
-                  padding: '0.7rem 1rem',
-                  fontSize: '0.96rem',
-                  fontWeight: 700,
-                  color: currentView === 'about' ? '#0071ba' : '#0e1a2b',
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  alignItems: 'center',
-                  cursor: 'pointer'
-                }}
-              >
-                <span style={{ display: 'flex', alignItems: 'center', gap: '0.55rem' }}>
-                  <Building2 size={17} color="#0071ba" />
-                  <span>About Us</span>
-                </span>
-                <ArrowRight size={16} color="#5b6a84" />
-              </button>
 
               {/* 5. Contact Us Direct Link */}
               <button

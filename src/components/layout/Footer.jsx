@@ -1,15 +1,19 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import { AtplLogo } from '../shared/AtplLogo';
 import { preloadRoute } from '../../utils/routePreload';
+import { toast } from 'sonner';
 import {
   MapPin,
   Mail,
   Phone,
   ShieldCheck,
-  ArrowUpRight,
+  ExternalLink,
   Cpu,
-  Code2
+  Code2,
+  Box,
+  Building2,
+  Send
 } from 'lucide-react';
 
 const SocialIcons = {
@@ -37,102 +41,203 @@ const SocialIcons = {
 
 export const Footer = () => {
   const { setCurrentView } = useApp();
+  const [newsletterEmail, setNewsletterEmail] = useState('');
 
   const handleNav = (view) => {
     setCurrentView(view);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const handleNewsletterSubmit = (e) => {
+    e.preventDefault();
+    const email = newsletterEmail.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      toast.error('Please enter a valid work email address.');
+      return;
+    }
+    toast.success('Subscribed! You will receive ATPL engineering updates.');
+    setNewsletterEmail('');
+  };
+
   return (
     <footer
       style={{
-        backgroundColor: '#f8fafc',
-        color: '#334155',
-        borderTop: '1px solid #e2e8f0',
+        backgroundColor: '#030b1a',
+        padding: 'clamp(1.75rem, 4vw, 2.75rem) clamp(0.75rem, 2.5vw, 1.75rem)',
         position: 'relative',
         zIndex: 10
       }}
     >
       <style>{`
-        .atpl-pro-footer-grid {
+        .atpl-dk-card {
+          max-width: 1320px;
+          margin: 0 auto;
+          border-radius: 22px;
+          background: radial-gradient(circle at 12% 15%, rgba(0, 113, 186, 0.14), transparent 42%),
+                      linear-gradient(145deg, #061634 0%, #040e24 100%);
+          border: 1px solid rgba(56, 189, 248, 0.22);
+          box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+          padding: clamp(1.75rem, 4vw, 2.75rem) clamp(1.25rem, 3.5vw, 2.75rem) 1.5rem;
+          color: #e2e8f0;
+        }
+        .atpl-dk-grid {
           display: grid;
-          grid-template-columns: 1.25fr 0.85fr 1.35fr 1.05fr;
-          gap: 2.5rem;
-          padding: clamp(2.5rem, 5vw, 3.75rem) 0 clamp(2rem, 4vw, 3rem);
+          grid-template-columns: 1.25fr 0.85fr 1.4fr 1.05fr;
+          gap: 0;
         }
-        .atpl-pro-heading {
-          font-size: 0.72rem;
-          font-weight: 800;
-          text-transform: uppercase;
-          letter-spacing: 0.09em;
-          color: #64748b;
-          margin-bottom: 1.1rem;
+        .atpl-dk-col {
+          padding: 0 1.75rem;
+          border-right: 1px solid rgba(148, 163, 184, 0.16);
         }
-        .atpl-pro-link {
-          color: #1e293b;
-          text-decoration: none;
-          font-size: 0.86rem;
-          font-weight: 600;
-          display: inline-flex;
+        .atpl-dk-col:first-child {
+          padding-left: 0;
+        }
+        .atpl-dk-col:last-child {
+          padding-right: 0;
+          border-right: none;
+        }
+        .atpl-dk-heading {
+          display: flex;
           align-items: center;
-          gap: 0.4rem;
-          transition: color 0.16s ease;
+          gap: 0.6rem;
+          font-size: 1.05rem;
+          font-weight: 800;
+          color: #ffffff;
+          margin-bottom: 0.55rem;
         }
-        .atpl-pro-link:hover {
-          color: #0071ba;
+        .atpl-dk-underline {
+          width: 44px;
+          height: 2px;
+          background: linear-gradient(90deg, #0ea5e9, #0071ba);
+          border-radius: 999px;
+          margin-bottom: 1.25rem;
         }
-        .atpl-pro-pill {
+        .atpl-dk-pill {
           width: 100%;
           display: flex;
           align-items: center;
           justify-content: space-between;
-          padding: 0.58rem 0.85rem;
-          border-radius: 10px;
-          background-color: #ffffff;
-          border: 1px solid #e2e8f0;
-          color: #0f172a;
-          font-size: 0.86rem;
-          font-weight: 700;
+          padding: 0.72rem 1rem;
+          border-radius: 999px;
+          background: rgba(15, 38, 82, 0.72);
+          border: 1px solid rgba(56, 189, 248, 0.18);
+          color: #f1f5f9;
+          font-size: 0.9rem;
+          font-weight: 600;
+          text-decoration: none;
           cursor: pointer;
-          transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.16s ease;
+          transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
         }
-        .atpl-pro-pill:hover {
-          border-color: #93c5fd;
-          background-color: #eff6ff;
-          color: #0071ba;
-          transform: translateX(2px);
+        .atpl-dk-pill:hover {
+          border-color: #38bdf8;
+          background: rgba(14, 116, 144, 0.3);
+          color: #ffffff;
+          transform: translateX(3px);
         }
-        .atpl-pro-social {
-          width: 36px;
-          height: 36px;
-          border-radius: 9px;
-          background-color: #ffffff;
-          border: 1px solid #e2e8f0;
-          color: #475569;
+        .atpl-dk-link {
+          color: #e2e8f0;
+          text-decoration: none;
+          font-size: 0.87rem;
+          font-weight: 500;
+          display: inline-flex;
+          align-items: center;
+          gap: 0.55rem;
+          transition: color 0.16s ease;
+        }
+        .atpl-dk-link:hover {
+          color: #38bdf8;
+        }
+        .atpl-dk-social {
+          width: 38px;
+          height: 38px;
+          border-radius: 50%;
+          background: rgba(15, 38, 82, 0.85);
+          border: 1px solid rgba(148, 163, 184, 0.22);
+          color: #e2e8f0;
           display: inline-flex;
           align-items: center;
           justify-content: center;
           text-decoration: none;
           transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
         }
-        .atpl-pro-social:hover {
-          border-color: #0071ba;
-          color: #0071ba;
-          background-color: #eff6ff;
+        .atpl-dk-social:hover {
+          border-color: #38bdf8;
+          color: #ffffff;
+          background: #0071ba;
         }
-        @media (max-width: 1024px) {
-          .atpl-pro-footer-grid {
+        .atpl-dk-news {
+          margin-top: 2rem;
+          padding: 1rem 0;
+          border-top: 1px solid rgba(148, 163, 184, 0.16);
+          border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+          display: flex;
+          align-items: center;
+          gap: 1.25rem;
+          flex-wrap: wrap;
+        }
+        .atpl-dk-news-form {
+          flex: 1;
+          min-width: 260px;
+          display: flex;
+          align-items: center;
+          gap: 0.75rem;
+        }
+        .atpl-dk-news-input {
+          flex: 1;
+          min-width: 0;
+          height: 44px;
+          padding: 0 1rem;
+          border-radius: 10px;
+          background: rgba(4, 14, 36, 0.75);
+          border: 1px solid rgba(148, 163, 184, 0.28);
+          color: #ffffff;
+          font-size: 0.88rem;
+          outline: none;
+        }
+        .atpl-dk-news-input::placeholder {
+          color: #94a3b8;
+        }
+        .atpl-dk-news-input:focus {
+          border-color: #38bdf8;
+        }
+        .atpl-dk-news-btn {
+          height: 44px;
+          padding: 0 1.4rem;
+          border-radius: 999px;
+          border: none;
+          background: linear-gradient(135deg, #0ea5e9 0%, #0071ba 100%);
+          color: #ffffff;
+          font-size: 0.88rem;
+          font-weight: 700;
+          display: inline-flex;
+          align-items: center;
+          gap: 0.45rem;
+          cursor: pointer;
+          white-space: nowrap;
+        }
+        .atpl-dk-news-btn:hover {
+          filter: brightness(1.08);
+        }
+        @media (max-width: 1080px) {
+          .atpl-dk-grid {
             grid-template-columns: 1fr 1fr;
             gap: 2rem;
           }
+          .atpl-dk-col {
+            padding: 0;
+            border-right: none;
+          }
         }
         @media (max-width: 640px) {
-          .atpl-pro-footer-grid {
+          .atpl-dk-grid {
             grid-template-columns: 1fr;
             gap: 1.75rem;
-            padding: 2rem 0 1.75rem;
           }
-          .atpl-pro-bottom {
+          .atpl-dk-news-form {
+            width: 100%;
+            min-width: 0;
+          }
+          .atpl-dk-bottom {
             flex-direction: column;
             align-items: flex-start !important;
             gap: 0.75rem !important;
@@ -140,21 +245,30 @@ export const Footer = () => {
         }
       `}</style>
 
-      <div style={{ maxWidth: '1320px', margin: '0 auto', padding: '0 clamp(1rem, 3vw, 2rem)' }}>
-        <div className="atpl-pro-footer-grid">
-
-          {/* Column 1: Corporate Brand & Social */}
-          <div>
-            <div style={{ marginBottom: '1rem' }}>
-              <AtplLogo size={42} showText={true} />
+      <div className="atpl-dk-card">
+        <div className="atpl-dk-grid">
+          {/* Column 1: Brand & Social */}
+          <div className="atpl-dk-col">
+            <div style={{ marginBottom: '1.1rem' }}>
+              <AtplLogo size={40} showText={true} lightText={true} />
             </div>
 
+            <h3 style={{
+              margin: '0 0 0.65rem 0',
+              fontSize: '1.18rem',
+              lineHeight: 1.35,
+              fontWeight: 800,
+              color: '#ffffff'
+            }}>
+              Your Trusted Partner in{' '}
+              <span style={{ color: '#38bdf8' }}>Smart Manufacturing</span>
+            </h3>
+
             <p style={{
-              margin: '0 0 1.1rem 0',
+              margin: '0 0 1.15rem 0',
               fontSize: '0.86rem',
-              lineHeight: 1.65,
-              color: '#475569',
-              maxWidth: '300px'
+              lineHeight: 1.6,
+              color: '#94a3b8'
             }}>
               Industrial automation, AIDC hardware, RFID portals, and enterprise shopfloor software engineered for mission-critical manufacturing.
             </p>
@@ -163,20 +277,20 @@ export const Footer = () => {
               display: 'inline-flex',
               alignItems: 'center',
               gap: '0.4rem',
-              padding: '0.32rem 0.75rem',
+              padding: '0.32rem 0.78rem',
               borderRadius: '999px',
-              backgroundColor: '#ffffff',
-              border: '1px solid #cbd5e1',
+              background: 'rgba(15, 38, 82, 0.75)',
+              border: '1px solid rgba(56, 189, 248, 0.25)',
               fontSize: '0.74rem',
               fontWeight: 700,
-              color: '#0f172a',
-              marginBottom: '1.25rem'
+              color: '#e2e8f0',
+              marginBottom: '1.15rem'
             }}>
-              <ShieldCheck size={14} color="#0071ba" />
+              <ShieldCheck size={14} color="#38bdf8" />
               <span>ISO 9001:2015 Certified Enterprise</span>
             </div>
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
               {[
                 { name: 'LinkedIn', icon: SocialIcons.LinkedIn, href: 'https://www.linkedin.com/company/66312167/' },
                 { name: 'YouTube', icon: SocialIcons.YouTube, href: 'https://www.youtube.com/@archerytechnocrats3794' },
@@ -191,7 +305,7 @@ export const Footer = () => {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={soc.name}
-                    className="atpl-pro-social"
+                    className="atpl-dk-social"
                   >
                     <Icon />
                   </a>
@@ -200,66 +314,84 @@ export const Footer = () => {
             </div>
           </div>
 
-          {/* Column 2: Solutions */}
-          <div>
-            <div className="atpl-pro-heading">Solutions</div>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
+          {/* Column 2: Our Products */}
+          <div className="atpl-dk-col">
+            <div className="atpl-dk-heading">
+              <Box size={18} color="#38bdf8" />
+              <span>Our Products</span>
+            </div>
+            <div className="atpl-dk-underline" />
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
               {[
                 { label: 'Hardware', view: 'hardware', Icon: Cpu },
                 { label: 'Software', view: 'software', Icon: Code2 }
               ].map(({ label, view, Icon }) => (
-                <button
+                <a
                   key={view}
-                  type="button"
-                  className="atpl-pro-pill"
+                  href={`/${view}`}
+                  className="atpl-dk-pill"
                   onMouseEnter={() => preloadRoute(view)}
                   onFocus={() => preloadRoute(view)}
-                  onClick={() => handleNav(view)}
+                  onClick={(e) => { e.preventDefault(); handleNav(view); }}
                 >
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.55rem' }}>
-                    <Icon size={16} color="#0071ba" />
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.65rem' }}>
+                    <Icon size={17} color="#38bdf8" />
                     <span>{label}</span>
                   </span>
-                </button>
+                </a>
               ))}
             </div>
           </div>
 
-          {/* Column 3: Regional Hubs */}
-          <div>
-            <div className="atpl-pro-heading">Regional Hubs</div>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+          {/* Column 3: Company & Hubs */}
+          <div className="atpl-dk-col">
+            <div className="atpl-dk-heading">
+              <Building2 size={18} color="#38bdf8" />
+              <span>Company &amp; Hubs</span>
+            </div>
+            <div className="atpl-dk-underline" />
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.95rem' }}>
+              <a
+                href="/about"
+                className="atpl-dk-link"
+                onClick={(e) => { e.preventDefault(); handleNav('about'); }}
+                style={{ fontWeight: 700, color: '#ffffff' }}
+              >
+                <MapPin size={15} color="#38bdf8" style={{ flexShrink: 0 }} />
+                <span>About Archery Technocrats</span>
+              </a>
+
               <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.55rem' }}>
-                <MapPin size={15} color="#0071ba" style={{ flexShrink: 0, marginTop: '3px' }} />
+                <MapPin size={15} color="#38bdf8" style={{ flexShrink: 0, marginTop: '3px' }} />
                 <div>
-                  <div style={{ fontSize: '0.86rem', fontWeight: 700, color: '#0f172a', marginBottom: '2px' }}>
-                    Chennai Headquarters (Kovilambakkam)
+                  <div style={{ fontSize: '0.87rem', fontWeight: 700, color: '#ffffff', marginBottom: '2px' }}>
+                    Chennai Office (Kovilambakkam)
                   </div>
-                  <div style={{ fontSize: '0.8rem', color: '#475569', lineHeight: 1.5 }}>
+                  <div style={{ fontSize: '0.79rem', color: '#94a3b8', lineHeight: 1.5 }}>
                     Flat AF-3, A-Block, Sripathy Towers, Pallavaram-Thoraipakkam Radial Rd, Kovilambakkam, Chennai, Tamil Nadu 600117, India
                   </div>
                 </div>
               </div>
 
               <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.55rem' }}>
-                <MapPin size={15} color="#0071ba" style={{ flexShrink: 0, marginTop: '3px' }} />
+                <MapPin size={15} color="#38bdf8" style={{ flexShrink: 0, marginTop: '3px' }} />
                 <div>
-                  <div style={{ fontSize: '0.86rem', fontWeight: 700, color: '#0f172a', marginBottom: '2px' }}>
+                  <div style={{ fontSize: '0.87rem', fontWeight: 700, color: '#ffffff', marginBottom: '2px' }}>
                     Hosur Branch
                   </div>
-                  <div style={{ fontSize: '0.8rem', color: '#475569', lineHeight: 1.5 }}>
+                  <div style={{ fontSize: '0.79rem', color: '#94a3b8', lineHeight: 1.5 }}>
                     Plot No-51, 2/749-6 MM Nagar, Mookandapalli, Hosur, Tamil Nadu 635126, India
                   </div>
                 </div>
               </div>
 
               <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.55rem' }}>
-                <MapPin size={15} color="#0071ba" style={{ flexShrink: 0, marginTop: '3px' }} />
+                <MapPin size={15} color="#38bdf8" style={{ flexShrink: 0, marginTop: '3px' }} />
                 <div>
-                  <div style={{ fontSize: '0.86rem', fontWeight: 700, color: '#0f172a', marginBottom: '2px' }}>
+                  <div style={{ fontSize: '0.87rem', fontWeight: 700, color: '#ffffff', marginBottom: '2px' }}>
                     Madurai Branch
                   </div>
-                  <div style={{ fontSize: '0.8rem', color: '#475569', lineHeight: 1.5 }}>
+                  <div style={{ fontSize: '0.79rem', color: '#94a3b8', lineHeight: 1.5 }}>
                     TCE-TBI, Thiagarajar College of Engineering, Thiruparankundram, Madurai, Tamil Nadu 625015, India
                   </div>
                 </div>
@@ -268,83 +400,109 @@ export const Footer = () => {
           </div>
 
           {/* Column 4: Direct Helplines & Portals */}
-          <div>
-            <div className="atpl-pro-heading">Support &amp; Portals</div>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.68rem' }}>
-              <a href="tel:04435537618" className="atpl-pro-link">
-                <Phone size={14} color="#0071ba" style={{ flexShrink: 0 }} />
+          <div className="atpl-dk-col">
+            <div className="atpl-dk-heading">
+              <Phone size={18} color="#38bdf8" />
+              <span>Direct Helplines</span>
+            </div>
+            <div className="atpl-dk-underline" />
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+              <a href="tel:04435537618" className="atpl-dk-link">
+                <Phone size={14} color="#38bdf8" style={{ flexShrink: 0 }} />
                 <span>044 3553 7618 (Chennai Desk)</span>
               </a>
-              <a href="tel:1800120774777" className="atpl-pro-link">
-                <Phone size={14} color="#0071ba" style={{ flexShrink: 0 }} />
+              <a href="tel:1800120774777" className="atpl-dk-link">
+                <Phone size={14} color="#38bdf8" style={{ flexShrink: 0 }} />
                 <span>1800-120-774777 (Toll Free)</span>
               </a>
-              <a href="mailto:info@atplgroup.com" className="atpl-pro-link">
-                <Mail size={14} color="#0071ba" style={{ flexShrink: 0 }} />
+              <a href="mailto:info@atplgroup.com" className="atpl-dk-link">
+                <Mail size={14} color="#38bdf8" style={{ flexShrink: 0 }} />
                 <span>info@atplgroup.com</span>
               </a>
 
-              <div style={{ borderTop: '1px solid #e2e8f0', marginTop: '0.45rem', paddingTop: '0.75rem', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+              <div style={{ borderTop: '1px solid rgba(148, 163, 184, 0.16)', marginTop: '0.45rem', paddingTop: '0.85rem', display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
                 {[
-                  { label: 'PerfectEdge MDM Portal', href: 'https://perfectedgemdm.atplgroup.org/' },
-                  { label: 'Perfect Labeler Cloud', href: 'https://perfectlabeler.atplgroup.org/' },
-                  { label: 'Perfect Flow 360 Portal', href: 'https://perfectflow360.atplgroup.org' }
+                  { label: 'PerfectEdge MDM Portal', href: 'https://perfectedgemdm.atplgroup.org/', color: '#38bdf8' },
+                  { label: 'Perfect Labeler Cloud', href: 'https://perfectlabeler.atplgroup.org/', color: '#fb923c' },
+                  { label: 'Perfect Flow 360 Portal', href: 'https://perfectflow360.atplgroup.org', color: '#34d399' }
                 ].map((portal) => (
                   <a
                     key={portal.label}
                     href={portal.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="atpl-pro-link"
-                    style={{ fontSize: '0.82rem', color: '#0071ba' }}
+                    className="atpl-dk-link"
+                    style={{ fontSize: '0.85rem', fontWeight: 600, color: portal.color }}
                   >
                     <span>{portal.label}</span>
-                    <ArrowUpRight size={13} />
+                    <ExternalLink size={13} />
                   </a>
                 ))}
               </div>
             </div>
           </div>
+        </div>
 
+        {/* Newsletter Bar */}
+        <div className="atpl-dk-news">
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', color: '#ffffff', fontWeight: 700, fontSize: '0.94rem' }}>
+            <Mail size={18} color="#38bdf8" />
+            <span>Subscribe to our Newsletter</span>
+          </div>
+          <form className="atpl-dk-news-form" onSubmit={handleNewsletterSubmit}>
+            <input
+              type="email"
+              value={newsletterEmail}
+              onChange={(e) => setNewsletterEmail(e.target.value)}
+              placeholder="Enter your email address"
+              aria-label="Email address for newsletter"
+              className="atpl-dk-news-input"
+            />
+            <button type="submit" className="atpl-dk-news-btn">
+              <Send size={14} />
+              <span>Send</span>
+            </button>
+          </form>
         </div>
 
         {/* Bottom Legal & Copyright Bar */}
         <div
-          className="atpl-pro-bottom"
+          className="atpl-dk-bottom"
           style={{
-            borderTop: '1px solid #e2e8f0',
-            padding: '1.15rem 0',
+            paddingTop: '1.1rem',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
             flexWrap: 'wrap',
             gap: '0.75rem 1.5rem',
-            fontSize: '0.78rem',
-            color: '#64748b'
+            fontSize: '0.79rem',
+            color: '#94a3b8'
           }}
         >
-          <div>
-            © {new Date().getFullYear()} Archery Technocrats Private Limited. All rights reserved.
-          </div>
-
-          <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem 1rem' }}>
+          <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem 0.9rem' }}>
             {[
+              { label: 'Contact Us', view: 'contact' },
               { label: 'Security & 21 CFR Part 11', view: 'privacy' },
+              { label: 'ISO 9001:2015 Compliance', view: 'about' },
               { label: 'Terms of Service', view: 'terms' },
               { label: 'Privacy Policy', view: 'privacy' }
             ].map((item, idx, arr) => (
               <React.Fragment key={item.label}>
                 <a
                   href={`/${item.view}`}
-                  className="atpl-pro-link"
+                  className="atpl-dk-link"
                   onClick={(e) => { e.preventDefault(); handleNav(item.view); }}
-                  style={{ fontSize: '0.78rem', fontWeight: 500, color: '#475569' }}
+                  style={{ fontSize: '0.79rem', color: '#cbd5e1' }}
                 >
                   {item.label}
                 </a>
-                {idx < arr.length - 1 && <span style={{ color: '#cbd5e1' }}>·</span>}
+                {idx < arr.length - 1 && <span style={{ color: 'rgba(148, 163, 184, 0.35)' }}>|</span>}
               </React.Fragment>
             ))}
+          </div>
+
+          <div style={{ color: '#94a3b8' }}>
+            © {new Date().getFullYear()} Archery Technocrats Private Limited. All rights reserved.
           </div>
         </div>
       </div>
