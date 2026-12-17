@@ -283,9 +283,9 @@ const MainAppContent = () => {
   );
 };
 
-export default function App() {
+export default function App({ initialPath = null } = {}) {
   return (
-    <AppProvider>
+    <AppProvider initialPath={initialPath}>
       <Toaster position="top-right" richColors theme="light" closeButton />
       <MainAppContent />
     </AppProvider>

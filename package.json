@@ -7,7 +7,7 @@
     "dev": "vite",
     "server": "node server/index.js",
     "build": "node --max-old-space-size=4096 node_modules/vite/bin/vite.js build",
-    "postbuild": "node scripts/minify-html.js && node scripts/generate-routes.js",
+    "postbuild": "npx vite build --ssr src/entry-prerender.jsx --outDir dist-ssr && node scripts/minify-html.js && node scripts/generate-routes.js",
     "preview": "vite preview"
   },
   "dependencies": {

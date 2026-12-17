@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useApp } from '../context/AppContext';
 import { fetchInsightBySlug, fetchInsightsPosts } from '../services/insightsService';
+import { INITIAL_INSIGHTS_POSTS } from '../data/seedInsightsPosts';
 import { applyArticleSEO } from '../utils/seoManager';
 import { 
   Calendar, 
@@ -21,13 +22,17 @@ import { motion } from 'framer-motion';
 
 export const InsightDetailView = () => {
   const { currentInsightSlug, setCurrentView, navigateToInsight, openDemoModal } = useApp();
-  const [post, setPost] = useState(null);
-  const [relatedPosts, setRelatedPosts] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [copied, setCopied] = useState(false);
-
   // Extract slug from context or window URL
   const slug = currentInsightSlug || (typeof window !== 'undefined' ? window.location.pathname.replace(/^\/insights\/?/, '') : '');
+  const seedPost = slug ? INITIAL_INSIGHTS_POSTS.find((p) => p.slug === slug) || null : null;
+  const seedRelated = seedPost
+    ? INITIAL_INSIGHTS_POSTS.filter((p) => p.slug !== slug && p.category === seedPost.category).slice(0, 3)
+    : [];
+
+  const [post, setPost] = useState(seedPost);
+  const [relatedPosts, setRelatedPosts] = useState(seedRelated);
+  const [loading, setLoading] = useState(!seedPost);
+  const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     let isMounted = true;

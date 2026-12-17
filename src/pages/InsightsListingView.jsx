@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { useApp } from '../context/AppContext';
 import { fetchInsightsPosts } from '../services/insightsService';
-import { INSIGHTS_CATEGORIES } from '../data/seedInsightsPosts';
+import { INSIGHTS_CATEGORIES, INITIAL_INSIGHTS_POSTS } from '../data/seedInsightsPosts';
 import { 
   Search, 
   Calendar, 
@@ -24,11 +24,12 @@ export const InsightsListingView = () => {
   const { navigateToInsight, openDemoModal, setCurrentView } = useApp();
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
-  const [posts, setPosts] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const initialPublished = INITIAL_INSIGHTS_POSTS.filter((p) => p.status === 'published');
+  const [posts, setPosts] = useState(initialPublished);
+  const [loading, setLoading] = useState(false);
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
-  const [totalPostsCount, setTotalPostsCount] = useState(0);
+  const [totalPostsCount, setTotalPostsCount] = useState(initialPublished.length);
 
   // Fetch posts from API / fallback service
   useEffect(() => {

@@ -547,10 +547,11 @@ export const Navbar = ({ onOpenSearch }) => {
                       }}
                     >
                       {(NAV_DROPDOWN_ITEMS[item.id] || []).map((sub) => (
-                        <button
+                        <a
                           key={sub.label}
-                          type="button"
-                          onClick={() => {
+                          href={`/${item.id}`}
+                          onClick={(e) => {
+                            e.preventDefault();
                             try {
                               sessionStorage.setItem('atpl_nav_target', JSON.stringify({ view: item.id, target: sub.target }));
                             } catch {}
@@ -563,7 +564,7 @@ export const Navbar = ({ onOpenSearch }) => {
                             textAlign: 'left',
                             padding: '0.55rem 0.85rem',
                             borderRadius: '8px',
-                            border: 'none',
+                            textDecoration: 'none',
                             backgroundColor: 'transparent',
                             color: '#0f172a',
                             fontSize: '0.86rem',
@@ -572,6 +573,7 @@ export const Navbar = ({ onOpenSearch }) => {
                             display: 'flex',
                             alignItems: 'center',
                             justifyContent: 'space-between',
+                            boxSizing: 'border-box',
                             transition: 'background-color 0.15s ease, color 0.15s ease'
                           }}
                           onMouseEnter={(e) => {
@@ -585,7 +587,7 @@ export const Navbar = ({ onOpenSearch }) => {
                         >
                           <span>{sub.label}</span>
                           <ArrowRight size={13} opacity={0.6} />
-                        </button>
+                        </a>
                       ))}
                     </div>
                   )}

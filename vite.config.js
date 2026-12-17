@@ -34,7 +34,7 @@ const spaFallbackPlugin = () => ({
   }
 });
 
-export default defineConfig({
+export default defineConfig(({ isSsrBuild }) => ({
   plugins: [react(), spaFallbackPlugin()],
   server: {
     port: 5180,
@@ -54,8 +54,8 @@ export default defineConfig({
   },
   build: {
     target: 'esnext',
-    minify: 'terser',
-    terserOptions: {
+    minify: isSsrBuild ? false : 'terser',
+    terserOptions: isSsrBuild ? undefined : {
       compress: {
         drop_console: true,
         drop_debugger: true,
@@ -68,7 +68,7 @@ export default defineConfig({
     },
     cssMinify: true,
     chunkSizeWarningLimit: 600,
-    rollupOptions: {
+    rollupOptions: isSsrBuild ? {} : {
       output: {
         manualChunks: {
           'vendor-react': ['react', 'react-dom'],
@@ -78,4 +78,4 @@ export default defineConfig({
       }
     }
   }
-});
+}));

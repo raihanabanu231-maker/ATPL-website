@@ -32,7 +32,16 @@ const normalizeView = (target) => {
   return 'home';
 };
 
-const parseRouteFromURL = () => {
+const parseRouteFromURL = (initialPath = null) => {
+  if (typeof initialPath === 'string') {
+    const target = initialPath.replace(/^\/+|\/+$/g, '');
+    const parts = target.split('/').filter(Boolean);
+    if (parts[0] === 'insights') {
+      const slug = parts[1] || null;
+      return slug ? { view: 'insight-detail', slug } : { view: 'insights', slug: null };
+    }
+    return { view: normalizeView(target), slug: null };
+  }
   if (typeof window === 'undefined') return { view: 'home', slug: null };
   try {
     const rawPath = (window.location.pathname || '').replace(/^\/+|\/+$/g, '');
@@ -72,8 +81,8 @@ const parseRouteFromURL = () => {
   }
 };
 
-export const AppProvider = ({ children }) => {
-  const initialRoute = parseRouteFromURL();
+export const AppProvider = ({ children, initialPath = null }) => {
+  const initialRoute = parseRouteFromURL(initialPath);
   // Navigation View State initialized from URL
   const [currentView, setCurrentViewState] = useState(initialRoute.view);
   const [currentInsightSlug, setCurrentInsightSlug] = useState(initialRoute.slug);
