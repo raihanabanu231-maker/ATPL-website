@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { useApp } from '../context/AppContext';
+import { Editable } from '../components/editor/Editable';
 import { FactoryBlueprintMap } from '../components/sections/FactoryBlueprintMap';
 import { ExplorePlatformsSection } from '../components/sections/ExplorePlatformsSection';
 import { AuthenticClientsMarquee } from '../components/shared/ClientBrandLogos';
@@ -180,7 +181,7 @@ export const HomeView = () => {
                   boxShadow: '0 1px 3px rgba(0, 113, 186, 0.08)'
                 }}>
                   <span style={{ width: '7px', height: '7px', borderRadius: '50%', backgroundColor: '#E85874', boxShadow: '0 0 6px rgba(232, 88, 116, 0.8)' }} />
-                  <span>ISO 9001:2015 Certified • Smart Factory &amp; AIDC</span>
+                  <Editable id="home.hero.badge">ISO 9001:2015 Certified • Smart Factory &amp; AIDC</Editable>
                 </span>
               </div>
 
@@ -199,7 +200,7 @@ export const HomeView = () => {
                   fontFamily: 'var(--font-display)'
                 }}
               >
-                Factory Automation Built for <span style={{ color: '#0071ba', background: 'linear-gradient(135deg, #0071ba 0%, #0284c7 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>Real Shop Floors.</span>
+                <Editable id="home.hero.title">Factory Automation Built for</Editable>{' '}<Editable id="home.hero.title2" style={{ color: '#0071ba', background: 'linear-gradient(135deg, #0071ba 0%, #0284c7 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>Real Shop Floors.</Editable>
               </motion.h1>
 
               {/* Sub-headline */}
@@ -215,7 +216,7 @@ export const HomeView = () => {
                   marginBottom: 'clamp(1rem, 2.2vh, 1.75rem)'
                 }}
               >
-                Warehouse software, RFID portals, and machine vision integrated directly with SAP and Oracle ERP.
+                <Editable id="home.hero.sub" multiline>Warehouse software, RFID portals, and machine vision integrated directly with SAP and Oracle ERP.</Editable>
               </motion.p>
 
               {/* Action CTAs: Clean side-by-side Primary + Secondary */}

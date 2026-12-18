@@ -55,263 +55,33 @@ const findMatchingProduct = (list, query) => {
  * - Hardware-only or Software-only mode: shows only that category's products directly.
  */
 const ProductMultiDropdown = ({
-  isHardwareOnly,
   isSoftwareOnly,
-  productGroup,
   selectedProduct,
   onSelect,
   fieldStyle
 }) => {
-  const [open, setOpen] = useState(false);
-  const [activeSubmenu, setActiveSubmenu] = useState(productGroup || 'hardware');
-  const wrapRef = useRef(null);
-
-  useEffect(() => {
-    setActiveSubmenu(productGroup || 'hardware');
-  }, [productGroup]);
-
-  useEffect(() => {
-    if (!open) return undefined;
-    const onDocClick = (e) => {
-      if (wrapRef.current && !wrapRef.current.contains(e.target)) {
-        setOpen(false);
-      }
-    };
-    document.addEventListener('mousedown', onDocClick);
-    return () => document.removeEventListener('mousedown', onDocClick);
-  }, [open]);
-
-  const directList = isHardwareOnly ? HARDWARE_PRODUCTS : SOFTWARE_PRODUCTS;
-  const subList = activeSubmenu === 'software' ? SOFTWARE_PRODUCTS : HARDWARE_PRODUCTS;
+  const grp = isSoftwareOnly ? 'software' : 'hardware';
+  const list = isSoftwareOnly ? SOFTWARE_PRODUCTS : HARDWARE_PRODUCTS;
+  const placeholder = isSoftwareOnly ? 'Select a software product...' : 'Select a hardware product...';
 
   return (
-    <div ref={wrapRef} style={{ position: 'relative' }}>
-      <button
-        type="button"
-        id="enquiry-product"
-        aria-haspopup="listbox"
-        aria-expanded={open}
-        onClick={() => setOpen((o) => !o)}
-        style={{
-          ...fieldStyle,
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          gap: '0.5rem',
-          textAlign: 'left',
-          cursor: 'pointer',
-          borderColor: open ? '#0071ba' : '#cbd5e1',
-          boxShadow: open ? '0 0 0 3px rgba(0, 113, 186, 0.12)' : 'none'
-        }}
-      >
-        <span style={{
-          overflow: 'hidden',
-          textOverflow: 'ellipsis',
-          whiteSpace: 'nowrap',
-          color: selectedProduct ? '#0f172a' : '#64748b'
-        }}>
-          {selectedProduct || (
-            isHardwareOnly
-              ? 'Select a hardware product...'
-              : isSoftwareOnly
-              ? 'Select a software product...'
-              : 'Select a product (Hardware / Software)...'
-          )}
-        </span>
-        <ChevronDown
-          size={16}
-          color="#475569"
-          style={{
-            flexShrink: 0,
-            transform: open ? 'rotate(180deg)' : 'none',
-            transition: 'transform 0.16s ease'
-          }}
-        />
-      </button>
-
-      {open && (isHardwareOnly || isSoftwareOnly) && (
-        <div
-          role="listbox"
-          style={{
-            position: 'absolute',
-            top: 'calc(100% + 6px)',
-            left: 0,
-            right: 0,
-            maxHeight: '230px',
-            overflowY: 'auto',
-            backgroundColor: '#ffffff',
-            border: '1px solid #e2e8f0',
-            borderRadius: '12px',
-            boxShadow: '0 14px 34px rgba(15, 23, 42, 0.16)',
-            padding: '0.35rem',
-            zIndex: 50
-          }}
-        >
-          {directList.map((item) => {
-            const isSel = selectedProduct === item;
-            return (
-              <button
-                key={item}
-                type="button"
-                onClick={() => {
-                  onSelect(isHardwareOnly ? 'hardware' : 'software', item);
-                  setOpen(false);
-                }}
-                style={{
-                  width: '100%',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  gap: '0.5rem',
-                  padding: '0.5rem 0.7rem',
-                  borderRadius: '8px',
-                  border: 'none',
-                  backgroundColor: isSel ? '#eff6ff' : 'transparent',
-                  color: isSel ? '#0071ba' : '#0f172a',
-                  fontSize: '0.84rem',
-                  fontWeight: isSel ? 700 : 500,
-                  textAlign: 'left',
-                  cursor: 'pointer'
-                }}
-              >
-                <span>{item}</span>
-                {isSel && <Check size={14} color="#0071ba" style={{ flexShrink: 0 }} />}
-              </button>
-            );
-          })}
-        </div>
-      )}
-
-      {open && !isHardwareOnly && !isSoftwareOnly && (
-        <div
-          className="atpl-multilevel-menu"
-          style={{
-            position: 'absolute',
-            top: 'calc(100% + 6px)',
-            left: 0,
-            display: 'flex',
-            alignItems: 'flex-start',
-            gap: '6px',
-            zIndex: 60
-          }}
-        >
-          <style>{`
-            @media (max-width: 600px) {
-              .atpl-multilevel-menu {
-                flex-direction: column !important;
-                right: 0 !important;
-              }
-              .atpl-multilevel-l1, .atpl-multilevel-l2 {
-                width: 100% !important;
-                min-width: 0 !important;
-              }
-            }
-          `}</style>
-
-          {/* Level 1: Hardware / Software */}
-          <div
-            className="atpl-multilevel-l1"
-            style={{
-              minWidth: '155px',
-              backgroundColor: '#ffffff',
-              border: '1px solid #e2e8f0',
-              borderRadius: '12px',
-              boxShadow: '0 14px 34px rgba(15, 23, 42, 0.16)',
-              padding: '0.35rem',
-              display: 'flex',
-              flexDirection: 'column',
-              gap: '2px'
-            }}
-          >
-            {[
-              { id: 'hardware', label: 'Hardware', Icon: Cpu },
-              { id: 'software', label: 'Software', Icon: Layers }
-            ].map(({ id, label, Icon }) => {
-              const active = activeSubmenu === id;
-              return (
-                <button
-                  key={id}
-                  type="button"
-                  onMouseEnter={() => setActiveSubmenu(id)}
-                  onClick={() => setActiveSubmenu(id)}
-                  style={{
-                    width: '100%',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    gap: '0.5rem',
-                    padding: '0.55rem 0.7rem',
-                    borderRadius: '8px',
-                    border: 'none',
-                    backgroundColor: active ? '#eff6ff' : 'transparent',
-                    color: active ? '#0071ba' : '#0f172a',
-                    fontSize: '0.86rem',
-                    fontWeight: 700,
-                    cursor: 'pointer'
-                  }}
-                >
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem' }}>
-                    <Icon size={15} />
-                    <span>{label}</span>
-                  </span>
-                  <ChevronRight size={14} />
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Level 2: Products for hovered/clicked category */}
-          <div
-            className="atpl-multilevel-l2"
-            role="listbox"
-            style={{
-              minWidth: '240px',
-              maxWidth: '280px',
-              maxHeight: '220px',
-              overflowY: 'auto',
-              backgroundColor: '#ffffff',
-              border: '1px solid #e2e8f0',
-              borderRadius: '12px',
-              boxShadow: '0 14px 34px rgba(15, 23, 42, 0.16)',
-              padding: '0.35rem'
-            }}
-          >
-            {subList.map((item) => {
-              const isSel = selectedProduct === item;
-              return (
-                <button
-                  key={item}
-                  type="button"
-                  onClick={() => {
-                    onSelect(activeSubmenu, item);
-                    setOpen(false);
-                  }}
-                  style={{
-                    width: '100%',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    gap: '0.5rem',
-                    padding: '0.48rem 0.7rem',
-                    borderRadius: '8px',
-                    border: 'none',
-                    backgroundColor: isSel ? '#eff6ff' : 'transparent',
-                    color: isSel ? '#0071ba' : '#0f172a',
-                    fontSize: '0.82rem',
-                    fontWeight: isSel ? 700 : 500,
-                    textAlign: 'left',
-                    cursor: 'pointer'
-                  }}
-                >
-                  <span>{item}</span>
-                  {isSel && <Check size={14} color="#0071ba" style={{ flexShrink: 0 }} />}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      )}
-    </div>
+    <select
+      id="enquiry-product"
+      value={selectedProduct || ''}
+      onChange={(e) => onSelect(grp, e.target.value)}
+      style={{
+        ...fieldStyle,
+        cursor: 'pointer',
+        color: selectedProduct ? '#0f172a' : '#64748b'
+      }}
+    >
+      <option value="">{placeholder}</option>
+      {list.map((item) => (
+        <option key={item} value={item} style={{ color: '#0f172a' }}>
+          {item}
+        </option>
+      ))}
+    </select>
   );
 };
 
@@ -709,27 +479,71 @@ export const LeadModal = () => {
                 </div>
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '0.9rem' }}>
-                <div>
-                  <label htmlFor="enquiry-product" style={labelStyle}>
-                    {isHardwareOnly
-                      ? 'Hardware Product'
-                      : isSoftwareOnly
-                      ? 'Software Product'
-                      : 'Our Products'}
-                  </label>
-                  <ProductMultiDropdown
-                    isHardwareOnly={isHardwareOnly}
-                    isSoftwareOnly={isSoftwareOnly}
-                    productGroup={productGroup}
-                    selectedProduct={formData.product}
-                    fieldStyle={fieldStyle}
-                    onSelect={(grp, item) => {
-                      setProductGroup(grp);
-                      setFormData((prev) => ({ ...prev, product: item }));
-                    }}
-                  />
+              {!isHardwareOnly && !isSoftwareOnly ? (
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '0.9rem' }}>
+                  <div>
+                    <label htmlFor="enquiry-category" style={labelStyle}>
+                      Our Products
+                    </label>
+                    <select
+                      id="enquiry-category"
+                      value={productGroup || 'hardware'}
+                      onChange={(e) => {
+                        const grp = e.target.value;
+                        setProductGroup(grp);
+                        setFormData((prev) => ({ ...prev, product: '' }));
+                      }}
+                      onFocus={onFocus}
+                      onBlur={onBlur}
+                      style={{
+                        ...fieldStyle,
+                        cursor: 'pointer',
+                        color: '#0f172a'
+                      }}
+                    >
+                      <option value="hardware">Hardware</option>
+                      <option value="software">Software</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label htmlFor="enquiry-product" style={labelStyle}>
+                      {productGroup === 'software' ? 'Software Product' : 'Hardware Product'}
+                    </label>
+                    <ProductMultiDropdown
+                      isHardwareOnly={productGroup !== 'software'}
+                      isSoftwareOnly={productGroup === 'software'}
+                      productGroup={productGroup || 'hardware'}
+                      selectedProduct={formData.product}
+                      fieldStyle={fieldStyle}
+                      onSelect={(grp, item) => {
+                        setProductGroup(grp);
+                        setFormData((prev) => ({ ...prev, product: item }));
+                      }}
+                    />
+                  </div>
                 </div>
+              ) : null}
+
+              <div style={{ display: 'grid', gridTemplateColumns: isHardwareOnly || isSoftwareOnly ? 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))' : '1fr', gap: '0.9rem' }}>
+                {(isHardwareOnly || isSoftwareOnly) && (
+                  <div>
+                    <label htmlFor="enquiry-product" style={labelStyle}>
+                      {isHardwareOnly ? 'Hardware Product' : 'Software Product'}
+                    </label>
+                    <ProductMultiDropdown
+                      isHardwareOnly={isHardwareOnly}
+                      isSoftwareOnly={isSoftwareOnly}
+                      productGroup={productGroup}
+                      selectedProduct={formData.product}
+                      fieldStyle={fieldStyle}
+                      onSelect={(grp, item) => {
+                        setProductGroup(grp);
+                        setFormData((prev) => ({ ...prev, product: item }));
+                      }}
+                    />
+                  </div>
+                )}
                 <div>
                   <label htmlFor="enquiry-location" style={labelStyle}>City / Location</label>
                   <input

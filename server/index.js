@@ -3,6 +3,10 @@ import cors from 'cors';
 import crypto from 'crypto';
 import dotenv from 'dotenv';
 import { registerHardwareRoutes } from './hardwareRoutes.js';
+import { registerContentRoutes } from './contentRoutes.js';
+import { registerSoftwareRoutes } from './softwareRoutes.js';
+import { registerMediaRoutes } from './mediaRoutes.js';
+import { registerSeoRoutes } from './seoRoutes.js';
 import { neon } from '@neondatabase/serverless';
 import { INITIAL_INSIGHTS_POSTS } from '../src/data/seedInsightsPosts.js';
 
@@ -593,6 +597,10 @@ app.post('/api/insights/seed', verifyAdminAuth, async (req, res) => {
 
 // Start Server
 registerHardwareRoutes(app, { sql, verifyAdminAuth });
+registerContentRoutes(app, { sql, verifyAdminAuth });
+registerSoftwareRoutes(app, { sql, verifyAdminAuth });
+registerMediaRoutes(app, { verifyAdminAuth });
+registerSeoRoutes(app, { sql, verifyAdminAuth });
 
 app.listen(PORT, () => {
   console.log(`🚀 ATPL Insights Express API server listening on http://localhost:${PORT}`);

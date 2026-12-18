@@ -1,4 +1,5 @@
 import React, { useState, useRef, useMemo, useEffect } from 'react';
+import { fetchPublicHardware, normalizeCustomProduct } from '../../services/hardwareService';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useApp } from '../../context/AppContext';
 import { ArrowRight, Maximize2, X, Search } from 'lucide-react';
@@ -583,7 +584,7 @@ const TurntableVideoPlayer = ({
 
   const posterUrl = useMemo(() => {
     if (poster) return poster;
-    if (!src) return '';
+    if (!src || !src.startsWith('/assets/videos/')) return '';
     return src.replace('/assets/videos/', '/assets/videos/posters/').replace(/\.mp4$/, '.jpg');
   }, [poster, src]);
 
@@ -674,7 +675,7 @@ const TurntableVideoPlayer = ({
     };
   }, [inView, inModal, instanceId]);
 
-  const shouldMountVideo = inView && hasSlot;
+  const shouldMountVideo = inView && hasSlot && Boolean(src);
 
   // Video playback lifecycle
   useEffect(() => {
@@ -802,6 +803,12 @@ export const HardwareVideoMatrixGrid = ({
   const [searchQuery, setSearchQuery] = useState('');
   const [playbackSpeed] = useState(1);
   const [activeModalProduct, setActiveModalProduct] = useState(null);
+  const [customProducts, setCustomProducts] = useState([]);
+  useEffect(() => {
+    let live = true;
+    fetchPublicHardware().then((list) => { if (live) setCustomProducts(list.map(normalizeCustomProduct)); });
+    return () => { live = false; };
+  }, []);
 
   useEffect(() => {
     const applyTarget = (target) => {
@@ -849,7 +856,7 @@ export const HardwareVideoMatrixGrid = ({
 
   const filteredProducts = useMemo(() => {
     const q = searchQuery.toLowerCase();
-    return ALL_HARDWARE_VIDEO_PRODUCTS.filter((item) => {
+    return [...ALL_HARDWARE_VIDEO_PRODUCTS, ...customProducts].filter((item) => {
       const matchesCat = selectedCategory === 'all' || item.category === selectedCategory;
       const matchesSearch =
         !q ||
@@ -859,7 +866,7 @@ export const HardwareVideoMatrixGrid = ({
         item.tags.some((t) => t.toLowerCase().includes(q));
       return matchesCat && matchesSearch;
     });
-  }, [selectedCategory, searchQuery]);
+  }, [selectedCategory, searchQuery, customProducts]);
 
   return (
     <div id="hardware-360-matrix" style={{ marginTop: '0.5rem', marginBottom: '4rem', position: 'relative' }}>
@@ -1145,6 +1152,7 @@ export const HardwareVideoMatrixGrid = ({
 
                     <TurntableVideoPlayer
                       src={product.videoUrl}
+                      poster={product.imageUrl || undefined}
                       playbackSpeed={playbackSpeed}
                       title={product.title}
                     />
@@ -1340,6 +1348,7 @@ export const HardwareVideoMatrixGrid = ({
                   }}>
                     <TurntableVideoPlayer
                       src={activeModalProduct.videoUrl}
+                      poster={activeModalProduct.imageUrl || undefined}
                       playbackSpeed={playbackSpeed}
                       inModal={true}
                       title={activeModalProduct.title}

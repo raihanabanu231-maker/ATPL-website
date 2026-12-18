@@ -1,244 +1,113 @@
 import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
+import { useContent } from '../editor/ContentContext';
 import {
-  Globe,
-  ArrowLeft,
-  LogOut,
-  Save,
-  ExternalLink,
-  ShieldCheck,
-  FileText,
-  Sliders,
-  Sparkles,
-  Cpu
+  LayoutDashboard, Pencil, Code2, Cpu, FileText, Search, Inbox, Image as ImageIcon, Settings, LogOut, Menu, X, ExternalLink, Construction
 } from 'lucide-react';
 import { AdminSEOManager } from './AdminSEOManager';
 import { AdminInsightsManager } from './AdminInsightsManager';
 import { AdminHardwareManager } from './AdminHardwareManager';
+import { AdminSoftwareManager } from './AdminSoftwareManager';
+import { AdminMediaLibrary } from './AdminMediaLibrary';
+import { AdminDashboard } from './AdminDashboard';
+import { PageHeader, EmptyState, Card, T } from './ui/AdminUI';
+
+const NAV = [
+  { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
+  { id: 'edit', label: 'Edit Website', icon: Pencil, action: true },
+  { group: 'Products' },
+  { id: 'software', label: 'Software', icon: Code2 },
+  { id: 'hardware', label: 'Hardware', icon: Cpu },
+  { group: 'Content' },
+  { id: 'articles', label: 'Articles', icon: FileText },
+  { id: 'seo', label: 'SEO & Keywords', icon: Search },
+  { id: 'media', label: 'Media', icon: ImageIcon },
+  { group: 'Business' },
+  { id: 'enquiries', label: 'Enquiries', icon: Inbox, soon: true },
+  { id: 'settings', label: 'Settings', icon: Settings, soon: true }
+];
+
+const SOON_TEXT = {
+  software: 'Add, edit, hide and delete software products with images, just like hardware.',
+  media: 'One place for every image and video you have uploaded.',
+  enquiries: 'See contact-form messages, leads and newsletter sign-ups, and download them as Excel.',
+  settings: 'Change phone, email, address, logo, brand colours and your admin password.'
+};
 
 export const AdminLayout = () => {
-  const {
-    setCurrentView,
-    authSession,
-    logoutAdmin,
-    addToast
-  } = useApp();
+  const { setCurrentView, authSession, logoutAdmin } = useApp();
+  const { setEditMode } = useContent();
+  const [section, setSection] = useState('dashboard');
+  const [menuOpen, setMenuOpen] = useState(false);
 
-  const [activeTab, setActiveTab] = useState('insights'); // 'insights' | 'seo'
+  const editWebsite = () => { setCurrentView('home'); setTimeout(() => setEditMode(true), 0); };
+  const goTo = (id) => { setSection(id); setMenuOpen(false); };
+  const current = NAV.find((n) => n.id === section);
 
-  const handleSaveNotification = () => {
-    addToast('SEO Saved', 'All page titles, meta descriptions, and keywords are live across the site.', 'success');
+  const renderSection = () => {
+    switch (section) {
+      case 'dashboard': return <AdminDashboard goTo={goTo} editWebsite={editWebsite} />;
+      case 'software': return <AdminSoftwareManager />;
+      case 'hardware': return <AdminHardwareManager />;
+      case 'media': return <AdminMediaLibrary />;
+      case 'articles': return <AdminInsightsManager />;
+      case 'seo': return <AdminSEOManager />;
+      default:
+        return (
+          <>
+            <PageHeader title={current?.label} />
+            <Card><EmptyState icon={Construction} title="Coming in the next step" text={SOON_TEXT[section]} /></Card>
+          </>
+        );
+    }
   };
 
   return (
-    <div style={{ minHeight: '100vh', background: '#040812', display: 'flex', flexDirection: 'column' }}>
+    <div className="adm-shell" style={{ minHeight: '100vh', background: T.bg, color: T.text, display: 'flex' }}>
+      <style>{`
+        .adm-side { width: 250px; flex-shrink: 0; background: ${T.panel2}; border-right: 1px solid ${T.line}; display: flex; flex-direction: column; position: sticky; top: 0; height: 100vh; }
+        .adm-top { display: none; }
+        .adm-navbtn { display: flex; align-items: center; gap: 0.7rem; width: 100%; border: 0; background: transparent; color: ${T.muted}; padding: 0.7rem 0.9rem; border-radius: 10px; font: inherit; font-weight: 600; font-size: 0.95rem; cursor: pointer; text-align: left; min-height: 44px; }
+        .adm-navbtn:hover { background: rgba(148,163,184,0.1); color: ${T.text}; }
+        .adm-navbtn.on { background: ${T.blue}; color: #fff; }
+        @media (max-width: 900px) {
+          .adm-side { position: fixed; z-index: 2000; left: 0; top: 0; transform: translateX(-100%); transition: transform .2s; }
+          .adm-side.open { transform: none; }
+          .adm-top { display: flex; }
+          .adm-main { padding: 1rem !important; }
+        }
+      `}</style>
 
-      {/* Clean, Focused Admin Header */}
-      <header style={{
-        height: '66px',
-        background: 'rgba(9, 16, 30, 0.96)',
-        borderBottom: '1px solid var(--border-glass-strong, rgba(255, 255, 255, 0.08))',
-        backdropFilter: 'blur(16px)',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        padding: '0 1.75rem',
-        position: 'sticky',
-        top: 0,
-        zIndex: 1000
-      }}>
-        {/* Left: Return to Public Website & Brand */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '1.25rem' }}>
-          <button
-            onClick={() => setCurrentView('home')}
-            className="btn btn-secondary btn-sm"
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '0.45rem',
-              padding: '0.45rem 0.85rem',
-              fontWeight: 600,
-              fontSize: '0.82rem'
-            }}
-            title="Return to Public Website"
-          >
-            <ArrowLeft size={16} />
-            <span>← Back to Public Site</span>
-          </button>
-
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-            <div style={{
-              width: '36px',
-              height: '36px',
-              borderRadius: '9px',
-              background: 'linear-gradient(135deg, #00f0ff 0%, #0072ff 100%)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              boxShadow: '0 0 15px rgba(0, 240, 255, 0.4)'
-            }}>
-              <Globe size={20} color="#040914" />
-            </div>
-            <div>
-              <div style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: '1.05rem', color: '#ffffff', lineHeight: 1.2 }}>
-                ATPL CONTROL CENTER
-              </div>
-              <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.66rem', color: '#00f0ff', letterSpacing: '0.06em' }}>
-                ENTERPRISE CMS &amp; SEO PORTAL
-              </div>
-            </div>
-          </div>
+      <aside className={`adm-side ${menuOpen ? 'open' : ''}`}>
+        <div style={{ padding: '1.25rem 1.1rem 0.75rem' }}>
+          <div style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: '1.1rem' }}>ATPL Admin</div>
+          <div style={{ color: T.muted, fontSize: '0.78rem', marginTop: 2 }}>{authSession?.email || 'Administrator'}</div>
         </div>
-
-        {/* Center: Admin Module Switcher */}
-        <div style={{
-          display: 'flex',
-          background: 'rgba(15, 23, 42, 0.8)',
-          border: '1px solid rgba(0, 240, 255, 0.25)',
-          borderRadius: '10px',
-          padding: '3px'
-        }}>
-          <button
-            onClick={() => setActiveTab('insights')}
-            style={{
-              background: activeTab === 'insights' ? 'linear-gradient(135deg, #0071ba 0%, #00f0ff 100%)' : 'transparent',
-              color: activeTab === 'insights' ? '#040812' : '#94a3b8',
-              fontWeight: activeTab === 'insights' ? 800 : 600,
-              border: 'none',
-              padding: '0.45rem 1.1rem',
-              borderRadius: '8px',
-              fontSize: '0.82rem',
-              cursor: 'pointer',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '0.4rem',
-              transition: 'all 0.2s ease'
-            }}
-          >
-            <FileText size={15} />
-            <span>Insights &amp; Articles</span>
-          </button>
-
-          <button
-            onClick={() => setActiveTab('hardware')}
-            style={{
-              background: activeTab === 'hardware' ? 'linear-gradient(135deg, #0071ba 0%, #00f0ff 100%)' : 'transparent',
-              color: activeTab === 'hardware' ? '#040812' : '#94a3b8',
-              fontWeight: activeTab === 'hardware' ? 800 : 600,
-              border: 'none',
-              padding: '0.45rem 1.1rem',
-              borderRadius: '8px',
-              fontSize: '0.82rem',
-              cursor: 'pointer',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '0.4rem',
-              transition: 'all 0.2s ease'
-            }}
-          >
-            <Cpu size={15} />
-            <span>Hardware</span>
-          </button>
-
-          <button
-            onClick={() => setActiveTab('seo')}
-            style={{
-              background: activeTab === 'seo' ? 'linear-gradient(135deg, #0071ba 0%, #00f0ff 100%)' : 'transparent',
-              color: activeTab === 'seo' ? '#040812' : '#94a3b8',
-              fontWeight: activeTab === 'seo' ? 800 : 600,
-              border: 'none',
-              padding: '0.45rem 1.1rem',
-              borderRadius: '8px',
-              fontSize: '0.82rem',
-              cursor: 'pointer',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '0.4rem',
-              transition: 'all 0.2s ease'
-            }}
-          >
-            <Sliders size={15} />
-            <span>SEO &amp; Keywords</span>
-          </button>
-        </div>
-
-        {/* Right: Actions & User Info */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem' }}>
-
-          <div style={{
-            display: 'none',
-            alignItems: 'center',
-            gap: '0.5rem',
-            background: 'rgba(16, 185, 129, 0.08)',
-            border: '1px solid rgba(16, 185, 129, 0.3)',
-            borderRadius: '20px',
-            padding: '0.3rem 0.8rem',
-            fontFamily: 'var(--font-mono)',
-            fontSize: '0.72rem',
-            color: '#34d399'
-          }} className="admin-status-pill">
-            <style>{`
-              @media (min-width: 768px) {
-                .admin-status-pill { display: flex !important; }
-              }
-            `}</style>
-            <span className="pulse-dot"></span>
-            <span>LIVE SYNC ACTIVE</span>
-          </div>
-
-          {activeTab === 'seo' && (
-            <button
-              onClick={handleSaveNotification}
-              className="btn btn-cyan btn-sm"
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '0.45rem',
-                fontWeight: 700,
-                padding: '0.45rem 0.9rem',
-                fontSize: '0.82rem'
-              }}
-              title="Publish current SEO changes"
-            >
-              <Save size={15} />
-              <span>Save All</span>
+        <nav style={{ flex: 1, overflowY: 'auto', padding: '0.5rem 0.7rem' }} aria-label="Admin menu">
+          {NAV.map((n, i) => n.group ? (
+            <div key={i} style={{ color: '#64748b', fontSize: '0.7rem', fontWeight: 800, letterSpacing: '0.08em', textTransform: 'uppercase', padding: '1rem 0.9rem 0.35rem' }}>{n.group}</div>
+          ) : (
+            <button key={n.id} className={`adm-navbtn ${section === n.id ? 'on' : ''}`} onClick={() => (n.action ? editWebsite() : goTo(n.id))}>
+              <n.icon size={18} /><span style={{ flex: 1 }}>{n.label}</span>
+              {n.soon && <span style={{ fontSize: '0.62rem', fontWeight: 800, color: T.amber }}>SOON</span>}
             </button>
-          )}
-
-          {/* User / Sign Out */}
-          <button
-            onClick={logoutAdmin}
-            className="btn btn-secondary btn-sm"
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '0.35rem',
-              color: '#94a3b8',
-              padding: '0.45rem 0.75rem',
-              fontSize: '0.82rem'
-            }}
-            title="Log out of Admin"
-          >
-            <LogOut size={14} />
-            <span>Exit</span>
-          </button>
-
+          ))}
+        </nav>
+        <div style={{ padding: '0.7rem', borderTop: `1px solid ${T.line}` }}>
+          <button className="adm-navbtn" onClick={() => setCurrentView('home')}><ExternalLink size={18} />View website</button>
+          <button className="adm-navbtn" onClick={logoutAdmin}><LogOut size={18} />Log out</button>
         </div>
-      </header>
+      </aside>
 
-      {/* Main Admin Workspace */}
-      <main style={{
-        flex: 1,
-        padding: '1.75rem 2rem',
-        overflowY: 'auto',
-        maxWidth: '1600px',
-        width: '100%',
-        margin: '0 auto',
-        boxSizing: 'border-box'
-      }}>
-        {activeTab === 'insights' ? <AdminInsightsManager /> : activeTab === 'hardware' ? <AdminHardwareManager /> : <AdminSEOManager />}
-      </main>
-
+      <div style={{ flex: 1, minWidth: 0 }}>
+        <div className="adm-top" style={{ alignItems: 'center', gap: '0.75rem', padding: '0.75rem 1rem', borderBottom: `1px solid ${T.line}`, background: T.panel2, position: 'sticky', top: 0, zIndex: 1500 }}>
+          <button onClick={() => setMenuOpen((v) => !v)} aria-label="Menu" style={{ background: 'none', border: 0, color: T.text, cursor: 'pointer' }}>{menuOpen ? <X size={24} /> : <Menu size={24} />}</button>
+          <strong>ATPL Admin</strong>
+        </div>
+        <main className="adm-main" style={{ padding: '2rem 2.25rem', maxWidth: 1400, margin: '0 auto', boxSizing: 'border-box' }}>
+          {renderSection()}
+        </main>
+      </div>
     </div>
   );
 };

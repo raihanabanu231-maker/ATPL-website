@@ -12,6 +12,8 @@ import { GlobalScrollProgress } from './components/ui/global-scroll-progress';
 import { SmoothScrollProvider } from './components/layout/SmoothScrollProvider';
 import { ROUTE_LOADERS } from './utils/routePreload';
 import { Toaster } from 'sonner';
+import { ContentProvider } from './components/editor/ContentContext';
+import { EditBar } from './components/editor/EditBar';
 import { motion, AnimatePresence } from 'framer-motion';
 
 // Code-split interactive modals to keep initial bundle lean
@@ -286,8 +288,11 @@ const MainAppContent = () => {
 export default function App({ initialPath = null } = {}) {
   return (
     <AppProvider initialPath={initialPath}>
-      <Toaster position="top-right" richColors theme="light" closeButton />
-      <MainAppContent />
+      <ContentProvider>
+        <Toaster position="top-right" richColors theme="light" closeButton />
+        <MainAppContent />
+        <EditBar />
+      </ContentProvider>
     </AppProvider>
   );
 }

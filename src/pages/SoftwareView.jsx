@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { useApp } from '../context/AppContext';
 import { MagneticButton } from '../components/ui/magnetic-button';
+import { fetchPublicSoftware } from '../services/softwareService';
 import { ProductOrbitShowcase } from '../components/ui/product-orbit-showcase';
 import {
   CheckCircle2,
@@ -13,6 +14,12 @@ import {
 export const SoftwareView = () => {
   const { openDemoModal } = useApp();
   const [selectedSpecProduct, setSelectedSpecProduct] = useState(null);
+  const [customSoftware, setCustomSoftware] = useState([]);
+  useEffect(() => {
+    let live = true;
+    fetchPublicSoftware().then((l) => { if (live) setCustomSoftware(l); });
+    return () => { live = false; };
+  }, []);
 
   useEffect(() => {
     if (!selectedSpecProduct) return undefined;
@@ -851,6 +858,37 @@ export const SoftwareView = () => {
           </div>
         );
       })()}
+
+
+      {customSoftware.length > 0 && (
+        <section id="more-software" style={{ maxWidth: 1200, margin: '0 auto', padding: '3rem 1.25rem' }}>
+          <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(1.6rem, 3vw, 2.2rem)', fontWeight: 900, color: '#0f172a', margin: '0 0 1.5rem' }}>More software from ATPL</h2>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '1.25rem' }}>
+            {customSoftware.map((sw) => (
+              <article key={sw.id} style={{ background: '#fff', border: '1px solid #e2e8f0', borderTop: `4px solid ${sw.accentColor || '#0071ba'}`, borderRadius: 14, overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
+                {sw.imageUrl && <img src={sw.imageUrl} alt={sw.name} loading="lazy" style={{ width: '100%', height: 190, objectFit: 'cover' }} />}
+                <div style={{ padding: '1.25rem', display: 'flex', flexDirection: 'column', gap: '0.6rem', flex: 1 }}>
+                  <h3 style={{ margin: 0, fontSize: '1.25rem', fontWeight: 800, color: '#0f172a' }}>{sw.name}</h3>
+                  {sw.tagline && <div style={{ color: sw.accentColor || '#0071ba', fontWeight: 700 }}>{sw.tagline}</div>}
+                  {sw.description && <p style={{ margin: 0, color: '#475569', lineHeight: 1.6 }}>{sw.description}</p>}
+                  {sw.features?.length > 0 && (
+                    <ul style={{ margin: 0, paddingLeft: '1.1rem', color: '#334155', lineHeight: 1.6 }}>
+                      {sw.features.map((f, i) => <li key={i}>{f}</li>)}
+                    </ul>
+                  )}
+                  <div style={{ marginTop: 'auto', display: 'flex', gap: '0.6rem', flexWrap: 'wrap', paddingTop: '0.6rem' }}>
+                    <button
+                      onClick={() => openDemoModal({ mode: 'software', product: sw.name, solution: sw.name, notes: `Inquiry for ${sw.name} from Software page` })}
+                      style={{ background: '#0071ba', color: '#fff', border: 0, borderRadius: 8, padding: '0.65rem 1.2rem', fontWeight: 800, cursor: 'pointer' }}
+                    >Enquiry Now</button>
+                    {sw.portalUrl && <a href={sw.portalUrl} target="_blank" rel="noopener noreferrer" style={{ background: '#2563eb', color: '#fff', borderRadius: 8, padding: '0.65rem 1.2rem', fontWeight: 800, textDecoration: 'none' }}>Free Trial</a>}
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
 
     </div>
   );

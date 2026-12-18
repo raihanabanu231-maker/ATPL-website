@@ -20,7 +20,6 @@ import {
   Clock,
   ShieldCheck
 } from 'lucide-react';
-import confetti from 'canvas-confetti';
 import contactHeroBg from '../assets/contact-hero-bg.jpg';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -307,10 +306,6 @@ export const ContactView = () => {
         setIsOfflineSaved(false);
       }
 
-      try {
-        confetti({ particleCount: 90, spread: 80, origin: { y: 0.6 } });
-      } catch (err) {}
-
       setIsSubmitting(false);
       setIsSuccess(true);
       setFormData({
@@ -561,7 +556,7 @@ export const ContactView = () => {
       {/* =====================================================================
           1. CLEAN CORPORATE HERO
          ===================================================================== */}
-      <section className="atpl-contact-hero" aria-label="Contact Archery Technocrats">
+      <section className="atpl-contact-hero" aria-label="Contact Us">
         <img
           src={contactHeroBg}
           alt=""
@@ -599,7 +594,7 @@ export const ContactView = () => {
               letterSpacing: '-0.025em'
             }}
           >
-            Contact <span style={{ color: ATPL_PALETTE.skyLight }}>Archery Technocrats</span>
+            Contact <span style={{ color: ATPL_PALETTE.skyLight }}>Us</span>
           </h1>
         </div>
       </section>
@@ -953,28 +948,6 @@ export const ContactView = () => {
                   referrerPolicy="no-referrer-when-downgrade"
                   allowFullScreen
                 />
-                <div
-                  style={{
-                    position: 'absolute',
-                    left: '14px',
-                    top: '14px',
-                    background: 'rgba(6, 19, 34, 0.9)',
-                    backdropFilter: 'blur(8px)',
-                    color: '#ffffff',
-                    padding: '0.45rem 0.9rem',
-                    borderRadius: '999px',
-                    fontSize: '0.78rem',
-                    fontWeight: 700,
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '0.45rem',
-                    border: '1px solid rgba(41, 166, 232, 0.45)',
-                    pointerEvents: 'none'
-                  }}
-                >
-                  <span style={{ width: '7px', height: '7px', borderRadius: '50%', backgroundColor: offices[activeOfficeIdx].accent }} />
-                  <span>{offices[activeOfficeIdx].shortName}</span>
-                </div>
                 <a
                   href={offices[activeOfficeIdx].mapUrl}
                   target="_blank"
