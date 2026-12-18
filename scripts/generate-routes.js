@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import { pathToFileURL } from 'url';
+import { SOFTWARE_CATALOG } from '../src/data/softwareCatalog.js';
 
 const BASE_URL = 'https://atplgroup.com';
 
@@ -118,7 +119,18 @@ const ROUTE_META = {
     description: 'Terms for using atplgroup.com, the website of Archery Technocrats Private Limited.',
     keywords: 'ATPL Terms & Conditions, Terms of Service',
     h1: 'Terms & Conditions'
-  }
+  },
+  ...Object.fromEntries(
+    SOFTWARE_CATALOG.map((sw) => [
+      `software/${sw.slug}`,
+      {
+        title: sw.metaTitle,
+        description: sw.metaDescription,
+        keywords: `${sw.name}, ${sw.category}, ATPL Software, ATPL Group`,
+        h1: sw.name
+      }
+    ])
+  )
 };
 
 const escapeHtml = (str) =>
@@ -287,10 +299,33 @@ const injectRouteSeo = (baseHtml, routeKey, renderedHtml) => {
         { '@type': 'SoftwareApplication', position: 5, name: 'Perfect Warehouse (WMS)', applicationCategory: 'BusinessApplication', operatingSystem: 'Web, Android', description: 'Scanner-guided picking, FIFO bin management, cycle counting, and SAP/Oracle ERP sync.' },
         { '@type': 'SoftwareApplication', position: 6, name: 'Perfect Trace', applicationCategory: 'BusinessApplication', operatingSystem: 'Web, Windows', description: '4-tier parent-child GS1 serialization and aggregation compliant with DGFT and US-FDA DSCSA.' },
         { '@type': 'SoftwareApplication', position: 7, name: 'Perfect PMS', applicationCategory: 'BusinessApplication', operatingSystem: 'Web, Windows', description: 'Automated production line integration, PLC synchronization, and dispatch reconciliation.' },
-        { '@type': 'SoftwareApplication', position: 8, name: 'Perfect Verifier', applicationCategory: 'BusinessApplication', operatingSystem: 'Web, Embedded', description: 'Inline machine vision pokayoke inspection and automated barcode grading.' }
+        { '@type': 'SoftwareApplication', position: 8, name: 'Perfect Verifier', applicationCategory: 'BusinessApplication', operatingSystem: 'Web, Embedded', description: 'Inline machine vision pokayoke inspection and automated barcode grading.' },
+        { '@type': 'SoftwareApplication', position: 9, name: 'Computer Vision System', applicationCategory: 'BusinessApplication', operatingSystem: 'Linux, Windows, Edge AI', description: 'AI/ML character engraving capture and real-time surface damage detection on moving conveyors.' }
       ]
     };
     out = out.replace(/<\/head>/i, `<script type="application/ld+json">${JSON.stringify(swSchema)}</script></head>`);
+  }
+  if (routeKey.startsWith('software/')) {
+    const swSlug = routeKey.replace(/^software\//, '');
+    const sw = SOFTWARE_CATALOG.find((item) => item.slug === swSlug);
+    if (sw) {
+      const appSchema = {
+        '@context': 'https://schema.org',
+        '@type': 'SoftwareApplication',
+        name: sw.name,
+        applicationCategory: 'BusinessApplication',
+        operatingSystem: 'Web, Android, Windows',
+        url: `${BASE_URL}/software/${sw.slug}`,
+        image: `${BASE_URL}${sw.image}`,
+        description: sw.metaDescription,
+        publisher: {
+          '@type': 'Organization',
+          name: 'Archery Technocrats Private Limited',
+          url: `${BASE_URL}/`
+        }
+      };
+      out = out.replace(/<\/head>/i, `<script type="application/ld+json">${JSON.stringify(appSchema)}</script></head>`);
+    }
   }
   out = injectPrerenderedBody(out, renderedHtml);
 

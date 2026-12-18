@@ -22,6 +22,7 @@ const SearchModal = lazy(() => import('./components/overlays/SearchModal').then(
 
 // Code-split non-home views with shared preloader map for instant hover prefetching
 const SoftwareView = lazy(() => ROUTE_LOADERS.software().then(m => ({ default: m.SoftwareView })));
+const SoftwareDetailView = lazy(() => ROUTE_LOADERS['software-detail']().then(m => ({ default: m.SoftwareDetailView })));
 const HardwareView = lazy(() => ROUTE_LOADERS.hardware().then(m => ({ default: m.HardwareView })));
 const PartnersView = lazy(() => ROUTE_LOADERS.partners().then(m => ({ default: m.PartnersView })));
 const DigitalTwinDemosView = lazy(() => ROUTE_LOADERS.demos().then(m => ({ default: m.DigitalTwinDemosView })));
@@ -156,6 +157,8 @@ const MainAppContent = () => {
         return <Factory3DView />;
       case 'software':
         return <SoftwareView />;
+      case 'software-detail':
+        return <SoftwareDetailView />;
       case 'hardware':
         return <HardwareView />;
       case 'partners':

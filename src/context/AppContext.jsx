@@ -15,6 +15,7 @@ const normalizeView = (target) => {
   if (clean === 'admin' || clean.startsWith('admin') || clean === 'cms' || clean === 'control') return 'admin';
   if (['demos', 'simulator', '3d-demos', 'digital-twin', 'live-demos', 'twin-demos', '3d-simulator'].includes(clean)) return 'demos';
   if (['factory-3d', 'factory-tour', 'factory', 'twin', 'tour', '3d', 'robot-tour', 'digitaltwin'].includes(clean)) return 'demos';
+  if (clean.startsWith('software/')) return 'software-detail';
   if (['software', 'wms', 'trace', 'vision', 'mdm', 'pms', 'apps', 'products', 'product'].includes(clean)) return 'software';
   if (['hardware', 'rfid', 'labeler', 'printers', 'scanners', 'devices', 'aidc', 'hardware-3d-deck', 'hardware-deck', '3d-hardware', 'hardware-3d', 'deck', '3d-deck', 'tarot-deck'].includes(clean)) return 'hardware';
   if (['partners', 'partner', 'alliances', 'oem', 'certifications'].includes(clean)) return 'partners';
@@ -36,6 +37,10 @@ const parseRouteFromURL = (initialPath = null) => {
   if (typeof initialPath === 'string') {
     const target = initialPath.replace(/^\/+|\/+$/g, '');
     const parts = target.split('/').filter(Boolean);
+    if (parts[0] === 'software') {
+      const slug = parts[1] || null;
+      return slug ? { view: 'software-detail', slug } : { view: 'software', slug: null };
+    }
     if (parts[0] === 'insights') {
       const slug = parts[1] || null;
       return slug ? { view: 'insight-detail', slug } : { view: 'insights', slug: null };
@@ -69,7 +74,17 @@ const parseRouteFromURL = (initialPath = null) => {
       return slug ? { view: 'insight-detail', slug } : { view: 'insights', slug: null };
     }
 
+    // Direct /software/:slug route
+    if (parts[0] === 'software') {
+      const slug = parts[1] || null;
+      return slug ? { view: 'software-detail', slug } : { view: 'software', slug: null };
+    }
+
     // Direct /insights route
+    if (parts[0] === 'software') {
+      const slug = parts[1] || null;
+      return slug ? { view: 'software-detail', slug } : { view: 'software', slug: null };
+    }
     if (parts[0] === 'insights') {
       const slug = parts[1] || null;
       return slug ? { view: 'insight-detail', slug } : { view: 'insights', slug: null };
@@ -85,7 +100,8 @@ export const AppProvider = ({ children, initialPath = null }) => {
   const initialRoute = parseRouteFromURL(initialPath);
   // Navigation View State initialized from URL
   const [currentView, setCurrentViewState] = useState(initialRoute.view);
-  const [currentInsightSlug, setCurrentInsightSlug] = useState(initialRoute.slug);
+  const [currentInsightSlug, setCurrentInsightSlug] = useState(initialRoute.view === 'insight-detail' ? initialRoute.slug : null);
+  const [currentSoftwareSlug, setCurrentSoftwareSlug] = useState(initialRoute.view === 'software-detail' ? initialRoute.slug : null);
   const [adminTab, setAdminTab] = useState('dashboard');
   const [selectedStationId, setSelectedStationId] = useState('station-warehouse');
   const [demoModalOpen, setDemoModalOpen] = useState(false);
@@ -162,6 +178,7 @@ export const AppProvider = ({ children, initialPath = null }) => {
   const setCurrentView = (view, updateHistory = true) => {
     if (view === 'insights') {
       setCurrentInsightSlug(null);
+    setCurrentSoftwareSlug(null);
       setCurrentViewState('insights');
       if (updateHistory && typeof window !== 'undefined') {
         try {
@@ -179,6 +196,7 @@ export const AppProvider = ({ children, initialPath = null }) => {
     const safeView = normalizeView(view);
     setCurrentViewState(safeView);
     setCurrentInsightSlug(null);
+    setCurrentSoftwareSlug(null);
 
     if (updateHistory && typeof window !== 'undefined') {
       try {
@@ -189,6 +207,21 @@ export const AppProvider = ({ children, initialPath = null }) => {
       } catch (e) {
         // Fallback for isolated webviews
       }
+    }
+  };
+
+  const navigateToSoftware = (slug) => {
+    setCurrentSoftwareSlug(slug);
+    setCurrentInsightSlug(null);
+    setCurrentViewState('software-detail');
+    if (typeof window !== 'undefined') {
+      try {
+        const targetPath = `/software/${slug}`;
+        if (window.location.pathname !== targetPath) {
+          window.history.pushState({ view: 'software-detail', slug, atplInternal: true }, '', targetPath);
+        }
+        window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      } catch (e) {}
     }
   };
 
@@ -223,7 +256,8 @@ export const AppProvider = ({ children, initialPath = null }) => {
     const handleUrlChange = () => {
       const parsed = parseRouteFromURL();
       setCurrentViewState(parsed.view);
-      setCurrentInsightSlug(parsed.slug);
+      setCurrentInsightSlug(parsed.view === 'insight-detail' ? parsed.slug : null);
+      setCurrentSoftwareSlug(parsed.view === 'software-detail' ? parsed.slug : null);
     };
 
     window.addEventListener('popstate', handleUrlChange);
@@ -759,7 +793,10 @@ export const AppProvider = ({ children, initialPath = null }) => {
         currentInsightSlug,
         setCurrentInsightSlug,
         navigateToInsight,
-        navigateToInsights
+        navigateToInsights,
+        currentSoftwareSlug,
+        setCurrentSoftwareSlug,
+        navigateToSoftware
       }}
     >
       {children}

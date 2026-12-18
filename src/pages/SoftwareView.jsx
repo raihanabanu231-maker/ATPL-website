@@ -4,6 +4,7 @@ import { useApp } from '../context/AppContext';
 import { MagneticButton } from '../components/ui/magnetic-button';
 import { fetchPublicSoftware } from '../services/softwareService';
 import { ProductOrbitShowcase } from '../components/ui/product-orbit-showcase';
+import { SOFTWARE_CATALOG } from '../data/softwareCatalog';
 import {
   CheckCircle2,
   ArrowRight,
@@ -12,7 +13,7 @@ import {
 } from 'lucide-react';
 
 export const SoftwareView = () => {
-  const { openDemoModal } = useApp();
+  const { openDemoModal, navigateToSoftware } = useApp();
   const [selectedSpecProduct, setSelectedSpecProduct] = useState(null);
   const [customSoftware, setCustomSoftware] = useState([]);
   useEffect(() => {
@@ -894,6 +895,8 @@ export const SoftwareView = () => {
         }}>
           {softwareProducts.map((prod) => {
             const showcaseMatch = showcaseApps.find((s) => s.id === prod.id);
+            const catalogMatch = SOFTWARE_CATALOG.find((c) => c.id === prod.id);
+            const slug = catalogMatch?.slug || prod.id;
             const rawTitle = showcaseMatch?.name || `${prod.titlePrimary} ${prod.titleSecondary}`.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase());
             const fullTitle = rawTitle.replace(/\bMdm\b/g, 'MDM').replace(/\bPms\b/g, 'PMS');
             const description = showcaseMatch?.authenticParagraph || prod.paragraphs?.[0] || prod.tagline;
@@ -934,7 +937,16 @@ export const SoftwareView = () => {
                   lineHeight: 1.25,
                   textTransform: 'uppercase'
                 }}>
-                  {fullTitle}
+                  <a
+                    href={`/software/${slug}`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      navigateToSoftware(slug);
+                    }}
+                    style={{ color: 'inherit', textDecoration: 'none' }}
+                  >
+                    {fullTitle}
+                  </a>
                 </h3>
 
                 <div style={{ fontSize: '0.88rem', fontWeight: 700, color: '#1e293b' }}>
@@ -993,9 +1005,12 @@ export const SoftwareView = () => {
                     Enquiry Now
                   </button>
 
-                  <button
-                    type="button"
-                    onClick={() => setSelectedSpecProduct(prod)}
+                  <a
+                    href={`/software/${slug}`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      navigateToSoftware(slug);
+                    }}
                     style={{
                       backgroundColor: '#f8fafc',
                       color: '#0f172a',
@@ -1004,11 +1019,13 @@ export const SoftwareView = () => {
                       padding: '0.55rem 0.95rem',
                       fontSize: '0.82rem',
                       fontWeight: 700,
-                      cursor: 'pointer'
+                      textDecoration: 'none',
+                      display: 'inline-flex',
+                      alignItems: 'center'
                     }}
                   >
                     Full Specs
-                  </button>
+                  </a>
 
                   {prod.portalUrl && (
                     <a

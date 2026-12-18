@@ -403,6 +403,7 @@ export const Footer = () => {
 
           <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem 1rem' }}>
             {[
+              { label: 'Insights', view: 'insights' },
               { label: 'Terms & Conditions', view: 'terms' },
               { label: 'Privacy Policy', view: 'privacy' }
             ].map((item, idx, arr) => (
