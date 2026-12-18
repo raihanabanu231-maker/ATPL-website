@@ -113,9 +113,12 @@ export const SoftwareDetailView = () => {
               </p>
 
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.85rem', alignItems: 'center' }}>
-                <button
-                  type="button"
-                  onClick={() => openDemoModal && openDemoModal({ product: software.name, category: 'Software' })}
+                <a
+                  href={`/contact?product=${encodeURIComponent(software.name)}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    openDemoModal && openDemoModal({ product: software.name, category: 'Software' });
+                  }}
                   style={{
                     backgroundColor: '#0071ba',
                     color: '#ffffff',
@@ -124,7 +127,7 @@ export const SoftwareDetailView = () => {
                     padding: '0.8rem 1.45rem',
                     fontSize: '0.92rem',
                     fontWeight: 800,
-                    cursor: 'pointer',
+                    textDecoration: 'none',
                     display: 'inline-flex',
                     alignItems: 'center',
                     gap: '0.45rem'
@@ -132,7 +135,7 @@ export const SoftwareDetailView = () => {
                 >
                   Request Demo &amp; Pricing
                   <ArrowRight size={16} />
-                </button>
+                </a>
 
                 {software.portalUrl && (
                   <a

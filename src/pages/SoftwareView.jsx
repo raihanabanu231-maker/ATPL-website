@@ -893,13 +893,10 @@ export const SoftwareView = () => {
           gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 310px), 1fr))',
           gap: '1.35rem'
         }}>
-          {softwareProducts.map((prod) => {
-            const showcaseMatch = showcaseApps.find((s) => s.id === prod.id);
-            const catalogMatch = SOFTWARE_CATALOG.find((c) => c.id === prod.id);
-            const slug = catalogMatch?.slug || prod.id;
-            const rawTitle = showcaseMatch?.name || `${prod.titlePrimary} ${prod.titleSecondary}`.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase());
-            const fullTitle = rawTitle.replace(/\bMdm\b/g, 'MDM').replace(/\bPms\b/g, 'PMS');
-            const description = showcaseMatch?.authenticParagraph || prod.paragraphs?.[0] || prod.tagline;
+          {SOFTWARE_CATALOG.map((prod) => {
+            const slug = prod.slug;
+            const fullTitle = prod.name;
+            const description = prod.paragraphs?.[0] || prod.tagline;
             return (
               <article
                 key={prod.id}
@@ -983,14 +980,17 @@ export const SoftwareView = () => {
                   flexWrap: 'wrap',
                   gap: '0.6rem'
                 }}>
-                  <button
-                    type="button"
-                    onClick={() => openDemoModal({
-                      mode: 'software',
-                      product: showcaseMatch?.name || fullTitle,
-                      solution: fullTitle,
-                      notes: `Inquiry for ${fullTitle} from Software catalog`
-                    })}
+                  <a
+                    href={`/contact?product=${encodeURIComponent(fullTitle)}`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      openDemoModal({
+                        mode: 'software',
+                        product: fullTitle,
+                        solution: fullTitle,
+                        notes: `Inquiry for ${fullTitle} from Software catalog`
+                      });
+                    }}
                     style={{
                       backgroundColor: '#0071ba',
                       color: '#ffffff',
@@ -999,11 +999,13 @@ export const SoftwareView = () => {
                       padding: '0.55rem 0.95rem',
                       fontSize: '0.82rem',
                       fontWeight: 700,
-                      cursor: 'pointer'
+                      textDecoration: 'none',
+                      display: 'inline-flex',
+                      alignItems: 'center'
                     }}
                   >
                     Enquiry Now
-                  </button>
+                  </a>
 
                   <a
                     href={`/software/${slug}`}

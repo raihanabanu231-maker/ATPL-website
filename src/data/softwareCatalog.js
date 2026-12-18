@@ -18,15 +18,13 @@ export const SOFTWARE_CATALOG = [
     metaTitle: 'PerfectEdge MDM | Enterprise Mobile Device Management | ATPL Group',
     metaDescription: 'Centralized mobile device management and kiosk lockdown for rugged shopfloor scanners and Android tablets with live battery, GPS, and app restriction.',
     paragraphs: [
-      'Easily add and manage devices from multiple locations through a single centralized MDM platform for seamless operations.',
-      'Organize devices group-wise based on branch, department, or location for simplified monitoring and management.'
+      'Centralize control over rugged Android scanners, tablets, and mobile computers across every plant and warehouse from one web console.',
+      'IT teams can group devices by branch or department, push policies remotely, and keep shopfloor operators focused on approved line-of-business apps.'
     ],
     bulletPoints: [
-      'Easily add and manage devices from multiple locations through a single centralized MDM platform for seamless operations.',
-      'Organize devices group-wise based on branch, department, or location for simplified monitoring and management.',
-      'Restrict unauthorized app usage like YouTube, games, or social media to improve productivity and security.',
-      'Enable secure whitelisting and device-specific link access so shared links work only on authorized devices.',
-      'Track real-time device status including online/offline, charging, battery health, connectivity, and live location updates.'
+      'Kiosk lockdown restricting unauthorized apps such as YouTube, games, and social media',
+      'Whitelisted browser access and device-specific link control for authorized endpoints',
+      'Live telemetry for online/offline status, battery health, charging state, and GPS location'
     ],
     ctaColor: '#dc2626',
     ctaHoverColor: '#b91c1c'
@@ -50,16 +48,13 @@ export const SOFTWARE_CATALOG = [
     metaTitle: 'Perfect Labeler | Cloud Barcode Label Design & Printing | ATPL Group',
     metaDescription: 'Design and print industrial barcode labels from any branch with AI template generation, Excel/PDF import, and centralized cloud print job control.',
     paragraphs: [
-      'Anyone can design and print labels easily without technical training. Cloud-native architecture means no extra cost for multiple systems or printers, making it highly scalable and cost-effective.',
-      'Labels can be created and printed from any location, supporting multi-branch operations. All label templates, print jobs, and user activities are managed from a single unified platform.'
+      'Design, manage, and print industrial barcode labels across multiple branches without installing desktop licensing on every workstation.',
+      'Operators can start printing from any location while administrators maintain unified version control over label templates and print logs.'
     ],
     bulletPoints: [
-      'Anyone can design and print labels easily without technical training.',
-      'No extra cost for multiple systems or printers, making it more scalable and cost-effective.',
-      'Labels can be created and printed from any location, supporting multi-branch operations.',
-      'All label templates, print jobs, and user activities are managed from a single platform.',
-      'Users can generate label templates instantly using simple AI prompts.',
-      'Labels can be generated using Excel upload, PDF upload, or manual data entry.'
+      'Generate custom barcode label layouts quickly from plain-text AI prompts',
+      'Batch-print variable data directly from Excel spreadsheets, PDFs, or manual entry',
+      'Centralized template library and user audit trail with zero per-printer software fees'
     ],
     ctaColor: '#1e293b',
     ctaHoverColor: '#0f172a'
@@ -83,16 +78,13 @@ export const SOFTWARE_CATALOG = [
     metaTitle: 'Perfect Flow 360 | Enterprise CRM & Field Operations | ATPL Group',
     metaDescription: 'Manage leads, quotations, employee attendance, field operations, and live delivery tracking in one unified enterprise CRM platform.',
     paragraphs: [
-      'Create and manage leads efficiently while maintaining complete customer details and communication history in one platform. Generate professional quotations instantly and manage approvals, pricing, and sales processes with ease.',
-      'Track employee attendance, working hours, and field activity through a centralized attendance management system, while monitoring sales performance, customer orders, and business growth with real-time reports and analytics.'
+      'Unify sales pipelines, field service attendance, and dispatch coordination in one cloud workspace built for industrial sales and engineering teams.',
+      'Managers get live visibility into customer communications, approval bottlenecks, and field visits from any browser or mobile device.'
     ],
     bulletPoints: [
-      'Create and manage leads efficiently while maintaining complete customer details and communication history in one platform.',
-      'Generate professional quotations instantly and manage approvals, pricing, and sales processes with ease.',
-      'Track employee attendance, working hours, and field activity through a centralized attendance management system.',
-      'Monitor sales performance, customer orders, and business growth with real-time reports and analytics.',
-      'Manage delivery reports and track product deliveries live to ensure smooth and timely customer service.',
-      'Access customer data, sales updates, delivery tracking, and business operations anytime from anywhere securely.'
+      'Lead capture, customer communication history, and instant quotation approvals',
+      'Centralized employee attendance, working hours, and field visit check-ins',
+      'Live order delivery tracking with real-time sales and dispatch analytics'
     ],
     ctaColor: '#dc2626',
     ctaHoverColor: '#b91c1c'
@@ -114,15 +106,13 @@ export const SOFTWARE_CATALOG = [
     metaTitle: 'Perfect Warehouse (WMS) | Store Manager & Inventory Sync | ATPL Group',
     metaDescription: 'Streamline inward/outward warehouse movement, scanner-guided picking, executive inventory reporting, and two-way SAP S/4HANA & Oracle ERP sync.',
     paragraphs: [
-      'Our Store Manager application optimizes and streamlines warehouse operations end-to-end.',
-      'It generates intuitive daily reports for Directors and Executives regarding inventory processes, leading to a reduction of manual work involved in warehouse management by 20-30%.',
-      'It plays a crucial role in enhancing the accuracy of movement for both inward and outward goods, complemented by the AI implementation of a virtual house.'
+      'Perfect Warehouse guides storekeepers through GRN receiving, bin putaway, FIFO picking, and dispatch verification using handheld barcode and RFID scanners.',
+      'Directors and plant heads receive automated daily stock movement summaries that cut manual spreadsheet reconciliation and prevent dispatch mismatches.'
     ],
     bulletPoints: [
-      'Generates intuitive daily reports for Directors and Executives regarding inventory processes',
-      'Reduces manual work involved in warehouse management by 20% to 30%',
-      'Enhances accuracy of inward and outward goods movement with AI virtual house implementation',
-      'Direct two-way integration with SAP S/4HANA, Oracle, and Microsoft Dynamics'
+      'Scanner-guided inward putaway and outward FIFO picking with virtual bin mapping',
+      'Automated daily executive reports on inventory aging, stock turns, and dispatch accuracy',
+      'Two-way connector support for SAP S/4HANA, Oracle, and Microsoft Dynamics'
     ],
     ctaColor: '#1e293b',
     ctaHoverColor: '#0f172a'
@@ -142,16 +132,15 @@ export const SOFTWARE_CATALOG = [
     brochureUrl: 'https://atplgroup.com/wp-content/uploads/2024/04/Audit-Management-System.pdf',
     videoUrl: 'https://www.youtube.com/watch?v=4urwO-BZy08',
     metaTitle: 'Perfect Trace | GS1 Serialization & Batch Traceability | ATPL Group',
-    metaDescription: 'Track and aggregate items, cartons, shippers, and pallets with cryptographic serials, batch genealogy lookup, and export compliance traceability.',
+    metaDescription: 'Track and aggregate items, cartons, shippers, and pallets with serialized barcodes, batch genealogy lookup, and export compliance traceability.',
     paragraphs: [
-      'A traceability application designed to track and record the movement, origin, and history of products, components, or materials throughout their lifecycle.',
-      'The main goal of traceability is to provide transparency, accountability, and visibility into the supply chain, enabling businesses to monitor quality control, compliance, recalls, and overall process efficiency.',
-      'Perfect Trace strengthens modern supply chain management by enhancing accountability, reducing risks, and improving operational efficiency.'
+      'Built for automotive, EV battery, electronics, and pharmaceutical lines, Perfect Trace assigns unique serialized IDs to every unit and links parent-child packaging from item to carton, shipper, and pallet.',
+      'Plant managers can trace any finished serial number back to its raw material batch, shift, operator, and dispatch destination within seconds during customer audits or recalls.'
     ],
     bulletPoints: [
-      'Multi-tier packaging aggregation (Item to Carton to Shipper to Pallet) with cryptographic serials',
-      'Supports DGFT serialization standards and US-FDA DSCSA export traceability workflows',
-      'Batch genealogy recall lookup in under 2 minutes with complete audit reporting'
+      'Multi-tier parent-child aggregation (Item → Carton → Shipper → Pallet) with serialized barcodes',
+      'Designed to support DGFT and US-FDA DSCSA export serialization workflows',
+      'Rapid batch genealogy lookup linking work orders, line stations, and dispatch records'
     ],
     ctaColor: '#dc2626',
     ctaHoverColor: '#b91c1c'
@@ -173,14 +162,13 @@ export const SOFTWARE_CATALOG = [
     metaTitle: 'Perfect PMS | Production Monitoring & Real-Time OEE | ATPL Group',
     metaDescription: 'Track real-time OEE, connect directly to machine PLCs and sensors, capture micro-stoppages, and classify production defects live.',
     paragraphs: [
-      'Implementing a Production Monitoring System in your unit increases operational efficiency, reduces downtime, improves quality, and enables faster decisions based on real-time and historical data.',
-      'Automated defect detection contributes directly to overall product quality and customer satisfaction.',
-      'Our PMS tracks, analyzes, and visualizes manufacturing processes in real-time, helping plant managers identify bottlenecks instantly.'
+      'Perfect PMS connects directly to shopfloor PLCs, stack lights, and inline sensors to stream live machine utilization, cycle counts, and rejection reasons across every shift.',
+      'Supervisors and plant heads see bottlenecks, micro-stoppages, and defect trends as they happen, replacing delayed end-of-shift paper logs.'
     ],
     bulletPoints: [
-      'Real-time Overall Equipment Effectiveness (OEE) tracking with shift-level live dashboards',
-      'Direct connection to machine PLCs, sensors, and stack lights to capture micro-stoppages',
-      'Automated defect classification and root-cause analysis to protect yield'
+      'Live Overall Equipment Effectiveness (OEE) dashboards broken down by shift, line, and machine',
+      'Direct PLC, sensor, and stack-light integration to capture unplanned micro-stoppages',
+      'Inline defect logging and root-cause categorization to protect first-pass yield'
     ],
     ctaColor: '#1e293b',
     ctaHoverColor: '#0f172a'
@@ -202,14 +190,13 @@ export const SOFTWARE_CATALOG = [
     metaTitle: 'Perfect Audit | Digital ISO & Shopfloor Compliance Audits | ATPL Group',
     metaDescription: 'Plan, conduct, and manage ISO 9001, IATF 16949, EHS, and 5S manufacturing audits with real-time digital CAPA tracking and photo evidence.',
     paragraphs: [
-      'An ISO Audit application built for manufacturing and production companies to conduct and manage compliance audits across departments.',
-      'Regular digital audits ensure processes and shopfloor practices stay aligned with ISO standards, helping maintain compliance, improve operations, and raise overall quality.',
-      'Perfect Audit assists quality teams in planning, conducting, and closing ISO audits efficiently with digital CAPA tracking.'
+      'Perfect Audit replaces paper clipboards on the factory floor with structured digital checklists for ISO 9001:2015, IATF 16949, EHS, and 5S inspections.',
+      'Quality teams capture non-conformances with timestamped photos on tablets, assign Corrective and Preventive Actions (CAPA) to department owners, and track closure before external customer audits.'
     ],
     bulletPoints: [
-      'Tailored specifically for manufacturing and production plants to streamline compliance audits',
-      'Built-in support for ISO 9001:2015, IATF 16949, ISO 14001 EHS, and 5S checklists',
-      'Real-time digital CAPA tracking with automated escalation workflows and photo evidence'
+      'Configurable digital templates for ISO 9001:2015, IATF 16949, ISO 14001 EHS, and 5S',
+      'Mobile photo evidence capture and automated CAPA assignment to process owners',
+      'Real-time non-conformance escalation and audit-ready PDF compliance reports'
     ],
     ctaColor: '#dc2626',
     ctaHoverColor: '#b91c1c'
@@ -231,13 +218,13 @@ export const SOFTWARE_CATALOG = [
     metaTitle: 'Perfect Verifier | Production Line Pokayoke & Batch Verification | ATPL Group',
     metaDescription: 'Ensure accurate product identification, batch verification, and defect prevention across production lines aligned with lean manufacturing.',
     paragraphs: [
-      'Our proprietary quality verifier ensures accurate product identification, tracking, and defect prevention across the production line, reducing errors and improving overall efficiency.',
-      'It aligns with the principles of lean manufacturing and quality control, ensuring that each batch is accurately identified and monitored throughout its lifecycle.'
+      'Perfect Verifier enforces inline pokayoke (error-proofing) at assembly and packing stations by validating every barcode and component against the active work order.',
+      'If a wrong part, duplicate serial, or misprinted label is detected, the line interlocks immediately so defects never reach finished-goods dispatch.'
     ],
     bulletPoints: [
-      'Ensures accurate identification, tracking, and quality control across every production batch',
-      'Directly aligns with lean manufacturing principles to eliminate identification errors',
-      'Full lifecycle monitoring from raw material verification to finished goods shipping'
+      'Inline barcode and component verification against active work orders and BOMs',
+      'Duplicate-serial and wrong-part interlocks to prevent packing mix-ups',
+      'Batch verification logs from incoming raw material checks to finished dispatch'
     ],
     ctaColor: '#dc2626',
     ctaHoverColor: '#b91c1c'
@@ -260,12 +247,12 @@ export const SOFTWARE_CATALOG = [
     metaDescription: 'Capture engraved characters and inspect parts for surface damage on moving conveyors using ML-powered industrial computer vision.',
     paragraphs: [
       'The ATPL Computer Vision System, powered by ML algorithms, captures engraved characters on components and tracks products through to finished goods.',
-      'It detects surface damage on parts while recording inspection data, model decisions, and component quality for full regulatory accountability and traceability.'
+      'It detects surface damage on parts while recording inspection images, model decisions, and component quality for full traceability.'
     ],
     bulletPoints: [
-      'AI/ML neural inference captures direct engraved characters across varying metal/plastic finishes',
-      'Automated damage and flaw detection with sub-10ms response time on moving conveyors',
-      'Complete audit logging of algorithmic decisions for regulatory compliance and traceability'
+      'AI/ML neural inference captures direct engraved characters across metal and plastic finishes',
+      'Real-time surface damage and flaw detection on moving production conveyors',
+      'Complete audit logging of inspection images and pass/fail decisions'
     ],
     ctaColor: '#1e293b',
     ctaHoverColor: '#0f172a'

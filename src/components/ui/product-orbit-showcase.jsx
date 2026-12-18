@@ -260,8 +260,10 @@ export const ProductOrbitShowcase = ({
     const inView = useInView(sectionRef, { once: true, amount: 0.2 });
     const [width, setWidth] = useState(1100);
     const [phase, setPhase] = useState('collapse'); // collapse -> ring -> split
+    const [mounted, setMounted] = useState(false);
 
     useEffect(() => {
+        setMounted(true);
         const measure = () => {
             if (stageRef.current) setWidth(stageRef.current.clientWidth || 1100);
         };
@@ -327,7 +329,8 @@ export const ProductOrbitShowcase = ({
     };
 
     const ringCards = [];
-    for (let s = 0; s < total; s += 1) {
+    const renderTotal = mounted ? total : n;
+    for (let s = 0; s < renderTotal; s += 1) {
         const p = products[s % n];
         const delay = phase === 'ring' ? s * 0.06 : phase === 'split' ? s * 0.015 : 0;
         const dur = phase === 'ring' ? 1.4 : phase === 'split' ? 0.8 : 0.7;
@@ -372,7 +375,6 @@ export const ProductOrbitShowcase = ({
             <style>
                 {CSS}
             </style>
-            <div className="rs-bigword" aria-hidden="true">ATPL</div>
             <div className="rs-wrap">
                 <div className="rs-head">
                     {eyebrow && (
