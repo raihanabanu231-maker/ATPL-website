@@ -884,7 +884,7 @@ export const SoftwareView = () => {
             Complete ATPL Shopfloor Software Ecosystem
           </h2>
           <p style={{ margin: 0, color: '#475569', fontSize: '0.98rem', lineHeight: 1.6 }}>
-            Nine enterprise software platforms engineered for device lockdown, cloud barcode labeling, warehouse management, GS1 serialization, RFID auditing, and machine vision pokayoke.
+            Nine enterprise software platforms engineered for device lockdown, cloud barcode labeling, warehouse management, GS1 serialization, ISO audits, and machine vision pokayoke.
           </p>
         </div>
 
