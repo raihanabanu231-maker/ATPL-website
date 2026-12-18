@@ -197,7 +197,7 @@ export const SoftwareView = () => {
       image: '/assets/images/software_warehouse.jpg',
       brochureUrl: 'https://atplgroup.com/wp-content/uploads/2024/04/Warehouse-Management-System.pdf',
       videoUrl: 'https://www.youtube.com/watch?v=27tgTz-Bclw',
-      authenticParagraph: 'Store manager application for a warehouse is a specialized software tool designed to optimize and streamline all your warehouse operations. It generates intuitive daily reports for Directors and Executives regarding inventory processes, leading to a reduction of manual work involved in warehouse management by 20-30%.',
+      authenticParagraph: 'Our Store Manager application optimizes and streamlines warehouse operations end-to-end. It generates daily executive reports on inventory movement, cutting manual warehouse administration by 20–30%.',
       features: [
         'Generates intuitive daily reports for Directors and Executives regarding inventory processes',
         'Reduces manual warehouse management workflows by 20% to 30%',
@@ -287,7 +287,7 @@ export const SoftwareView = () => {
       image: '/assets/images/software_verifier.jpg',
       brochureUrl: 'https://atplgroup.com/wp-content/uploads/2024/04/Quality-Verifier.pdf',
       videoUrl: null,
-      authenticParagraph: 'Our very owned verifier applications is ensuring accurate identification, tracking, and quality control of products throughout the production process. These applications help in managing inventory, reducing errors, and enhancing overall efficiency. It aligns with the principles of lean manufacturing and quality control, ensuring that each batch is accurately identified and monitored throughout its lifecycle.',
+      authenticParagraph: 'Our proprietary quality verifier ensures accurate product identification, tracking, and defect prevention across the production line. It reduces human error, streamlines inventory control, and enforces lean manufacturing standards for every batch.',
       features: [
         'Ensures accurate identification, tracking, and quality control of products',
         'Aligns directly with lean manufacturing principles and zero-error batch control',
@@ -411,7 +411,7 @@ export const SoftwareView = () => {
       image: '/assets/images/software_warehouse.jpg',
       imageAlt: 'ATPL Perfect Warehouse Store Manager Application',
       paragraphs: [
-        'Store manager application for a warehouse is a specialized software tool designed to optimize and streamline all your warehouse operations.',
+        'Our Store Manager application optimizes and streamlines warehouse operations end-to-end.',
         'It generates intuitive daily reports for Directors and Executives regarding inventory processes, leading to a reduction of manual work involved in warehouse management by 20-30%.',
         'It plays a crucial role in enhancing the accuracy of movement for both inward and outward goods, complemented by the AI implementation of a virtual house.'
       ],
@@ -508,7 +508,7 @@ export const SoftwareView = () => {
       image: '/assets/images/software_verifier.jpg',
       imageAlt: 'ATPL Perfect Verifier Quality Application',
       paragraphs: [
-        'Our very owned verifier applications is ensuring accurate identification, tracking, and quality control of products throughout the production process. These applications help in managing inventory, reducing errors, and enhancing overall efficiency.',
+        'Our proprietary quality verifier ensures accurate product identification, tracking, and defect prevention across the production line, reducing errors and improving overall efficiency.',
         'It aligns with the principles of lean manufacturing and quality control, ensuring that each batch is accurately identified and monitored throughout its lifecycle.'
       ],
       bulletPoints: [
@@ -883,7 +883,7 @@ export const SoftwareView = () => {
             Complete ATPL Shopfloor Software Ecosystem
           </h2>
           <p style={{ margin: 0, color: '#475569', fontSize: '0.98rem', lineHeight: 1.6 }}>
-            Eight enterprise software platforms engineered for device lockdown, cloud barcode labeling, warehouse management, GS1 serialization, RFID auditing, and machine vision pokayoke.
+            Nine enterprise software platforms engineered for device lockdown, cloud barcode labeling, warehouse management, GS1 serialization, RFID auditing, and machine vision pokayoke.
           </p>
         </div>
 
@@ -893,9 +893,10 @@ export const SoftwareView = () => {
           gap: '1.35rem'
         }}>
           {softwareProducts.map((prod) => {
-            const fullTitle = `${prod.titlePrimary} ${prod.titleSecondary}`;
             const showcaseMatch = showcaseApps.find((s) => s.id === prod.id);
-            const description = showcaseMatch?.authenticParagraph || prod.tagline;
+            const rawTitle = showcaseMatch?.name || `${prod.titlePrimary} ${prod.titleSecondary}`.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase());
+            const fullTitle = rawTitle.replace(/\bMdm\b/g, 'MDM').replace(/\bPms\b/g, 'PMS');
+            const description = showcaseMatch?.authenticParagraph || prod.paragraphs?.[0] || prod.tagline;
             return (
               <article
                 key={prod.id}
@@ -920,7 +921,7 @@ export const SoftwareView = () => {
                     textTransform: 'uppercase',
                     color: prod.color || '#0071ba'
                   }}>
-                    {prod.screenData?.tag || 'ATPL SUITE'}
+                    {prod.category || 'ATPL Suite'}
                   </span>
                 </div>
 
@@ -930,7 +931,8 @@ export const SoftwareView = () => {
                   fontSize: '1.22rem',
                   fontWeight: 800,
                   color: '#0f172a',
-                  lineHeight: 1.25
+                  lineHeight: 1.25,
+                  textTransform: 'uppercase'
                 }}>
                   {fullTitle}
                 </h3>
