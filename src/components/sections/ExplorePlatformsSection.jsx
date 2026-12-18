@@ -720,13 +720,15 @@ export const ExplorePlatformsSection = () => {
       <div className="atpl-ex-container">
         <h2 className="atpl-ex-headline">
           {HEADLINE_WORDS.map((word, wi) => (
-            <span
-              key={wi}
-              className="atpl-ex-word-wrap"
-              style={{ '--wi': wi }}
-            >
-              <span className="atpl-ex-word-text">{word}</span>
-            </span>
+            <React.Fragment key={wi}>
+              <span
+                className="atpl-ex-word-wrap"
+                style={{ '--wi': wi }}
+              >
+                <span className="atpl-ex-word-text">{word}</span>
+              </span>
+              {wi < HEADLINE_WORDS.length - 1 ? ' ' : ''}
+            </React.Fragment>
           ))}
         </h2>
 

@@ -151,7 +151,7 @@ const ProjectCard = ({ p, i, w, h, x, y, from, reduce, mobile, onKnowMore, onVie
                 <div className="rs-pimg" style={{ height: mobile ? 175 : Math.round(h * 0.36) }}>
                     <motion.img
                         src={p.image}
-                        alt={p.name}
+                        alt={p.tagline ? `${p.name} — ${p.tagline}` : p.name}
                         draggable={false}
                         initial={{ scale: 1.04 }}
                         animate={{ scale: 1.04 }}
@@ -355,7 +355,8 @@ export const ProductOrbitShowcase = ({
             >
                 <img
                     src={p.image}
-                    alt={p.name}
+                    alt=""
+                    aria-hidden="true"
                     draggable={false}
                     onError={(e) => {
                         e.currentTarget.onerror = null;

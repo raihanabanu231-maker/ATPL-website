@@ -21,7 +21,7 @@ const ROUTE_META = {
     title: 'Technology Partners & OEM Alliances | ATPL Group',
     description: 'Certified integration and distribution partnerships with Honeywell, Zebra, TSC Printronix, Datalogic, Newland, CipherLab, Advantech, Axis, SOTI, Telesis, and GS1 India.',
     keywords: 'Honeywell Gold Partner, Zebra Partner, TSC Printronix, Datalogic, SOTI MDM, GS1 India',
-    h1: 'Technology Partners for Industrial Automation'
+    h1: 'Technology Partners for Industrial Scanning'
   },
   customers: {
     title: 'Enterprise Customers & Plant Deployments | ATPL Group',
@@ -108,16 +108,16 @@ const ROUTE_META = {
     h1: 'Contact Archery Technocrats'
   },
   privacy: {
-    title: 'Privacy Policy & 21 CFR Part 11 Security | ATPL Group',
-    description: 'Data privacy, enterprise security controls, and 21 CFR Part 11 compliance commitments for Archery Technocrats Private Limited.',
-    keywords: 'ATPL Privacy Policy, 21 CFR Part 11 Security',
-    h1: 'Privacy Policy & Enterprise Security'
+    title: 'Privacy Policy | ATPL Group',
+    description: 'How Archery Technocrats Private Limited collects, uses and protects personal information on atplgroup.com.',
+    keywords: 'ATPL Privacy Policy, DPDP Act 2023',
+    h1: 'Privacy Policy'
   },
   terms: {
-    title: 'Terms of Service | ATPL Group',
-    description: 'Terms of Service governing the use of Archery Technocrats websites, software portals, and industrial automation solutions.',
-    keywords: 'ATPL Terms of Service',
-    h1: 'Terms of Service'
+    title: 'Terms & Conditions | ATPL Group',
+    description: 'Terms for using atplgroup.com, the website of Archery Technocrats Private Limited.',
+    keywords: 'ATPL Terms & Conditions, Terms of Service',
+    h1: 'Terms & Conditions'
   }
 };
 
@@ -162,13 +162,137 @@ const injectRouteSeo = (baseHtml, routeKey, renderedHtml) => {
   out = out.replace(/<meta\s+property="og:url"\s+content="[^"]*"\s*\/?>/i, `<meta property="og:url" content="${canonical}">`);
   out = out.replace(/<meta\s+property="og:title"\s+content="[^"]*"\s*\/?>/i, `<meta property="og:title" content="${safeTitle}">`);
   out = out.replace(/<meta\s+property="og:description"\s+content="[^"]*"\s*\/?>/i, `<meta property="og:description" content="${safeDesc}">`);
+  out = out.replace(/<meta\s+property="og:image:alt"\s+content="[^"]*"\s*\/?>/i, `<meta property="og:image:alt" content="${escapeHtml(meta.h1)}">`);
   out = out.replace(/<meta\s+name="twitter:url"\s+content="[^"]*"\s*\/?>/i, `<meta name="twitter:url" content="${canonical}">`);
   out = out.replace(/<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/?>/i, `<meta name="twitter:title" content="${safeTitle}">`);
   out = out.replace(/<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/?>/i, `<meta name="twitter:description" content="${safeDesc}">`);
+  if (routeKey === 'about' || routeKey === 'contact') {
+    const branchesSchema = {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'LocalBusiness',
+          name: 'Archery Technocrats Private Limited — Chennai Headquarters',
+          url: 'https://atplgroup.com/about',
+          telephone: '+91-44-3553-7618',
+          email: 'info@atplgroup.com',
+          openingHours: 'Mo-Sa 09:00-18:30',
+          sameAs: [
+            'https://www.linkedin.com/company/66312167/',
+            'https://www.facebook.com/ATPL-GROUP-103740024727332',
+            'https://www.youtube.com/@archerytechnocrats3794'
+          ],
+          address: {
+            '@type': 'PostalAddress',
+            streetAddress: 'Flat AF-3, A-Block, Sripathy Towers, Plot No 1-4, Syndicate Bank Colony, Pallavaram-Thoraipakkam Radial Road, Kovilambakkam',
+            addressLocality: 'Chennai',
+            addressRegion: 'Tamil Nadu',
+            postalCode: '600117',
+            addressCountry: 'IN'
+          }
+        },
+        {
+          '@type': 'LocalBusiness',
+          name: 'Archery Technocrats Private Limited — Hosur Branch',
+          url: 'https://atplgroup.com/contact',
+          telephone: '+91-1800-120-774777',
+          address: {
+            '@type': 'PostalAddress',
+            streetAddress: 'Plot No-51, 2/749-6 MM Nagar, Mookandapalli',
+            addressLocality: 'Hosur',
+            addressRegion: 'Tamil Nadu',
+            postalCode: '635126',
+            addressCountry: 'IN'
+          }
+        },
+        {
+          '@type': 'LocalBusiness',
+          name: 'Archery Technocrats Private Limited — Madurai Branch',
+          url: 'https://atplgroup.com/contact',
+          telephone: '+91-1800-120-774777',
+          address: {
+            '@type': 'PostalAddress',
+            streetAddress: 'TCE-TBI, Thiagarajar College of Engineering, Thiruparankundram',
+            addressLocality: 'Madurai',
+            addressRegion: 'Tamil Nadu',
+            postalCode: '625015',
+            addressCountry: 'IN'
+          }
+        }
+      ]
+    };
+    out = out.replace(/<\/head>/i, `<script type="application/ld+json">${JSON.stringify(branchesSchema)}</script></head>`);
+  }
+  if (routeKey === 'partners') {
+    const partnersSchema = {
+      '@context': 'https://schema.org',
+      '@type': 'ItemList',
+      name: 'ATPL Technology Partners & OEM Alliances',
+      itemListElement: [
+        'Honeywell Scanning & Mobility',
+        'Zebra Technologies Corporation',
+        'TSC Printronix Auto ID',
+        'Datalogic S.p.A.',
+        'Newland AIDC',
+        'CipherLab Co., Ltd.',
+        'Advantech Industrial IoT',
+        'Axis Communications',
+        'Bradma Industrial Marking',
+        'Forbes Macsa Laser Systems',
+        'Nilfisk Industrial Cleaning',
+        'SOTI Enterprise Mobility',
+        'Telesis Technologies Inc.',
+        'Convergence Systems Limited (CSL)',
+        'HID Global / Fargo',
+        'Raiser Material Systems',
+        'GS1 India Standards'
+      ].map((name, idx) => ({
+        '@type': 'Organization',
+        position: idx + 1,
+        name
+      }))
+    };
+    out = out.replace(/<\/head>/i, `<script type="application/ld+json">${JSON.stringify(partnersSchema)}</script></head>`);
+  }
+  if (routeKey === 'hardware') {
+    const hwSchema = {
+      '@context': 'https://schema.org',
+      '@type': 'ItemList',
+      name: 'ATPL Enterprise AIDC, Barcode & RFID Hardware',
+      itemListElement: [
+        { '@type': 'Product', position: 1, name: 'Fixed UHF RFID Dock Portals', category: 'RFID Hardware', brand: { '@type': 'Brand', name: 'ATPL Group' } },
+        { '@type': 'Product', position: 2, name: 'Honeywell Mobile Computer', category: 'Enterprise Mobility', brand: { '@type': 'Brand', name: 'Honeywell' } },
+        { '@type': 'Product', position: 3, name: 'Honeywell Wireless Scanner 1D / 2D', category: 'Barcode Scanners', brand: { '@type': 'Brand', name: 'Honeywell' } },
+        { '@type': 'Product', position: 4, name: 'Honeywell DPM Scanner', category: 'DPM Vision Scanners', brand: { '@type': 'Brand', name: 'Honeywell' } },
+        { '@type': 'Product', position: 5, name: 'Honeywell Fixed Conveyor Vision Scanner', category: 'Fixed Industrial Scanners', brand: { '@type': 'Brand', name: 'Honeywell' } },
+        { '@type': 'Product', position: 6, name: 'Honeywell PD45', category: 'Industrial Barcode Printers', brand: { '@type': 'Brand', name: 'Honeywell' } },
+        { '@type': 'Product', position: 7, name: 'Printronix RFID Printer', category: 'RFID Printers', brand: { '@type': 'Brand', name: 'TSC Printronix' } },
+        { '@type': 'Product', position: 8, name: 'Honeywell Mobile Printer', category: 'Mobile Printers', brand: { '@type': 'Brand', name: 'Honeywell' } },
+        { '@type': 'Product', position: 9, name: 'TSC Desktop Printer', category: 'Desktop Barcode Printers', brand: { '@type': 'Brand', name: 'TSC' } },
+        { '@type': 'Product', position: 10, name: 'HID Fargo HDP6600', category: 'ID Card Printers', brand: { '@type': 'Brand', name: 'HID Fargo' } }
+      ]
+    };
+    out = out.replace(/<\/head>/i, `<script type="application/ld+json">${JSON.stringify(hwSchema)}</script></head>`);
+  }
+  if (routeKey === 'software') {
+    const swSchema = {
+      '@context': 'https://schema.org',
+      '@type': 'ItemList',
+      name: 'ATPL Enterprise Shopfloor Software Suites',
+      itemListElement: [
+        { '@type': 'SoftwareApplication', position: 1, name: 'PerfectEdge MDM', applicationCategory: 'BusinessApplication', operatingSystem: 'Android, Web', url: 'https://perfectedgemdm.atplgroup.org/', description: 'Centralized Mobile Device Management and kiosk lockdown for industrial handhelds and tablets.' },
+        { '@type': 'SoftwareApplication', position: 2, name: 'Perfect Labeler', applicationCategory: 'BusinessApplication', operatingSystem: 'Web, Cloud', url: 'https://perfectlabeler.atplgroup.org/', description: 'Cloud-native AI barcode & RFID label design and multi-branch printing with Excel and PDF import.' },
+        { '@type': 'SoftwareApplication', position: 3, name: 'Perfect Flow 360', applicationCategory: 'BusinessApplication', operatingSystem: 'Web, Android', url: 'https://perfectflow360.atplgroup.org', description: 'Enterprise CRM, quotation generation, field attendance, and live delivery operations platform.' },
+        { '@type': 'SoftwareApplication', position: 4, name: 'Perfect Audit', applicationCategory: 'BusinessApplication', operatingSystem: 'Android, Web', description: 'RFID-enabled fixed asset verification, depreciation tracking, and audit reporting.' },
+        { '@type': 'SoftwareApplication', position: 5, name: 'Perfect Warehouse (WMS)', applicationCategory: 'BusinessApplication', operatingSystem: 'Web, Android', description: 'Scanner-guided picking, FIFO bin management, cycle counting, and SAP/Oracle ERP sync.' },
+        { '@type': 'SoftwareApplication', position: 6, name: 'Perfect Trace', applicationCategory: 'BusinessApplication', operatingSystem: 'Web, Windows', description: '4-tier parent-child GS1 serialization and aggregation compliant with DGFT and US-FDA DSCSA.' },
+        { '@type': 'SoftwareApplication', position: 7, name: 'Perfect PMS', applicationCategory: 'BusinessApplication', operatingSystem: 'Web, Windows', description: 'Automated production line integration, PLC synchronization, and dispatch reconciliation.' },
+        { '@type': 'SoftwareApplication', position: 8, name: 'Perfect Verifier', applicationCategory: 'BusinessApplication', operatingSystem: 'Web, Embedded', description: 'Inline machine vision pokayoke inspection and automated barcode grading.' }
+      ]
+    };
+    out = out.replace(/<\/head>/i, `<script type="application/ld+json">${JSON.stringify(swSchema)}</script></head>`);
+  }
   out = injectPrerenderedBody(out, renderedHtml);
-
-  const noscriptBlock = `<noscript><main style="max-width:960px;margin:2rem auto;padding:1rem;font-family:system-ui,sans-serif"><h1>${escapeHtml(meta.h1)}</h1><p>${safeDesc}</p>${buildNoscriptNav()}</main></noscript>`;
-  out = out.replace(/<\/body>/i, `${noscriptBlock}</body>`);
 
   return out;
 };
@@ -182,9 +306,9 @@ async function run() {
   if (typeof globalThis.localStorage === 'undefined') {
     globalThis.localStorage = {
       getItem: () => null,
-      setItem: () => {},
-      removeItem: () => {},
-      clear: () => {}
+      setItem: () => { },
+      removeItem: () => { },
+      clear: () => { }
     };
   }
 
@@ -198,8 +322,7 @@ async function run() {
 
   // Prerender root route '/'
   const rootRendered = renderRoute ? await renderRoute('/') : '';
-  const rootNoscript = `<noscript><main style="max-width:960px;margin:2rem auto;padding:1rem;font-family:system-ui,sans-serif"><h1>Factory Automation Built for Real Shop Floors</h1><p>Archery Technocrats engineers smart factory automation, RFID tracking systems, warehouse management software (WMS), and enterprise AIDC hardware.</p>${buildNoscriptNav()}</main></noscript>`;
-  const rootHtml = injectPrerenderedBody(baseHtml, rootRendered).replace(/<\/body>/i, `${rootNoscript}</body>`);
+  const rootHtml = injectPrerenderedBody(baseHtml, rootRendered);
   fs.writeFileSync(distIndex, rootHtml);
 
   const routes = Object.keys(ROUTE_META);

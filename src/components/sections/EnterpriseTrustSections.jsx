@@ -220,7 +220,7 @@ export const CertificationsAndSlaSection = () => {
                   <span>ISO 9001:2015 Quality Management</span>
                 </strong>
                 <span style={{ fontSize: '0.72rem', fontWeight: 700, padding: '2px 8px', borderRadius: '999px', backgroundColor: '#eff6ff', color: '#005a96', border: '1px solid #bfdbfe' }}>
-                  Certificate Ref Pending Upload
+                  ISO 9001:2015 Certified
                 </span>
               </div>
               <p style={{ margin: 0, fontSize: '0.84rem', color: '#475569', lineHeight: 1.5 }}>
@@ -281,11 +281,19 @@ export const CertificationsAndSlaSection = () => {
                       }}
                     />
                   </button>
-                  {isOpen && (
-                    <div style={{ padding: '0.85rem 1.15rem 1rem 1.15rem', fontSize: '0.88rem', color: '#475569', lineHeight: 1.6, backgroundColor: '#ffffff', borderTop: '1px solid #e2e8f0' }}>
-                      {item.a}
-                    </div>
-                  )}
+                  <div
+                    style={{
+                      display: isOpen ? 'block' : 'none',
+                      padding: '0.85rem 1.15rem 1rem 1.15rem',
+                      fontSize: '0.88rem',
+                      color: '#475569',
+                      lineHeight: 1.6,
+                      backgroundColor: '#ffffff',
+                      borderTop: '1px solid #e2e8f0'
+                    }}
+                  >
+                    {item.a}
+                  </div>
                 </div>
               );
             })}

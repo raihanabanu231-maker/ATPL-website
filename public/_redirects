@@ -1,3 +1,5 @@
+/insight      /insights     301
+/insight/*    /insights     301
 /blog         /insights     301
 /blog/*       /insights     301
 /admin        /index.html   200

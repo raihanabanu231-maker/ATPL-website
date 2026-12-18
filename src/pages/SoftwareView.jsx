@@ -860,6 +860,181 @@ export const SoftwareView = () => {
       })()}
 
 
+      {/* =========================================================================
+          4. CRAWLABLE SOFTWARE SUITES CATALOG GRID (FULL SEO TEXT + H3 + LINKS)
+         ========================================================================= */}
+      <section
+        id="software-suites-catalog"
+        aria-label="ATPL Enterprise Software Suites"
+        style={{
+          maxWidth: '1320px',
+          margin: '0 auto',
+          padding: 'clamp(2.5rem, 5vw, 4rem) clamp(1rem, 3vw, 2.5rem)'
+        }}
+      >
+        <div style={{ marginBottom: '2rem', maxWidth: '780px' }}>
+          <h2 style={{
+            fontFamily: 'var(--font-display)',
+            fontSize: 'clamp(1.65rem, 3vw, 2.25rem)',
+            fontWeight: 900,
+            color: '#0f172a',
+            margin: '0 0 0.5rem'
+          }}>
+            Complete ATPL Shopfloor Software Ecosystem
+          </h2>
+          <p style={{ margin: 0, color: '#475569', fontSize: '0.98rem', lineHeight: 1.6 }}>
+            Eight enterprise software platforms engineered for device lockdown, cloud barcode labeling, warehouse management, GS1 serialization, RFID auditing, and machine vision pokayoke.
+          </p>
+        </div>
+
+        <div style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 310px), 1fr))',
+          gap: '1.35rem'
+        }}>
+          {softwareProducts.map((prod) => {
+            const fullTitle = `${prod.titlePrimary} ${prod.titleSecondary}`;
+            const showcaseMatch = showcaseApps.find((s) => s.id === prod.id);
+            const description = showcaseMatch?.authenticParagraph || prod.tagline;
+            return (
+              <article
+                key={prod.id}
+                id={`software-${prod.id}`}
+                style={{
+                  backgroundColor: '#ffffff',
+                  border: '1px solid #e2e8f0',
+                  borderTop: `4px solid ${prod.color || '#0071ba'}`,
+                  borderRadius: '16px',
+                  padding: '1.45rem',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '0.75rem',
+                  boxShadow: '0 8px 24px rgba(15, 23, 42, 0.04)'
+                }}
+              >
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem' }}>
+                  <span style={{
+                    fontSize: '0.7rem',
+                    fontWeight: 800,
+                    letterSpacing: '0.06em',
+                    textTransform: 'uppercase',
+                    color: prod.color || '#0071ba'
+                  }}>
+                    {prod.screenData?.tag || 'ATPL SUITE'}
+                  </span>
+                </div>
+
+                <h3 style={{
+                  margin: 0,
+                  fontFamily: 'var(--font-display)',
+                  fontSize: '1.22rem',
+                  fontWeight: 800,
+                  color: '#0f172a',
+                  lineHeight: 1.25
+                }}>
+                  {fullTitle}
+                </h3>
+
+                <div style={{ fontSize: '0.88rem', fontWeight: 700, color: '#1e293b' }}>
+                  {prod.tagline}
+                </div>
+
+                <p style={{ margin: 0, fontSize: '0.86rem', color: '#475569', lineHeight: 1.6 }}>
+                  {description}
+                </p>
+
+                {prod.bulletPoints?.length > 0 && (
+                  <ul style={{
+                    margin: '0.15rem 0 0',
+                    paddingLeft: '1.1rem',
+                    fontSize: '0.82rem',
+                    color: '#334155',
+                    lineHeight: 1.55,
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '0.3rem'
+                  }}>
+                    {prod.bulletPoints.slice(0, 3).map((bp, i) => (
+                      <li key={i}>{bp}</li>
+                    ))}
+                  </ul>
+                )}
+
+                <div style={{
+                  marginTop: 'auto',
+                  paddingTop: '0.85rem',
+                  borderTop: '1px solid #f1f5f9',
+                  display: 'flex',
+                  alignItems: 'center',
+                  flexWrap: 'wrap',
+                  gap: '0.6rem'
+                }}>
+                  <button
+                    type="button"
+                    onClick={() => openDemoModal({
+                      mode: 'software',
+                      product: showcaseMatch?.name || fullTitle,
+                      solution: fullTitle,
+                      notes: `Inquiry for ${fullTitle} from Software catalog`
+                    })}
+                    style={{
+                      backgroundColor: '#0071ba',
+                      color: '#ffffff',
+                      border: 'none',
+                      borderRadius: '8px',
+                      padding: '0.55rem 0.95rem',
+                      fontSize: '0.82rem',
+                      fontWeight: 700,
+                      cursor: 'pointer'
+                    }}
+                  >
+                    Enquiry Now
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setSelectedSpecProduct(prod)}
+                    style={{
+                      backgroundColor: '#f8fafc',
+                      color: '#0f172a',
+                      border: '1px solid #cbd5e1',
+                      borderRadius: '8px',
+                      padding: '0.55rem 0.95rem',
+                      fontSize: '0.82rem',
+                      fontWeight: 700,
+                      cursor: 'pointer'
+                    }}
+                  >
+                    Full Specs
+                  </button>
+
+                  {prod.portalUrl && (
+                    <a
+                      href={prod.portalUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style={{
+                        color: '#0071ba',
+                        fontSize: '0.82rem',
+                        fontWeight: 700,
+                        textDecoration: 'none',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '0.25rem',
+                        marginLeft: 'auto'
+                      }}
+                    >
+                      <span>Open Portal</span>
+                      <ExternalLink size={13} />
+                    </a>
+                  )}
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </section>
+
       {customSoftware.length > 0 && (
         <section id="more-software" style={{ maxWidth: 1200, margin: '0 auto', padding: '3rem 1.25rem' }}>
           <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(1.6rem, 3vw, 2.2rem)', fontWeight: 900, color: '#0f172a', margin: '0 0 1.5rem' }}>More software from ATPL</h2>

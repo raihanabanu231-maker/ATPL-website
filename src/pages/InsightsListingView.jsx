@@ -2,15 +2,15 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { useApp } from '../context/AppContext';
 import { fetchInsightsPosts } from '../services/insightsService';
 import { INSIGHTS_CATEGORIES, INITIAL_INSIGHTS_POSTS } from '../data/seedInsightsPosts';
-import { 
-  Search, 
-  Calendar, 
-  Clock, 
-  ArrowRight, 
-  Sparkles, 
-  Tag, 
-  Layers, 
-  CheckCircle2, 
+import {
+  Search,
+  Calendar,
+  Clock,
+  ArrowRight,
+  Sparkles,
+  Tag,
+  Layers,
+  CheckCircle2,
   ChevronRight,
   TrendingUp,
   Cpu,
@@ -93,7 +93,7 @@ export const InsightsListingView = () => {
         background: 'linear-gradient(180deg, #f8fafc 0%, #ffffff 100%)'
       }}>
         <div style={{ maxWidth: '1240px', margin: '0 auto', position: 'relative', zIndex: 1, textAlign: 'center' }}>
-          
+
           {/* Engineering Badge */}
           <div style={{
             display: 'inline-flex',
@@ -207,11 +207,11 @@ export const InsightsListingView = () => {
                   key={category}
                   onClick={() => setSelectedCategory(category)}
                   style={{
-                    background: active 
-                      ? '#0071ba' 
+                    background: active
+                      ? '#0071ba'
                       : '#ffffff',
-                    border: active 
-                      ? '1.5px solid #005a96' 
+                    border: active
+                      ? '1.5px solid #005a96'
                       : '1.5px solid #e2e8f0',
                     color: active ? '#ffffff' : '#0f172a',
                     padding: '0.55rem 1.15rem',
@@ -252,7 +252,7 @@ export const InsightsListingView = () => {
 
       {/* 2. MAIN CONTENT AREA */}
       <main style={{ maxWidth: '1240px', margin: '3.5rem auto 0', padding: '0 1.5rem' }}>
-        
+
         {/* Loading Skeletons */}
         {loading && (
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 320px), 1fr))', gap: '2rem' }}>
@@ -468,17 +468,26 @@ export const InsightsListingView = () => {
                     </div>
                   </div>
 
-                  <span style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '0.4rem',
-                    color: '#0071ba',
-                    fontWeight: 700,
-                    fontSize: '0.9rem'
-                  }}>
+                  <a
+                    href={`/insights/${featuredPost.slug}`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      navigateToInsight(featuredPost.slug);
+                    }}
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '0.4rem',
+                      color: '#0071ba',
+                      fontWeight: 700,
+                      fontSize: '0.9rem',
+                      textDecoration: 'none'
+                    }}
+                  >
                     <span>Read Teardown</span>
                     <ArrowRight size={16} />
-                  </span>
+                  </a>
                 </div>
 
               </div>
@@ -631,19 +640,29 @@ export const InsightsListingView = () => {
                         </div>
                       </div>
 
-                      <span style={{
-                        width: '32px',
-                        height: '32px',
-                        borderRadius: '50%',
-                        background: '#eff6ff',
-                        border: '1px solid #bfdbfe',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        color: '#0071ba'
-                      }}>
+                      <a
+                        href={`/insights/${post.slug}`}
+                        aria-label={`Read ${post.title}`}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          navigateToInsight(post.slug);
+                        }}
+                        style={{
+                          width: '32px',
+                          height: '32px',
+                          borderRadius: '50%',
+                          background: '#eff6ff',
+                          border: '1px solid #bfdbfe',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          color: '#0071ba',
+                          textDecoration: 'none'
+                        }}
+                      >
                         <ArrowRight size={14} />
-                      </span>
+                      </a>
                     </div>
 
                   </div>

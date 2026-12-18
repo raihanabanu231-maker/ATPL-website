@@ -144,7 +144,7 @@ const CLIENT_CASE_SUMMARIES = {
 /**
  * Universal Authentic Client Logo component that renders real extracted logos with accessible alt text
  */
-export const ClientLogo = ({ clientName, slug, height = 54, className = '', style = {}, onClick = undefined }) => {
+export const ClientLogo = ({ clientName, slug, height = 54, className = '', style = {}, onClick = undefined, decorative = false }) => {
   const [imageError, setImageError] = useState(false);
 
   let targetSlug = slug;
@@ -213,7 +213,8 @@ export const ClientLogo = ({ clientName, slug, height = 54, className = '', styl
         src={primarySrc}
         srcSet={KNOWN_SVG_SLUGS.includes(finalSlug) ? undefined : `${webpSrc} 1x, ${webpSrc} 2x`}
         sizes="(max-width: 640px) 120px, 180px"
-        alt={`${displayName} — Enterprise Industry 4.0 Client`}
+        alt={decorative ? '' : `${displayName} — Enterprise Industry 4.0 Client`}
+        aria-hidden={decorative ? 'true' : undefined}
         title={`${displayName} — Click to view deployment impact`}
         className={className}
         onClick={onClick}
@@ -326,7 +327,7 @@ export const AuthenticClientsMarquee = ({ direction = 'left', speed = 35 }) => {
                 e.currentTarget.style.boxShadow = '0 4px 12px rgba(0, 0, 0, 0.06)';
               }}
             >
-              <ClientLogo slug={client.slug} clientName={client.name} height={54} />
+              <ClientLogo slug={client.slug} clientName={client.name} height={54} decorative={idx >= displayItems.length} />
             </button>
           ))}
         </div>

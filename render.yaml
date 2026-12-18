@@ -6,6 +6,12 @@ services:
     staticPublishPath: ./dist
     routes:
       - type: redirect
+        source: /insight
+        destination: /insights
+      - type: redirect
+        source: /insight/*
+        destination: /insights
+      - type: redirect
         source: /blog
         destination: /insights
       - type: redirect

@@ -1154,7 +1154,7 @@ export const HardwareVideoMatrixGrid = ({
                       src={product.videoUrl}
                       poster={product.imageUrl || undefined}
                       playbackSpeed={playbackSpeed}
-                      title={product.title}
+                      title={product.subtitle ? `${product.title} — ${product.subtitle}` : product.title}
                     />
                   </div>
                 </div>

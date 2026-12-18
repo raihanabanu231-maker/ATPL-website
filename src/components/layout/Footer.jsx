@@ -14,22 +14,22 @@ import {
 
 const SocialIcons = {
   LinkedIn: () => (
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
       <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
     </svg>
   ),
   YouTube: () => (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+    <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor">
       <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
     </svg>
   ),
   Facebook: () => (
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
       <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
     </svg>
   ),
   WhatsApp: () => (
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
       <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.007c.106.005.249-.04.39.299.144.35.49 1.196.533 1.284.043.088.072.19.014.305-.058.115-.087.19-.174.289-.087.101-.183.226-.262.304-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86.174.086.275.072.376-.044.101-.116.433-.506.549-.68.116-.173.231-.144.39-.086s1.011.477 1.184.564.289.13.332.202c.043.073.043.419-.101.824zM12 2C6.477 2 2 6.477 2 12c0 1.891.524 3.662 1.435 5.178L2 22l4.957-1.408C8.423 21.493 10.153 22 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2z" />
     </svg>
   )
@@ -100,9 +100,9 @@ export const Footer = () => {
           color: #38bdf8;
         }
         .atpl-corp-social {
-          width: 34px;
-          height: 34px;
-          border-radius: 8px;
+          width: 48px;
+          height: 42px;
+          border-radius: 10px;
           background: rgba(255, 255, 255, 0.08);
           border: 1px solid rgba(255, 255, 255, 0.24);
           color: #ffffff;
@@ -197,8 +197,8 @@ export const Footer = () => {
         <div className="atpl-corp-grid">
           {/* Column 1: Brand & Overview */}
           <div>
-            <div style={{ marginBottom: '1.1rem' }}>
-              <AtplLogo size={38} showText={true} lightText={true} />
+            <div style={{ marginBottom: '1.15rem' }}>
+              <AtplLogo size={54} showText={true} lightText={true} />
             </div>
 
             <p style={{
@@ -224,7 +224,7 @@ export const Footer = () => {
               <span>ISO 9001:2015 Certified Enterprise</span>
             </div>
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
               {[
                 { name: 'LinkedIn', icon: SocialIcons.LinkedIn, href: 'https://www.linkedin.com/company/66312167/' },
                 { name: 'YouTube', icon: SocialIcons.YouTube, href: 'https://www.youtube.com/@archerytechnocrats3794' },
@@ -253,15 +253,16 @@ export const Footer = () => {
             <div className="atpl-corp-label">Solutions &amp; Company</div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.72rem' }}>
               {[
-                { label: 'Hardware', view: 'hardware' },
-                { label: 'Software', view: 'software' },
-                { label: 'Partners', view: 'partners' },
-                { label: 'About Us', view: 'about' },
-                { label: 'Contact Us', view: 'contact' }
-              ].map(({ label, view }) => (
+                { label: 'Home', view: 'home', path: '/' },
+                { label: 'About Us', view: 'about', path: '/about' },
+                { label: 'Software', view: 'software', path: '/software' },
+                { label: 'Hardware', view: 'hardware', path: '/hardware' },
+                { label: 'Partners', view: 'partners', path: '/partners' },
+                { label: 'Contact Us', view: 'contact', path: '/contact' }
+              ].map(({ label, view, path }) => (
                 <a
                   key={view}
-                  href={`/${view}`}
+                  href={path}
                   className="atpl-corp-link"
                   onMouseEnter={() => preloadRoute(view)}
                   onFocus={() => preloadRoute(view)}
@@ -284,7 +285,7 @@ export const Footer = () => {
                     Chennai Headquarters (Kovilambakkam)
                   </div>
                   <div style={{ fontSize: '0.82rem', color: '#cbd5e1', lineHeight: 1.55 }}>
-                    Flat AF-3, A-Block, Sripathy Towers, Pallavaram-Thoraipakkam Radial Rd, Kovilambakkam, Chennai, Tamil Nadu 600117, India
+                    Flat AF-3, A-Block, Sripathy Towers, Plot No 1-4, Syndicate Bank Colony, Pallavaram-Thoraipakkam Radial Rd, Kovilambakkam, Chennai, Tamil Nadu 600117, India
                   </div>
                 </div>
               </div>
@@ -402,8 +403,7 @@ export const Footer = () => {
 
           <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem 1rem' }}>
             {[
-              { label: 'Security & 21 CFR Part 11', view: 'privacy' },
-              { label: 'Terms of Service', view: 'terms' },
+              { label: 'Terms & Conditions', view: 'terms' },
               { label: 'Privacy Policy', view: 'privacy' }
             ].map((item, idx, arr) => (
               <React.Fragment key={item.label}>

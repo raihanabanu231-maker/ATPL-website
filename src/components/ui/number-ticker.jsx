@@ -89,6 +89,11 @@ export function NumberTicker({
     amount: 0.25,
   });
   const [hasAnimated, setHasAnimated] = useState(false);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const numericTarget = Number.isFinite(Number(value)) ? Number(value) : 0;
   const formattedTarget = Intl.NumberFormat('en-US', {
@@ -103,6 +108,25 @@ export function NumberTicker({
       setHasAnimated(false);
     }
   }, [isInView, replay]);
+
+  if (!mounted) {
+    return (
+      <span
+        ref={ref}
+        className={className}
+        style={{
+          display: 'inline-flex',
+          alignItems: 'baseline',
+          fontVariantNumeric: 'tabular-nums',
+          letterSpacing: '-0.02em',
+          lineHeight: 1.12,
+          ...style,
+        }}
+      >
+        {prefix}{formattedTarget}{suffix}
+      </span>
+    );
+  }
 
   const active = prefersReducedMotion || hasAnimated;
   const chars = formattedTarget.split('');

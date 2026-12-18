@@ -1323,7 +1323,7 @@ export const AboutView = () => {
               </div>
 
               {/* Clean mobile fallback grid */}
-              <div className="atpl-hub-mobile">
+              <div className="atpl-hub-mobile" aria-hidden="true">
                 {HUB_ITEMS.map((item) => {
                   const Icon = item.icon;
                   return (
