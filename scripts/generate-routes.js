@@ -7,7 +7,7 @@ const BASE_URL = 'https://atplgroup.com';
 const ROUTE_META = {
   software: {
     title: 'Enterprise Software Suite | WMS, MDM & Labeler | ATPL Group',
-    description: 'Deploy PerfectEdge MDM, Perfect Labeler, Perfect Store WMS, Perfect Trace GS1 Serialization, Perfect Flow 360, and Vision AI with native SAP & Oracle integration.',
+    description: 'Deploy PerfectEdge MDM, Perfect Labeler, Perfect Warehouse (WMS), Perfect Trace GS1 Serialization, Perfect Flow 360, and Perfect Audit with native SAP & Oracle integration.',
     keywords: 'PerfectEdge MDM, Perfect Labeler, Warehouse Management System WMS, GS1 Serialization, Perfect Flow 360, ATPL Software',
     h1: 'Enterprise Shopfloor Software Suites: WMS, MDM & Serialization'
   },
