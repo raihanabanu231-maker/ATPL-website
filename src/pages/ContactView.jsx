@@ -49,8 +49,24 @@ export const ContactView = () => {
     phone: '',
     solution: 'Fixed UHF RFID Dock Portals',
     industry: 'Automotive & EV Manufacturing',
-    notes: ''
+    notes: '',
+    consent: false,
+    website: ''
   });
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const prod = params.get('product');
+      if (prod && prod.trim()) {
+        setFormData((prev) => ({
+          ...prev,
+          notes: prev.notes || `Enquiry regarding: ${prod.trim()}`
+        }));
+      }
+    } catch {}
+  }, []);
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
@@ -255,6 +271,11 @@ export const ContactView = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    if (formData.website) return;
+    if (!formData.consent) {
+      setFormError('Please agree to the Privacy Policy before submitting.');
+      return;
+    }
     const cleanName = formData.name.trim();
     const cleanCompany = formData.company.trim();
     const cleanEmail = formData.email.trim();
@@ -335,7 +356,7 @@ export const ContactView = () => {
       phone: '+91 93421 73484',
       accent: ATPL_PALETTE.blue,
       icon: Laptop,
-      href: 'https://wa.me/919342173484?text=Hello%20ATPL%20Software%20Support%20Desk%2C%20I%20need%20technical%20assistance%20with%20Perfect%20Store%20WMS%20%2F%20Traceability%20%2F%20Vision%20AI.'
+      href: 'https://wa.me/919342173484?text=Hello%20ATPL%20Software%20Support%20Desk%2C%20I%20need%20technical%20assistance%20with%20Perfect%20Warehouse%20%2F%20Perfect%20Trace%20%2F%20Computer%20Vision%20System.'
     },
     {
       title: 'Service & AMC Desk',
@@ -780,9 +801,9 @@ export const ContactView = () => {
                         onChange={(e) => setFormData({ ...formData, solution: e.target.value })}
                       >
                         <option value="Fixed UHF RFID Dock Portals">Fixed UHF RFID Dock Portals</option>
-                        <option value="Perfect Store (WMS) & ERP Middleware">Perfect Store™ (WMS) & ERP</option>
+                        <option value="Perfect Warehouse (WMS) & ERP">Perfect Warehouse (WMS) &amp; ERP</option>
                         <option value="Perfect Trace (GS1 Serialization)">Perfect Trace™ Serialization</option>
-                        <option value="Perfect AI Vision System (Defect Detection)">Perfect AI Vision System™</option>
+                        <option value="Computer Vision System (Defect Detection)">Computer Vision System</option>
                         <option value="Barcode Printers, Scanners & Mobility">Printers, Scanners & Mobility</option>
                         <option value="Annual Maintenance Contract (AMC) & Field SLA">AMC & Field Service</option>
                       </select>
@@ -813,6 +834,36 @@ export const ContactView = () => {
                       onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
                     />
                   </div>
+
+                  <div style={{ position: 'absolute', left: '-9999px', width: '1px', height: '1px', overflow: 'hidden' }} aria-hidden="true">
+                    <label htmlFor="contact-website-hp">Website</label>
+                    <input
+                      id="contact-website-hp"
+                      type="text"
+                      name="website"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      value={formData.website}
+                      onChange={(e) => setFormData({ ...formData, website: e.target.value })}
+                    />
+                  </div>
+
+                  <label style={{ display: 'flex', alignItems: 'flex-start', gap: '0.55rem', fontSize: '0.82rem', color: '#475569', marginTop: '0.25rem', cursor: 'pointer' }}>
+                    <input
+                      type="checkbox"
+                      checked={formData.consent}
+                      onChange={(e) => setFormData({ ...formData, consent: e.target.checked })}
+                      required
+                      style={{ marginTop: '3px', accentColor: '#0071BA' }}
+                    />
+                    <span>
+                      I agree to the{' '}
+                      <a href="/privacy" style={{ color: '#0071BA', fontWeight: 700, textDecoration: 'underline' }}>
+                        Privacy Policy
+                      </a>{' '}
+                      and consent to ATPL contacting me regarding this enquiry.
+                    </span>
+                  </label>
 
                   <motion.button
                     type="submit"
@@ -854,7 +905,7 @@ export const ContactView = () => {
                     </strong>
                     <div style={{ fontSize: '0.86rem', color: '#475569', lineHeight: 1.85 }}>
                       <div><strong>Toll Free:</strong> <a href="tel:1800120774777" style={{ color: ATPL_PALETTE.blue, fontWeight: 700 }}>1800 120 774777</a></div>
-                      <div><strong>Chennai Desk:</strong> 044 3553 7618</div>
+                      <div><strong>Chennai Desk:</strong> <a href="tel:04435537618" style={{ color: ATPL_PALETTE.blue, fontWeight: 700 }}>044 3553 7618</a></div>
                       <div><strong>Sales / WhatsApp:</strong> <a href="tel:+916380859963" style={{ color: ATPL_PALETTE.teal, fontWeight: 700 }}>+91 63808 59963</a></div>
                       <div><strong>Direct Lines:</strong> +91 73055 35993 / +91 73056 35993</div>
                     </div>
@@ -927,9 +978,15 @@ export const ContactView = () => {
                     <p style={{ color: '#475569', fontSize: '0.85rem', lineHeight: 1.55, margin: '0 0 0.6rem 0' }}>
                       {office.address}
                     </p>
-                    <span style={{ fontSize: '0.78rem', fontWeight: 700, color: ATPL_PALETTE.blue, display: 'inline-flex', alignItems: 'center', gap: '0.3rem' }}>
-                      {isActive ? 'Showing on Live Map' : 'Preview on Map'} <ArrowUpRight size={13} />
-                    </span>
+                    <a
+                      href={office.mapUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      style={{ fontSize: '0.78rem', fontWeight: 700, color: ATPL_PALETTE.blue, display: 'inline-flex', alignItems: 'center', gap: '0.3rem', textDecoration: 'none' }}
+                    >
+                      {isActive ? 'Showing on Live Map' : 'Open in Google Maps'} <ArrowUpRight size={13} />
+                    </a>
                   </button>
                 );
               })}
