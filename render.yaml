@@ -5,18 +5,6 @@ services:
     buildCommand: npm run build
     staticPublishPath: ./dist
     routes:
-      - type: redirect
-        source: /insight
-        destination: /insights
-      - type: redirect
-        source: /insight/*
-        destination: /insights
-      - type: redirect
-        source: /blog
-        destination: /insights
-      - type: redirect
-        source: /blog/*
-        destination: /insights
       - type: rewrite
         source: /admin
         destination: /index.html

@@ -24,78 +24,6 @@ const ROUTE_META = {
     keywords: 'Honeywell Gold Partner, Zebra Partner, TSC Printronix, Datalogic, SOTI MDM, GS1 India',
     h1: 'Technology Partners for Industrial Scanning'
   },
-  customers: {
-    title: 'Enterprise Customers & Plant Deployments | ATPL Group',
-    description: 'Trusted by 250+ Tier-1 manufacturing plants across Automotive, EV, Pharmaceuticals, Electronics, and 3PL Logistics.',
-    keywords: 'ATPL Customers, Tier-1 Manufacturing Automation, Automotive Traceability, Pharma Serialization',
-    h1: 'Enterprise Customers & Manufacturing Deployments'
-  },
-  'factory-tour': {
-    title: 'Interactive Smart Factory Tour | ATPL Group',
-    description: 'Explore ATPL smart factory stations spanning inbound RFID gates, inline print-and-apply labeling, vision inspection, and automated dispatch.',
-    keywords: 'Smart Factory Tour, Shopfloor Automation, RFID Gate, Vision QC',
-    h1: 'Interactive Smart Factory Tour'
-  },
-  services: {
-    title: 'AMC, Field Engineering & Integration Services | ATPL Group',
-    description: '24/7 Annual Maintenance Contracts (AMC), rapid field engineer dispatch across Chennai, Hosur & Madurai, and turnkey SAP/Oracle shopfloor integration.',
-    keywords: 'Industrial AMC Support, Field Engineering SLA, SAP Oracle Shopfloor Integration',
-    h1: 'Enterprise Field Service, AMC & Integration'
-  },
-  resources: {
-    title: 'Technical Resources & Documentation | ATPL Group',
-    description: 'Download ATPL architecture briefs, RFID deployment guides, and compliance checklists for manufacturing automation.',
-    keywords: 'AIDC Resources, RFID Implementation Guide, GS1 Compliance',
-    h1: 'Technical Resources & Architecture Briefs'
-  },
-  demos: {
-    title: '3D Digital Twin & Product Demos | ATPL Group',
-    description: 'Interactive 3D demonstrations of ATPL RFID portals, barcode verification stations, and warehouse automation workflows.',
-    keywords: '3D Factory Digital Twin, RFID Portal Demo, Automation Simulation',
-    h1: '3D Digital Twin & Automation Demos'
-  },
-  insights: {
-    title: 'Engineering Insights & Plant Teardowns | ATPL Group',
-    description: 'Deep-dive technical case studies on sub-8ms EV battery traceability, 1,400+ tags/sec UHF RFID portals, TensorRT vision inspection, and 21 CFR Part 11 labeling.',
-    keywords: 'Factory Automation Case Studies, EV Battery Traceability, TensorRT Vision AI, UHF RFID Portals',
-    h1: 'Engineering Insights & Plant Teardowns'
-  },
-  'insights/sub-8ms-battery-cell-traceability-ola-futurefactory': {
-    title: 'Sub-8ms EV Battery Cell Traceability | ATPL Insights',
-    description: 'Architectural teardown of high-speed Direct Part Marking (DPM) laser verification and real-time MES traceability for EV battery pack lines.',
-    keywords: 'EV Battery Traceability, DPM Barcode Reading, Sub-8ms Vision',
-    h1: 'Sub-8ms Battery Cell Traceability Architecture'
-  },
-  'insights/decoding-1400-tags-second-high-density-dock-portals': {
-    title: 'Decoding 1,400+ Tags/Sec at High-Density RFID Dock Portals | ATPL Insights',
-    description: 'RF isolation, phase-array antenna tuning, and edge filtering for zero-crosstalk pallet verification at high-speed dispatch docks.',
-    keywords: 'UHF RFID Dock Portal, High-Density RFID Reading, Pallet Traceability',
-    h1: 'Decoding 1,400+ Tags/Sec at High-Density Dock Portals'
-  },
-  'insights/edge-tensorrt-vision-microscopic-casting-flaws-sundram-fasteners': {
-    title: 'Edge TensorRT Vision for Microscopic Casting Flaws | ATPL Insights',
-    description: 'Sub-10ms AI/ML pokayoke defect detection on high-speed automotive fastener and cast-metal production lines.',
-    keywords: 'Edge TensorRT Vision, AI Defect Detection, Pokayoke Inspection',
-    h1: 'Edge TensorRT Vision for Microscopic Casting Flaws'
-  },
-  'insights/warehouse-4-0-dynamic-3d-bin-heatmaps-autonomous-fifo-proconnect': {
-    title: 'Warehouse 4.0: Dynamic 3D Bin Heatmaps & Autonomous FIFO | ATPL Insights',
-    description: 'Real-time slotting optimization, scanner-guided picking, and automated ERP synchronization with Perfect Store WMS.',
-    keywords: 'Warehouse 4.0, 3D Bin Heatmaps, FIFO WMS, SAP Integration',
-    h1: 'Warehouse 4.0: Dynamic 3D Bin Heatmaps & Autonomous FIFO'
-  },
-  'insights/21-cfr-part-11-cloud-labeling-200-industrial-printers': {
-    title: '21 CFR Part 11 Cloud Labeling Across 200+ Industrial Printers | ATPL Insights',
-    description: 'Centralized browser-based label governance, electronic signatures, and zero per-printer licensing with Perfect Labeler.',
-    keywords: '21 CFR Part 11 Labeling, Cloud Label Printing, Perfect Labeler',
-    h1: '21 CFR Part 11 Cloud Labeling Across 200+ Industrial Printers'
-  },
-  'why-atpl': {
-    title: 'Why Choose ATPL | Archery Technocrats Private Limited',
-    description: 'Compare ATPL software suites and engineered hardware integration against legacy systems—zero per-printer fees, native ERP sync, and direct engineering support.',
-    keywords: 'Why ATPL, Perfect Labeler vs Legacy, Enterprise AIDC Integrator',
-    h1: 'Why Choose Archery Technocrats (ATPL)'
-  },
   about: {
     title: 'About Archery Technocrats (ATPL) | Industrial Automation & AIDC',
     description: 'Founded by engineers with 35+ years of combined experience, ATPL delivers smart factory automation, AIDC hardware, and enterprise software across Chennai, Hosur & Madurai.',
@@ -147,8 +75,7 @@ const buildNoscriptNav = () => `
   <a href="/software">Software</a> |
   <a href="/partners">Partners</a> |
   <a href="/about">About Us</a> |
-  <a href="/contact">Contact Us</a> |
-  <a href="/insights">Insights</a>
+  <a href="/contact">Contact Us</a>
 </nav>`;
 
 const injectPrerenderedBody = (html, renderedHtml) => {
