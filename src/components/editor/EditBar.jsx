@@ -12,7 +12,7 @@ export function EditBar() {
   const { currentView, setCurrentView } = useApp();
   const { isAdmin, editMode, setEditMode, dirtyCount, saveAll, discard, saving } = useContent();
 
-  if (!isAdmin || currentView === 'admin' || currentView === 'login') return null;
+  if (!isAdmin || !editMode || currentView === 'admin' || currentView === 'login') return null;
 
   return (
     <>
