@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { REAL_CLIENTS_DATA, FEATURED_MARQUEE_CLIENTS } from '../../data/realClientsData';
 import { ExternalLink, X, CheckCircle, ShieldCheck, ArrowRight, Building, Award } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
@@ -213,7 +213,7 @@ export const ClientLogo = ({ clientName, slug, height = 54, className = '', styl
         src={primarySrc}
         srcSet={KNOWN_SVG_SLUGS.includes(finalSlug) ? undefined : `${webpSrc} 1x, ${webpSrc} 2x`}
         sizes="(max-width: 640px) 120px, 180px"
-        alt={decorative ? '' : `${displayName} — Enterprise Industry 4.0 Client`}
+        alt={decorative ? '' : `${displayName} logo`}
         aria-hidden={decorative ? 'true' : undefined}
         title={`${displayName} — Click to view deployment impact`}
         className={className}
@@ -255,13 +255,18 @@ export const ClientLogo = ({ clientName, slug, height = 54, className = '', styl
 export const AuthenticClientsMarquee = ({ direction = 'left', speed = 35 }) => {
   const { openDemoModal } = useApp();
   const [selectedClient, setSelectedClient] = useState(null);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   // Select featured verified clients
   const featuredList = REAL_CLIENTS_DATA.filter(c => FEATURED_MARQUEE_CLIENTS.includes(c.slug));
   const displayItems = featuredList.length > 0 ? featuredList : REAL_CLIENTS_DATA.slice(0, 32);
 
-  // Duplicate for seamless infinite loop
-  const marqueeItems = [...displayItems, ...displayItems];
+  // Duplicate in browser after mount for seamless infinite loop without duplicating SSR HTML
+  const marqueeItems = mounted ? [...displayItems, ...displayItems] : displayItems;
 
   const handleClientClick = (client) => {
     setSelectedClient(client);

@@ -189,7 +189,7 @@ export const CertificationsAndSlaSection = () => {
     },
     {
       q: 'Can we validate hardware on our own cartons or etched parts first?',
-      a: 'Yes. Step 02–03 includes an on-site floor study and sample-part validation so read rates, fixtures, and ERP payload tests are verified before fleet purchase.'
+      a: 'Yes. We conduct an on-site floor study and sample-part validation so read rates, fixtures, and ERP payload tests are verified before fleet purchase.'
     }
   ];
 
@@ -205,7 +205,7 @@ export const CertificationsAndSlaSection = () => {
       <div style={{ maxWidth: '1240px', margin: '0 auto', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '2rem', alignItems: 'start' }}>
         <div>
           <h2 style={{ fontSize: '1.65rem', fontWeight: 900, color: '#0f172a', margin: '0 0 0.65rem 0', letterSpacing: '-0.02em' }}>
-            Compliance &amp; Support SLAs
+            ISO 9001:2015 Quality Certification
           </h2>
           <p style={{ fontSize: '0.94rem', color: '#475569', lineHeight: 1.6, margin: '0 0 1.25rem 0' }}>
             Standard quality governance and field service terms engineered for audit-ready plants.

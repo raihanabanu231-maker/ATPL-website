@@ -149,7 +149,7 @@ const ALL_HARDWARE_VIDEO_PRODUCTS = [
     tags: ['EPC Gen2v2 Encoding', 'On-Metal Tag Support', 'Auto Void & Reprint', 'Supply Chain Pallets'],
     specs: [
       { label: 'Encoding Speed', val: 12, suffix: ' ips' },
-      { label: 'RFID Standard', val: 18000, prefix: 'ISO ', suffix: '-6C' },
+      { label: 'RFID Standard', text: 'ISO 18000-6C', val: 18000, prefix: 'ISO ', suffix: '-6C' },
       { label: 'Tag Pitch Min', val: 16, suffix: ' mm' },
       { label: 'Reprint Acc', val: 100, suffix: '%' }
     ],
@@ -1154,7 +1154,7 @@ export const HardwareVideoMatrixGrid = ({
                       src={product.videoUrl}
                       poster={product.imageUrl || undefined}
                       playbackSpeed={playbackSpeed}
-                      title={product.subtitle ? `${product.title} — ${product.subtitle}` : product.title}
+                      title={product.subtitle ? `${product.title} - ${product.subtitle}` : product.title}
                     />
                   </div>
                 </div>
@@ -1217,9 +1217,15 @@ export const HardwareVideoMatrixGrid = ({
                         {spec.label}
                       </div>
                       <div style={{ fontSize: '0.90rem', fontWeight: 900, color: '#0f172a', display: 'flex', alignItems: 'baseline', gap: '2px', marginTop: '2px' }}>
-                        <span>{spec.prefix || ''}</span>
-                        <NumberTicker value={spec.val} decimalPlaces={typeof spec.val === 'number' && spec.val % 1 !== 0 ? 1 : 0} />
-                        <span style={{ fontSize: '0.75rem', color: '#0071ba', fontWeight: 700 }}>{spec.suffix}</span>
+                        {spec.text ? (
+                          <span>{spec.text}</span>
+                        ) : (
+                          <>
+                            <span>{spec.prefix || ''}</span>
+                            <NumberTicker value={spec.val} decimalPlaces={typeof spec.val === 'number' && spec.val % 1 !== 0 ? 1 : 0} />
+                            <span style={{ fontSize: '0.75rem', color: '#0071ba', fontWeight: 700 }}>{spec.suffix}</span>
+                          </>
+                        )}
                       </div>
                     </div>
                   ))}
@@ -1227,7 +1233,38 @@ export const HardwareVideoMatrixGrid = ({
 
                 {/* ACTION ROW */}
                 <div style={{ marginTop: 'auto', display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
+                  <a
+                    href={`/contact?product=${encodeURIComponent(product.title)}`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      openDemoModal({
+                        mode: 'hardware',
+                        product: product.title,
+                        solution: `${product.title} (${product.oem})`,
+                        category: product.category || 'Industrial Hardware',
+                        notes: `Requesting enterprise quote & on-site deployment verification for ${product.title}.`
+                      });
+                    }}
+                    className="btn btn-primary"
+                    style={{
+                      flex: 1,
+                      padding: '0.6rem 0.95rem',
+                      fontSize: '0.82rem',
+                      fontWeight: 800,
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      gap: '0.4rem',
+                      borderRadius: '10px',
+                      textDecoration: 'none'
+                    }}
+                  >
+                    <span>Enquiry Now</span>
+                    <ArrowRight size={13} />
+                  </a>
+
                   <button
+                    type="button"
                     onClick={() => setActiveModalProduct(product)}
                     style={{
                       flex: 1,
@@ -1430,12 +1467,15 @@ export const HardwareVideoMatrixGrid = ({
                   </div>
 
                   <div style={{ display: 'flex', gap: '0.75rem' }}>
-                    <button
-                      onClick={() => {
+                    <a
+                      href={`/contact?product=${encodeURIComponent(activeModalProduct.title)}`}
+                      onClick={(e) => {
+                        e.preventDefault();
                         const prod = activeModalProduct;
                         setActiveModalProduct(null);
                         openDemoModal({
                           mode: 'hardware',
+                          product: prod.title,
                           solution: `${prod.title} (${prod.oem})`,
                           category: prod.category || 'Industrial Hardware',
                           notes: `Requesting enterprise quote & on-site deployment verification for ${prod.title}.`
@@ -1452,12 +1492,13 @@ export const HardwareVideoMatrixGrid = ({
                         justifyContent: 'center',
                         gap: '0.5rem',
                         cursor: 'pointer',
-                        borderRadius: '10px'
+                        borderRadius: '10px',
+                        textDecoration: 'none'
                       }}
                     >
                       <span>Enquiry Now</span>
                       <ArrowRight size={16} />
-                    </button>
+                    </a>
                   </div>
                 </div>
               </div>
