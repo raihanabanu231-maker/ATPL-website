@@ -25,10 +25,10 @@ const ROUTE_META = {
     h1: 'Technology Partners for Industrial Scanning'
   },
   about: {
-    title: 'About Archery Technocrats (ATPL) | Industrial Automation & AIDC',
-    description: 'Founded by engineers with 35+ years of combined experience, ATPL delivers smart factory automation, AIDC hardware, and enterprise software across Chennai, Hosur & Madurai.',
-    keywords: 'About Archery Technocrats, ATPL Chennai Hosur Madurai, Industrial Automation India',
-    h1: 'About Archery Technocrats Private Limited'
+    title: 'About Archery Technocrats | Industrial AIDC & Automation Solutions',
+    description: 'Learn about Archery Technocrats, an industrial technology solutions provider delivering AIDC hardware, barcode and RFID systems, industrial automation and enterprise software.',
+    keywords: 'Archery Technocrats, AIDC solutions provider, industrial automation solutions, RFID solutions, barcode solutions, industrial hardware solutions, enterprise software solutions',
+    h1: 'About Archery Technocrats'
   },
   contact: {
     title: 'Contact ATPL Group | Chennai, Hosur & Madurai Engineering Hubs',

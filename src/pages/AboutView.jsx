@@ -71,7 +71,7 @@ const MISSION_BULLETS = [
 
 const ATPL_OFFICES = [
   {
-    title: 'Registered Office (Kovilambakkam, Chennai)',
+    title: 'Registered Office – Kovilambakkam, Chennai',
     badge: 'Headquarters & Corporate Desk',
     address: 'Flat AF-3, A-Block, Sripathy Towers, Plot No 1-4, Syndicate Bank Colony, Pallavaram-Thoraipakkam Radial Rd, Kovilambakkam, Chennai, Tamil Nadu 600117, India',
     phone: '044 3553 7618',
@@ -149,9 +149,9 @@ const ATPL_CERTIFICATES = [
 ];
 
 const WELCOME_PARAGRAPHS = [
-  'Archery Technocrats Private Limited (ATPL) is an industrial automation company from South India, founded by professionals with more than 35+ years of combined experience across the AIDC and enterprise IT industry.',
-  'We deliver practical, cost-effective systems across Warehouse Management (WMS), WIP automation, Supply Chain Traceability, RTLS, Machine Vision, Enterprise Printing, and fixed RFID portals—engineered directly around your shopfloor throughput requirements.',
-  'As a vertically integrated technology partner to Honeywell, Zebra, TSC Printronix, and CSL, ATPL pairs certified industrial hardware with our in-house Perfect software suite to deliver reliable end-to-end plant solutions.'
+  'Archery Technocrats Private Limited (ATPL) is an industrial technology solutions provider based in Chennai, India. We help businesses improve identification, tracking, automation and operational control through a combination of AIDC technologies, industrial hardware and enterprise software.',
+  'Our solutions cover barcode and RFID systems, industrial printers, mobile computers, machine vision, warehouse management and business process applications. We work with customers to understand their operational requirements and recommend practical technology solutions that support productivity, traceability and business growth.',
+  'By bringing hardware, software and implementation expertise together, we aim to simplify complex industrial processes and help organizations build more connected and efficient operations.'
 ];
 
 export const AboutView = () => {
@@ -1183,7 +1183,7 @@ export const AboutView = () => {
               display: 'inline-block'
             }}
           >
-            <Editable id="about.about-us-3ffb81">About us</Editable>
+            <Editable id="about.about-us-3ffb81">About Archery Technocrats</Editable>
           </h1>
           <p
             className="atpl-fade-top"
@@ -1196,7 +1196,20 @@ export const AboutView = () => {
               textShadow: '0 2px 10px rgba(6, 19, 34, 0.45)'
             }}
           >
-            <Editable id="about.archery-technocrats-private-limited-67f3a9">Archery Technocrats Private Limited (ATPL) — Industrial Automation, AIDC &amp; Software Engineering</Editable>
+            <Editable id="about.archery-technocrats-private-limited-67f3a9">Industrial Automation, AIDC &amp; Enterprise Software Solutions</Editable>
+          </p>
+          <p
+            className="atpl-fade-top"
+            data-delay="0.15"
+            style={{
+              color: '#cbd5e1',
+              fontSize: 'clamp(0.9rem, 1.15vw, 1rem)',
+              maxWidth: '680px',
+              margin: '0.55rem auto 0',
+              lineHeight: 1.55
+            }}
+          >
+            Connecting industrial hardware, intelligent software and automation to help businesses operate with greater visibility, accuracy and efficiency.
           </p>
         </div>
       </section>
@@ -1212,7 +1225,7 @@ export const AboutView = () => {
                 className="atpl-clip-reveal atpl-cursor-scale"
                 style={{ fontSize: 'clamp(1.85rem, 3.4vw, 2.5rem)', fontWeight: 800, color: ATPL_THEME.charcoal, lineHeight: 1.18, margin: '0 0 1.25rem 0' }}
               >
-                <Editable id="about.welcome-to-archery-technocrats-55c3ee">Welcome to Archery Technocrats</Editable>
+                <Editable id="about.welcome-to-archery-technocrats-55c3ee">Who We Are</Editable>
               </h2>
               {WELCOME_PARAGRAPHS.map((para, pIdx) => (
                 <p
@@ -1365,7 +1378,7 @@ export const AboutView = () => {
                 <div className="atpl-float-visual">
                   <img
                     src="/assets/images/atpl_team_expo.webp"
-                    alt="Archery Technocrats engineering and leadership team at industrial automation expo"
+                    alt="Archery Technocrats team at its Chennai office"
                     loading="lazy"
                     onLoad={() => ScrollTrigger.refresh()}
                     style={{
@@ -1408,14 +1421,17 @@ export const AboutView = () => {
                 <span style={{ fontSize: '0.78rem', fontWeight: 800, letterSpacing: '0.1em', textTransform: 'uppercase', color: ATPL_THEME.blue }}>
                   Our Journey
                 </span>
-                <h3 style={{ fontSize: 'clamp(1.75rem, 2.5vw, 2.2rem)', fontWeight: 800, color: ATPL_THEME.charcoal, margin: '0.25rem 0 1rem 0', lineHeight: 1.15 }}>
+                <h2 style={{ fontSize: 'clamp(1.75rem, 2.5vw, 2.2rem)', fontWeight: 800, color: ATPL_THEME.charcoal, margin: '0.25rem 0 1rem 0', lineHeight: 1.15 }}>
                   <Editable id="about.our-story-c8927c">Our Story</Editable>
-                </h3>
+                </h2>
                 <p style={{ color: '#334155', fontSize: '1.04rem', lineHeight: 1.75, marginBottom: '0.95rem' }}>
-                  Founded in {ATPL_STATS.years.foundedYear} in Chennai by engineers with 35+ years of combined AIDC and factory IT experience, Archery Technocrats set out to solve practical shopfloor bottlenecks instead of merely reselling hardware boxes.
+                  Archery Technocrats was established to help businesses address real-world challenges across manufacturing, warehousing and supply chain operations through practical industrial technology. Since our establishment, we have focused on combining AIDC hardware, automation technologies and software engineering to deliver solutions aligned with customer requirements.
+                </p>
+                <p style={{ color: '#334155', fontSize: '1.04rem', lineHeight: 1.75, marginBottom: '0.95rem' }}>
+                  From product identification and barcode printing to RFID-enabled tracking, warehouse workflows and enterprise applications, our work is centred on helping organizations improve visibility, accuracy and operational efficiency.
                 </p>
                 <p style={{ color: '#334155', fontSize: '1.04rem', lineHeight: 1.75, margin: 0 }}>
-                  From serving an initial base of 40 clients, ATPL now powers {ATPL_STATS.plants.display} enterprise plants across automotive, EV manufacturing, pharmaceuticals, electronics, and FMCG—combining certified OEM hardware with in-house software engineering.
+                  Today, we continue to build our capabilities across industrial hardware, software and automation, supporting businesses as their technology and operational needs evolve.
                 </p>
 
                 <div className="atpl-story-metrics">
@@ -1453,7 +1469,7 @@ export const AboutView = () => {
               <Editable id="about.our-offices-3f1124">Our Offices</Editable>
             </h2>
             <p style={{ color: '#475569', fontSize: '0.96rem', lineHeight: 1.6, margin: 0 }}>
-              <Editable id="about.reach-our-kovilambakkam-registered-389305">Reach our Kovilambakkam registered office in Chennai, or our Hosur and Madurai branches directly.</Editable>
+              <Editable id="about.reach-our-kovilambakkam-registered-389305">Connect with our teams at our registered office and regional branches.</Editable>
             </p>
           </div>
 
@@ -1516,10 +1532,10 @@ export const AboutView = () => {
         <div className="atpl-about-wrap">
           <div className="atpl-fade-top" style={{ textAlign: 'center', maxWidth: '720px', margin: '0 auto 2.5rem auto' }}>
             <h2 className="atpl-clip-reveal atpl-cursor-scale" style={{ fontSize: 'clamp(1.85rem, 3.2vw, 2.35rem)', fontWeight: 800, color: ATPL_THEME.charcoal, margin: '0 0 0.65rem 0', display: 'inline-block' }}>
-              <Editable id="about.our-certificates-awards-16967c">Our Certificates &amp; Awards</Editable>
+              <Editable id="about.our-certificates-awards-16967c">Our Certifications &amp; Technology Partnerships</Editable>
             </h2>
             <p style={{ color: '#475569', fontSize: '0.96rem', lineHeight: 1.6, margin: 0 }}>
-              <Editable id="about.authorized-dealership-certificates-and-4cd8c5">Authorized dealership certificates and OEM partner recognitions awarded by Honeywell, Zebra, Posiflex, Forbes &amp; Company (Bradma / Telesis), and Nilfisk.</Editable>
+              <Editable id="about.authorized-dealership-certificates-and-4cd8c5">Our industry relationships and certifications reflect our focus on quality, product expertise and reliable technology solutions.</Editable>
             </p>
           </div>
 

@@ -9,14 +9,14 @@ import { Fragment, useEffect, useRef, useState } from "react";
 
 const BLOCKS = [
   {
-    label: "Our vision",
+    label: "Our Vision",
     color: "#1ca0e0", // logo blue
-    text: "To be the company that best understands and satisfies the product, service and solution needs of all customers, globally.",
+    text: "To be a trusted technology partner that understands and fulfils customers’ product, service and solution needs through reliable, innovative and practical industrial technology.",
   },
   {
-    label: "Our mission",
+    label: "Our Mission",
     color: "#fc3864", // logo pink
-    text: "To discover, develop and deliver innovative technology oriented solutions that help customers prevail over their problems and improve their productivity, security and infrastructure.",
+    text: "To discover, develop and deliver technology-driven solutions that help customers solve operational challenges, improve productivity, strengthen security and build more efficient business infrastructure.",
   },
 ];
 
