@@ -398,7 +398,7 @@ export const Footer = () => {
           }}
         >
           <div>
-            © {new Date().getFullYear()} Archery Technocrats Private Limited. All rights reserved.
+            © 2027 Archery Technocrats Private Limited. All rights reserved.
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem 1rem' }}>
