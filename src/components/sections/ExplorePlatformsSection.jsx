@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useApp } from '../../context/AppContext';
+import { Editable } from '../editor/Editable';
 
 const HEADLINE_WORDS = ['Hardware', 'and', 'software,', 'built', 'to', 'work', 'together.'];
 
@@ -733,7 +734,7 @@ export const ExplorePlatformsSection = () => {
         </h2>
 
         <p className="atpl-ex-subtext">
-          Choose a product line to see what we offer.
+          <Editable id="home.explore.choose-a-product-line-356cc8">Choose a product line to see what we offer.</Editable>
         </p>
 
         <div className="atpl-ex-rule" aria-hidden="true">

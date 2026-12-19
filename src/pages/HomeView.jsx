@@ -328,11 +328,11 @@ export const HomeView = () => {
         />
         <div className="container" style={{ maxWidth: '820px', margin: '0 auto', position: 'relative', zIndex: 1 }}>
           <h2 style={{ fontSize: 'clamp(1.9rem, 3.8vw, 2.75rem)', fontWeight: 800, color: '#ffffff', letterSpacing: '-0.025em', marginBottom: '1rem', lineHeight: 1.2 }}>
-            Have a Bottleneck on Your Line? Let’s Walk Your Floor.
+            <Editable id="home.have-a-bottleneck-on-444d23">Have a Bottleneck on Your Line? Let’s Walk Your Floor.</Editable>
           </h2>
 
           <p style={{ color: '#cbd5e1', fontSize: '1.05rem', lineHeight: 1.65, marginBottom: '2.25rem' }}>
-            Invite an ATPL systems engineer to review your dispatch dock, packing line, or warehouse layout. We will give you a practical assessment of where automation makes sense — and where it doesn't.
+            <Editable id="home.invite-an-atpl-systems-46ebd4" multiline>Invite an ATPL systems engineer to review your dispatch dock, packing line, or warehouse layout. We will give you a practical assessment of where automation makes sense — and where it doesn't.</Editable>
           </p>
 
           <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center', gap: '1.25rem' }}>

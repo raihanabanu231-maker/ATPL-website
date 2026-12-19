@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import { ATPL_STATS } from '../../config/stats';
+import { Editable } from '../editor/Editable';
 import {
   ClipboardList,
   SearchCheck,
@@ -74,10 +75,10 @@ export const HowBuyingWorksSection = () => {
       <div style={{ maxWidth: '1240px', margin: '0 auto' }}>
         <div style={{ textAlign: 'center', maxWidth: '720px', margin: '0 auto 2.5rem auto' }}>
           <h2 style={{ fontSize: 'clamp(1.75rem, 3.2vw, 2.5rem)', fontWeight: 900, color: '#0f172a', margin: '0 0 0.75rem 0', letterSpacing: '-0.025em' }}>
-            How Hardware Procurement &amp; Deployment Works
+            <Editable id="home.trust.how-hardware-procurement-deployment-55d9c5">How Hardware Procurement &amp; Deployment Works</Editable>
           </h2>
           <p style={{ fontSize: '1rem', color: '#475569', lineHeight: 1.6, margin: 0 }}>
-            From hardware sizing and site survey to plant commissioning and SLA support.
+            <Editable id="home.trust.from-hardware-sizing-and-b9ec4a">From hardware sizing and site survey to plant commissioning and SLA support.</Editable>
           </p>
         </div>
 
@@ -209,10 +210,10 @@ export const CertificationsAndSlaSection = () => {
       <div style={{ maxWidth: '1240px', margin: '0 auto', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '2rem', alignItems: 'start' }}>
         <div>
           <h2 style={{ fontSize: '1.65rem', fontWeight: 900, color: '#0f172a', margin: '0 0 0.65rem 0', letterSpacing: '-0.02em' }}>
-            ISO 9001:2015 Quality Certification
+            <Editable id="home.trust.compliance-support-slas-6183b5">ISO 9001:2015 Quality Certification</Editable>
           </h2>
           <p style={{ fontSize: '0.94rem', color: '#475569', lineHeight: 1.6, margin: '0 0 1.25rem 0' }}>
-            Standard quality governance and field service terms engineered for audit-ready plants.
+            <Editable id="home.trust.standard-quality-governance-and-c0eb8f">Standard quality governance and field service terms engineered for audit-ready plants.</Editable>
           </p>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
@@ -228,7 +229,7 @@ export const CertificationsAndSlaSection = () => {
                 </span>
               </div>
               <p style={{ margin: 0, fontSize: '0.84rem', color: '#475569', lineHeight: 1.5 }}>
-                Quality system framework covering software engineering, AIDC staging, and plant commissioning.
+                <Editable id="home.trust.quality-system-framework-covering-9b7ee1">Quality system framework covering software engineering, AIDC staging, and plant commissioning.</Editable>
               </p>
             </div>
           </div>
@@ -236,10 +237,10 @@ export const CertificationsAndSlaSection = () => {
 
         <div>
           <h2 style={{ fontSize: '1.65rem', fontWeight: 900, color: '#0f172a', margin: '0 0 0.65rem 0', letterSpacing: '-0.02em' }}>
-            Frequently Asked Buyer Questions
+            <Editable id="home.trust.frequently-asked-buyer-questions-d145eb">Frequently Asked Buyer Questions</Editable>
           </h2>
           <p style={{ fontSize: '0.94rem', color: '#475569', lineHeight: 1.6, margin: '0 0 1.25rem 0' }}>
-            Clear answers on hardware sourcing, SAP/Oracle integration, and field support.
+            <Editable id="home.trust.clear-answers-on-hardware-c41d15">Clear answers on hardware sourcing, SAP/Oracle integration, and field support.</Editable>
           </p>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
@@ -364,7 +365,7 @@ export const CaseStudyTemplatesSection = () => {
             <span>Problem · Solution · Measured Result</span>
           </span>
           <h2 style={{ fontSize: 'clamp(1.65rem, 3vw, 2.25rem)', fontWeight: 900, color: '#0f172a', margin: 0 }}>
-            Deployment Case Study Framework
+            <Editable id="home.trust.deployment-case-study-framework-b05a97">Deployment Case Study Framework</Editable>
           </h2>
         </div>
 

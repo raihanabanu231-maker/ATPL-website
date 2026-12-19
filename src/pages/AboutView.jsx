@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { Editable } from '../components/editor/Editable';
 import {
   Check,
   Award,
@@ -1182,7 +1183,7 @@ export const AboutView = () => {
               display: 'inline-block'
             }}
           >
-            About us
+            <Editable id="about.about-us-3ffb81">About us</Editable>
           </h1>
           <p
             className="atpl-fade-top"
@@ -1195,7 +1196,7 @@ export const AboutView = () => {
               textShadow: '0 2px 10px rgba(6, 19, 34, 0.45)'
             }}
           >
-            Archery Technocrats Private Limited (ATPL) — Industrial Automation, AIDC &amp; Software Engineering
+            <Editable id="about.archery-technocrats-private-limited-67f3a9">Archery Technocrats Private Limited (ATPL) — Industrial Automation, AIDC &amp; Software Engineering</Editable>
           </p>
         </div>
       </section>
@@ -1211,7 +1212,7 @@ export const AboutView = () => {
                 className="atpl-clip-reveal atpl-cursor-scale"
                 style={{ fontSize: 'clamp(1.85rem, 3.4vw, 2.5rem)', fontWeight: 800, color: ATPL_THEME.charcoal, lineHeight: 1.18, margin: '0 0 1.25rem 0' }}
               >
-                Welcome to Archery Technocrats
+                <Editable id="about.welcome-to-archery-technocrats-55c3ee">Welcome to Archery Technocrats</Editable>
               </h2>
               {WELCOME_PARAGRAPHS.map((para, pIdx) => (
                 <p
@@ -1408,7 +1409,7 @@ export const AboutView = () => {
                   Our Journey
                 </span>
                 <h3 style={{ fontSize: 'clamp(1.75rem, 2.5vw, 2.2rem)', fontWeight: 800, color: ATPL_THEME.charcoal, margin: '0.25rem 0 1rem 0', lineHeight: 1.15 }}>
-                  Our Story
+                  <Editable id="about.our-story-c8927c">Our Story</Editable>
                 </h3>
                 <p style={{ color: '#334155', fontSize: '1.04rem', lineHeight: 1.75, marginBottom: '0.95rem' }}>
                   Founded in {ATPL_STATS.years.foundedYear} in Chennai by engineers with 35+ years of combined AIDC and factory IT experience, Archery Technocrats set out to solve practical shopfloor bottlenecks instead of merely reselling hardware boxes.
@@ -1449,10 +1450,10 @@ export const AboutView = () => {
         <div className="atpl-about-wrap">
           <div className="atpl-fade-top" style={{ textAlign: 'center', maxWidth: '680px', margin: '0 auto 2.5rem auto' }}>
             <h2 className="atpl-clip-reveal atpl-cursor-scale" style={{ fontSize: 'clamp(1.85rem, 3.2vw, 2.35rem)', fontWeight: 800, color: ATPL_THEME.charcoal, margin: '0 0 0.5rem 0', display: 'inline-block' }}>
-              Our Offices
+              <Editable id="about.our-offices-3f1124">Our Offices</Editable>
             </h2>
             <p style={{ color: '#475569', fontSize: '0.96rem', lineHeight: 1.6, margin: 0 }}>
-              Reach our Kovilambakkam registered office in Chennai, or our Hosur and Madurai branches directly.
+              <Editable id="about.reach-our-kovilambakkam-registered-389305">Reach our Kovilambakkam registered office in Chennai, or our Hosur and Madurai branches directly.</Editable>
             </p>
           </div>
 
@@ -1515,10 +1516,10 @@ export const AboutView = () => {
         <div className="atpl-about-wrap">
           <div className="atpl-fade-top" style={{ textAlign: 'center', maxWidth: '720px', margin: '0 auto 2.5rem auto' }}>
             <h2 className="atpl-clip-reveal atpl-cursor-scale" style={{ fontSize: 'clamp(1.85rem, 3.2vw, 2.35rem)', fontWeight: 800, color: ATPL_THEME.charcoal, margin: '0 0 0.65rem 0', display: 'inline-block' }}>
-              Our Certificates &amp; Awards
+              <Editable id="about.our-certificates-awards-16967c">Our Certificates &amp; Awards</Editable>
             </h2>
             <p style={{ color: '#475569', fontSize: '0.96rem', lineHeight: 1.6, margin: 0 }}>
-              Authorized dealership certificates and OEM partner recognitions awarded by Honeywell, Zebra, Posiflex, Forbes &amp; Company (Bradma / Telesis), and Nilfisk.
+              <Editable id="about.authorized-dealership-certificates-and-4cd8c5">Authorized dealership certificates and OEM partner recognitions awarded by Honeywell, Zebra, Posiflex, Forbes &amp; Company (Bradma / Telesis), and Nilfisk.</Editable>
             </p>
           </div>
 

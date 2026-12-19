@@ -5,6 +5,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { motion } from 'framer-motion';
 import { useApp } from '../context/AppContext';
 import { useSetting } from '../components/editor/ContentContext';
+import { Editable } from '../components/editor/Editable';
 import {
   Mail,
   Phone,
@@ -690,7 +691,7 @@ export const ContactView = () => {
             >
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.5rem', flexWrap: 'wrap', gap: '0.6rem' }}>
                 <h2 style={{ fontSize: '1.55rem', fontWeight: 800, color: ATPL_PALETTE.navy, margin: 0 }}>
-                  Send an Enquiry
+                  <Editable id="contact.send-an-enquiry-9fbdcb">Send an Enquiry</Editable>
                 </h2>
               </div>
 
