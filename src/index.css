@@ -319,7 +319,7 @@ svg {
    ========================================================================= */
 @media (max-width: 768px) {
 
-  section,
+  section:not([aria-label^="Notifications"]),
   .section,
   [data-section] {
     padding-top: 2rem !important;
@@ -329,7 +329,7 @@ svg {
 
 @media (max-width: 480px) {
 
-  section,
+  section:not([aria-label^="Notifications"]),
   .section,
   [data-section] {
     padding-top: 1.65rem !important;
@@ -1377,9 +1377,16 @@ body.lenis,
 
   /* Sections vertical padding on mobile */
   .section,
-  section {
+  section:not([aria-label^="Notifications"]) {
     padding-top: 2.75rem !important;
     padding-bottom: 3rem !important;
+  }
+
+  section[aria-label^="Notifications"] {
+    padding: 0 !important;
+    margin: 0 !important;
+    height: 0 !important;
+    min-height: 0 !important;
   }
 
   /* Hero & Headings on mobile */
