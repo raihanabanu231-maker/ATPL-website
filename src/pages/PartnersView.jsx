@@ -399,7 +399,12 @@ export const PartnersView = () => {
         }
         @media (max-width: 768px) {
           .ring-3d-stage {
-            display: none !important;
+            height: 250px !important;
+            perspective: 900px !important;
+            overflow: hidden !important;
+          }
+          .ring-3d-rotator {
+            scale: 0.68;
           }
           .details-panel-grid {
             grid-template-columns: 1fr !important;
