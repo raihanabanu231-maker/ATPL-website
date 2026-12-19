@@ -7,10 +7,10 @@ const BASE_URL = 'https://atplgroup.com';
 
 const ROUTE_META = {
   software: {
-    title: 'Enterprise Software Suite | WMS, MDM & Labeler | ATPL Group',
-    description: 'Deploy PerfectEdge MDM, Perfect Labeler, Perfect Warehouse (WMS), Perfect Trace GS1 Serialization, Perfect Flow 360, and Perfect Audit with native SAP & Oracle integration.',
-    keywords: 'PerfectEdge MDM, Perfect Labeler, Warehouse Management System WMS, GS1 Serialization, Perfect Flow 360, ATPL Software',
-    h1: 'Enterprise Shopfloor Software Suites: WMS, MDM & Serialization'
+    title: 'Industrial & Enterprise Software Solutions | Archery Technocrats',
+    description: 'Explore ATPL software for CRM and ERP, Android mobile device management, barcode label printing, warehouse management, product traceability, production monitoring and quality inspection.',
+    keywords: 'Enterprise Software Solutions, Business Management Software, CRM Software, ERP Software, Mobile Device Management Software, Barcode Label Printing Software, Warehouse Management System, Machine Vision Systems, Manufacturing Traceability Software',
+    h1: 'Enterprise Software for Smarter Shopfloor & Business Operations'
   },
   hardware: {
     title: 'Enterprise AIDC, Barcode & RFID Hardware | ATPL Group',

@@ -298,8 +298,38 @@ export const SoftwareView = () => {
         title: 'PERFECT VERIFIER',
         metric: 'LEAN QUALITY',
         sub: 'Accurate Identification',
-        status: 'Batch Verification: 100%',
+        status: 'Batch Verification: Active',
         tag: 'ZERO DEFECTS',
+        color: '#38bdf8'
+      }
+    },
+    {
+      id: 'vision',
+      name: 'Computer Vision System',
+      titlePrimary: 'COMPUTER',
+      titleSecondary: 'VISION SYSTEM',
+      tagline: 'AI/ML Character Engraving Capture & Damage Identification.',
+      badge: 'AI/ML DEFECT & CHARACTER CAPTURING',
+      color: '#0369a1',
+      accentBg: '#f0f9ff',
+      theme: 'light',
+      ctaColor: '#1e293b',
+      ctaHoverColor: '#0f172a',
+      image: '/assets/images/stations/vision_ai.webp',
+      brochureUrl: 'https://atplgroup.com/wp-content/uploads/2024/04/Vision-System.pdf',
+      videoUrl: 'https://www.youtube.com/watch?v=27tgTz-Bclw',
+      authenticParagraph: 'Capture engraved identification and inspect product surfaces using computer vision to support identification, defect detection and inspection records.',
+      features: [
+        'Capture directly engraved characters across supported metal and plastic finishes',
+        'Inspect product surfaces for visible damage and defects',
+        'Maintain digital inspection records for review and traceability'
+      ],
+      screenData: {
+        title: 'COMPUTER VISION SYSTEM',
+        metric: 'AI/ML VISION',
+        sub: 'Surface & OCR Inspection',
+        status: 'Inspection Logging: Active',
+        tag: 'MACHINE VISION',
         color: '#38bdf8'
       }
     }
@@ -567,6 +597,22 @@ export const SoftwareView = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.35, ease: [0.23, 1, 0.32, 1] }}
         >
+          <span style={{
+            display: 'inline-block',
+            fontSize: '0.76rem',
+            fontWeight: 800,
+            letterSpacing: '0.08em',
+            textTransform: 'uppercase',
+            color: '#0071ba',
+            backgroundColor: '#eff6ff',
+            border: '1px solid #bfdbfe',
+            padding: '0.32rem 0.85rem',
+            borderRadius: '999px',
+            marginBottom: '0.9rem'
+          }}>
+            ATPL SOFTWARE SOLUTIONS
+          </span>
+
           <h1 style={{
             fontSize: 'clamp(1.65rem, 3.8vw, 3.2rem)',
             fontWeight: 800,
@@ -576,41 +622,73 @@ export const SoftwareView = () => {
             lineHeight: 1.18,
             fontFamily: 'var(--font-display, Inter, sans-serif)'
           }}>
-            Enterprise Shopfloor Software Suites: <strong style={{ color: '#0071ba' }}>WMS, MDM &amp; Serialization</strong>
+            Enterprise Software for <strong style={{ color: '#0071ba' }}>Smarter Shopfloor &amp; Business Operations</strong>
           </h1>
 
           <h2 style={{
-            fontSize: 'clamp(1.05rem, 2vw, 1.55rem)',
+            fontSize: 'clamp(1.05rem, 2vw, 1.45rem)',
             fontWeight: 700,
             color: '#334155',
             lineHeight: 1.4,
-            marginBottom: '1.15rem',
-            maxWidth: '1100px'
+            marginBottom: '1rem',
+            maxWidth: '1050px'
           }}>
-            Developing targeted software applications that connect directly into shopfloor hardware.
+            Connected applications for device management, labeling, traceability, warehouse operations and quality control.
           </h2>
 
-          <div style={{
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '0.85rem',
+          <p style={{
+            margin: '0 0 1.5rem 0',
             color: '#475569',
-            fontSize: 'clamp(0.9rem, 1.15vw, 1.05rem)',
+            fontSize: 'clamp(0.92rem, 1.15vw, 1.05rem)',
             lineHeight: 1.65,
-            maxWidth: '1150px',
+            maxWidth: '1050px',
             textAlign: 'left'
           }}>
-            <p style={{ margin: 0 }}>
-              As an industrial automation provider, we specialize in diagnosing plant bottlenecks and building targeted software systems that eliminate manual errors.
-            </p>
-            <p style={{ margin: 0 }}>
-              Our engineering teams integrate software workflows directly with shopfloor hardware controllers, barcode verifiers, and warehouse automation systems.
-            </p>
-            <p style={{ margin: 0 }}>
-              Our internal team of solution architects is committed to supervising the entire process, beginning with requirement gathering and concluding with the delivery of the finalized application to the customer. Simultaneously, our development team collaborates with service engineers for the integration of hardware components, specifically focusing on those who engage extensively with industry-leading OEMs.
-            </p>
-          </div>
+            Archery Technocrats develops targeted software applications that connect business workflows with shopfloor hardware. Our software suite helps organizations manage mobile devices, automate barcode labeling, coordinate sales operations, control warehouse activities, trace products and strengthen manufacturing quality processes.
+          </p>
 
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', alignItems: 'center' }}>
+            <a
+              href="#software-interactive-showcase"
+              style={{
+                backgroundColor: '#0071ba',
+                color: '#ffffff',
+                borderRadius: '10px',
+                padding: '0.78rem 1.35rem',
+                fontSize: '0.92rem',
+                fontWeight: 700,
+                textDecoration: 'none',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.45rem'
+              }}
+            >
+              <span>Explore Software Solutions</span>
+              <ArrowRight size={16} />
+            </a>
+            <a
+              href="/contact"
+              onClick={(e) => {
+                e.preventDefault();
+                openDemoModal({ mode: 'software', solution: 'ATPL Software Enquiry', notes: 'Initiated from Software Hero' });
+              }}
+              style={{
+                backgroundColor: '#ffffff',
+                color: '#0f172a',
+                border: '1.5px solid #cbd5e1',
+                borderRadius: '10px',
+                padding: '0.75rem 1.3rem',
+                fontSize: '0.92rem',
+                fontWeight: 700,
+                textDecoration: 'none',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.45rem'
+              }}
+            >
+              <span>Talk to Our Team</span>
+            </a>
+          </div>
         </motion.div>
       </section>
 
@@ -619,6 +697,9 @@ export const SoftwareView = () => {
          ========================================================================= */}
       <ProductOrbitShowcase
         products={showcaseApps}
+        title="Explore the ATPL"
+        titleAccent="Software Ecosystem"
+        subtitle="Discover purpose-built applications designed to support connected business and industrial operations, from device control and labeling to traceability, production monitoring and quality verification."
         onViewDetails={(id) => {
           const match = softwareProducts.find((p) => p.id === id);
           if (match) setSelectedSpecProduct(match);
@@ -890,6 +971,67 @@ export const SoftwareView = () => {
           </div>
         </section>
       )}
+
+      {/* =========================================================================
+          4. CLOSING CALL-TO-ACTION
+         ========================================================================= */}
+      <section style={{
+        backgroundColor: '#071326',
+        backgroundImage: 'radial-gradient(circle at 20% 25%, rgba(14, 165, 233, 0.2) 0%, transparent 45%), linear-gradient(135deg, #061021 0%, #0b1d3a 55%, #0e264a 100%)',
+        padding: '3.25rem 1.25rem',
+        color: '#f8fafc',
+        textAlign: 'center',
+        borderTop: '1px solid rgba(56, 189, 248, 0.22)'
+      }}>
+        <div style={{ maxWidth: '780px', margin: '0 auto' }}>
+          <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(1.75rem, 3.4vw, 2.5rem)', fontWeight: 800, color: '#ffffff', margin: '0 0 0.85rem 0', lineHeight: 1.2 }}>
+            Looking for the Right Software for Your Operations?
+          </h2>
+          <p style={{ color: '#cbd5e1', fontSize: '1.02rem', lineHeight: 1.65, margin: '0 0 1.75rem 0' }}>
+            Tell us about your business process, shopfloor or warehouse requirements. Our team can help you identify the ATPL software application that best fits your operational needs.
+          </p>
+          <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '0.85rem' }}>
+            <a
+              href="/contact"
+              onClick={(e) => {
+                e.preventDefault();
+                openDemoModal({ mode: 'software', solution: 'Software Consultation', notes: 'Initiated from Software Closing CTA' });
+              }}
+              style={{
+                backgroundColor: '#0071ba',
+                color: '#ffffff',
+                border: '1px solid #38bdf8',
+                borderRadius: '10px',
+                padding: '0.85rem 1.6rem',
+                fontSize: '0.95rem',
+                fontWeight: 700,
+                textDecoration: 'none'
+              }}
+            >
+              Talk to Our Team
+            </a>
+            <a
+              href="/contact"
+              onClick={(e) => {
+                e.preventDefault();
+                openDemoModal({ mode: 'software', solution: 'Software Enquiry', notes: 'Initiated from Software Closing CTA' });
+              }}
+              style={{
+                backgroundColor: 'rgba(255, 255, 255, 0.08)',
+                color: '#ffffff',
+                border: '1px solid rgba(148, 163, 184, 0.35)',
+                borderRadius: '10px',
+                padding: '0.85rem 1.6rem',
+                fontSize: '0.95rem',
+                fontWeight: 700,
+                textDecoration: 'none'
+              }}
+            >
+              Enquire Now
+            </a>
+          </div>
+        </div>
+      </section>
 
     </div>
   );
