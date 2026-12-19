@@ -72,7 +72,7 @@ const ATPL_OFFICES = [
   {
     title: 'Registered Office (Kovilambakkam, Chennai)',
     badge: 'Headquarters & Corporate Desk',
-    address: 'Flat AF-3, A-Block, Sripathy Towers, Plot No 1-4, Syndicate Bank Colony, Pallavaram-Thoraipakkam Radial Road, Kovilambakkam, Chennai – 600117',
+    address: 'Flat AF-3, A-Block, Sripathy Towers, Plot No 1-4, Syndicate Bank Colony, Pallavaram-Thoraipakkam Radial Rd, Kovilambakkam, Chennai, Tamil Nadu 600117, India',
     phone: '044 3553 7618',
     mapUrl: 'https://maps.google.com/?q=Sripathy+Towers+Kovilambakkam+Chennai+600117',
     icon: MapPin
@@ -1535,9 +1535,14 @@ export const AboutView = () => {
                   minWidth: 'min(230px, 100%)'
                 }}
               >
-                <button
-                  type="button"
-                  onClick={() => setSelectedCert(cert)}
+                <a
+                  href={cert.image}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    setSelectedCert(cert);
+                  }}
                   className="atpl-card-clean atpl-fade-bottom"
                   data-delay={String(Math.min(idx * 0.06, 0.36))}
                   style={{
@@ -1547,7 +1552,9 @@ export const AboutView = () => {
                     cursor: 'pointer',
                     display: 'flex',
                     flexDirection: 'column',
-                    justifyContent: 'space-between'
+                    justifyContent: 'space-between',
+                    textDecoration: 'none',
+                    color: 'inherit'
                   }}
                 >
                   <div>
@@ -1597,7 +1604,7 @@ export const AboutView = () => {
                   <p style={{ color: '#64748b', fontSize: '0.82rem', margin: 0, lineHeight: 1.45 }}>
                     {cert.note}
                   </p>
-                </button>
+                </a>
               </div>
             ))}
           </div>
