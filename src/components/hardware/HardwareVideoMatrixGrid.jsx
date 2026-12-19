@@ -11,7 +11,7 @@ const ALL_HARDWARE_VIDEO_PRODUCTS = [
   {
     id: 'vid-hw-scanner-wired',
     title: 'Honeywell Mobile Computer',
-    subtitle: 'Superior High-Accuracy Workstation & Dispatch Imager',
+    subtitle: 'Support mobile workflows across warehouses, manufacturing facilities and field operations with an enterprise handheld computer.',
     category: 'scanners',
     categoryName: 'Scanning',
     oem: 'Honeywell / ATPL',
@@ -19,7 +19,7 @@ const ALL_HARDWARE_VIDEO_PRODUCTS = [
     badgeText: '1D / 2D High Speed',
     videoUrl: '/assets/videos/rotating_optimized.mp4',
     fpsTarget: 60,
-    tags: ['Ultra-Fast Megapixel Sensor', 'IP52 Sealed', 'Shielded USB/RS232', 'Automotive & Logistics'],
+    tags: ['Enterprise mobile computing', 'Barcode data capture', 'Wireless connectivity', 'Rugged business use'],
     specs: [
       { label: 'Scan Rate', val: 1200, suffix: ' scans/s' },
       { label: 'Drop Spec', val: 2.0, suffix: 'm to concrete' },
@@ -36,7 +36,7 @@ const ALL_HARDWARE_VIDEO_PRODUCTS = [
   {
     id: 'vid-hw-scanner-cordless',
     title: 'Honeywell Wireless Scanner 1D / 2D',
-    subtitle: 'Freedom of Movement for POS, Conveyors & Warehouses',
+    subtitle: 'Capture 1D and 2D barcodes with a wireless scanner designed for point-of-work mobility across retail, warehouse and logistics.',
     category: 'scanners',
     categoryName: 'Scanning',
     oem: 'ATPL Industrial',
@@ -44,7 +44,7 @@ const ALL_HARDWARE_VIDEO_PRODUCTS = [
     badgeText: '100m Bluetooth 5.2',
     videoUrl: '/assets/videos/scanner_cordless_360.mp4',
     fpsTarget: 60,
-    tags: ['Cordless Mobility', 'Magnetic Charging Base', 'Batch Mode Memory', 'Retail & Dispatch'],
+    tags: ['1D and 2D barcode scanning', 'Wireless operation', 'Handheld scanning', 'Business data capture'],
     specs: [
       { label: 'Wireless Range', val: 100, suffix: ' m' },
       { label: 'Battery Life', val: 18, suffix: ' hrs' },
@@ -61,7 +61,7 @@ const ALL_HARDWARE_VIDEO_PRODUCTS = [
   {
     id: 'vid-hw-scanner-dpm',
     title: 'Honeywell DPM Scanner',
-    subtitle: 'Direct Part Mark Imager with Multi-Illumination Dome',
+    subtitle: 'Read directly marked codes on components and products where conventional labels may not be suitable.',
     category: 'scanners',
     categoryName: 'Scanning',
     oem: 'ATPL Solutions',
@@ -69,7 +69,7 @@ const ALL_HARDWARE_VIDEO_PRODUCTS = [
     badgeText: 'DPM Glare Suppression',
     videoUrl: '/assets/videos/scanner_dpm_360.mp4',
     fpsTarget: 60,
-    tags: ['Multi-Quadrant Dome Lighting', 'Etched Metals & Cast Iron', 'Specular Glare Cancel', 'Powertrain'],
+    tags: ['Direct part marking code reading', 'Component identification', 'Manufacturing traceability', 'Industrial scanning'],
     specs: [
       { label: 'Dot Peen Read', val: 100, suffix: '%' },
       { label: 'Laser Etch Acc', val: 99.8, suffix: '%' },
@@ -86,7 +86,7 @@ const ALL_HARDWARE_VIDEO_PRODUCTS = [
   {
     id: 'vid-hw-scanner-conveyor',
     title: 'Honeywell Fixed Conveyor Vision Scanner',
-    subtitle: 'Built-in AI Technology & High-Speed In-Motion Reading',
+    subtitle: 'Automate barcode capture on conveyor and production lines with fixed scanning equipment for high-throughput identification.',
     category: 'plc',
     categoryName: 'Machine Vision',
     oem: 'Keyence / Cognex Partner',
@@ -94,7 +94,7 @@ const ALL_HARDWARE_VIDEO_PRODUCTS = [
     badgeText: '5.0 m/s Line Speed',
     videoUrl: '/assets/videos/scanner_conveyor_360.mp4',
     fpsTarget: 60,
-    tags: ['Autonomous Conveyor Reading', 'Polarized Multi-Spectrum Lens', 'Liquid Lens Autofocus', 'E-Commerce'],
+    tags: ['Fixed-mount scanning', 'Conveyor barcode capture', 'Automated identification', 'Production-line data capture'],
     specs: [
       { label: 'Conveyor Speed', val: 5.0, suffix: ' m/s' },
       { label: 'Frame Rate', val: 120, suffix: ' FPS' },
@@ -113,7 +113,7 @@ const ALL_HARDWARE_VIDEO_PRODUCTS = [
   {
     id: 'vid-hw-printer-industrial',
     title: 'Honeywell PD45',
-    subtitle: '24/7 Precision Solid-Die-Cast Chassis & In-Line Verifier',
+    subtitle: 'Print durable, high-quality barcode labels for production, inventory, shipping and product identification.',
     category: 'printers',
     categoryName: 'Printers',
     oem: 'ATPL Industrial',
@@ -121,7 +121,7 @@ const ALL_HARDWARE_VIDEO_PRODUCTS = [
     badgeText: '24/7 Cast Aluminum',
     videoUrl: '/assets/videos/printer_360.mp4',
     fpsTarget: 60,
-    tags: ['Full Metal Enclosure', 'Thermal Transfer / Direct Thermal', '600 DPI High-Res', 'Automotive OEM'],
+    tags: ['Industrial label printing', 'Barcode label printing', 'Production identification', 'Warehouse labeling'],
     specs: [
       { label: 'Print Speed', val: 14, suffix: ' ips' },
       { label: 'Resolution', val: 600, suffix: ' DPI' },
@@ -138,7 +138,7 @@ const ALL_HARDWARE_VIDEO_PRODUCTS = [
   {
     id: 'vid-hw-printer-rfid',
     title: 'Printronix RFID Printer',
-    subtitle: 'High-Speed Encoding for Standard Labels & On-Metal Tags',
+    subtitle: 'Encode and print RFID labels for applications that require item identification, inventory visibility and traceability.',
     category: 'printers',
     categoryName: 'Printers',
     oem: 'ATPL Industrial',
@@ -146,7 +146,7 @@ const ALL_HARDWARE_VIDEO_PRODUCTS = [
     badgeText: 'RFID Encoded',
     videoUrl: '/assets/videos/printer_rfid_360.mp4',
     fpsTarget: 60,
-    tags: ['EPC Gen2v2 Encoding', 'On-Metal Tag Support', 'Auto Void & Reprint', 'Supply Chain Pallets'],
+    tags: ['RFID label printing', 'RFID encoding', 'Item identification', 'Inventory tracking'],
     specs: [
       { label: 'Encoding Speed', val: 12, suffix: ' ips' },
       { label: 'RFID Standard', text: 'ISO 18000-6C', val: 18000, prefix: 'ISO ', suffix: '-6C' },
@@ -163,7 +163,7 @@ const ALL_HARDWARE_VIDEO_PRODUCTS = [
   {
     id: 'vid-hw-printer-mobile',
     title: 'Honeywell Mobile Printer',
-    subtitle: 'Point-of-Activity Belt-Clip Printing for Rugged Crews',
+    subtitle: 'Print labels and receipts at the point of activity with a portable printer for receiving, picking, dispatch or field service.',
     category: 'printers',
     categoryName: 'Printers',
     oem: 'ATPL Mobility',
@@ -171,7 +171,7 @@ const ALL_HARDWARE_VIDEO_PRODUCTS = [
     badgeText: 'Drop-Proof IP54',
     videoUrl: '/assets/videos/printer_mobile_360.mp4',
     fpsTarget: 60,
-    tags: ['Belt-Clip Wearable', 'Direct Thermal', 'OLED Battery Gauge', 'Cross-Dock & Delivery'],
+    tags: ['Portable printing', 'Mobile label printing', 'On-site printing', 'Workflow mobility'],
     specs: [
       { label: 'Print Width', val: 4, suffix: ' inch' },
       { label: 'Battery Run', val: 24, suffix: ' hrs' },
@@ -188,7 +188,7 @@ const ALL_HARDWARE_VIDEO_PRODUCTS = [
   {
     id: 'vid-hw-printer-desktop',
     title: 'TSC Desktop Printer',
-    subtitle: 'Affordable High-Volume Daily Identification & Shipping',
+    subtitle: 'Create barcode and product labels for office, retail, dispatch, laboratory and light industrial labeling requirements.',
     category: 'printers',
     categoryName: 'Printers',
     oem: 'ATPL Industrial',
@@ -196,7 +196,7 @@ const ALL_HARDWARE_VIDEO_PRODUCTS = [
     badgeText: 'Compact Clamshell',
     videoUrl: '/assets/videos/printer_desktop_360.mp4',
     fpsTarget: 60,
-    tags: ['Space-Saving Clamshell', '300 DPI Fine Text', 'Quick Ribbon Reload', 'Pharma & Dispatch'],
+    tags: ['Desktop label printing', 'Barcode label printing', 'Product identification', 'Compact printer'],
     specs: [
       { label: 'Print Speed', val: 8, suffix: ' ips' },
       { label: 'Max Width', val: 108, suffix: ' mm' },
@@ -213,7 +213,7 @@ const ALL_HARDWARE_VIDEO_PRODUCTS = [
   {
     id: 'vid-hw-printer-idcard',
     title: 'HID Fargo HDP6600',
-    subtitle: 'High-Security Dual-Sided RFID & Smart Badge Issuance',
+    subtitle: 'Support secure ID card issuance with a card printing solution for employee identification, visitor credentials and access applications.',
     category: 'printers',
     categoryName: 'Printers',
     oem: 'HID Fargo / ATPL',
@@ -221,7 +221,7 @@ const ALL_HARDWARE_VIDEO_PRODUCTS = [
     badgeText: 'Over-the-Edge Retransfer',
     videoUrl: '/assets/videos/printer_idcard_360.mp4',
     fpsTarget: 60,
-    tags: ['Edge-to-Edge Pigment', 'Contactless RFID Encoding', 'Tamper Hologram', 'Corporate Security'],
+    tags: ['ID card printing', 'Employee identification', 'Credential issuance', 'Card personalization'],
     specs: [
       { label: 'Card Throughput', val: 150, suffix: ' cards/h' },
       { label: 'Resolution', val: 600, suffix: ' DPI' },
@@ -240,15 +240,15 @@ const ALL_HARDWARE_VIDEO_PRODUCTS = [
   {
     id: 'vid-hw-mobility-rugged',
     title: 'Honeywell Rugged Device',
-    subtitle: 'Full-Touch + Physical Keypad with 15.2m Read Range',
+    subtitle: 'Equip frontline teams with rugged mobile devices for data capture and business applications in warehouses, manufacturing and field sites.',
     category: 'mobility',
-    categoryName: 'Mobility Edge',
+    categoryName: 'Mobile Computers',
     oem: 'Honeywell / Zebra Partner',
     accentColor: '#00f0ff',
     badgeText: '15.2m Extreme Range',
     videoUrl: '/assets/videos/mobility_360.mp4',
     fpsTarget: 60,
-    tags: ['Hot-Swap 7000mAh Battery', '38-Key Alphanumeric', 'IP68 Sealed', 'High-Bay Warehouses'],
+    tags: ['Rugged mobile computing', 'Enterprise data capture', 'Warehouse mobility', 'Industrial operations'],
     specs: [
       { label: 'Read Distance', val: 15.2, suffix: ' m' },
       { label: 'Battery Capacity', val: 7000, suffix: ' mAh' },
@@ -265,15 +265,15 @@ const ALL_HARDWARE_VIDEO_PRODUCTS = [
   {
     id: 'vid-hw-mobility-field',
     title: 'Honeywell Field Mobility Device',
-    subtitle: 'Qualcomm-Powered Ultra-Slim Scalable Mobile Platform',
+    subtitle: 'Help field teams access business applications and capture operational data for service, inspection, delivery and field inventory workflows.',
     category: 'mobility',
-    categoryName: 'Mobility Edge',
+    categoryName: 'Mobile Computers',
     oem: 'Honeywell ScanPal EDA51',
     accentColor: '#00f0ff',
     badgeText: 'Qualcomm Octa-Core',
     videoUrl: '/assets/videos/mobility_field_360.mp4',
     fpsTarget: 60,
-    tags: ['Gorilla Glass 5 Touch', 'Integrated 2D Imager', 'All-Day Ergonomics', 'Retail & Last-Mile'],
+    tags: ['Field mobility', 'Mobile data capture', 'Wireless connectivity', 'Workforce applications'],
     specs: [
       { label: 'Screen Size', val: 5.0, suffix: ' inch' },
       { label: 'Battery Life', val: 14, suffix: ' hrs' },
@@ -290,15 +290,15 @@ const ALL_HARDWARE_VIDEO_PRODUCTS = [
   {
     id: 'vid-hw-mobility-cold-storage',
     title: 'Honeywell Cold Storage Device',
-    subtitle: 'Built for -30°C Freezers & Explosive Atmospheres',
+    subtitle: 'Support barcode-based workflows in temperature-controlled storage and cold-chain environments with mobile hardware.',
     category: 'mobility',
-    categoryName: 'Mobility Edge',
+    categoryName: 'Mobile Computers',
     oem: 'ATPL Specialized',
     accentColor: '#06b6d4',
     badgeText: '-30°C Freezer Ready',
     videoUrl: '/assets/videos/mobility_cold_storage_360.mp4',
     fpsTarget: 60,
-    tags: ['Internal Heating Coils', 'Desiccant Optics', 'Glove-Operable Screen', 'Explosion-Proof ATEX'],
+    tags: ['Cold-storage operations', 'Warehouse barcode scanning', 'Rugged mobile computing', 'Inventory identification'],
     specs: [
       { label: 'Min Temp', val: 30, prefix: '-', suffix: '°C' },
       { label: 'Heater Coils', val: 3, suffix: ' zones' },
@@ -315,15 +315,15 @@ const ALL_HARDWARE_VIDEO_PRODUCTS = [
   {
     id: 'vid-hw-mobility-tablet',
     title: 'ATPL Rugged Industrial Tablet',
-    subtitle: 'Honeywell Industrial Tablet',
+    subtitle: 'Access digital workflows on the shopfloor with a rugged tablet for inspections, work instructions, inventory checks and production data.',
     category: 'mobility',
-    categoryName: 'Mobility Edge',
+    categoryName: 'Mobile Computers',
     oem: 'ATPL Solutions',
     accentColor: '#00f0ff',
     badgeText: '10.1" 1000-Nit Sunlight',
     videoUrl: '/assets/videos/mobility_tablet_360.mp4',
     fpsTarget: 60,
-    tags: ['Forklift Vehicle Docking', 'Hot-Swappable Pack', 'Windows 11 / Android 13', 'Shopfloor MES'],
+    tags: ['Rugged tablet', 'Industrial tablet computing', 'Shopfloor mobility', 'Industrial data access'],
     specs: [
       { label: 'Display Nits', val: 1000, suffix: ' nits' },
       { label: 'Screen Res', val: 1920, suffix: 'x1200' },
@@ -342,7 +342,7 @@ const ALL_HARDWARE_VIDEO_PRODUCTS = [
   {
     id: 'vid-hw-rfid-antenna',
     title: 'Zebra RFID Antenna & Omni-ID Max Tags',
-    subtitle: 'Vibration-Proof Antennas with Water & Chemical Resistant Tags',
+    subtitle: 'Build RFID identification and tracking applications with compatible RFID antennas and on-metal tags.',
     category: 'rfid',
     categoryName: 'RFID Portals',
     oem: 'ATPL RFID',
@@ -350,7 +350,7 @@ const ALL_HARDWARE_VIDEO_PRODUCTS = [
     badgeText: '9 dBi Circular Gain',
     videoUrl: '/assets/videos/rfid_antenna_360.mp4',
     fpsTarget: 60,
-    tags: ['Circular Polarization', 'IP67 Radome', 'On-Metal Acid Resistant Tags', 'Dock Door Portals'],
+    tags: ['RFID antennas', 'On-metal RFID tags', 'UHF RFID identification', 'Asset tracking'],
     specs: [
       { label: 'Antenna Gain', val: 9.0, suffix: ' dBic' },
       { label: 'Portal Read Acc', val: 99.9, suffix: '%' },
@@ -369,7 +369,7 @@ const ALL_HARDWARE_VIDEO_PRODUCTS = [
   {
     id: 'vid-hw-marking-fiber',
     title: 'Fiber Laser Marking',
-    subtitle: 'Chiller-Free High-Speed Traceability for Metals & Cast Iron',
+    subtitle: 'Mark serial numbers, codes, logos and product information directly onto suitable materials using fiber laser marking equipment.',
     category: 'marking',
     categoryName: 'DPM Marking',
     oem: 'ATPL Industrial Marking',
@@ -377,7 +377,7 @@ const ALL_HARDWARE_VIDEO_PRODUCTS = [
     badgeText: '100,000h Diode Life',
     videoUrl: '/assets/videos/laser_marker_360.mp4',
     fpsTarget: 60,
-    tags: ['MOPA Variable Pulse', 'Zero Consumable', 'Galvo High-Speed Mirrors', 'Automotive VIN'],
+    tags: ['Permanent product marking', 'Serial number marking', 'Industrial laser marking', 'Product traceability'],
     specs: [
       { label: 'Laser Power', val: 50, suffix: ' W' },
       { label: 'Marking Speed', val: 9000, suffix: ' mm/s' },
@@ -394,7 +394,7 @@ const ALL_HARDWARE_VIDEO_PRODUCTS = [
   {
     id: 'vid-hw-marking-uv',
     title: 'UV Laser Marking',
-    subtitle: 'Photochemical Cold Etch for Medical Devices & Polymers',
+    subtitle: 'Create fine, high-contrast marks on suitable materials and components with UV laser marking technology.',
     category: 'marking',
     categoryName: 'DPM Marking',
     oem: 'ATPL Ultra Precision',
@@ -402,7 +402,7 @@ const ALL_HARDWARE_VIDEO_PRODUCTS = [
     badgeText: '355nm Zero Heat',
     videoUrl: '/assets/videos/uv_laser_360.mp4',
     fpsTarget: 60,
-    tags: ['Zero Heat Affected Zone', 'Sterile Syringes & Catheters', 'Micro-DataMatrix', 'Cleanrooms'],
+    tags: ['Precision laser marking', 'Component identification', 'Product coding', 'Industrial traceability'],
     specs: [
       { label: 'Wavelength', val: 355, suffix: ' nm' },
       { label: 'Beam Spot Size', val: 15, suffix: ' µm' },
@@ -419,7 +419,7 @@ const ALL_HARDWARE_VIDEO_PRODUCTS = [
   {
     id: 'vid-hw-marking-dotpeen',
     title: 'Pin Marking',
-    subtitle: 'Deep Electromechanical Carbide Stylus Metal Indentation',
+    subtitle: 'Permanently identify components with alphanumeric text, serial numbers and codes using pin marking technology.',
     category: 'marking',
     categoryName: 'DPM Marking',
     oem: 'Bradma / ATPL Heavy',
@@ -427,7 +427,7 @@ const ALL_HARDWARE_VIDEO_PRODUCTS = [
     badgeText: 'Tungsten Carbide 92 HRC',
     videoUrl: '/assets/videos/dotpeen_360.mp4',
     fpsTarget: 60,
-    tags: ['Tungsten Carbide Stylus', 'Extreme Depth for Casting', 'Column Mount or Portable', 'Heavy Steel'],
+    tags: ['Permanent component marking', 'Serial number marking', 'Part identification', 'Traceability marking'],
     specs: [
       { label: 'Indentation Depth', val: 0.8, suffix: ' mm' },
       { label: 'Pin Hardness', val: 92, suffix: ' HRC' },
@@ -446,7 +446,7 @@ const ALL_HARDWARE_VIDEO_PRODUCTS = [
   {
     id: 'vid-hw-touch-industrial',
     title: 'Honeywell Industrial Touch System',
-    subtitle: 'IP66 Waterproof Seamless Panel for Shopfloor MES & SCADA',
+    subtitle: 'Provide operators with a touch-enabled interface for accessing production information, machine workflows and shopfloor applications.',
     category: 'touch',
     categoryName: 'Touch Systems',
     oem: 'ATPL Industrial Systems',
@@ -454,7 +454,7 @@ const ALL_HARDWARE_VIDEO_PRODUCTS = [
     badgeText: 'Fanless IP66 Bezel',
     videoUrl: '/assets/videos/touch_computer_360.mp4',
     fpsTarget: 60,
-    tags: ['Full Flat Projected Capacitive', 'Solid Aluminum Heat Sink', 'Wide 9-36V DC Input', 'Machine HMI'],
+    tags: ['Industrial touch display', 'Shopfloor interface', 'Operator interaction', 'Industrial computing'],
     specs: [
       { label: 'Screen Diagonal', val: 15.6, suffix: ' inch' },
       { label: 'Touch Points', val: 10, suffix: '-point' },
@@ -471,7 +471,7 @@ const ALL_HARDWARE_VIDEO_PRODUCTS = [
   {
     id: 'vid-hw-kiosk-modular',
     title: 'Kiosk System',
-    subtitle: 'Gate Pass, Truck Weighbridge & Assembly Job Card Station',
+    subtitle: 'Deploy a dedicated kiosk interface for guided workflows such as information access, visitor processes or operational data entry.',
     category: 'kiosk',
     categoryName: 'Kiosks',
     oem: 'ATPL Kiosks',
@@ -479,7 +479,7 @@ const ALL_HARDWARE_VIDEO_PRODUCTS = [
     badgeText: 'Heavy Gauge Mild Steel',
     videoUrl: '/assets/videos/kiosk_360.mp4',
     fpsTarget: 60,
-    tags: ['Integrated Barcode + RFID + Camera', 'Thermal Receipt Printer', 'Outdoor Weatherproof', 'Gate Entry'],
+    tags: ['Kiosk system', 'Industrial kiosk', 'Self-service terminal', 'Touchscreen kiosk'],
     specs: [
       { label: 'Touch Display', val: 21.5, suffix: ' inch' },
       { label: 'Chassis Gauge', val: 2.0, suffix: ' mm Steel' },
@@ -498,7 +498,7 @@ const ALL_HARDWARE_VIDEO_PRODUCTS = [
   {
     id: 'vid-hw-voice-headset',
     title: 'Honeywell Vocollect SRX3',
-    subtitle: 'Hands-Free Multilingual Speech Picking for High-Rack Warehouses',
+    subtitle: 'Support hands-free communication and voice-directed warehouse workflows with a wearable enterprise headset.',
     category: 'voice',
     categoryName: 'Wearable Voice',
     oem: 'Honeywell Vocollect / ATPL',
@@ -506,7 +506,7 @@ const ALL_HARDWARE_VIDEO_PRODUCTS = [
     badgeText: 'Speech Recognition 99.9%',
     videoUrl: '/assets/videos/voice_headset_360.mp4',
     fpsTarget: 60,
-    tags: ['Active Dual-Mic Noise Cancel', 'Breakaway Safety Lanyard', 'Extreme Cold Microphone', 'Zero Eyes Downtime'],
+    tags: ['Wearable voice headset', 'Hands-free warehouse workflows', 'Voice-directed operations', 'Workforce mobility'],
     specs: [
       { label: 'Noise Cancel', val: 110, suffix: ' dB' },
       { label: 'Pick Rate Boost', val: 35, prefix: '+', suffix: '%' },
@@ -845,7 +845,7 @@ export const HardwareVideoMatrixGrid = ({
     { id: 'all', label: 'All Equipment' },
     { id: 'scanners', label: 'Scanning' },
     { id: 'printers', label: 'Printers' },
-    { id: 'mobility', label: 'Mobility Edge' },
+    { id: 'mobility', label: 'Mobile Computers' },
     { id: 'rfid', label: 'RFID Portals' },
     { id: 'marking', label: 'DPM Marking' },
     { id: 'plc', label: 'Machine Vision' },

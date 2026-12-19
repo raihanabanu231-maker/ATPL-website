@@ -13,10 +13,10 @@ const ROUTE_META = {
     h1: 'Enterprise Software for Smarter Shopfloor & Business Operations'
   },
   hardware: {
-    title: 'Enterprise AIDC, Barcode & RFID Hardware | ATPL Group',
-    description: 'ATPL-engineered UHF RFID dock portals, DPM vision imagers, industrial barcode printers, and rugged mobile computers from Honeywell, Zebra, TSC, and HID Fargo.',
-    keywords: 'Industrial Barcode Scanners, UHF RFID Portals, Barcode Printers, Honeywell Mobile Computers, Zebra RFID, TSC Printers',
-    h1: 'Enterprise AIDC, Barcode & RFID Hardware'
+    title: 'Industrial AIDC Hardware, Barcode & RFID Solutions | Archery Technocrats',
+    description: 'Explore industrial AIDC hardware from Archery Technocrats, including barcode scanners, industrial printers, RFID readers and tags, rugged mobile computers, laser marking and machine vision solutions.',
+    keywords: 'AIDC Hardware, Industrial Barcode Scanner, Handheld Barcode Scanner, Barcode Printer, Industrial Barcode Printer, RFID Reader, RFID Tags, RFID Labels, Rugged Mobile Computer, Industrial Tablet, Laser Marking Machine, Machine Vision Scanner',
+    h1: 'Enterprise AIDC, Barcode & RFID Hardware Solutions'
   },
   partners: {
     title: 'Technology Partners & OEM Alliances | ATPL Group',

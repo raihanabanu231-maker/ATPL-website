@@ -26,37 +26,37 @@ export const HowBuyingWorksSection = () => {
     {
       num: '01',
       title: 'Requirement Brief',
-      desc: 'Share label volume, barcode/RFID media, ERP platform, and shift targets.',
+      desc: 'Share your application, operating environment, barcode or RFID requirements, expected volumes and integration needs.',
       icon: ClipboardList
     },
     {
       num: '02',
       title: 'On-Site RF & Line Survey',
-      desc: 'Engineers inspect mounting clearances, lighting, Wi-Fi, and UHF RF zones.',
+      desc: 'Where required, assess the facility, workflow, RF conditions, conveyor or production-line setup and hardware placement.',
       icon: SearchCheck
     },
     {
       num: '03',
       title: 'Live Hardware Demo',
-      desc: 'Test printers, 2D/DPM scanners, and RFID portals on your actual labels and parts.',
+      desc: 'Review suitable hardware and validate scanning, printing, RFID or marking performance against the intended application.',
       icon: PlayCircle
     },
     {
       num: '04',
-      title: 'Itemized BoM Quote',
-      desc: 'Clear Bill of Materials for OEM hardware, mounting kits, and consumables.',
+      title: 'Itemized Bill of Materials',
+      desc: 'Receive a structured quotation covering the recommended equipment, accessories and relevant solution components.',
       icon: FileSpreadsheet
     },
     {
       num: '05',
       title: 'Installation & Go-Live',
-      desc: 'Pre-staged setup, shopfloor mounting, ERP sync checks, and operator training.',
+      desc: 'Plan installation, configuration, testing and handover according to the agreed project scope.',
       icon: Truck
     },
     {
       num: '06',
       title: 'AMC & SLA Support',
-      desc: `Preventive maintenance, standby units, OEM spares, and ${ATPL_STATS.sla.shortBadgeDisplay} on-site SLA.`,
+      desc: 'Discuss available support, maintenance and service arrangements based on the selected products and agreed service terms.',
       icon: Headphones
     }
   ];
@@ -78,7 +78,7 @@ export const HowBuyingWorksSection = () => {
             <Editable id="home.trust.how-hardware-procurement-deployment-55d9c5">How Hardware Procurement &amp; Deployment Works</Editable>
           </h2>
           <p style={{ fontSize: '1rem', color: '#475569', lineHeight: 1.6, margin: 0 }}>
-            <Editable id="home.trust.from-hardware-sizing-and-b9ec4a">From hardware sizing and site survey to plant commissioning and SLA support.</Editable>
+            <Editable id="home.trust.from-hardware-sizing-and-b9ec4a">From requirement assessment and product selection to installation and after-sales support, our team helps you plan your hardware deployment.</Editable>
           </p>
         </div>
 
@@ -163,7 +163,7 @@ export const HowBuyingWorksSection = () => {
               boxShadow: '0 4px 14px rgba(0, 113, 186, 0.28)'
             }}
           >
-            <span>Enquiry Now</span>
+            <span>Request a Hardware Consultation</span>
             <ArrowRight size={16} />
           </a>
         </div>
