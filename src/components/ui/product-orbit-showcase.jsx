@@ -286,10 +286,10 @@ export const ProductOrbitShowcase = ({
     const gridH = rows * cardH + (rows - 1) * GAP + 24;
     const ringCenter = { x: width / 2, y: ringH / 2 };
 
-    // collapse -> ring -> split (and stay split). Starts only once the section is on screen; skip ring on mobile/reduced motion.
+    // collapse -> ring -> split (and stay split). Starts only once the section is on screen; skip ring only for reduced motion.
     useEffect(() => {
         if (!n) return undefined;
-        if (mobile || reduce) {
+        if (reduce) {
             setPhase('split');
             return undefined;
         }
@@ -399,7 +399,7 @@ export const ProductOrbitShowcase = ({
                     ref={stageRef}
                     className="rs-stage"
                     initial={false}
-                    animate={mobile ? { height: 'auto' } : { height: phase === 'split' ? gridH : ringH }}
+                    animate={mobile ? { height: phase === 'split' ? 'auto' : ringH } : { height: phase === 'split' ? gridH : ringH }}
                     transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
                 >
                     <div
@@ -410,24 +410,26 @@ export const ProductOrbitShowcase = ({
                     </div>
 
                     {mobile ? (
-                        <div className="rs-mobile-grid">
-                            {products.map((p, i) => (
-                                <ProjectCard
-                                    key={p.id}
-                                    p={p}
-                                    i={i}
-                                    w={cardW}
-                                    h={cardH}
-                                    x={0}
-                                    y={0}
-                                    from={ringCenter}
-                                    reduce={reduce}
-                                    mobile={true}
-                                    onKnowMore={onKnowMore}
-                                    onViewDetails={onViewDetails}
-                                />
-                            ))}
-                        </div>
+                        phase === 'split' ? (
+                            <div className="rs-mobile-grid">
+                                {products.map((p, i) => (
+                                    <ProjectCard
+                                        key={p.id}
+                                        p={p}
+                                        i={i}
+                                        w={cardW}
+                                        h={cardH}
+                                        x={0}
+                                        y={0}
+                                        from={ringCenter}
+                                        reduce={reduce}
+                                        mobile={true}
+                                        onKnowMore={onKnowMore}
+                                        onViewDetails={onViewDetails}
+                                    />
+                                ))}
+                            </div>
+                        ) : null
                     ) : (
                         <AnimatePresence>
                             {phase === 'split'
