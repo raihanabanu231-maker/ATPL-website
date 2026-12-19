@@ -516,7 +516,6 @@ export const PartnersView = () => {
               type="button"
               onClick={() => {
                 setSelectedPartner(p);
-                document.getElementById(`partner-${p.id}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
               }}
               style={{
                 display: 'inline-flex',
@@ -593,7 +592,6 @@ export const PartnersView = () => {
                     onClick={(e) => {
                       e.stopPropagation();
                       setSelectedPartner(partner);
-                      document.getElementById(`partner-${partner.id}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
                     }}
                     style={{
                       position: 'absolute',
@@ -628,162 +626,8 @@ export const PartnersView = () => {
           </div>
 
           <p style={{ fontSize: '13px', color: '#64748b', marginTop: '1rem' }}>
-            ✦ Auto-spinning 3D Ring • Drag horizontally to spin • Hover to slow • Click any logo to view specs
+            ✦ Auto-spinning 3D Ring • Drag horizontally to spin • Hover to slow
           </p>
-        </div>
-      </section>
-
-      {/* =====================================================================
-          4B. CRAWLABLE PARTNER DIRECTORY GRID (ALL 17 OEM & TECH ALLIANCES)
-         ===================================================================== */}
-      <section
-        id="partners-directory"
-        aria-label="ATPL Certified Technology Partners Directory"
-        style={{
-          maxWidth: '1320px',
-          margin: '0 auto',
-          padding: 'clamp(2.5rem, 5vw, 4rem) clamp(1rem, 3vw, 2.5rem)'
-        }}
-      >
-        <div style={{ marginBottom: '2rem', maxWidth: '780px' }}>
-          <h2 style={{
-            fontFamily: 'var(--font-display)',
-            fontSize: 'clamp(1.65rem, 3vw, 2.25rem)',
-            fontWeight: 900,
-            color: '#0f172a',
-            margin: '0 0 0.5rem'
-          }}>
-            Certified OEM &amp; Technology Alliances
-          </h2>
-          <p style={{ margin: 0, color: '#475569', fontSize: '0.98rem', lineHeight: 1.6 }}>
-            Every partner hardware and software line supplied, integrated, and supported on-site by Archery Technocrats across India.
-          </p>
-        </div>
-
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))',
-          gap: '1.25rem'
-        }}>
-          {PARTNERS_DATA.map((partner) => (
-            <article
-              key={partner.id}
-              id={`partner-${partner.id}`}
-              style={{
-                backgroundColor: '#ffffff',
-                border: '1px solid #e2e8f0',
-                borderTop: `4px solid ${partner.ac || partner.col || '#0071ba'}`,
-                borderRadius: '16px',
-                padding: '1.35rem',
-                display: 'flex',
-                flexDirection: 'column',
-                gap: '0.7rem',
-                boxShadow: '0 6px 20px rgba(15, 23, 42, 0.04)'
-              }}
-            >
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.75rem' }}>
-                <span style={{
-                  fontSize: '0.72rem',
-                  fontWeight: 800,
-                  color: '#0071ba',
-                  backgroundColor: '#eff6ff',
-                  border: '1px solid #bfdbfe',
-                  padding: '0.25rem 0.6rem',
-                  borderRadius: '999px'
-                }}>
-                  {partner.s}
-                </span>
-                <span style={{ fontSize: '0.74rem', fontWeight: 600, color: '#64748b' }}>
-                  {partner.r}
-                </span>
-              </div>
-
-              <h3 style={{
-                margin: 0,
-                fontFamily: 'var(--font-display)',
-                fontSize: '1.16rem',
-                fontWeight: 800,
-                color: '#0f172a',
-                lineHeight: 1.3
-              }}>
-                {partner.full}
-              </h3>
-
-              <p style={{ margin: 0, fontSize: '0.86rem', color: '#475569', lineHeight: 1.6 }}>
-                {partner.d}
-              </p>
-
-              {partner.p?.length > 0 && (
-                <ul style={{
-                  margin: '0.1rem 0 0',
-                  paddingLeft: '1.1rem',
-                  fontSize: '0.81rem',
-                  color: '#334155',
-                  lineHeight: 1.5,
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: '0.25rem'
-                }}>
-                  {partner.p.slice(0, 4).map((prod, i) => (
-                    <li key={i}>{prod}</li>
-                  ))}
-                </ul>
-              )}
-
-              <div style={{
-                marginTop: 'auto',
-                paddingTop: '0.85rem',
-                borderTop: '1px solid #f1f5f9',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                gap: '0.6rem',
-                flexWrap: 'wrap'
-              }}>
-                <a
-                  href="/hardware"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    setCurrentView('hardware');
-                  }}
-                  style={{
-                    color: '#0071ba',
-                    fontSize: '0.82rem',
-                    fontWeight: 700,
-                    textDecoration: 'none',
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '0.3rem'
-                  }}
-                >
-                  <span>View Hardware Solutions</span>
-                  <ArrowRight size={13} />
-                </a>
-
-                <button
-                  type="button"
-                  onClick={() => openDemoModal({
-                    mode: 'hardware',
-                    product: partner.n,
-                    solution: `${partner.full} Integration`,
-                    notes: `Enquiry for ${partner.full} (${partner.s})`
-                  })}
-                  style={{
-                    backgroundColor: '#f8fafc',
-                    color: '#0f172a',
-                    border: '1px solid #cbd5e1',
-                    borderRadius: '8px',
-                    padding: '0.45rem 0.85rem',
-                    fontSize: '0.8rem',
-                    fontWeight: 700,
-                    cursor: 'pointer'
-                  }}
-                >
-                  Enquiry Now
-                </button>
-              </div>
-            </article>
-          ))}
         </div>
       </section>
 
