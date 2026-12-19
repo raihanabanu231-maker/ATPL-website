@@ -1245,7 +1245,6 @@ export const HardwareVideoMatrixGrid = ({
                         notes: `Requesting enterprise quote & on-site deployment verification for ${product.title}.`
                       });
                     }}
-                    className="btn btn-primary"
                     style={{
                       flex: 1,
                       padding: '0.6rem 0.95rem',
@@ -1256,7 +1255,10 @@ export const HardwareVideoMatrixGrid = ({
                       justifyContent: 'center',
                       gap: '0.4rem',
                       borderRadius: '10px',
-                      textDecoration: 'none'
+                      textDecoration: 'none',
+                      backgroundColor: '#0071ba',
+                      color: '#ffffff',
+                      border: 'none'
                     }}
                   >
                     <span>Enquiry Now</span>
@@ -1481,7 +1483,6 @@ export const HardwareVideoMatrixGrid = ({
                           notes: `Requesting enterprise quote & on-site deployment verification for ${prod.title}.`
                         });
                       }}
-                      className="btn btn-primary"
                       style={{
                         flex: 1,
                         padding: '0.75rem 1.25rem',
@@ -1493,7 +1494,10 @@ export const HardwareVideoMatrixGrid = ({
                         gap: '0.5rem',
                         cursor: 'pointer',
                         borderRadius: '10px',
-                        textDecoration: 'none'
+                        textDecoration: 'none',
+                        backgroundColor: '#0071ba',
+                        color: '#ffffff',
+                        border: 'none'
                       }}
                     >
                       <span>Enquiry Now</span>
