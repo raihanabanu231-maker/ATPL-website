@@ -11,7 +11,7 @@ import { MagneticButton } from '../components/ui/magnetic-button';
 import { LiveMetricsRibbon } from '../components/ui/live-metrics-ribbon';
 import { ATPL_STATS } from '../config/stats';
 import { CertificationsAndSlaSection } from '../components/sections/EnterpriseTrustSections';
-import { PhoneCall } from 'lucide-react';
+import { PhoneCall, ArrowRight } from 'lucide-react';
 
 export const HomeView = () => {
   const { openDemoModal, setCurrentView } = useApp();
@@ -181,7 +181,7 @@ export const HomeView = () => {
                   boxShadow: '0 1px 3px rgba(0, 113, 186, 0.08)'
                 }}>
                   <span style={{ width: '7px', height: '7px', borderRadius: '50%', backgroundColor: '#E85874', boxShadow: '0 0 6px rgba(232, 88, 116, 0.8)' }} />
-                  <Editable id="home.hero.badge">ISO 9001:2015 Certified • Smart Factory &amp; AIDC</Editable>
+                  <Editable id="home.hero.badge">ISO 9001:2015 Certified | Industrial AIDC &amp; Automation Solutions</Editable>
                 </span>
               </div>
 
@@ -200,7 +200,7 @@ export const HomeView = () => {
                   fontFamily: 'var(--font-display)'
                 }}
               >
-                <Editable id="home.hero.title">Factory Automation Built for</Editable>{' '}<Editable id="home.hero.title2" style={{ color: '#0071ba', background: 'linear-gradient(135deg, #0071ba 0%, #0284c7 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>Real Shop Floors.</Editable>
+                <Editable id="home.hero.title">Connecting Hardware, Software &amp; Industrial Automation</Editable>{' '}<Editable id="home.hero.title2" style={{ color: '#0071ba', background: 'linear-gradient(135deg, #0071ba 0%, #0284c7 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>for Smarter Operations.</Editable>
               </motion.h1>
 
               {/* Sub-headline */}
@@ -216,7 +216,7 @@ export const HomeView = () => {
                   marginBottom: 'clamp(1rem, 2.2vh, 1.75rem)'
                 }}
               >
-                <Editable id="home.hero.sub" multiline>Warehouse software, RFID portals, and machine vision integrated directly with SAP and Oracle ERP.</Editable>
+                <Editable id="home.hero.sub" multiline>Archery Technocrats delivers integrated AIDC hardware, RFID systems, barcode solutions and enterprise software to streamline manufacturing, warehousing and business operations.</Editable>
               </motion.p>
 
               {/* Action CTAs: Clean side-by-side Primary + Secondary */}
@@ -228,16 +228,41 @@ export const HomeView = () => {
               >
                 <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.75rem' }}>
                   <a
+                    href="/software"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      setCurrentView('software');
+                    }}
+                    className="hero-cta-btn-primary"
+                    style={{ position: 'relative', zIndex: 1, padding: '0.8rem 1.35rem', fontSize: '0.92rem', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}
+                  >
+                    <span>Explore Our Solutions</span>
+                    <ArrowRight size={16} />
+                  </a>
+                  <a
                     href="/contact"
                     onClick={(e) => {
                       e.preventDefault();
                       openDemoModal({ mode: 'enquiry', solution: 'Home Hero Enquiry', notes: 'Initiated from Homepage Hero' });
                     }}
-                    className="hero-cta-btn-primary"
-                    style={{ position: 'relative', zIndex: 1, padding: '0.8rem 1.35rem', fontSize: '0.92rem', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}
+                    style={{
+                      position: 'relative',
+                      zIndex: 1,
+                      padding: '0.78rem 1.3rem',
+                      fontSize: '0.92rem',
+                      fontWeight: 700,
+                      borderRadius: '10px',
+                      border: '1.5px solid #cbd5e1',
+                      backgroundColor: '#ffffff',
+                      color: '#0f172a',
+                      textDecoration: 'none',
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '0.5rem'
+                    }}
                   >
-                    <PhoneCall size={16} />
-                    <span>Enquiry Now</span>
+                    <PhoneCall size={15} color="#0071ba" />
+                    <span>Enquire Now</span>
                   </a>
                 </div>
               </motion.div>
@@ -282,8 +307,7 @@ export const HomeView = () => {
             boxShadow: '0 1px 3px rgba(0, 0, 0, 0.05)'
           }}>
             <span style={{ width: '6px', height: '6px', borderRadius: '50%', backgroundColor: '#E85874', boxShadow: '0 0 6px rgba(232, 88, 116, 0.8)' }} />
-            {/* CONTENT_TODO: Confirm plant count (200+ vs 250+) and logo usage permissions */}
-            TRUSTED BY {ATPL_STATS.plants.display} ENTERPRISE MANUFACTURING PLANTS &amp; SUPPLY CHAIN HUBS
+            TRUSTED BY INDUSTRY LEADERS ACROSS MANUFACTURING &amp; SUPPLY CHAINS
           </span>
         </div>
 
@@ -328,11 +352,11 @@ export const HomeView = () => {
         />
         <div className="container" style={{ maxWidth: '820px', margin: '0 auto', position: 'relative', zIndex: 1 }}>
           <h2 style={{ fontSize: 'clamp(1.9rem, 3.8vw, 2.75rem)', fontWeight: 800, color: '#ffffff', letterSpacing: '-0.025em', marginBottom: '1rem', lineHeight: 1.2 }}>
-            <Editable id="home.have-a-bottleneck-on-444d23">Have a Bottleneck on Your Line? Let’s Walk Your Floor.</Editable>
+            <Editable id="home.have-a-bottleneck-on-444d23">Looking to Improve Your Industrial Operations?</Editable>
           </h2>
 
           <p style={{ color: '#cbd5e1', fontSize: '1.05rem', lineHeight: 1.65, marginBottom: '2.25rem' }}>
-            <Editable id="home.invite-an-atpl-systems-46ebd4" multiline>Invite an ATPL systems engineer to review your dispatch dock, packing line, or warehouse layout. We will give you a practical assessment of where automation makes sense — and where it doesn't.</Editable>
+            <Editable id="home.invite-an-atpl-systems-46ebd4" multiline>From AIDC hardware and RFID systems to enterprise software and industrial automation, our team can help you identify the right technology solutions for your business. Let&apos;s discuss your requirements.</Editable>
           </p>
 
           <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center', gap: '1.25rem' }}>
@@ -358,7 +382,7 @@ export const HomeView = () => {
               }}
             >
               <PhoneCall size={17} color="#ffffff" />
-              <span>Enquiry Now</span>
+              <span>Talk to Our Solutions Team</span>
             </a>
           </div>
         </div>

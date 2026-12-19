@@ -73,7 +73,7 @@ export const MadeInIndiaSection = () => {
               boxShadow: '0 2px 10px rgba(0, 113, 186, 0.2)'
             }}>
               <Globe2 size={13} color="#38bdf8" />
-              <span>ATPL Industrial Platform, Domestic R&amp;D, Global Execution</span>
+              <span>INDUSTRIAL TECHNOLOGY | ENGINEERING | INNOVATION</span>
             </span>
           </div>
 
@@ -86,9 +86,13 @@ export const MadeInIndiaSection = () => {
             margin: '0 0 1.25rem 0',
             fontFamily: 'var(--font-display, Inter, sans-serif)'
           }}>
-            Made in India.<br />
-            <span style={{ color: '#38bdf8', background: 'linear-gradient(135deg, #38bdf8 0%, #60a5fa 50%, #93c5fd 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>Engineered for the World.</span>
+            Engineered in India.<br />
+            <span style={{ color: '#38bdf8', background: 'linear-gradient(135deg, #38bdf8 0%, #60a5fa 50%, #93c5fd 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>Empowering Industries Worldwide.</span>
           </h2>
+
+          <p style={{ color: '#cbd5e1', fontSize: '1.02rem', lineHeight: 1.65, maxWidth: '680px', margin: '0 auto 1.5rem auto' }}>
+            Combining industrial hardware, intelligent software and automation technologies to help businesses build connected, efficient and future-ready operations.
+          </p>
 
           {/* Electric Cyan & Royal Accent Sheen Line */}
           <div style={{

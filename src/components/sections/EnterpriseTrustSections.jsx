@@ -181,20 +181,36 @@ export const CertificationsAndSlaSection = () => {
 
   const faqs = [
     {
-      q: 'What does ATPL build in-house vs supply from partners?',
-      a: 'ATPL builds all 9 Perfect software suites in-house along with custom RFID dock portals, vision enclosures, and kiosks. We supply and integrate Partner OEM hardware from Honeywell, Zebra, HID Fargo, Bradma, Datalogic, and SOTI.'
+      q: 'What products and solutions does Archery Technocrats offer?',
+      a: 'Archery Technocrats provides industrial AIDC hardware, barcode scanners, industrial printers, RFID systems, mobile computers, industrial automation equipment and enterprise software solutions for businesses.'
     },
     {
-      q: 'How do you connect hardware directly into SAP S/4HANA or Oracle?',
-      a: 'Our middleware adapters sync via standard SAP BAPIs/IDocs/OData and Oracle REST APIs, buffering shopfloor scans locally during Wi-Fi drops so zero transactions are lost.'
+      q: 'Does ATPL provide barcode and RFID solutions for manufacturing industries?',
+      a: 'Yes. ATPL offers barcode and RFID hardware and software solutions that support product identification, inventory tracking, manufacturing traceability and warehouse operations.'
     },
     {
-      q: 'What are your support and emergency SLA response terms?',
-      a: `Emergency dispatch covers major South & West India corridors within ${ATPL_STATS.sla.shortBadgeDisplay} under Annual Maintenance Contracts (AMC), with 24/7 WhatsApp/phone triage and standby spares.`
+      q: 'Which industrial hardware brands does ATPL support?',
+      a: 'ATPL works with leading industrial technology brands, including Honeywell, Zebra, Brady, Datalogic and other technology partners. Product availability and compatibility depend on the requirement.'
     },
     {
-      q: 'Can we validate hardware on our own cartons or etched parts first?',
-      a: 'Yes. We conduct an on-site floor study and sample-part validation so read rates, fixtures, and ERP payload tests are verified before fleet purchase.'
+      q: 'Does ATPL provide industrial barcode scanners and printers?',
+      a: 'Yes. ATPL offers industrial barcode scanners, handheld scanners, fixed-mount scanners, thermal barcode printers, RFID printers and related identification equipment.'
+    },
+    {
+      q: 'What software solutions does Archery Technocrats offer?',
+      a: 'ATPL offers PerfectFlow360 for business management, PerfectMDM for Android device management, Perfect Labeler for barcode and RFID labeling, and PerfectStock WMS for warehouse management.'
+    },
+    {
+      q: 'Can ATPL integrate barcode and RFID hardware with ERP systems?',
+      a: "ATPL provides AIDC hardware and integration-oriented solutions for business operations. Integration requirements involving platforms such as SAP and Oracle can be evaluated based on the customer's existing infrastructure and technical requirements."
+    },
+    {
+      q: 'Does ATPL provide solutions for multiple warehouse and manufacturing locations?',
+      a: 'ATPL offers hardware and software solutions that support centralized operations, inventory visibility and multi-location business workflows, depending on the selected product and deployment configuration.'
+    },
+    {
+      q: 'How can I request a quotation for industrial hardware or software?',
+      a: 'Contact our team through the website enquiry form, email or phone. Share your product requirements, quantity and application details, and our team can assist you with the appropriate solution and quotation.'
     }
   ];
 
@@ -210,10 +226,10 @@ export const CertificationsAndSlaSection = () => {
       <div style={{ maxWidth: '1240px', margin: '0 auto', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '2rem', alignItems: 'start' }}>
         <div>
           <h2 style={{ fontSize: '1.65rem', fontWeight: 900, color: '#0f172a', margin: '0 0 0.65rem 0', letterSpacing: '-0.02em' }}>
-            <Editable id="home.trust.compliance-support-slas-6183b5">ISO 9001:2015 Quality Certification</Editable>
+            <Editable id="home.trust.compliance-support-slas-6183b5">Committed to Quality. Focused on Reliability.</Editable>
           </h2>
           <p style={{ fontSize: '0.94rem', color: '#475569', lineHeight: 1.6, margin: '0 0 1.25rem 0' }}>
-            <Editable id="home.trust.standard-quality-governance-and-c0eb8f">Standard quality governance and field service terms engineered for audit-ready plants.</Editable>
+            <Editable id="home.trust.standard-quality-governance-and-c0eb8f">Our approach to industrial technology is built around quality, reliability and consistent service. We focus on delivering dependable hardware, software and automation solutions that support critical business operations.</Editable>
           </p>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
@@ -222,7 +238,7 @@ export const CertificationsAndSlaSection = () => {
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '0.35rem' }}>
                 <strong style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem', color: '#0f172a', fontSize: '0.95rem' }}>
                   <Award size={16} color="#0071ba" />
-                  <span>ISO 9001:2015 Quality Management</span>
+                  <span>ISO 9001:2015 – Quality Management System</span>
                 </strong>
                 <span style={{ fontSize: '0.72rem', fontWeight: 700, padding: '2px 8px', borderRadius: '999px', backgroundColor: '#eff6ff', color: '#005a96', border: '1px solid #bfdbfe' }}>
                   ISO 9001:2015 Certified

@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import { Editable } from '../editor/Editable';
 
-const HEADLINE_WORDS = ['Hardware', 'and', 'software,', 'built', 'to', 'work', 'together.'];
+const HEADLINE_WORDS = ['Complete', 'Industrial', 'Solutions.', 'One', 'Technology', 'Partner.'];
 
 const BUTTONS = [
   {
@@ -734,7 +734,7 @@ export const ExplorePlatformsSection = () => {
         </h2>
 
         <p className="atpl-ex-subtext">
-          <Editable id="home.explore.choose-a-product-line-356cc8">Choose a product line to see what we offer.</Editable>
+          <Editable id="home.explore.choose-a-product-line-356cc8">From industrial hardware and AIDC technologies to intelligent enterprise software, we bring together the tools businesses need to improve operational efficiency, visibility and control.</Editable>
         </p>
 
         <div className="atpl-ex-rule" aria-hidden="true">
