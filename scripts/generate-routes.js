@@ -19,10 +19,10 @@ const ROUTE_META = {
     h1: 'Enterprise AIDC, Barcode & RFID Hardware Solutions'
   },
   partners: {
-    title: 'Technology Partners & OEM Alliances | ATPL Group',
-    description: 'Certified integration and distribution partnerships with Honeywell, Zebra, TSC Printronix, Datalogic, Newland, CipherLab, Advantech, Axis, SOTI, Telesis, and GS1 India.',
-    keywords: 'Honeywell Gold Partner, Zebra Partner, TSC Printronix, Datalogic, SOTI MDM, GS1 India',
-    h1: 'Technology Partners for Industrial Scanning'
+    title: 'Technology Partners & Industrial Automation Solutions | Archery Technocrats',
+    description: "Explore Archery Technocrats' global OEM and technology partnerships for AIDC, barcode, RFID, industrial printing and automation solutions.",
+    keywords: 'Industrial Automation Solutions, AIDC Solutions, RFID Solutions, Industrial Automation Equipment, Automation Suppliers, Industrial Technology Partners, Industrial Hardware Partners, Barcode Technology, OEM Technology Partners',
+    h1: 'Industrial Technology Partners for AIDC, Automation & Enterprise Solutions'
   },
   about: {
     title: 'About Archery Technocrats | Industrial AIDC & Automation Solutions',

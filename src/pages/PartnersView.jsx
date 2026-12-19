@@ -445,37 +445,73 @@ export const PartnersView = () => {
             marginBottom: '1.5rem'
           }}>
             <span style={{ width: '7px', height: '7px', borderRadius: '50%', backgroundColor: '#0071ba', boxShadow: '0 0 8px rgba(0, 113, 186, 0.6)' }} />
-            <span>CERTIFIED INDUSTRIAL ALLIANCES &amp; OEM NETWORK</span>
+            <span>CERTIFIED INDUSTRIAL TECHNOLOGY ALLIANCES &amp; OEM NETWORK</span>
           </div>
 
           {/* Dynamic Headline */}
           <h1 style={{
-            fontSize: 'clamp(2.3rem, 4.8vw, 4rem)',
+            fontSize: 'clamp(2rem, 4.4vw, 3.6rem)',
             fontWeight: 900,
             lineHeight: 1.15,
             letterSpacing: '-0.03em',
             color: '#0f172a',
-            margin: '0 0 1.25rem 0'
+            margin: '0 0 1.15rem 0'
           }}>
-            Technology Partners for Industrial<br />
-            <span style={{
-              color: '#0071ba',
-              display: 'inline-block',
-              minWidth: '220px'
-            }}>
-              {cyclingWords[cyclingIdx]}
-            </span>
+            Industrial Technology Partners for <span style={{ color: '#0071ba' }}>AIDC, Automation &amp; Enterprise Solutions</span>
           </h1>
 
           <p style={{
-            fontSize: 'clamp(1rem, 1.25vw, 1.15rem)',
+            fontSize: 'clamp(1rem, 1.25vw, 1.12rem)',
             color: '#475569',
             lineHeight: 1.65,
-            maxWidth: '740px',
-            margin: '0 auto 2.5rem auto'
+            maxWidth: '780px',
+            margin: '0 auto 1.65rem auto'
           }}>
-            ATPL bridges premier global hardware OEMs and frontline shopfloor execution. Certified integration, native SAP &amp; Oracle connectivity, and guaranteed local SLA support across India.
+            Archery Technocrats collaborates with leading global technology manufacturers and OEMs to deliver integrated industrial hardware, AIDC, barcode, RFID and automation solutions. Through our technology partnerships, we help businesses identify the right equipment, integrate industrial technologies into existing operations and support reliable deployment across manufacturing, warehousing and supply chain environments.
           </p>
+
+          <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '0.75rem', marginBottom: '2.25rem' }}>
+            <a
+              href="#partners-logo-showcase"
+              style={{
+                backgroundColor: '#0071ba',
+                color: '#ffffff',
+                borderRadius: '10px',
+                padding: '0.78rem 1.4rem',
+                fontSize: '0.92rem',
+                fontWeight: 700,
+                textDecoration: 'none',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.45rem'
+              }}
+            >
+              <span>Explore Our Partners</span>
+              <ArrowRight size={16} />
+            </a>
+            <a
+              href="/contact"
+              onClick={(e) => {
+                e.preventDefault();
+                openDemoModal({ mode: 'enquiry', solution: 'OEM Partnership Enquiry', notes: 'Initiated from Partners Hero' });
+              }}
+              style={{
+                backgroundColor: '#ffffff',
+                color: '#0f172a',
+                border: '1.5px solid #cbd5e1',
+                borderRadius: '10px',
+                padding: '0.75rem 1.35rem',
+                fontSize: '0.92rem',
+                fontWeight: 700,
+                textDecoration: 'none',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.45rem'
+              }}
+            >
+              <span>Become a Partner</span>
+            </a>
+          </div>
 
           {/* 3 Count-Up Stat Metric Cards */}
           <div style={{
@@ -487,18 +523,33 @@ export const PartnersView = () => {
           }}>
             <div style={{ backgroundColor: '#ffffff', border: '1.5px solid #e2e8f0', borderRadius: '16px', padding: '1.25rem', boxShadow: '0 4px 18px rgba(0, 0, 0, 0.04)' }}>
               <div style={{ fontSize: 'clamp(2rem, 3.2vw, 2.6rem)', fontWeight: 900, color: '#0071ba', lineHeight: 1, marginBottom: '6px' }}>17+</div>
-              <div style={{ fontSize: '12px', fontWeight: 700, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.06em' }}>Certified Global Partners</div>
+              <div style={{ fontSize: '12px', fontWeight: 800, color: '#0f172a', textTransform: 'uppercase', letterSpacing: '0.06em' }}>Global Technology Partners</div>
+              <div style={{ fontSize: '11.5px', color: '#64748b', marginTop: '4px' }}>OEM and technology relationships</div>
             </div>
             <div style={{ backgroundColor: '#ffffff', border: '1.5px solid #e2e8f0', borderRadius: '16px', padding: '1.25rem', boxShadow: '0 4px 18px rgba(0, 0, 0, 0.04)' }}>
               <div style={{ fontSize: 'clamp(2rem, 3.2vw, 2.6rem)', fontWeight: 900, color: '#0071ba', lineHeight: 1, marginBottom: '6px' }}>15+</div>
-              <div style={{ fontSize: '12px', fontWeight: 700, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.06em' }}>Key Industry Sectors</div>
+              <div style={{ fontSize: '12px', fontWeight: 800, color: '#0f172a', textTransform: 'uppercase', letterSpacing: '0.06em' }}>Industry Sectors</div>
+              <div style={{ fontSize: '11.5px', color: '#64748b', marginTop: '4px' }}>Industrial applications served</div>
             </div>
             <div style={{ backgroundColor: '#ffffff', border: '1.5px solid #e2e8f0', borderRadius: '16px', padding: '1.25rem', boxShadow: '0 4px 18px rgba(0, 0, 0, 0.04)' }}>
               <div style={{ fontSize: 'clamp(2rem, 3.2vw, 2.6rem)', fontWeight: 900, color: '#0071ba', lineHeight: 1, marginBottom: '6px' }}>64+</div>
-              <div style={{ fontSize: '12px', fontWeight: 700, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.06em' }}>Supported Product Lines</div>
+              <div style={{ fontSize: '12px', fontWeight: 800, color: '#0f172a', textTransform: 'uppercase', letterSpacing: '0.06em' }}>Supported Product Lines</div>
+              <div style={{ fontSize: '11.5px', color: '#64748b', marginTop: '4px' }}>Supported hardware categories</div>
             </div>
           </div>
         </div>
+      </section>
+
+      {/* =====================================================================
+          2. PARTNER LOGO SHOWCASE & SCROLLING MARQUEE STRIP
+         ===================================================================== */}
+      <section id="partners-logo-showcase" style={{ padding: '2.5rem 1.5rem 1.25rem 1.5rem', textAlign: 'center', maxWidth: '920px', margin: '0 auto' }}>
+        <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(1.6rem, 3vw, 2.25rem)', fontWeight: 900, color: '#0f172a', margin: '0 0 0.75rem 0' }}>
+          Global Technology Partners Powering Industrial Innovation
+        </h2>
+        <p style={{ fontSize: '0.98rem', color: '#475569', lineHeight: 1.65, margin: 0 }}>
+          We work with established technology manufacturers and OEMs to bring dependable industrial identification, printing, scanning, RFID and enterprise mobility technologies to businesses. Our partner ecosystem enables us to recommend suitable products and technologies based on application requirements, operational environments and integration needs.
+        </p>
       </section>
 
       {/* =====================================================================
@@ -560,6 +611,12 @@ export const PartnersView = () => {
         onMouseLeave={() => { isHoveredRef.current = false; }}
       >
         <div style={{ maxWidth: '1280px', margin: '0 auto', padding: '0 1.5rem', textAlign: 'center' }}>
+          <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(1.6rem, 3vw, 2.25rem)', fontWeight: 900, color: '#0f172a', margin: '0 0 0.6rem 0' }}>
+            Connected by Technology. Driven by Innovation.
+          </h2>
+          <p style={{ fontSize: '0.98rem', color: '#475569', lineHeight: 1.6, maxWidth: '720px', margin: '0 auto 1.5rem auto' }}>
+            Explore the technology brands and OEM ecosystem supporting our industrial hardware, AIDC and enterprise technology solutions.
+          </p>
 
           <div
             className="ring-3d-stage"
@@ -633,6 +690,165 @@ export const PartnersView = () => {
           <p style={{ fontSize: '13px', color: '#64748b', marginTop: '1rem' }}>
             ✦ Auto-spinning 3D Ring • Drag horizontally to spin • Hover to slow
           </p>
+        </div>
+      </section>
+
+      {/* =====================================================================
+          5. OUR TECHNOLOGY CAPABILITIES
+         ===================================================================== */}
+      <section style={{ maxWidth: '1240px', margin: '0 auto', padding: '1rem 1.5rem 3.5rem 1.5rem' }}>
+        <div style={{ textAlign: 'center', maxWidth: '720px', margin: '0 auto 2rem auto' }}>
+          <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(1.65rem, 3vw, 2.25rem)', fontWeight: 900, color: '#0f172a', margin: '0 0 0.6rem 0' }}>
+            Our Technology Capabilities
+          </h2>
+          <p style={{ fontSize: '0.98rem', color: '#475569', lineHeight: 1.6, margin: 0 }}>
+            Core AIDC, RFID, industrial printing and automation capabilities delivered through our OEM partner network.
+          </p>
+        </div>
+
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: '1.25rem' }}>
+          {[
+            {
+              title: 'AIDC & Barcode Technology',
+              desc: 'Industrial barcode scanners, mobile computers, fixed-mount scanners and barcode identification equipment for business operations.',
+              icon: Cpu
+            },
+            {
+              title: 'RFID & Identification Solutions',
+              desc: 'RFID readers, antennas, tags and tracking technologies supporting inventory visibility, asset tracking and product traceability.',
+              icon: Layers
+            },
+            {
+              title: 'Industrial Printing Solutions',
+              desc: 'Industrial barcode printers, RFID printers and labeling equipment for manufacturing, packaging and warehouse operations.',
+              icon: ShieldCheck
+            },
+            {
+              title: 'Industrial Automation & Integration',
+              desc: 'Connected industrial technologies designed to support production processes, shopfloor operations and business-system integration.',
+              icon: Handshake
+            }
+          ].map((cap) => {
+            const CapIcon = cap.icon;
+            return (
+              <div
+                key={cap.title}
+                style={{
+                  backgroundColor: '#ffffff',
+                  border: '1px solid #e2e8f0',
+                  borderTop: '4px solid #0071ba',
+                  borderRadius: '16px',
+                  padding: '1.4rem',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '0.65rem',
+                  boxShadow: '0 6px 20px rgba(15, 23, 42, 0.04)'
+                }}
+              >
+                <div style={{ width: '40px', height: '40px', borderRadius: '10px', backgroundColor: '#eff6ff', color: '#0071ba', display: 'grid', placeItems: 'center' }}>
+                  <CapIcon size={20} />
+                </div>
+                <h3 style={{ margin: 0, fontSize: '1.08rem', fontWeight: 800, color: '#0f172a' }}>{cap.title}</h3>
+                <p style={{ margin: 0, fontSize: '0.88rem', color: '#475569', lineHeight: 1.6 }}>{cap.desc}</p>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* =====================================================================
+          6. PARTNERSHIP FAQS
+         ===================================================================== */}
+      <section style={{ backgroundColor: '#f8fafc', borderTop: '1px solid #e2e8f0', borderBottom: '1px solid #e2e8f0', padding: '3rem 1.5rem' }}>
+        <div style={{ maxWidth: '960px', margin: '0 auto' }}>
+          <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(1.55rem, 2.8vw, 2.1rem)', fontWeight: 900, color: '#0f172a', margin: '0 0 1.5rem 0', textAlign: 'center' }}>
+            Partnership &amp; Technology FAQs
+          </h2>
+          <div style={{ display: 'grid', gap: '0.9rem' }}>
+            {[
+              {
+                q: "Who are Archery Technocrats' technology partners?",
+                a: 'Archery Technocrats works with global industrial technology manufacturers and OEMs across AIDC, barcode scanning, RFID, industrial printing, mobile computing and enterprise technology.'
+              },
+              {
+                q: 'What industrial technologies does Archery Technocrats support?',
+                a: 'Our technology ecosystem covers barcode scanners, RFID systems, industrial printers, mobile computers, machine vision, industrial identification and automation technologies.'
+              },
+              {
+                q: 'Does Archery Technocrats provide industrial automation solutions?',
+                a: 'Yes. Archery Technocrats provides industrial hardware, AIDC technologies and software solutions that support manufacturing, warehouse and supply chain operations.'
+              },
+              {
+                q: 'Can businesses become technology partners with Archery Technocrats?',
+                a: 'Businesses interested in OEM collaboration, industrial technology distribution and integration opportunities can contact our team to discuss potential partnerships.'
+              }
+            ].map((item) => (
+              <div key={item.q} style={{ backgroundColor: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '12px', padding: '1.1rem 1.35rem' }}>
+                <h3 style={{ margin: '0 0 0.4rem 0', fontSize: '1rem', fontWeight: 800, color: '#0f172a' }}>{item.q}</h3>
+                <p style={{ margin: 0, fontSize: '0.9rem', color: '#475569', lineHeight: 1.6 }}>{item.a}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* =====================================================================
+          7. PARTNERSHIP CALL TO ACTION
+         ===================================================================== */}
+      <section style={{
+        backgroundColor: '#071326',
+        backgroundImage: 'radial-gradient(circle at 20% 25%, rgba(14, 165, 233, 0.2) 0%, transparent 45%), linear-gradient(135deg, #061021 0%, #0b1d3a 55%, #0e264a 100%)',
+        padding: '3.25rem 1.25rem',
+        color: '#f8fafc',
+        textAlign: 'center'
+      }}>
+        <div style={{ maxWidth: '780px', margin: '0 auto' }}>
+          <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(1.75rem, 3.4vw, 2.4rem)', fontWeight: 800, color: '#ffffff', margin: '0 0 0.85rem 0', lineHeight: 1.2 }}>
+            Building Stronger Industrial Technology Partnerships
+          </h2>
+          <p style={{ color: '#cbd5e1', fontSize: '1.02rem', lineHeight: 1.65, margin: '0 0 1.75rem 0' }}>
+            Are you an OEM, technology manufacturer or industrial solutions provider looking to expand your market reach? Connect with Archery Technocrats to explore opportunities for technology collaboration, product integration and business growth.
+          </p>
+          <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '0.85rem' }}>
+            <a
+              href="/contact"
+              onClick={(e) => {
+                e.preventDefault();
+                openDemoModal({ mode: 'enquiry', solution: 'OEM Partnership Enquiry', notes: 'Initiated from Partners CTA' });
+              }}
+              style={{
+                backgroundColor: '#0071ba',
+                color: '#ffffff',
+                border: '1px solid #38bdf8',
+                borderRadius: '10px',
+                padding: '0.85rem 1.6rem',
+                fontSize: '0.95rem',
+                fontWeight: 700,
+                textDecoration: 'none'
+              }}
+            >
+              Become a Technology Partner
+            </a>
+            <a
+              href="/contact"
+              onClick={(e) => {
+                e.preventDefault();
+                openDemoModal({ mode: 'enquiry', solution: 'Partner Contact', notes: 'Initiated from Partners CTA' });
+              }}
+              style={{
+                backgroundColor: 'rgba(255, 255, 255, 0.08)',
+                color: '#ffffff',
+                border: '1px solid rgba(148, 163, 184, 0.35)',
+                borderRadius: '10px',
+                padding: '0.85rem 1.6rem',
+                fontSize: '0.95rem',
+                fontWeight: 700,
+                textDecoration: 'none'
+              }}
+            >
+              Contact Our Team
+            </a>
+          </div>
         </div>
       </section>
 
