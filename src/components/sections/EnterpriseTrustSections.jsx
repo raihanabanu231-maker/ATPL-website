@@ -140,9 +140,12 @@ export const HowBuyingWorksSection = () => {
         </div>
 
         <div style={{ textAlign: 'center', marginTop: '2rem' }}>
-          <button
-            type="button"
-            onClick={() => openDemoModal({ mode: 'hardware', solution: 'Hardware & AIDC Enquiry', notes: 'Initiated from Hardware Buying & Deployment section' })}
+          <a
+            href="/contact"
+            onClick={(e) => {
+              e.preventDefault();
+              openDemoModal({ mode: 'hardware', solution: 'Hardware & AIDC Enquiry', notes: 'Initiated from Hardware Buying & Deployment section' });
+            }}
             style={{
               backgroundColor: '#0071ba',
               color: '#ffffff',
@@ -155,12 +158,13 @@ export const HowBuyingWorksSection = () => {
               display: 'inline-flex',
               alignItems: 'center',
               gap: '0.5rem',
+              textDecoration: 'none',
               boxShadow: '0 4px 14px rgba(0, 113, 186, 0.28)'
             }}
           >
             <span>Enquiry Now</span>
             <ArrowRight size={16} />
-          </button>
+          </a>
         </div>
       </div>
     </section>
