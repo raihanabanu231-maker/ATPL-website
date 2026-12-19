@@ -11,6 +11,12 @@ export const useContent = () => {
   return ctx || { content: {}, drafts: {}, editMode: false, resetKey: 0, setDraft() {}, uploadImage: async () => null };
 };
 
+/** Site setting saved from Admin → Settings, with the original value as fallback. */
+export const useSetting = (key, fallback) => {
+  const { content } = useContent();
+  return content[key] || fallback;
+};
+
 export function ContentProvider({ children }) {
   const { authSession } = useApp();
   const token = authSession?.token || '';

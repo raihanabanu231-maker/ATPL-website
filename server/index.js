@@ -7,6 +7,8 @@ import { registerContentRoutes } from './contentRoutes.js';
 import { registerSoftwareRoutes } from './softwareRoutes.js';
 import { registerMediaRoutes } from './mediaRoutes.js';
 import { registerSeoRoutes } from './seoRoutes.js';
+import { registerEnquiriesRoutes, addToFile } from './enquiriesRoutes.js';
+import { createAuth, rateLimit } from './auth.js';
 import { neon } from '@neondatabase/serverless';
 import { INITIAL_INSIGHTS_POSTS } from '../src/data/seedInsightsPosts.js';
 
@@ -15,12 +17,22 @@ dotenv.config();
 const app = express();
 const PORT = process.env.PORT || 5000;
 const DB_URL = process.env.DATABASE_URL || process.env.VITE_NEON_DATABASE_URL || '';
-const ADMIN_EMAIL = (process.env.ADMIN_EMAIL || 'admin@atplgroup.com').trim().toLowerCase();
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || '';
-const ADMIN_TOKEN = process.env.ADMIN_TOKEN || (ADMIN_PASSWORD ? crypto.createHash('sha256').update(`${ADMIN_EMAIL}:${ADMIN_PASSWORD}`).digest('hex') : '');
 
-app.use(cors());
-app.use(express.json({ limit: '10mb' }));
+// Behind Render's proxy: trust one hop so req.ip is the real visitor (needed for rate limits)
+app.set('trust proxy', 1);
+app.disable('x-powered-by');
+
+// CORS: the website reaches this API through the same address, so cross-site access is off.
+// Add other origins (comma separated) in ALLOWED_ORIGINS if you ever need them.
+const ALLOWED_ORIGINS = (process.env.ALLOWED_ORIGINS || '').split(',').map((o) => o.trim()).filter(Boolean);
+if (process.env.NODE_ENV !== 'production') ALLOWED_ORIGINS.push('http://localhost:5180', 'http://localhost:5173', 'http://127.0.0.1:5180', 'http://127.0.0.1:5173');
+app.use(cors({ origin: ALLOWED_ORIGINS.length ? ALLOWED_ORIGINS : false }));
+app.use((req, res, next) => {
+  res.set({ 'X-Content-Type-Options': 'nosniff', 'X-Frame-Options': 'SAMEORIGIN', 'Referrer-Policy': 'strict-origin-when-cross-origin' });
+  next();
+});
+app.use(express.json({ limit: '5mb' }));
+
 
 // In-Memory store fallback for ultra-fast response and offline development
 let inMemoryPosts = [...INITIAL_INSIGHTS_POSTS];
@@ -133,43 +145,24 @@ const initDatabase = async () => {
   }
 };
 
-const safeCompare = (a, b) => {
-  if (!a || !b) return false;
-  const bufA = Buffer.from(String(a));
-  const bufB = Buffer.from(String(b));
-  if (bufA.length !== bufB.length) return false;
-  return crypto.timingSafeEqual(bufA, bufB);
-};
 
-// Admin Login Endpoint
-app.post('/api/admin/login', (req, res) => {
-  if (!ADMIN_PASSWORD || !ADMIN_TOKEN) {
-    return res.status(503).json({
-      success: false,
-      error: 'Admin authentication is not configured on the server (set ADMIN_PASSWORD).'
-    });
-  }
-  const email = String(req.body?.email || '').trim().toLowerCase();
-  const password = String(req.body?.password || '');
-  if (!safeCompare(email, ADMIN_EMAIL) || !safeCompare(password, ADMIN_PASSWORD)) {
-    return res.status(401).json({ success: false, error: 'Invalid admin email or password.' });
-  }
-  return res.json({
-    success: true,
-    user: {
-      name: 'ATPL Admin',
-      email: ADMIN_EMAIL,
-      role: 'Administrator',
-      permissions: ['all_access', 'projects_publish', 'crm_manage', 'catalog_edit'],
-      token: ADMIN_TOKEN
-    }
-  });
-});
+// Admin login, password change and health check (see server/auth.js)
+const auth = createAuth({ sql });
+const { verifyAdminAuth } = auth;
+app.get('/api/health', (req, res) => res.json({ ok: true }));
+app.post('/api/admin/login', rateLimit({ windowMs: 15 * 60 * 1000, max: 30, message: 'Too many login requests. Try again later.' }), auth.login);
+app.post('/api/admin/change-password', verifyAdminAuth, auth.changePassword);
 
+// Public forms: limit how fast one visitor can submit (spam protection)
+const formLimit = rateLimit({ windowMs: 10 * 60 * 1000, max: 10, message: 'Too many submissions. Please try again in a few minutes.' });
+app.use(['/api/leads', '/api/inquiries', '/api/newsletter'], (req, res, next) => (req.method === 'POST' ? formLimit(req, res, next) : next()));
 // Public Lead, Inquiry, and Newsletter Endpoints (Server-Side DB Access)
 app.post('/api/leads', async (req, res) => {
   const lead = req.body || {};
-  if (!sql) return res.json({ success: false, fallback: true });
+  if (!sql) {
+    const saved = addToFile('leads', { name: String(lead.name || 'Anonymous').slice(0, 200), company: String(lead.company || '').slice(0, 200), email: String(lead.email || '').slice(0, 200), phone: String(lead.phone || '').slice(0, 60), solution: String(lead.solution || '').slice(0, 300), industry: String(lead.industry || '').slice(0, 200), notes: String(lead.notes || '').slice(0, 3000), source: String(lead.source || 'Website Modal').slice(0, 100) });
+    return res.status(201).json({ success: true, id: saved?.id });
+  }
   try {
     const result = await sql`
       INSERT INTO leads (name, company, email, phone, solution, industry, notes, status, source)
@@ -188,7 +181,10 @@ app.post('/api/leads', async (req, res) => {
 
 app.post('/api/inquiries', async (req, res) => {
   const inq = req.body || {};
-  if (!sql) return res.json({ success: false, fallback: true });
+  if (!sql) {
+    const saved = addToFile('inquiries', { full_name: String(inq.fullName || inq.name || '').slice(0, 200), email: String(inq.email || '').slice(0, 200), phone: String(inq.phone || '').slice(0, 60), subject: String(inq.subject || '').slice(0, 300), message: String(inq.message || '').slice(0, 5000) });
+    return res.status(201).json({ success: true, id: saved?.id });
+  }
   try {
     const result = await sql`
       INSERT INTO inquiries (full_name, email, phone, subject, message)
@@ -207,7 +203,7 @@ app.post('/api/inquiries', async (req, res) => {
 app.post('/api/newsletter', async (req, res) => {
   const email = String(req.body?.email || '').trim().toLowerCase();
   if (!email) return res.status(400).json({ success: false, error: 'Email is required' });
-  if (!sql) return res.json({ success: false, fallback: true });
+  if (!sql) { addToFile('newsletter', { email: email.slice(0, 200) }); return res.status(201).json({ success: true }); }
   try {
     await sql`
       INSERT INTO newsletter_subscribers (email)
@@ -219,20 +215,6 @@ app.post('/api/newsletter', async (req, res) => {
     return res.status(500).json({ success: false, error: err.message });
   }
 });
-
-// Admin Protection Middleware
-const verifyAdminAuth = (req, res, next) => {
-  if (!ADMIN_TOKEN) {
-    return res.status(503).json({ success: false, error: 'Admin authentication is not configured on the server.' });
-  }
-  const rawAuth = req.headers.authorization || '';
-  const bearer = rawAuth.startsWith('Bearer ') ? rawAuth.slice(7).trim() : '';
-  const token = bearer || String(req.headers['x-admin-token'] || '').trim();
-  if (safeCompare(token, ADMIN_TOKEN)) {
-    return next();
-  }
-  return res.status(401).json({ success: false, error: 'Unauthorized: Valid admin token required.' });
-};
 
 // 1. GET /api/insights - List posts with search, category filter, and pagination
 app.get('/api/insights', async (req, res) => {
@@ -601,8 +583,11 @@ registerContentRoutes(app, { sql, verifyAdminAuth });
 registerSoftwareRoutes(app, { sql, verifyAdminAuth });
 registerMediaRoutes(app, { verifyAdminAuth });
 registerSeoRoutes(app, { sql, verifyAdminAuth });
+registerEnquiriesRoutes(app, { sql, verifyAdminAuth });
 
-app.listen(PORT, () => {
-  console.log(`🚀 ATPL Insights Express API server listening on http://localhost:${PORT}`);
-  initDatabase();
+auth.load().finally(() => {
+  app.listen(PORT, () => {
+    console.log(`🚀 ATPL Insights Express API server listening on http://localhost:${PORT}`);
+    initDatabase();
+  });
 });

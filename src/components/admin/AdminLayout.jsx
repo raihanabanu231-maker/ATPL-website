@@ -9,6 +9,8 @@ import { AdminInsightsManager } from './AdminInsightsManager';
 import { AdminHardwareManager } from './AdminHardwareManager';
 import { AdminSoftwareManager } from './AdminSoftwareManager';
 import { AdminMediaLibrary } from './AdminMediaLibrary';
+import { AdminEnquiries } from './AdminEnquiries';
+import { AdminSettings } from './AdminSettings';
 import { AdminDashboard } from './AdminDashboard';
 import { PageHeader, EmptyState, Card, T } from './ui/AdminUI';
 
@@ -23,8 +25,8 @@ const NAV = [
   { id: 'seo', label: 'SEO & Keywords', icon: Search },
   { id: 'media', label: 'Media', icon: ImageIcon },
   { group: 'Business' },
-  { id: 'enquiries', label: 'Enquiries', icon: Inbox, soon: true },
-  { id: 'settings', label: 'Settings', icon: Settings, soon: true }
+  { id: 'enquiries', label: 'Enquiries', icon: Inbox },
+  { id: 'settings', label: 'Settings', icon: Settings }
 ];
 
 const SOON_TEXT = {
@@ -50,6 +52,8 @@ export const AdminLayout = () => {
       case 'software': return <AdminSoftwareManager />;
       case 'hardware': return <AdminHardwareManager />;
       case 'media': return <AdminMediaLibrary />;
+      case 'enquiries': return <AdminEnquiries />;
+      case 'settings': return <AdminSettings />;
       case 'articles': return <AdminInsightsManager />;
       case 'seo': return <AdminSEOManager />;
       default:

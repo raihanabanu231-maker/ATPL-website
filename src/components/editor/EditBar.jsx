@@ -12,7 +12,7 @@ export function EditBar() {
   const { currentView, setCurrentView } = useApp();
   const { isAdmin, editMode, setEditMode, dirtyCount, saveAll, discard, saving } = useContent();
 
-  if (!isAdmin || !editMode || currentView === 'admin' || currentView === 'login') return null;
+  if (!isAdmin || currentView === 'admin' || currentView === 'login') return null;
 
   return (
     <>
@@ -58,9 +58,6 @@ export function EditBar() {
             )}
             <button style={{ ...btn, background: 'rgba(255,255,255,0.1)', color: '#fff' }} onClick={() => setEditMode(false)}>
               <X size={15} /> Done
-            </button>
-            <button style={{ ...btn, background: 'rgba(255,255,255,0.1)', color: '#fff' }} onClick={() => { setEditMode(false); setCurrentView('admin'); }}>
-              <LayoutDashboard size={15} /> Dashboard
             </button>
           </>
         )}

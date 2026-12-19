@@ -4,6 +4,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { motion } from 'framer-motion';
 import { useApp } from '../context/AppContext';
+import { useSetting } from '../components/editor/ContentContext';
 import {
   Mail,
   Phone,
@@ -37,6 +38,9 @@ const ATPL_PALETTE = {
 
 export const ContactView = () => {
   const { addLead, siteSettings } = useApp();
+  const phoneDesk = useSetting('settings.phone', '044 3553 7618');
+  const phoneToll = useSetting('settings.tollfree', '1800 120 774777');
+  const emailMain = useSetting('settings.email', 'info@atplgroup.com');
   const rootRef = useRef(null);
   const cursorRingRef = useRef(null);
   const cursorDotRef = useRef(null);
@@ -904,8 +908,8 @@ export const ContactView = () => {
                       <Phone size={15} color={ATPL_PALETTE.blue} /> Phone &amp; Toll-Free
                     </strong>
                     <div style={{ fontSize: '0.86rem', color: '#475569', lineHeight: 1.85 }}>
-                      <div><strong>Toll Free:</strong> <a href="tel:1800120774777" style={{ color: ATPL_PALETTE.blue, fontWeight: 700 }}>1800 120 774777</a></div>
-                      <div><strong>Chennai Desk:</strong> <a href="tel:04435537618" style={{ color: ATPL_PALETTE.blue, fontWeight: 700 }}>044 3553 7618</a></div>
+                      <div><strong>Toll Free:</strong> <a href={`tel:${phoneToll.replace(/[^\d+]/g, '')}`} style={{ color: ATPL_PALETTE.blue, fontWeight: 700 }}>{phoneToll}</a></div>
+                      <div><strong>Chennai Desk:</strong> <a href={`tel:${phoneDesk.replace(/[^\d+]/g, '')}`} style={{ color: ATPL_PALETTE.blue, fontWeight: 700 }}>{phoneDesk}</a></div>
                       <div><strong>Sales / WhatsApp:</strong> <a href="tel:+916380859963" style={{ color: ATPL_PALETTE.teal, fontWeight: 700 }}>+91 63808 59963</a></div>
                       <div><strong>Direct Lines:</strong> +91 73055 35993 / +91 73056 35993</div>
                     </div>
@@ -917,7 +921,7 @@ export const ContactView = () => {
                     </strong>
                     <div style={{ fontSize: '0.86rem', color: '#475569', lineHeight: 1.85 }}>
                       <div><strong>Sales:</strong> <a href="mailto:sales@atplgroup.com" style={{ color: ATPL_PALETTE.blue, fontWeight: 600 }}>sales@atplgroup.com</a></div>
-                      <div><strong>General:</strong> <a href="mailto:info@atplgroup.com" style={{ color: ATPL_PALETTE.blue, fontWeight: 600 }}>info@atplgroup.com</a></div>
+                      <div><strong>General:</strong> <a href={`mailto:${emailMain}`} style={{ color: ATPL_PALETTE.blue, fontWeight: 600 }}>{emailMain}</a></div>
                       <div><strong>Software:</strong> <a href="mailto:softwaresupport@atplgroup.com" style={{ color: ATPL_PALETTE.blue, fontWeight: 600 }}>softwaresupport@atplgroup.com</a></div>
                       <div><strong>Service:</strong> <a href="mailto:support@atplgroup.com" style={{ color: ATPL_PALETTE.blue, fontWeight: 600 }}>support@atplgroup.com</a></div>
                     </div>

@@ -48,6 +48,8 @@ export function registerContentRoutes(app, { sql, verifyAdminAuth }) {
   const validKey = (k) => /^[a-z0-9][a-z0-9._-]{0,119}$/i.test(k);
   const cleanValue = (k, v) => {
     const s = String(v ?? '').slice(0, 5000);
+    if (/^settings\.email/i.test(k) && s && !/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(s)) return null;
+    if (/^settings\.(phone|tollfree)/i.test(k) && s && !/^[0-9+()\-\s\/]{5,40}$/.test(s)) return null;
     // image keys may only hold a site path or an http(s) URL
     if (/\.(img|image|logo|photo)$/i.test(k) && s && !/^(\/(?!\/)|https?:\/\/)/i.test(s)) return null;
     return s;
@@ -68,7 +70,7 @@ export function registerContentRoutes(app, { sql, verifyAdminAuth }) {
       for (const [k, v] of entries) {
         if (!validKey(k)) return res.status(400).json({ success: false, error: `Invalid key: ${k}` });
         const val = cleanValue(k, v);
-        if (val === null) return res.status(400).json({ success: false, error: `Invalid image URL for ${k}` });
+        if (val === null) return res.status(400).json({ success: false, error: `Invalid value for ${k}` });
         clean[k] = val;
       }
       await saveMany(clean);

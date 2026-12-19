@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import { AtplLogo } from '../shared/AtplLogo';
 import { preloadRoute } from '../../utils/routePreload';
+import { useSetting } from '../editor/ContentContext';
 import { toast } from 'sonner';
 import {
   MapPin,
@@ -37,6 +38,9 @@ const SocialIcons = {
 
 export const Footer = () => {
   const { setCurrentView } = useApp();
+  const phoneDesk = useSetting('settings.phone', '044 3553 7618');
+  const phoneToll = useSetting('settings.tollfree', '1800-120-774777');
+  const emailMain = useSetting('settings.email', 'info@atplgroup.com');
   const [newsletterEmail, setNewsletterEmail] = useState('');
 
   const handleNav = (view) => {
@@ -320,17 +324,17 @@ export const Footer = () => {
           <div>
             <div className="atpl-corp-label">Support &amp; Portals</div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.72rem' }}>
-              <a href="tel:04435537618" className="atpl-corp-link">
+              <a href={`tel:${phoneDesk.replace(/[^\d+]/g, '')}`} className="atpl-corp-link">
                 <Phone size={14} color="#38bdf8" style={{ flexShrink: 0 }} />
-                <span>044 3553 7618 (Chennai Desk)</span>
+                <span>{phoneDesk} (Chennai Desk)</span>
               </a>
-              <a href="tel:1800120774777" className="atpl-corp-link">
+              <a href={`tel:${phoneToll.replace(/[^\d+]/g, '')}`} className="atpl-corp-link">
                 <Phone size={14} color="#38bdf8" style={{ flexShrink: 0 }} />
-                <span>1800-120-774777 (Toll Free)</span>
+                <span>{phoneToll} (Toll Free)</span>
               </a>
-              <a href="mailto:info@atplgroup.com" className="atpl-corp-link">
+              <a href={`mailto:${emailMain}`} className="atpl-corp-link">
                 <Mail size={14} color="#38bdf8" style={{ flexShrink: 0 }} />
-                <span>info@atplgroup.com</span>
+                <span>{emailMain}</span>
               </a>
 
               <div style={{ borderTop: '1px solid rgba(148, 163, 184, 0.14)', marginTop: '0.4rem', paddingTop: '0.8rem', display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
