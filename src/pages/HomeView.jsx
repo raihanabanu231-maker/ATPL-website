@@ -227,14 +227,18 @@ export const HomeView = () => {
                 style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '1rem', marginBottom: '0.5rem' }}
               >
                 <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.75rem' }}>
-                  <MagneticButton
-                    onClick={() => openDemoModal({ mode: 'enquiry', solution: 'Home Hero Enquiry', notes: 'Initiated from Homepage Hero' })}
+                  <a
+                    href="/contact"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      openDemoModal({ mode: 'enquiry', solution: 'Home Hero Enquiry', notes: 'Initiated from Homepage Hero' });
+                    }}
                     className="hero-cta-btn-primary"
-                    style={{ position: 'relative', zIndex: 1, padding: '0.8rem 1.35rem', fontSize: '0.92rem' }}
+                    style={{ position: 'relative', zIndex: 1, padding: '0.8rem 1.35rem', fontSize: '0.92rem', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}
                   >
                     <PhoneCall size={16} />
                     <span>Enquiry Now</span>
-                  </MagneticButton>
+                  </a>
                 </div>
               </motion.div>
             </motion.div>
@@ -332,8 +336,12 @@ export const HomeView = () => {
           </p>
 
           <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center', gap: '1.25rem' }}>
-            <MagneticButton
-              onClick={() => openDemoModal({ mode: 'enquiry', solution: 'Home Final CTA Enquiry', notes: 'Initiated from Final CTA' })}
+            <a
+              href="/contact"
+              onClick={(e) => {
+                e.preventDefault();
+                openDemoModal({ mode: 'enquiry', solution: 'Home Final CTA Enquiry', notes: 'Initiated from Final CTA' });
+              }}
               style={{
                 backgroundColor: '#0071ba',
                 color: '#ffffff',
@@ -351,7 +359,7 @@ export const HomeView = () => {
             >
               <PhoneCall size={17} color="#ffffff" />
               <span>Enquiry Now</span>
-            </MagneticButton>
+            </a>
           </div>
         </div>
       </section>

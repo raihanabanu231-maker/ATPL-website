@@ -215,7 +215,7 @@ export const ClientLogo = ({ clientName, slug, height = 54, className = '', styl
         sizes="(max-width: 640px) 120px, 180px"
         alt={decorative ? '' : `${displayName} logo`}
         aria-hidden={decorative ? 'true' : undefined}
-        title={`${displayName} — Click to view deployment impact`}
+        title={displayName}
         className={className}
         onClick={onClick}
         onError={(e) => {
