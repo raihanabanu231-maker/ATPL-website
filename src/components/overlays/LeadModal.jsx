@@ -60,28 +60,119 @@ const ProductMultiDropdown = ({
   onSelect,
   fieldStyle
 }) => {
+  const [open, setOpen] = useState(false);
+  const containerRef = useRef(null);
   const grp = isSoftwareOnly ? 'software' : 'hardware';
   const list = isSoftwareOnly ? SOFTWARE_PRODUCTS : HARDWARE_PRODUCTS;
-  const placeholder = isSoftwareOnly ? 'Select a software product...' : 'Select a hardware product...';
+  const placeholder = isSoftwareOnly ? 'Type or select a software product...' : 'Type or select a hardware product...';
+  const query = (selectedProduct || '').trim().toLowerCase();
+  const filtered = query
+    ? list.filter((item) => item.toLowerCase().includes(query))
+    : list;
+
+  useEffect(() => {
+    if (!open) return undefined;
+    const onDocClick = (e) => {
+      if (containerRef.current && !containerRef.current.contains(e.target)) {
+        setOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', onDocClick);
+    return () => document.removeEventListener('mousedown', onDocClick);
+  }, [open]);
 
   return (
-    <select
-      id="enquiry-product"
-      value={selectedProduct || ''}
-      onChange={(e) => onSelect(grp, e.target.value)}
-      style={{
-        ...fieldStyle,
-        cursor: 'pointer',
-        color: selectedProduct ? '#0f172a' : '#64748b'
-      }}
-    >
-      <option value="">{placeholder}</option>
-      {list.map((item) => (
-        <option key={item} value={item} style={{ color: '#0f172a' }}>
-          {item}
-        </option>
-      ))}
-    </select>
+    <div ref={containerRef} style={{ position: 'relative' }}>
+      <input
+        id="enquiry-product"
+        type="text"
+        autoComplete="off"
+        placeholder={placeholder}
+        value={selectedProduct || ''}
+        onFocus={() => setOpen(true)}
+        onChange={(e) => {
+          onSelect(grp, e.target.value);
+          setOpen(true);
+        }}
+        style={{
+          ...fieldStyle,
+          paddingRight: '2.2rem',
+          color: '#0f172a'
+        }}
+      />
+      <button
+        type="button"
+        aria-label="Toggle product list"
+        onClick={() => setOpen((v) => !v)}
+        style={{
+          position: 'absolute',
+          right: '0.55rem',
+          top: '50%',
+          transform: 'translateY(-50%)',
+          background: 'transparent',
+          border: 'none',
+          color: '#64748b',
+          cursor: 'pointer',
+          padding: '0.2rem',
+          display: 'inline-flex',
+          alignItems: 'center'
+        }}
+      >
+        <ChevronDown size={16} />
+      </button>
+
+      {open && filtered.length > 0 && (
+        <ul
+          role="listbox"
+          style={{
+            position: 'absolute',
+            left: 0,
+            right: 0,
+            top: 'calc(100% + 4px)',
+            zIndex: 50,
+            maxHeight: '220px',
+            overflowY: 'auto',
+            margin: 0,
+            padding: '0.35rem',
+            listStyle: 'none',
+            backgroundColor: '#ffffff',
+            border: '1px solid #cbd5e1',
+            borderRadius: '10px',
+            boxShadow: '0 12px 28px rgba(15, 23, 42, 0.16)'
+          }}
+        >
+          {filtered.map((item) => {
+            const active = item === selectedProduct;
+            return (
+              <li key={item}>
+                <button
+                  type="button"
+                  onMouseDown={(e) => {
+                    e.preventDefault();
+                    onSelect(grp, item);
+                    setOpen(false);
+                  }}
+                  style={{
+                    width: '100%',
+                    textAlign: 'left',
+                    padding: '0.5rem 0.7rem',
+                    borderRadius: '7px',
+                    border: 'none',
+                    backgroundColor: active ? '#eff6ff' : 'transparent',
+                    color: active ? '#0071ba' : '#0f172a',
+                    fontWeight: active ? 700 : 500,
+                    fontSize: '0.86rem',
+                    cursor: 'pointer'
+                  }}
+                >
+                  {item}
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </div>
   );
 };
 
