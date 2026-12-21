@@ -21,7 +21,7 @@ const NAV = [
   { id: 'software', label: 'Software', icon: Code2 },
   { id: 'hardware', label: 'Hardware', icon: Cpu },
   { group: 'Content' },
-  { id: 'articles', label: 'Articles', icon: FileText },
+  { id: 'articles', label: 'Blog & Updates', icon: FileText },
   { id: 'seo', label: 'SEO & Keywords', icon: Search },
   { id: 'media', label: 'Media', icon: ImageIcon },
   { group: 'Business' },

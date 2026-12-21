@@ -3,28 +3,24 @@ import confetti from 'canvas-confetti';
 import { Plus, Pencil, Trash2, Eye, EyeOff, FileText, ExternalLink } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { INSIGHTS_CATEGORIES } from '../../data/seedInsightsPosts';
+import {
+  fetchInsightsPosts,
+  createInsightPost,
+  updateInsightPost,
+  deleteInsightPost
+} from '../../services/insightsService';
 import { PageHeader, Button, DataTable, StatusBadge, SlidePanel, ConfirmDialog, EmptyState, Field, inputStyle, T } from './ui/AdminUI';
 import { ImagePicker } from './ui/ImagePicker';
 
 const EMPTY = {
-  title: '', category: 'Supply Chain & WMS', excerpt: '', content: '', coverImage: '', tags: '', readingTime: '5 min read',
-  authorName: 'ATPL Engineering', authorRole: 'Staff Contributor', status: 'draft', seoTitle: '', seoDescription: ''
+  title: '', category: 'Company News', excerpt: '', content: '', coverImage: '', tags: '', readingTime: '5 min read',
+  authorName: 'ATPL Engineering', authorRole: 'Staff Contributor', status: 'published', seoTitle: '', seoDescription: ''
 };
 const slugify = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '');
 const dateOf = (d) => { try { return new Date(d).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }); } catch { return ''; } };
 
-// Real errors instead of silently saving to this browser only
-const call = async (url, opts, token) => {
-  let res;
-  try { res = await fetch(url, { ...opts, headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` } }); }
-  catch { throw new Error('Cannot reach the server. Make sure the backend is running.'); }
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok || data.success === false) throw new Error(data.error || `Request failed (${res.status})`);
-  return data;
-};
-
 export const AdminInsightsManager = () => {
-  const { authSession, addToast } = useApp();
+  const { authSession, addToast, setCurrentView } = useApp();
   const token = authSession?.token || '';
   const [posts, setPosts] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -34,11 +30,13 @@ export const AdminInsightsManager = () => {
 
   const load = useCallback(async () => {
     try {
-      const r = await fetch('/api/insights?status=all&limit=50');
-      const d = await r.json();
-      setPosts(Array.isArray(d.posts) ? d.posts : []);
-    } catch { addToast('Could not load articles', 'Check that the backend is running.', 'error'); }
-    finally { setLoading(false); }
+      const res = await fetchInsightsPosts({ status: 'all', limit: 50, page: 1 });
+      setPosts(Array.isArray(res?.posts) ? res.posts : []);
+    } catch {
+      addToast('Could not load posts', 'Unable to load blog updates.', 'error');
+    } finally {
+      setLoading(false);
+    }
   }, []); // eslint-disable-line
   useEffect(() => { load(); }, [load]);
 
@@ -60,15 +58,15 @@ export const AdminInsightsManager = () => {
     if (!form.content.trim()) return addToast('Content needed', 'Please write the article text.', 'error');
     setSaving(true);
     try {
-      if (form.id) await call(`/api/insights/${encodeURIComponent(form.id)}`, { method: 'PUT', body: JSON.stringify(payload(form)) }, token);
-      else await call('/api/insights', { method: 'POST', body: JSON.stringify(payload(form)) }, token);
+      if (form.id) await updateInsightPost(form.id, payload(form), token);
+      else await createInsightPost(payload(form), token);
       if (!form.id || form.status === 'published') {
         try {
           confetti({ particleCount: 90, spread: 70, origin: { y: 0.6 } });
         } catch {}
       }
       addToast(
-        form.id ? 'Article updated' : 'New blog post published!',
+        form.id ? 'Update saved' : 'New blog post published!',
         form.status === 'published' ? 'It is live on the Blog page.' : 'Saved as a draft.',
         'success'
       );
@@ -76,18 +74,23 @@ export const AdminInsightsManager = () => {
     } catch (x) { addToast('Save failed', x.message, 'error'); } finally { setSaving(false); }
   };
   const toggle = async (p) => {
-    try { await call(`/api/insights/${encodeURIComponent(p.id)}`, { method: 'PUT', body: JSON.stringify({ status: p.status === 'published' ? 'draft' : 'published' }) }, token); load(); }
+    try { await updateInsightPost(p.id, { status: p.status === 'published' ? 'draft' : 'published' }, token); load(); }
     catch (x) { addToast('Update failed', x.message, 'error'); }
   };
   const remove = async () => {
-    try { await call(`/api/insights/${encodeURIComponent(toDelete.id)}`, { method: 'DELETE' }, token); addToast('Deleted', 'The article was removed.', 'success'); setToDelete(null); load(); }
+    try { await deleteInsightPost(toDelete.id, token); addToast('Deleted', 'The post was removed.', 'success'); setToDelete(null); load(); }
     catch (x) { addToast('Delete failed', x.message, 'error'); }
   };
 
   return (
     <>
-      <PageHeader title="Articles" subtitle="News and insights shown on the Insights page."
-        actions={<Button icon={Plus} onClick={() => setForm({ ...EMPTY })}>Write article</Button>} />
+      <PageHeader title="Blog & Updates" subtitle="Publish blog posts, company news, and product updates shown on the Home page and /blog."
+        actions={
+          <span style={{ display: 'inline-flex', gap: 8, flexWrap: 'wrap' }}>
+            <Button variant="ghost" icon={ExternalLink} onClick={() => setCurrentView('blog')}>View Blog</Button>
+            <Button icon={Plus} onClick={() => setForm({ ...EMPTY })}>Add Update / Post</Button>
+          </span>
+        } />
 
       {loading ? <div style={{ color: T.muted }}>Loading…</div> : (
         <DataTable
@@ -105,11 +108,11 @@ export const AdminInsightsManager = () => {
               <Button variant="ghost" title="Delete" onClick={() => setToDelete(r)}><Trash2 size={16} color="#f87171" /></Button>
             </span>
           )}
-          empty={<EmptyState icon={FileText} title="No articles yet" text="Write your first article to share news and ideas." action={<Button icon={Plus} onClick={() => setForm({ ...EMPTY })}>Write article</Button>} />}
+          empty={<EmptyState icon={FileText} title="No blog posts yet" text="Publish your first update or article to share news on /blog." action={<Button icon={Plus} onClick={() => setForm({ ...EMPTY })}>Add Update / Post</Button>} />}
         />
       )}
 
-      <SlidePanel open={Boolean(form)} title={form?.id ? 'Edit article' : 'Write article'} onClose={() => setForm(null)}
+      <SlidePanel open={Boolean(form)} title={form?.id ? 'Edit post' : 'Add Blog Update'} onClose={() => setForm(null)}
         footer={<><Button variant="ghost" onClick={() => setForm(null)}>Cancel</Button><Button variant="success" disabled={saving} onClick={submit}>{saving ? 'Saving…' : form?.status === 'published' ? 'Save & publish' : 'Save draft'}</Button></>}>
         {form && (
           <>
