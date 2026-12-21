@@ -86,21 +86,22 @@ export const AtplLogo = ({
       </svg>
 
       {showText && (
-        <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', lineHeight: 1.1 }}>
+        <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', lineHeight: 1.15 }}>
           <div style={{
             fontFamily: 'var(--font-display, sans-serif)',
             fontWeight: 900,
-            fontSize: `${Math.round(size * 0.44)}px`,
-            letterSpacing: '-0.02em',
+            fontSize: `${Math.max(15, Math.round(size * 0.34))}px`,
+            letterSpacing: '0.02em',
             color: lightText ? '#ffffff' : '#0f172a',
-            lineHeight: 1
+            textTransform: 'uppercase',
+            lineHeight: 1.1
           }}>
-            ATPL
+            ARCHERY TECHNOCRATS
           </div>
           <div style={{
-            fontSize: `${Math.max(9, Math.round(size * 0.2))}px`,
-            letterSpacing: '0.12em',
-            color: lightText ? '#38bdf8' : '#0071ba',
+            fontSize: `${Math.max(9, Math.round(size * 0.19))}px`,
+            letterSpacing: '0.18em',
+            color: '#E85874',
             fontWeight: 800,
             textTransform: 'uppercase',
             marginTop: '3px',
@@ -108,21 +109,7 @@ export const AtplLogo = ({
             alignItems: 'center',
             gap: '6px'
           }}>
-            <span style={{ 
-              textShadow: lightText ? '0 0 12px rgba(56, 189, 248, 0.4)' : 'none',
-              letterSpacing: '0.1em'
-            }}>
-              ARCHERY TECHNOCRATS
-            </span>
-            <span style={{ 
-              display: 'inline-block', 
-              width: '6px', 
-              height: '6px', 
-              borderRadius: '50%', 
-              backgroundColor: '#E85874',
-              boxShadow: lightText ? '0 0 8px #E85874' : '0 0 4px rgba(232, 88, 116, 0.5)',
-              flexShrink: 0
-            }} />
+            <span>TARGET PERFECTION</span>
           </div>
         </div>
       )}

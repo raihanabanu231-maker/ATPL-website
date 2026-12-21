@@ -762,7 +762,7 @@ export const Navbar = ({ onOpenSearch }) => {
               }}
             >
               <span className="talk-engineer-shine" aria-hidden="true" />
-              <span style={{ position: 'relative', zIndex: 2 }}>Enquiry Now</span>
+              <span style={{ position: 'relative', zIndex: 2 }}>Get in Touch</span>
               <span
                 style={{
                   width: '26px',
