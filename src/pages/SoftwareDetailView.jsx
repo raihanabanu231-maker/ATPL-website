@@ -64,7 +64,16 @@ export const SoftwareDetailView = () => {
                   <img
                     src={software.logo}
                     alt={`${software.name} logo`}
-                    style={{ height: '48px', width: 'auto', objectFit: 'contain', borderRadius: '8px', backgroundColor: '#ffffff', padding: '4px 10px', border: '1px solid #e2e8f0' }}
+                    style={{
+                      width: '220px',
+                      height: '62px',
+                      objectFit: 'cover',
+                      objectPosition: 'center',
+                      borderRadius: '10px',
+                      backgroundColor: '#ffffff',
+                      border: '1px solid #e2e8f0',
+                      display: 'block'
+                    }}
                   />
                 </div>
               )}

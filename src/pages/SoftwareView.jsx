@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { motion } from 'framer-motion';
 import { useApp } from '../context/AppContext';
 import { MagneticButton } from '../components/ui/magnetic-button';
@@ -9,13 +10,15 @@ import {
   CheckCircle2,
   ArrowRight,
   ExternalLink,
-  X
+  X,
+  ZoomIn
 } from 'lucide-react';
 
 export const SoftwareView = () => {
   const { openDemoModal, navigateToSoftware } = useApp();
   const [selectedSpecProduct, setSelectedSpecProduct] = useState(null);
   const [activeSpecImage, setActiveSpecImage] = useState(null);
+  const [zoomedImage, setZoomedImage] = useState(null);
   const [customSoftware, setCustomSoftware] = useState([]);
   useEffect(() => {
     let live = true;
@@ -24,9 +27,12 @@ export const SoftwareView = () => {
   }, []);
 
   useEffect(() => {
-    if (!selectedSpecProduct) return undefined;
+    if (!selectedSpecProduct && !zoomedImage) return undefined;
     const onKeyDown = (e) => {
-      if (e.key === 'Escape') setSelectedSpecProduct(null);
+      if (e.key === 'Escape') {
+        if (zoomedImage) setZoomedImage(null);
+        else setSelectedSpecProduct(null);
+      }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
@@ -721,7 +727,7 @@ export const SoftwareView = () => {
       {/* =========================================================================
           3. COMPACT FULL-SPECS MODAL (SHOWN ONLY WHEN "FULL SPECS" IS CLICKED)
          ========================================================================= */}
-      {selectedSpecProduct && (() => {
+      {selectedSpecProduct && typeof document !== 'undefined' && createPortal((() => {
         const prod = selectedSpecProduct;
         const catalogEntry = SOFTWARE_CATALOG.find((c) => c.id === prod.id);
         const gallery = prod.gallery || catalogEntry?.gallery || [];
@@ -739,8 +745,8 @@ export const SoftwareView = () => {
             style={{
               position: 'fixed',
               inset: 0,
-              zIndex: 99999,
-              backgroundColor: 'rgba(15, 23, 42, 0.72)',
+              zIndex: 999999,
+              backgroundColor: 'rgba(15, 23, 42, 0.78)',
               backdropFilter: 'blur(6px)',
               display: 'flex',
               alignItems: 'center',
@@ -756,8 +762,8 @@ export const SoftwareView = () => {
               onClick={(e) => e.stopPropagation()}
               style={{
                 width: '100%',
-                maxWidth: '980px',
-                maxHeight: '88vh',
+                maxWidth: '1160px',
+                maxHeight: '90vh',
                 overflowY: 'auto',
                 borderRadius: '20px',
                 background: isDark
@@ -787,41 +793,87 @@ export const SoftwareView = () => {
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  cursor: 'pointer'
+                  cursor: 'pointer',
+                  zIndex: 2
                 }}
               >
                 <X size={18} />
               </button>
 
               <div style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))',
-                gap: '1.5rem',
-                alignItems: 'center'
+                display: 'flex',
+                flexWrap: 'wrap',
+                gap: '1.75rem',
+                alignItems: 'flex-start'
               }}>
-                <div>
+                <div style={{ flex: '1.35 1 460px', minWidth: 0 }}>
                   {logoSrc && (
-                    <img
-                      src={logoSrc}
-                      alt={`${fullTitle} logo`}
-                      style={{ height: '40px', width: 'auto', objectFit: 'contain', borderRadius: '8px', backgroundColor: '#ffffff', padding: '4px 10px', marginBottom: '0.75rem', border: '1px solid #e2e8f0' }}
-                    />
+                    <div style={{ marginBottom: '0.85rem' }}>
+                      <img
+                        src={logoSrc}
+                        alt={`${fullTitle} logo`}
+                        style={{
+                          width: '210px',
+                          height: '58px',
+                          objectFit: 'cover',
+                          objectPosition: 'center',
+                          borderRadius: '10px',
+                          backgroundColor: '#ffffff',
+                          border: '1px solid #e2e8f0',
+                          display: 'block'
+                        }}
+                      />
+                    </div>
                   )}
-                  <img
-                    src={displayImg}
-                    alt={displayAlt}
-                    onError={(e) => {
-                      e.currentTarget.onerror = null;
-                      e.currentTarget.src = '/assets/images/software_blueprint.svg';
+                  <div
+                    role="button"
+                    tabIndex={0}
+                    onClick={() => setZoomedImage({ src: displayImg, alt: displayAlt })}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        setZoomedImage({ src: displayImg, alt: displayAlt });
+                      }
                     }}
-                    style={{
-                      width: '100%',
-                      borderRadius: '12px',
-                      border: isDark ? '1px solid rgba(255,255,255,0.16)' : '1px solid #e2e8f0',
-                      boxShadow: '0 10px 24px rgba(0,0,0,0.18)',
-                      display: 'block'
-                    }}
-                  />
+                    title="Click to enlarge screenshot"
+                    style={{ position: 'relative', cursor: 'zoom-in', borderRadius: '12px', overflow: 'hidden' }}
+                  >
+                    <img
+                      src={displayImg}
+                      alt={displayAlt}
+                      onError={(e) => {
+                        e.currentTarget.onerror = null;
+                        e.currentTarget.src = '/assets/images/software_blueprint.svg';
+                      }}
+                      style={{
+                        width: '100%',
+                        borderRadius: '12px',
+                        border: isDark ? '1px solid rgba(255,255,255,0.16)' : '1px solid #e2e8f0',
+                        boxShadow: '0 10px 24px rgba(0,0,0,0.18)',
+                        display: 'block'
+                      }}
+                    />
+                    <span
+                      style={{
+                        position: 'absolute',
+                        bottom: '0.65rem',
+                        right: '0.65rem',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '0.35rem',
+                        padding: '0.3rem 0.65rem',
+                        borderRadius: '999px',
+                        backgroundColor: 'rgba(15, 23, 42, 0.82)',
+                        color: '#ffffff',
+                        fontSize: '0.72rem',
+                        fontWeight: 700,
+                        pointerEvents: 'none'
+                      }}
+                    >
+                      <ZoomIn size={13} />
+                      Click to enlarge
+                    </span>
+                  </div>
                   {gallery.length > 0 && (
                     <div style={{ display: 'flex', gap: '0.45rem', flexWrap: 'wrap', marginTop: '0.75rem' }}>
                       {gallery.map((g) => {
@@ -850,7 +902,7 @@ export const SoftwareView = () => {
                   )}
                 </div>
 
-                <div>
+                <div style={{ flex: '1 1 360px', minWidth: 0 }}>
                   <div style={{
                     fontSize: '0.76rem',
                     fontWeight: 700,
@@ -981,7 +1033,66 @@ export const SoftwareView = () => {
             </motion.div>
           </div>
         );
-      })()}
+      })(), document.body)}
+
+      {zoomedImage && typeof document !== 'undefined' && createPortal(
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Enlarged software screenshot"
+          onClick={() => setZoomedImage(null)}
+          style={{
+            position: 'fixed',
+            inset: 0,
+            zIndex: 1000000,
+            backgroundColor: 'rgba(2, 6, 23, 0.92)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: '1.5rem',
+            cursor: 'zoom-out'
+          }}
+        >
+          <button
+            type="button"
+            aria-label="Close enlarged screenshot"
+            onClick={() => setZoomedImage(null)}
+            style={{
+              position: 'fixed',
+              top: '1.25rem',
+              right: '1.25rem',
+              width: '42px',
+              height: '42px',
+              borderRadius: '999px',
+              border: '1px solid rgba(255,255,255,0.25)',
+              backgroundColor: 'rgba(15, 23, 42, 0.85)',
+              color: '#ffffff',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              cursor: 'pointer'
+            }}
+          >
+            <X size={20} />
+          </button>
+          <img
+            src={zoomedImage.src}
+            alt={zoomedImage.alt}
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              maxWidth: '96vw',
+              maxHeight: '92vh',
+              width: 'auto',
+              height: 'auto',
+              borderRadius: '12px',
+              boxShadow: '0 24px 80px rgba(0, 0, 0, 0.6)',
+              backgroundColor: '#ffffff',
+              cursor: 'default'
+            }}
+          />
+        </div>,
+        document.body
+      )}
 
 
       {customSoftware.length > 0 && (
