@@ -14,6 +14,7 @@ import { ROUTE_LOADERS } from './utils/routePreload';
 import { Toaster } from 'sonner';
 import { ContentProvider } from './components/editor/ContentContext';
 import { EditBar } from './components/editor/EditBar';
+import { AtplLoadingPage } from './components/shared/AtplLoadingPage';
 import { motion, AnimatePresence } from 'framer-motion';
 
 // Code-split interactive modals to keep initial bundle lean
@@ -39,54 +40,27 @@ const BlogView = lazy(() => ROUTE_LOADERS.blog().then(m => ({ default: m.BlogVie
 const AdminLogin = lazy(() => ROUTE_LOADERS.login().then(m => ({ default: m.AdminLogin })));
 const AdminLayout = lazy(() => ROUTE_LOADERS.admin().then(m => ({ default: m.AdminLayout })));
 
-const ViewLoadingFallback = () => (
-  <div
-    role="status"
-    aria-label="Loading page content"
-    style={{
-      maxWidth: '1280px',
-      margin: '0 auto',
-      padding: '4rem clamp(1rem, 2.5vw, 2.5rem) 5rem',
-      display: 'flex',
-      flexDirection: 'column',
-      alignItems: 'center',
-      justifyContent: 'center',
-      gap: '1.1rem',
-      minHeight: '58vh'
-    }}
-  >
-    <style>{`
-      @keyframes atplRouteBar {
-        0% { transform: translateX(-100%); }
-        100% { transform: translateX(220%); }
-      }
-    `}</style>
-    <img
-      src="/atpl-official-logo.png"
-      alt="Archery Technocrats"
-      style={{
-        height: '46px',
-        width: 'auto',
-        maxWidth: '240px',
-        objectFit: 'contain',
-        mixBlendMode: 'multiply'
-      }}
-    />
-    <div style={{ width: '150px', height: '3px', borderRadius: '999px', backgroundColor: '#e2e8f0', overflow: 'hidden' }}>
-      <div style={{
-        width: '45%',
-        height: '100%',
-        borderRadius: '999px',
-        background: 'linear-gradient(90deg, #0071ba, #38bdf8)',
-        animation: 'atplRouteBar 1.1s ease-in-out infinite'
-      }} />
-    </div>
-  </div>
-);
+const ViewLoadingFallback = () => <AtplLoadingPage />;
 
 const MainAppContent = () => {
   const { currentView, setCurrentView, authSession } = useApp();
   const [searchOpen, setSearchOpen] = useState(false);
+  const [bootPhase, setBootPhase] = useState('done');
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return undefined;
+    try {
+      if (window.sessionStorage.getItem('atpl_boot_seen')) return undefined;
+      window.sessionStorage.setItem('atpl_boot_seen', '1');
+    } catch {}
+    setBootPhase('show');
+    const t1 = setTimeout(() => setBootPhase('fade'), 450);
+    const t2 = setTimeout(() => setBootPhase('done'), 780);
+    return () => {
+      clearTimeout(t1);
+      clearTimeout(t2);
+    };
+  }, []);
 
   // Scroll smoothly to deep-linked hardware section anchors without mutating browser history on popstate
   useEffect(() => {
@@ -286,6 +260,12 @@ const MainAppContent = () => {
           <ErrorBoundary title="Cookie Consent">
             <CookieConsent />
           </ErrorBoundary>
+          {bootPhase !== 'done' && (
+            <AtplLoadingPage
+              fullScreen
+              fadingOut={bootPhase === 'fade'}
+            />
+          )}
         </div>
       </ErrorBoundary>
     </SmoothScrollProvider>
