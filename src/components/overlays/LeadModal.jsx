@@ -87,12 +87,11 @@ const ProductMultiDropdown = ({
     const onDocClick = (e) => {
       if (containerRef.current && !containerRef.current.contains(e.target)) {
         setOpen(false);
-        setSearchText((curr) => (list.includes(curr) ? curr : (selectedProduct || '')));
       }
     };
     document.addEventListener('mousedown', onDocClick);
     return () => document.removeEventListener('mousedown', onDocClick);
-  }, [open, selectedProduct]);
+  }, [open]);
 
   return (
     <div ref={containerRef} style={{ position: 'relative' }}>
@@ -104,16 +103,10 @@ const ProductMultiDropdown = ({
         value={searchText}
         onFocus={() => setOpen(true)}
         onChange={(e) => {
-          setSearchText(e.target.value);
+          const val = e.target.value;
+          setSearchText(val);
+          onSelect(grp, val);
           setOpen(true);
-        }}
-        onBlur={() => {
-          // Wait briefly so option onMouseDown fires first
-          setTimeout(() => {
-            if (!containerRef.current?.contains(document.activeElement)) {
-              setSearchText((curr) => (list.includes(curr) ? curr : (selectedProduct || '')));
-            }
-          }, 120);
         }}
         style={{
           ...fieldStyle,
