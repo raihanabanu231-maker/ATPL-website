@@ -297,6 +297,18 @@ async function run() {
     fs.writeFileSync(path.join(routeDir, 'index.html'), injectRouteSeo(baseHtml, route, rendered));
   }
 
+  // Generate noindex SPA entry shells for /admin and /login so static hosts never 404 them
+  const adminShellHtml = baseHtml
+    .replace(/<title>[\s\S]*?<\/title>/i, '<title>ATPL Admin | Archery Technocrats</title>')
+    .replace(/<meta\s+name="robots"\s+content="[^"]*"/i, '<meta name="robots" content="noindex, nofollow"');
+  for (const adminRoute of ['admin', 'login']) {
+    const dir = path.join('dist', adminRoute);
+    if (!fs.existsSync(dir)) {
+      fs.mkdirSync(dir, { recursive: true });
+    }
+    fs.writeFileSync(path.join(dir, 'index.html'), adminShellHtml);
+  }
+
   if (fs.existsSync('dist-ssr')) {
     fs.rmSync('dist-ssr', { recursive: true, force: true });
   }
