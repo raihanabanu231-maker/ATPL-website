@@ -1,0 +1,496 @@
+import React, { useEffect, useMemo, useState } from 'react';
+import { useApp } from '../context/AppContext';
+import { fetchInsightsPosts, fetchInsightBySlug } from '../services/insightsService';
+import { INITIAL_INSIGHTS_POSTS } from '../data/seedInsightsPosts';
+import { ArrowLeft, Calendar, Clock } from 'lucide-react';
+
+const formatIndianDate = (iso) => {
+  if (!iso) return '';
+  try {
+    return new Date(iso).toLocaleDateString('en-IN', {
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric'
+    });
+  } catch {
+    return '';
+  }
+};
+
+export const BlogView = () => {
+  const { currentView, currentInsightSlug, setCurrentView, navigateToBlog } = useApp();
+  const isDetail = currentView === 'blog-detail' && Boolean(currentInsightSlug);
+
+  const [posts, setPosts] = useState(() =>
+    INITIAL_INSIGHTS_POSTS.filter((p) => p.status === 'published')
+  );
+  const [activeCategory, setActiveCategory] = useState('All');
+  const [page, setPage] = useState(1);
+  const [detailPost, setDetailPost] = useState(() =>
+    isDetail
+      ? INITIAL_INSIGHTS_POSTS.find((p) => p.slug === currentInsightSlug) || null
+      : null
+  );
+  const [loadingDetail, setLoadingDetail] = useState(false);
+
+  useEffect(() => {
+    let mounted = true;
+    fetchInsightsPosts({ status: 'published', limit: 50, page: 1 })
+      .then((res) => {
+        if (mounted && Array.isArray(res?.posts) && res.posts.length > 0) {
+          setPosts(res.posts);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      mounted = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!isDetail) {
+      setDetailPost(null);
+      return;
+    }
+    const localMatch = posts.find((p) => p.slug === currentInsightSlug);
+    if (localMatch) setDetailPost(localMatch);
+    setLoadingDetail(!localMatch);
+
+    let mounted = true;
+    fetchInsightBySlug(currentInsightSlug)
+      .then((post) => {
+        if (mounted && post) setDetailPost(post);
+      })
+      .finally(() => {
+        if (mounted) setLoadingDetail(false);
+      });
+    return () => {
+      mounted = false;
+    };
+  }, [isDetail, currentInsightSlug, posts]);
+
+  useEffect(() => {
+    if (typeof document === 'undefined') return;
+    if (isDetail && detailPost) {
+      document.title = detailPost.seoTitle || `${detailPost.title} | Archery Technocrats Blog`;
+    } else {
+      document.title = 'Our Blog | Archery Technocrats';
+    }
+  }, [isDetail, detailPost]);
+
+  const categories = useMemo(() => {
+    const set = new Set(['All']);
+    posts.forEach((p) => {
+      if (p.category) set.add(p.category);
+    });
+    return Array.from(set);
+  }, [posts]);
+
+  const filteredPosts = useMemo(() => {
+    if (activeCategory === 'All') return posts;
+    return posts.filter((p) => p.category === activeCategory);
+  }, [posts, activeCategory]);
+
+  const pageSize = 9;
+  const totalPages = Math.max(1, Math.ceil(filteredPosts.length / pageSize));
+  const safePage = Math.min(page, totalPages);
+  const visiblePosts = filteredPosts.slice((safePage - 1) * pageSize, safePage * pageSize);
+
+  if (isDetail) {
+    return (
+      <main
+        id="main-content"
+        style={{
+          backgroundColor: '#f4f8fd',
+          minHeight: '72vh',
+          padding: 'clamp(2rem, 4vw, 3.25rem) clamp(1rem, 3vw, 2rem) 4.5rem',
+          color: '#0f1b2d'
+        }}
+      >
+        <div style={{ maxWidth: '760px', margin: '0 auto' }}>
+          <a
+            href="/blog"
+            onClick={(e) => {
+              e.preventDefault();
+              setCurrentView('blog');
+            }}
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '0.4rem',
+              color: '#0071ba',
+              fontWeight: 700,
+              fontSize: '0.92rem',
+              textDecoration: 'none',
+              marginBottom: '1.5rem'
+            }}
+          >
+            <ArrowLeft size={16} />
+            <span>Back to all posts</span>
+          </a>
+
+          {loadingDetail && !detailPost ? (
+            <div style={{ padding: '3rem 0', color: '#5b6b80' }}>Loading article...</div>
+          ) : !detailPost ? (
+            <div
+              style={{
+                backgroundColor: '#ffffff',
+                border: '1px solid #dbe5f1',
+                borderRadius: '14px',
+                padding: '2.5rem',
+                textAlign: 'center'
+              }}
+            >
+              <h1 style={{ margin: '0 0 0.5rem', fontSize: '1.6rem' }}>Post not found</h1>
+              <p style={{ color: '#5b6b80', margin: '0 0 1.25rem' }}>
+                This article may have been moved or removed.
+              </p>
+              <button
+                type="button"
+                onClick={() => setCurrentView('blog')}
+                style={{
+                  backgroundColor: '#0071ba',
+                  color: '#ffffff',
+                  border: 'none',
+                  borderRadius: '10px',
+                  padding: '0.7rem 1.25rem',
+                  fontWeight: 700,
+                  cursor: 'pointer'
+                }}
+              >
+                Browse All Posts
+              </button>
+            </div>
+          ) : (
+            <article
+              style={{
+                backgroundColor: '#ffffff',
+                border: '1px solid #dbe5f1',
+                borderRadius: '16px',
+                padding: 'clamp(1.35rem, 3.5vw, 2.5rem)',
+                boxShadow: '0 10px 30px rgba(15, 27, 45, 0.05)'
+              }}
+            >
+              <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.75rem', marginBottom: '0.9rem' }}>
+                <span
+                  style={{
+                    fontSize: '0.8rem',
+                    fontWeight: 700,
+                    color: '#0071ba',
+                    backgroundColor: '#e6f0fc',
+                    padding: '0.25rem 0.75rem',
+                    borderRadius: '999px'
+                  }}
+                >
+                  {detailPost.category}
+                </span>
+                {detailPost.publishedAt && (
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', color: '#5b6b80', fontSize: '0.86rem' }}>
+                    <Calendar size={14} />
+                    {formatIndianDate(detailPost.publishedAt)}
+                  </span>
+                )}
+                {detailPost.readingTime && (
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', color: '#5b6b80', fontSize: '0.86rem' }}>
+                    <Clock size={14} />
+                    {detailPost.readingTime}
+                  </span>
+                )}
+              </div>
+
+              <h1
+                style={{
+                  fontFamily: 'var(--font-display)',
+                  fontSize: 'clamp(1.75rem, 3.5vw, 2.5rem)',
+                  fontWeight: 900,
+                  lineHeight: 1.15,
+                  letterSpacing: '-0.025em',
+                  margin: '0 0 1rem',
+                  color: '#0f1b2d'
+                }}
+              >
+                {detailPost.title}
+              </h1>
+
+              {detailPost.excerpt && (
+                <p style={{ fontSize: '1.05rem', color: '#5b6b80', lineHeight: 1.6, margin: '0 0 1.25rem' }}>
+                  {detailPost.excerpt}
+                </p>
+              )}
+
+              {detailPost.coverImage && (
+                <img
+                  src={detailPost.coverImage}
+                  alt={detailPost.title}
+                  style={{
+                    width: '100%',
+                    aspectRatio: '16 / 9',
+                    objectFit: 'cover',
+                    borderRadius: '12px',
+                    marginBottom: '1.5rem',
+                    display: 'block'
+                  }}
+                />
+              )}
+
+              <style>{`
+                .atpl-blog-article-body { font-size: 1.03rem; line-height: 1.75; color: #1e293b; }
+                .atpl-blog-article-body h2 { margin: 1.75rem 0 0.65rem; font-size: 1.38rem; font-weight: 800; color: #0f1b2d; letter-spacing: -0.015em; }
+                .atpl-blog-article-body h3 { margin: 1.35rem 0 0.5rem; font-size: 1.14rem; font-weight: 800; color: #0f1b2d; }
+                .atpl-blog-article-body p { margin: 0 0 1rem; }
+                .atpl-blog-article-body ul, .atpl-blog-article-body ol { margin: 0 0 1.1rem; padding-left: 1.35rem; }
+                .atpl-blog-article-body li { margin-bottom: 0.45rem; }
+                .atpl-blog-article-body blockquote { margin: 1.4rem 0; padding: 0.75rem 1rem 0.75rem 1.2rem; border-left: 4px solid #0071ba; background: #f4f8fd; color: #334155; border-radius: 0 8px 8px 0; }
+                .atpl-blog-article-body a { color: #0071ba; text-decoration: underline; }
+                .atpl-blog-article-body table { width: 100%; border-collapse: collapse; margin: 1.25rem 0; font-size: 0.92rem; }
+                .atpl-blog-article-body th, .atpl-blog-article-body td { border: 1px solid #dbe5f1; padding: 0.6rem 0.75rem; text-align: left; }
+                .atpl-blog-article-body th { background: #f4f8fd; font-weight: 700; color: #0f1b2d; }
+                .atpl-blog-article-body .insight-table-wrapper { overflow-x: auto; }
+              `}</style>
+              <div
+                className="atpl-blog-article-body"
+                dangerouslySetInnerHTML={{ __html: detailPost.content || '' }}
+              />
+            </article>
+          )}
+        </div>
+      </main>
+    );
+  }
+
+  return (
+    <main
+      id="main-content"
+      style={{
+        backgroundColor: '#f4f8fd',
+        minHeight: '72vh',
+        padding: 'clamp(2.25rem, 4vw, 3.5rem) clamp(1rem, 3vw, 2rem) 4.5rem',
+        color: '#0f1b2d'
+      }}
+    >
+      <div style={{ maxWidth: '1120px', margin: '0 auto' }}>
+        <h1
+          style={{
+            fontFamily: 'var(--font-display)',
+            fontSize: 'clamp(2rem, 4vw, 3rem)',
+            fontWeight: 900,
+            lineHeight: 1.1,
+            letterSpacing: '-0.03em',
+            margin: '0 0 0.5rem',
+            color: '#0f1b2d'
+          }}
+        >
+          Our Blog
+        </h1>
+        <p style={{ color: '#5b6b80', maxWidth: '60ch', margin: '0 0 1.5rem', fontSize: '1.02rem' }}>
+          Company updates, new products, and tips on barcode, RFID, and automation.
+        </p>
+
+        {/* Category Filter Tabs */}
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '1.75rem' }}>
+          {categories.map((cat) => {
+            const active = activeCategory === cat;
+            return (
+              <button
+                key={cat}
+                type="button"
+                aria-pressed={active}
+                onClick={() => {
+                  setActiveCategory(cat);
+                  setPage(1);
+                }}
+                style={{
+                  border: active ? '1px solid #0071ba' : '1px solid #dbe5f1',
+                  backgroundColor: active ? '#0071ba' : '#ffffff',
+                  color: active ? '#ffffff' : '#0f1b2d',
+                  borderRadius: '999px',
+                  padding: '0.5rem 1rem',
+                  fontSize: '0.88rem',
+                  fontWeight: 600,
+                  cursor: 'pointer',
+                  transition: 'all 0.15s ease'
+                }}
+              >
+                {cat}
+              </button>
+            );
+          })}
+        </div>
+
+        {visiblePosts.length === 0 ? (
+          <div style={{ textAlign: 'center', color: '#5b6b80', padding: '3.5rem 0' }}>
+            No posts in this category yet.
+          </div>
+        ) : (
+          <div
+            style={{
+              display: 'grid',
+              gap: '1.5rem',
+              gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 300px), 1fr))'
+            }}
+          >
+            {visiblePosts.map((post, idx) => {
+              const isFeatured = safePage === 1 && idx === 0 && visiblePosts.length > 1;
+              return (
+                <a
+                  key={post.id || post.slug}
+                  href={`/blog/${post.slug}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigateToBlog(post.slug);
+                  }}
+                  className={isFeatured ? 'atpl-blog-featured-card' : undefined}
+                  style={{
+                    gridColumn: isFeatured ? '1 / -1' : undefined,
+                    backgroundColor: '#ffffff',
+                    border: '1px solid #dbe5f1',
+                    borderRadius: '14px',
+                    overflow: 'hidden',
+                    display: 'flex',
+                    flexDirection: isFeatured ? 'row' : 'column',
+                    flexWrap: isFeatured ? 'wrap' : 'nowrap',
+                    textDecoration: 'none',
+                    color: 'inherit',
+                    transition: 'border-color 0.16s ease, box-shadow 0.16s ease'
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.borderColor = '#0071ba';
+                    e.currentTarget.style.boxShadow = '0 12px 28px rgba(15, 27, 45, 0.08)';
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.borderColor = '#dbe5f1';
+                    e.currentTarget.style.boxShadow = 'none';
+                  }}
+                >
+                  {post.coverImage ? (
+                    <img
+                      src={post.coverImage}
+                      alt={post.title}
+                      loading={idx === 0 ? 'eager' : 'lazy'}
+                      style={{
+                        width: isFeatured ? 'min(100%, 560px)' : '100%',
+                        flex: isFeatured ? '1 1 340px' : undefined,
+                        aspectRatio: '16 / 9',
+                        minHeight: isFeatured ? '260px' : undefined,
+                        objectFit: 'cover',
+                        backgroundColor: '#e6f0fc',
+                        display: 'block'
+                      }}
+                    />
+                  ) : (
+                    <div
+                      style={{
+                        width: isFeatured ? 'min(100%, 560px)' : '100%',
+                        flex: isFeatured ? '1 1 340px' : undefined,
+                        aspectRatio: '16 / 9',
+                        background: 'linear-gradient(135deg, #dbe9fa, #eef4fb)'
+                      }}
+                    />
+                  )}
+
+                  <div
+                    style={{
+                      padding: isFeatured ? '1.5rem 1.75rem' : '1.1rem 1.2rem 1.3rem',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      gap: '0.5rem',
+                      flex: '1 1 280px'
+                    }}
+                  >
+                    <span
+                      style={{
+                        alignSelf: 'flex-start',
+                        fontSize: '0.8rem',
+                        fontWeight: 700,
+                        color: '#0071ba',
+                        backgroundColor: '#e6f0fc',
+                        padding: '0.22rem 0.68rem',
+                        borderRadius: '999px'
+                      }}
+                    >
+                      {post.category}
+                    </span>
+
+                    <h2
+                      style={{
+                        margin: '0.15rem 0 0',
+                        fontSize: isFeatured ? 'clamp(1.35rem, 2.2vw, 1.65rem)' : '1.15rem',
+                        fontWeight: 800,
+                        lineHeight: 1.28,
+                        color: '#0f1b2d'
+                      }}
+                    >
+                      {post.title}
+                    </h2>
+
+                    <p
+                      style={{
+                        margin: 0,
+                        color: '#5b6b80',
+                        fontSize: '0.95rem',
+                        lineHeight: 1.6
+                      }}
+                    >
+                      {post.excerpt}
+                    </p>
+
+                    <span
+                      style={{
+                        marginTop: 'auto',
+                        paddingTop: '0.5rem',
+                        color: '#5b6b80',
+                        fontSize: '0.85rem',
+                        fontWeight: 600
+                      }}
+                    >
+                      {formatIndianDate(post.publishedAt)}
+                    </span>
+                  </div>
+                </a>
+              );
+            })}
+          </div>
+        )}
+
+        {totalPages > 1 && (
+          <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'center', marginTop: '2rem' }}>
+            <button
+              type="button"
+              disabled={safePage <= 1}
+              onClick={() => setPage((p) => Math.max(1, p - 1))}
+              style={{
+                backgroundColor: '#ffffff',
+                color: '#0071ba',
+                border: '1px solid #0071ba',
+                borderRadius: '10px',
+                padding: '0.6rem 1.15rem',
+                fontWeight: 700,
+                cursor: safePage <= 1 ? 'default' : 'pointer',
+                opacity: safePage <= 1 ? 0.45 : 1
+              }}
+            >
+              Previous
+            </button>
+            <button
+              type="button"
+              disabled={safePage >= totalPages}
+              onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+              style={{
+                backgroundColor: '#0071ba',
+                color: '#ffffff',
+                border: 'none',
+                borderRadius: '10px',
+                padding: '0.6rem 1.15rem',
+                fontWeight: 700,
+                cursor: safePage >= totalPages ? 'default' : 'pointer',
+                opacity: safePage >= totalPages ? 0.45 : 1
+              }}
+            >
+              Next
+            </button>
+          </div>
+        )}
+      </div>
+    </main>
+  );
+};

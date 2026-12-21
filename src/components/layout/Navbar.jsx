@@ -639,6 +639,50 @@ export const Navbar = ({ onOpenSearch }) => {
               );
             })}
 
+            {/* Direct Top-Level Header Link: Blog */}
+            <div
+              ref={(el) => { navItemRefs.current.blog = el; }}
+              onMouseEnter={() => {
+                if (closeTimeoutRef.current) {
+                  clearTimeout(closeTimeoutRef.current);
+                  closeTimeoutRef.current = null;
+                }
+                setActiveDropdown(null);
+                setHoveredNav('blog');
+                preloadRoute('blog');
+              }}
+              onMouseLeave={() => setHoveredNav(null)}
+              style={{ position: 'relative', zIndex: 2 }}
+            >
+              <a
+                href="/blog"
+                onFocus={() => preloadRoute('blog')}
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleNavClick('blog');
+                }}
+                role="menuitem"
+                aria-current={(currentView === 'blog' || currentView === 'blog-detail') ? 'page' : undefined}
+                style={{
+                  background: 'transparent',
+                  border: 'none',
+                  textDecoration: 'none',
+                  color: (hoveredNav === 'blog' || currentView === 'blog' || currentView === 'blog-detail') ? '#0071ba' : '#0e1a2b',
+                  padding: '0.45rem 0.75rem',
+                  fontSize: '0.92rem',
+                  fontWeight: 600,
+                  cursor: 'pointer',
+                  display: 'flex',
+                  alignItems: 'center',
+                  borderRadius: '9999px',
+                  whiteSpace: 'nowrap',
+                  transition: 'color 0.15s ease'
+                }}
+              >
+                <span>Blog</span>
+              </a>
+            </div>
+
             {/* Direct Top-Level Header Link: Contact Us */}
             <div
               ref={(el) => { navItemRefs.current.contact = el; }}
@@ -961,6 +1005,32 @@ export const Navbar = ({ onOpenSearch }) => {
                   </div>
                 )}
               </div>
+
+              {/* 4B. Blog Direct Link */}
+              <button
+                onClick={() => handleNavClick('blog')}
+                style={{
+                  width: '100%',
+                  minHeight: '44px',
+                  background: (currentView === 'blog' || currentView === 'blog-detail') ? '#eff6ff' : '#f8fafc',
+                  border: (currentView === 'blog' || currentView === 'blog-detail') ? '1px solid #bfdbfe' : '1px solid #e2e8f0',
+                  borderRadius: '8px',
+                  padding: '0.7rem 1rem',
+                  fontSize: '0.96rem',
+                  fontWeight: 700,
+                  color: (currentView === 'blog' || currentView === 'blog-detail') ? '#0071ba' : '#0e1a2b',
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  cursor: 'pointer'
+                }}
+              >
+                <span style={{ display: 'flex', alignItems: 'center', gap: '0.55rem' }}>
+                  <Sparkles size={17} color="#0071ba" />
+                  <span>Blog</span>
+                </span>
+                <ArrowRight size={16} color="#5b6a84" />
+              </button>
 
               {/* 5. Contact Us Direct Link */}
               <button

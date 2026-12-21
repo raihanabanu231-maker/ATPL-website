@@ -22,7 +22,8 @@ const normalizeView = (target) => {
   if (['why-atpl', 'whyatpl', 'why', 'why-us', 'differentiation'].includes(clean)) return 'about';
   if (clean === 'insights') return 'insights';
   if (clean.startsWith('insights/')) return 'insight-detail';
-  if (clean === 'blog' || clean.startsWith('blog/')) return 'insights';
+  if (clean === 'blog') return 'blog';
+  if (clean.startsWith('blog/')) return 'blog-detail';
   if (['resources', 'resource', 'downloads', 'docs', 'whitepapers', 'datasheets'].includes(clean)) return 'demos';
   if (['services', 'service', 'amc', 'support', 'maintenance', 'sla'].includes(clean)) return 'services';
   if (['customers', 'clients', 'case-studies', 'customer'].includes(clean)) return 'customers';
@@ -45,6 +46,10 @@ const parseRouteFromURL = (initialPath = null) => {
       const slug = parts[1] || null;
       return slug ? { view: 'insight-detail', slug } : { view: 'insights', slug: null };
     }
+    if (parts[0] === 'blog') {
+      const slug = parts[1] || null;
+      return slug ? { view: 'blog-detail', slug } : { view: 'blog', slug: null };
+    }
     return { view: normalizeView(target), slug: null };
   }
   if (typeof window === 'undefined') return { view: 'home', slug: null };
@@ -64,14 +69,10 @@ const parseRouteFromURL = (initialPath = null) => {
       return { view: 'home', slug: null };
     }
 
-    // Redirect legacy /blog or #blog to /insights
+    // Direct /blog and /blog/:slug route
     if (parts[0] === 'blog') {
       const slug = parts[1] || null;
-      const targetUrl = slug ? `/insights/${slug}` : '/insights';
-      try {
-        window.history.replaceState({ view: slug ? 'insight-detail' : 'insights', slug }, '', targetUrl);
-      } catch (e) {}
-      return slug ? { view: 'insight-detail', slug } : { view: 'insights', slug: null };
+      return slug ? { view: 'blog-detail', slug } : { view: 'blog', slug: null };
     }
 
     // Direct /software/:slug route
@@ -89,6 +90,10 @@ const parseRouteFromURL = (initialPath = null) => {
       const slug = parts[1] || null;
       return slug ? { view: 'insight-detail', slug } : { view: 'insights', slug: null };
     }
+    if (parts[0] === 'blog') {
+      const slug = parts[1] || null;
+      return slug ? { view: 'blog-detail', slug } : { view: 'blog', slug: null };
+    }
 
     return { view: normalizeView(target), slug: null };
   } catch (e) {
@@ -100,7 +105,9 @@ export const AppProvider = ({ children, initialPath = null }) => {
   const initialRoute = parseRouteFromURL(initialPath);
   // Navigation View State initialized from URL
   const [currentView, setCurrentViewState] = useState(initialRoute.view);
-  const [currentInsightSlug, setCurrentInsightSlug] = useState(initialRoute.view === 'insight-detail' ? initialRoute.slug : null);
+  const [currentInsightSlug, setCurrentInsightSlug] = useState(
+    (initialRoute.view === 'insight-detail' || initialRoute.view === 'blog-detail') ? initialRoute.slug : null
+  );
   const [currentSoftwareSlug, setCurrentSoftwareSlug] = useState(initialRoute.view === 'software-detail' ? initialRoute.slug : null);
   const [adminTab, setAdminTab] = useState('dashboard');
   const [selectedStationId, setSelectedStationId] = useState('station-warehouse');
@@ -193,6 +200,23 @@ export const AppProvider = ({ children, initialPath = null }) => {
       return;
     }
 
+    if (view === 'blog') {
+      setCurrentInsightSlug(null);
+      setCurrentSoftwareSlug(null);
+      setCurrentViewState('blog');
+      if (updateHistory && typeof window !== 'undefined') {
+        try {
+          window.history.pushState({ view: 'blog', atplInternal: true }, '', '/blog');
+        } catch (e) {}
+      }
+      return;
+    }
+
+    if (view === 'blog-detail') {
+      setCurrentViewState('blog-detail');
+      return;
+    }
+
     const safeView = normalizeView(view);
     setCurrentViewState(safeView);
     setCurrentInsightSlug(null);
@@ -241,6 +265,25 @@ export const AppProvider = ({ children, initialPath = null }) => {
 
   const navigateToInsights = () => {
     setCurrentView('insights');
+  };
+
+  const navigateToBlog = (slug) => {
+    if (!slug) {
+      setCurrentView('blog');
+      return;
+    }
+    setCurrentInsightSlug(slug);
+    setCurrentSoftwareSlug(null);
+    setCurrentViewState('blog-detail');
+    if (typeof window !== 'undefined') {
+      try {
+        const targetPath = `/blog/${slug}`;
+        if (window.location.pathname !== targetPath) {
+          window.history.pushState({ view: 'blog-detail', slug, atplInternal: true }, '', targetPath);
+        }
+        window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      } catch (e) {}
+    }
   };
 
   // Seed Home (/) history fallback on direct deep-link arrival & handle browser Back/Forward cleanly
@@ -794,6 +837,7 @@ export const AppProvider = ({ children, initialPath = null }) => {
         setCurrentInsightSlug,
         navigateToInsight,
         navigateToInsights,
+        navigateToBlog,
         currentSoftwareSlug,
         setCurrentSoftwareSlug,
         navigateToSoftware

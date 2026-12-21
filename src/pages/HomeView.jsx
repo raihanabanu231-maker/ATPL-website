@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { useApp } from '../context/AppContext';
 import { Editable } from '../components/editor/Editable';
 import { FactoryBlueprintMap } from '../components/sections/FactoryBlueprintMap';
+import { HomeBlogSection } from '../components/sections/HomeBlogSection';
 import { ExplorePlatformsSection } from '../components/sections/ExplorePlatformsSection';
 import { AuthenticClientsMarquee } from '../components/shared/ClientBrandLogos';
 import { MadeInIndiaSection } from '../components/sections/MadeInIndiaSection';
@@ -275,6 +276,11 @@ export const HomeView = () => {
           </div>
         </div>
       </section>
+
+      {/* =========================================================================
+          1B. OUR BLOG SECTION (FROM ATPL-BLOG)
+         ========================================================================= */}
+      <HomeBlogSection />
 
       {/* =========================================================================
           2. HARDWARE & SOFTWARE EXPLORE SECTION

@@ -18,6 +18,8 @@ export const ROUTE_LOADERS = {
   terms: () => import('../pages/TermsView'),
   insights: () => import('../pages/InsightsListingView'),
   'insight-detail': () => import('../pages/InsightDetailView'),
+  blog: () => import('../pages/BlogView'),
+  'blog-detail': () => import('../pages/BlogView'),
   login: () => import('../components/admin/AdminLogin'),
   admin: () => import('../components/admin/AdminLayout'),
 };

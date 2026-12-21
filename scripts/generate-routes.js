@@ -24,6 +24,12 @@ const ROUTE_META = {
     keywords: 'Industrial Automation Solutions, AIDC Solutions, RFID Solutions, Industrial Automation Equipment, Automation Suppliers, Industrial Technology Partners, Industrial Hardware Partners, Barcode Technology, OEM Technology Partners',
     h1: 'Industrial Technology Partners for AIDC, Automation & Enterprise Solutions'
   },
+  blog: {
+    title: 'Our Blog | Archery Technocrats',
+    description: 'Company updates, new products, and tips on barcode, RFID, and industrial automation from Archery Technocrats.',
+    keywords: 'ATPL Blog, Barcode RFID Articles, Industrial Automation Insights, Archery Technocrats Updates',
+    h1: 'Our Blog'
+  },
   about: {
     title: 'About Archery Technocrats | Industrial AIDC & Automation Solutions',
     description: 'Learn about Archery Technocrats, an industrial technology solutions provider delivering AIDC hardware, barcode and RFID systems, industrial automation and enterprise software.',
