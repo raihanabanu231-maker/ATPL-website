@@ -2,14 +2,14 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { useApp } from '../context/AppContext';
 import { fetchInsightsPosts, fetchInsightBySlug } from '../services/insightsService';
 import { INITIAL_INSIGHTS_POSTS } from '../data/seedInsightsPosts';
-import { ArrowLeft, Calendar, Clock } from 'lucide-react';
+import { ArrowLeft, Calendar, Clock, ChevronRight } from 'lucide-react';
 
-const formatIndianDate = (iso) => {
+const formatBlogDate = (iso) => {
   if (!iso) return '';
   try {
-    return new Date(iso).toLocaleDateString('en-IN', {
-      day: 'numeric',
+    return new Date(iso).toLocaleDateString('en-US', {
       month: 'short',
+      day: 'numeric',
       year: 'numeric'
     });
   } catch {
@@ -74,7 +74,7 @@ export const BlogView = () => {
     if (isDetail && detailPost) {
       document.title = detailPost.seoTitle || `${detailPost.title} | Archery Technocrats Blog`;
     } else {
-      document.title = 'Our Blog | Archery Technocrats';
+      document.title = 'Blog | Archery Technocrats';
     }
   }, [isDetail, detailPost]);
 
@@ -90,6 +90,9 @@ export const BlogView = () => {
     if (activeCategory === 'All') return posts;
     return posts.filter((p) => p.category === activeCategory);
   }, [posts, activeCategory]);
+
+  const heroFeatured = posts[0];
+  const heroSidePosts = posts.slice(1, 4);
 
   const pageSize = 9;
   const totalPages = Math.max(1, Math.ceil(filteredPosts.length / pageSize));
@@ -187,7 +190,7 @@ export const BlogView = () => {
                 {detailPost.publishedAt && (
                   <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', color: '#5b6b80', fontSize: '0.86rem' }}>
                     <Calendar size={14} />
-                    {formatIndianDate(detailPost.publishedAt)}
+                    {formatBlogDate(detailPost.publishedAt)}
                   </span>
                 )}
                 {detailPost.readingTime && (
@@ -259,34 +262,135 @@ export const BlogView = () => {
   }
 
   return (
-    <main
-      id="main-content"
-      style={{
-        backgroundColor: '#f4f8fd',
-        minHeight: '72vh',
-        padding: 'clamp(2.25rem, 4vw, 3.5rem) clamp(1rem, 3vw, 2rem) 4.5rem',
-        color: '#0f1b2d'
-      }}
-    >
-      <div style={{ maxWidth: '1120px', margin: '0 auto' }}>
-        <h1
-          style={{
-            fontFamily: 'var(--font-display)',
-            fontSize: 'clamp(2rem, 4vw, 3rem)',
-            fontWeight: 900,
-            lineHeight: 1.1,
-            letterSpacing: '-0.03em',
-            margin: '0 0 0.5rem',
-            color: '#0f1b2d'
-          }}
-        >
-          Our Blog
-        </h1>
-        <p style={{ color: '#5b6b80', maxWidth: '60ch', margin: '0 0 1.5rem', fontSize: '1.02rem' }}>
-          Company updates, new products, and tips on barcode, RFID, and automation.
-        </p>
+    <main id="main-content" style={{ backgroundColor: '#f4f8fd', minHeight: '72vh', color: '#0f1b2d' }}>
+      {/* Veracode-style Dark Navy Blueprint Hero Band */}
+      <section
+        style={{
+          backgroundColor: '#07172c',
+          backgroundImage:
+            'linear-gradient(rgba(56, 189, 248, 0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(56, 189, 248, 0.06) 1px, transparent 1px), radial-gradient(ellipse at 75% 20%, rgba(0, 113, 186, 0.36) 0%, rgba(7, 23, 44, 0.96) 68%)',
+          backgroundSize: '34px 34px, 34px 34px, 100% 100%',
+          color: '#ffffff',
+          padding: 'clamp(2.5rem, 5vw, 4rem) clamp(1rem, 3vw, 2.25rem)',
+          borderBottom: '1px solid rgba(56, 189, 248, 0.18)'
+        }}
+      >
+        <div style={{ maxWidth: '1160px', margin: '0 auto' }}>
+          <h1
+            style={{
+              fontFamily: 'var(--font-display)',
+              fontSize: 'clamp(2.35rem, 4.5vw, 3.5rem)',
+              fontWeight: 900,
+              lineHeight: 1.08,
+              letterSpacing: '-0.03em',
+              margin: '0 0 clamp(1.5rem, 3vw, 2.25rem)',
+              color: '#ffffff'
+            }}
+          >
+            Blog
+          </h1>
 
-        {/* Category Filter Tabs */}
+          {heroFeatured && (
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))',
+                gap: 'clamp(1.5rem, 3.5vw, 3rem)',
+                alignItems: 'start'
+              }}
+            >
+              {/* Left Featured Photo */}
+              <a
+                href={`/blog/${heroFeatured.slug}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigateToBlog(heroFeatured.slug);
+                }}
+                style={{
+                  display: 'block',
+                  textDecoration: 'none',
+                  color: 'inherit',
+                  borderRadius: '14px',
+                  overflow: 'hidden',
+                  border: '1px solid rgba(148, 163, 184, 0.22)',
+                  backgroundColor: '#0b223d',
+                  boxShadow: '0 22px 50px rgba(2, 8, 20, 0.45)'
+                }}
+              >
+                {heroFeatured.coverImage && (
+                  <img
+                    src={heroFeatured.coverImage}
+                    alt={heroFeatured.title}
+                    style={{
+                      width: '100%',
+                      aspectRatio: '16 / 10',
+                      objectFit: 'cover',
+                      display: 'block'
+                    }}
+                  />
+                )}
+                <div style={{ padding: '1.15rem 1.35rem 1.3rem' }}>
+                  <div style={{ fontSize: '0.84rem', color: '#94a3b8', marginBottom: '0.4rem' }}>
+                    {formatBlogDate(heroFeatured.publishedAt)}
+                  </div>
+                  <h2 style={{ margin: '0 0 0.55rem', fontSize: 'clamp(1.15rem, 1.8vw, 1.38rem)', fontWeight: 800, lineHeight: 1.3, color: '#ffffff' }}>
+                    {heroFeatured.title}
+                  </h2>
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem', fontSize: '0.92rem', fontWeight: 700, color: '#ffffff' }}>
+                    <span>Read More</span>
+                    <ChevronRight size={16} color="#38bdf8" />
+                  </span>
+                </div>
+              </a>
+
+              {/* Right Stacked Headlines */}
+              <div style={{ display: 'flex', flexDirection: 'column' }}>
+                {heroSidePosts.map((post, idx) => (
+                  <a
+                    key={post.id || post.slug}
+                    href={`/blog/${post.slug}`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      navigateToBlog(post.slug);
+                    }}
+                    style={{
+                      display: 'block',
+                      textDecoration: 'none',
+                      color: 'inherit',
+                      paddingTop: idx === 0 ? '0.15rem' : '1.35rem',
+                      paddingBottom: '1.35rem',
+                      borderBottom: idx < heroSidePosts.length - 1 ? '1px solid rgba(148, 163, 184, 0.22)' : 'none'
+                    }}
+                  >
+                    <div style={{ fontSize: '0.86rem', color: '#94a3b8', marginBottom: '0.45rem' }}>
+                      {formatBlogDate(post.publishedAt)}
+                    </div>
+                    <h2
+                      style={{
+                        margin: '0 0 0.75rem',
+                        fontSize: 'clamp(1.18rem, 2vw, 1.48rem)',
+                        fontWeight: 800,
+                        lineHeight: 1.28,
+                        letterSpacing: '-0.015em',
+                        color: '#ffffff'
+                      }}
+                    >
+                      {post.title}
+                    </h2>
+                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem', fontSize: '0.94rem', fontWeight: 700, color: '#ffffff' }}>
+                      <span>Read More</span>
+                      <ChevronRight size={16} color="#38bdf8" />
+                    </span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* Filter Tabs + Full Article Grid */}
+      <section style={{ maxWidth: '1160px', margin: '0 auto', padding: 'clamp(2.25rem, 4vw, 3.25rem) clamp(1rem, 3vw, 2.25rem) 4.5rem' }}>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '1.75rem' }}>
           {categories.map((cat) => {
             const active = activeCategory === cat;
@@ -317,140 +421,89 @@ export const BlogView = () => {
           })}
         </div>
 
-        {visiblePosts.length === 0 ? (
-          <div style={{ textAlign: 'center', color: '#5b6b80', padding: '3.5rem 0' }}>
-            No posts in this category yet.
-          </div>
-        ) : (
-          <div
-            style={{
-              display: 'grid',
-              gap: '1.5rem',
-              gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 300px), 1fr))'
-            }}
-          >
-            {visiblePosts.map((post, idx) => {
-              const isFeatured = safePage === 1 && idx === 0 && visiblePosts.length > 1;
-              return (
-                <a
-                  key={post.id || post.slug}
-                  href={`/blog/${post.slug}`}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    navigateToBlog(post.slug);
-                  }}
-                  className={isFeatured ? 'atpl-blog-featured-card' : undefined}
+        <div
+          style={{
+            display: 'grid',
+            gap: '1.5rem',
+            gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 310px), 1fr))'
+          }}
+        >
+          {visiblePosts.map((post) => (
+            <a
+              key={post.id || post.slug}
+              href={`/blog/${post.slug}`}
+              onClick={(e) => {
+                e.preventDefault();
+                navigateToBlog(post.slug);
+              }}
+              style={{
+                backgroundColor: '#ffffff',
+                border: '1px solid #dbe5f1',
+                borderRadius: '14px',
+                overflow: 'hidden',
+                display: 'flex',
+                flexDirection: 'column',
+                textDecoration: 'none',
+                color: 'inherit',
+                transition: 'border-color 0.16s ease, box-shadow 0.16s ease'
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.borderColor = '#0071ba';
+                e.currentTarget.style.boxShadow = '0 12px 28px rgba(15, 27, 45, 0.08)';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.borderColor = '#dbe5f1';
+                e.currentTarget.style.boxShadow = 'none';
+              }}
+            >
+              {post.coverImage && (
+                <img
+                  src={post.coverImage}
+                  alt={post.title}
+                  loading="lazy"
                   style={{
-                    gridColumn: isFeatured ? '1 / -1' : undefined,
-                    backgroundColor: '#ffffff',
-                    border: '1px solid #dbe5f1',
-                    borderRadius: '14px',
-                    overflow: 'hidden',
-                    display: 'flex',
-                    flexDirection: isFeatured ? 'row' : 'column',
-                    flexWrap: isFeatured ? 'wrap' : 'nowrap',
-                    textDecoration: 'none',
-                    color: 'inherit',
-                    transition: 'border-color 0.16s ease, box-shadow 0.16s ease'
+                    width: '100%',
+                    aspectRatio: '16 / 9',
+                    objectFit: 'cover',
+                    backgroundColor: '#e6f0fc',
+                    display: 'block'
                   }}
-                  onMouseEnter={(e) => {
-                    e.currentTarget.style.borderColor = '#0071ba';
-                    e.currentTarget.style.boxShadow = '0 12px 28px rgba(15, 27, 45, 0.08)';
-                  }}
-                  onMouseLeave={(e) => {
-                    e.currentTarget.style.borderColor = '#dbe5f1';
-                    e.currentTarget.style.boxShadow = 'none';
+                />
+              )}
+
+              <div style={{ padding: '1.1rem 1.2rem 1.3rem', display: 'flex', flexDirection: 'column', gap: '0.5rem', flex: 1 }}>
+                <span
+                  style={{
+                    alignSelf: 'flex-start',
+                    fontSize: '0.78rem',
+                    fontWeight: 700,
+                    color: '#0071ba',
+                    backgroundColor: '#e6f0fc',
+                    padding: '0.2rem 0.65rem',
+                    borderRadius: '999px'
                   }}
                 >
-                  {post.coverImage ? (
-                    <img
-                      src={post.coverImage}
-                      alt={post.title}
-                      loading={idx === 0 ? 'eager' : 'lazy'}
-                      style={{
-                        width: isFeatured ? 'min(100%, 560px)' : '100%',
-                        flex: isFeatured ? '1 1 340px' : undefined,
-                        aspectRatio: '16 / 9',
-                        minHeight: isFeatured ? '260px' : undefined,
-                        objectFit: 'cover',
-                        backgroundColor: '#e6f0fc',
-                        display: 'block'
-                      }}
-                    />
-                  ) : (
-                    <div
-                      style={{
-                        width: isFeatured ? 'min(100%, 560px)' : '100%',
-                        flex: isFeatured ? '1 1 340px' : undefined,
-                        aspectRatio: '16 / 9',
-                        background: 'linear-gradient(135deg, #dbe9fa, #eef4fb)'
-                      }}
-                    />
-                  )}
+                  {post.category}
+                </span>
 
-                  <div
-                    style={{
-                      padding: isFeatured ? '1.5rem 1.75rem' : '1.1rem 1.2rem 1.3rem',
-                      display: 'flex',
-                      flexDirection: 'column',
-                      gap: '0.5rem',
-                      flex: '1 1 280px'
-                    }}
-                  >
-                    <span
-                      style={{
-                        alignSelf: 'flex-start',
-                        fontSize: '0.8rem',
-                        fontWeight: 700,
-                        color: '#0071ba',
-                        backgroundColor: '#e6f0fc',
-                        padding: '0.22rem 0.68rem',
-                        borderRadius: '999px'
-                      }}
-                    >
-                      {post.category}
-                    </span>
+                <h3 style={{ margin: '0.1rem 0 0', fontSize: '1.12rem', fontWeight: 800, lineHeight: 1.32, color: '#0f1b2d' }}>
+                  {post.title}
+                </h3>
 
-                    <h2
-                      style={{
-                        margin: '0.15rem 0 0',
-                        fontSize: isFeatured ? 'clamp(1.35rem, 2.2vw, 1.65rem)' : '1.15rem',
-                        fontWeight: 800,
-                        lineHeight: 1.28,
-                        color: '#0f1b2d'
-                      }}
-                    >
-                      {post.title}
-                    </h2>
+                <p style={{ margin: 0, color: '#5b6b80', fontSize: '0.92rem', lineHeight: 1.55 }}>
+                  {post.excerpt}
+                </p>
 
-                    <p
-                      style={{
-                        margin: 0,
-                        color: '#5b6b80',
-                        fontSize: '0.95rem',
-                        lineHeight: 1.6
-                      }}
-                    >
-                      {post.excerpt}
-                    </p>
-
-                    <span
-                      style={{
-                        marginTop: 'auto',
-                        paddingTop: '0.5rem',
-                        color: '#5b6b80',
-                        fontSize: '0.85rem',
-                        fontWeight: 600
-                      }}
-                    >
-                      {formatIndianDate(post.publishedAt)}
-                    </span>
-                  </div>
-                </a>
-              );
-            })}
-          </div>
-        )}
+                <div style={{ marginTop: 'auto', paddingTop: '0.5rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.84rem', color: '#5b6b80', fontWeight: 600 }}>
+                  <span>{formatBlogDate(post.publishedAt)}</span>
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.2rem', color: '#0071ba', fontWeight: 700 }}>
+                    Read More <ChevronRight size={14} />
+                  </span>
+                </div>
+              </div>
+            </a>
+          ))}
+        </div>
 
         {totalPages > 1 && (
           <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'center', marginTop: '2rem' }}>
@@ -490,7 +543,7 @@ export const BlogView = () => {
             </button>
           </div>
         )}
-      </div>
+      </section>
     </main>
   );
 };
