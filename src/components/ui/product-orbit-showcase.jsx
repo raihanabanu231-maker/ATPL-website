@@ -264,7 +264,7 @@ export const ProductOrbitShowcase = ({
     const stageRef = useRef(null);
     const inView = useInView(sectionRef, { once: true, amount: 0.2 });
     const [width, setWidth] = useState(1100);
-    const [phase, setPhase] = useState('split'); // render full cards immediately for SSR & zero duplicate section
+    const [phase, setPhase] = useState('collapse'); // collapse -> ring -> split
     const [mounted, setMounted] = useState(false);
 
     useEffect(() => {
@@ -283,8 +283,8 @@ export const ProductOrbitShowcase = ({
     const ringH = mobile ? 480 : 660;
     const R = Math.min(width * 0.3, ringH * 0.4);
 
-    // full-card grid maths
-    const cols = width < 640 ? 1 : width < 980 ? 2 : Math.min(Math.max(n, 1), 4);
+    // full-card grid maths (3x3 on desktop)
+    const cols = width < 640 ? 1 : width < 980 ? 2 : Math.min(Math.max(n, 1), 3);
     const cardW = (width - GAP * (cols - 1)) / cols;
     const cardH = width < 640 ? 470 : 450;
     const rows = Math.ceil(n / cols);
