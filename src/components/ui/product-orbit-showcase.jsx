@@ -184,7 +184,7 @@ const ProjectCard = ({ p, i, w, h, x, y, from, reduce, mobile, onKnowMore, onVie
                     ) : null}
                 </div>
                 <div className="rs-pbody">
-                    <motion.h4
+                    <motion.h3
                         className="rs-pname"
                         style={{ color: accent }}
                         variants={item}
@@ -192,9 +192,14 @@ const ProjectCard = ({ p, i, w, h, x, y, from, reduce, mobile, onKnowMore, onVie
                         animate="show"
                         transition={text(0)}
                     >
-                        {p.titlePrimary}{' '}
-                        <span style={{ color: '#0f172a' }}>{p.titleSecondary}</span>
-                    </motion.h4>
+                        <a
+                            href={`/software/${p.slug || p.id}`}
+                            style={{ color: 'inherit', textDecoration: 'none' }}
+                        >
+                            {p.titlePrimary}{' '}
+                            <span style={{ color: '#0f172a' }}>{p.titleSecondary}</span>
+                        </a>
+                    </motion.h3>
                     <motion.div className="rs-ptag" variants={item} initial="hidden" animate="show" transition={text(1)}>
                         {p.tagline}
                     </motion.div>
@@ -259,7 +264,7 @@ export const ProductOrbitShowcase = ({
     const stageRef = useRef(null);
     const inView = useInView(sectionRef, { once: true, amount: 0.2 });
     const [width, setWidth] = useState(1100);
-    const [phase, setPhase] = useState('collapse'); // collapse -> ring -> split
+    const [phase, setPhase] = useState('split'); // render full cards immediately for SSR & zero duplicate section
     const [mounted, setMounted] = useState(false);
 
     useEffect(() => {
