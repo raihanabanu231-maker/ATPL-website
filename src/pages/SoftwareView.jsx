@@ -15,6 +15,7 @@ import {
 export const SoftwareView = () => {
   const { openDemoModal, navigateToSoftware } = useApp();
   const [selectedSpecProduct, setSelectedSpecProduct] = useState(null);
+  const [activeSpecImage, setActiveSpecImage] = useState(null);
   const [customSoftware, setCustomSoftware] = useState([]);
   useEffect(() => {
     let live = true;
@@ -702,7 +703,10 @@ export const SoftwareView = () => {
         subtitle="Discover purpose-built applications designed to support connected business and industrial operations, from device control and labeling to traceability, production monitoring and quality verification."
         onViewDetails={(id) => {
           const match = softwareProducts.find((p) => p.id === id);
-          if (match) setSelectedSpecProduct(match);
+          if (match) {
+            setActiveSpecImage(null);
+            setSelectedSpecProduct(match);
+          }
         }}
         onKnowMore={(app) =>
           openDemoModal({
@@ -719,8 +723,13 @@ export const SoftwareView = () => {
          ========================================================================= */}
       {selectedSpecProduct && (() => {
         const prod = selectedSpecProduct;
+        const catalogEntry = SOFTWARE_CATALOG.find((c) => c.id === prod.id);
+        const gallery = prod.gallery || catalogEntry?.gallery || [];
+        const logoSrc = prod.logo || catalogEntry?.logo;
         const isDark = prod.theme === 'dark';
         const fullTitle = `${prod.titlePrimary} ${prod.titleSecondary}`;
+        const displayImg = activeSpecImage?.src || prod.image;
+        const displayAlt = activeSpecImage?.alt || prod.imageAlt || fullTitle;
         return (
           <div
             role="dialog"
@@ -791,9 +800,16 @@ export const SoftwareView = () => {
                 alignItems: 'center'
               }}>
                 <div>
+                  {logoSrc && (
+                    <img
+                      src={logoSrc}
+                      alt={`${fullTitle} logo`}
+                      style={{ height: '40px', width: 'auto', objectFit: 'contain', borderRadius: '8px', backgroundColor: '#ffffff', padding: '4px 10px', marginBottom: '0.75rem', border: '1px solid #e2e8f0' }}
+                    />
+                  )}
                   <img
-                    src={prod.image}
-                    alt={prod.imageAlt || fullTitle}
+                    src={displayImg}
+                    alt={displayAlt}
                     onError={(e) => {
                       e.currentTarget.onerror = null;
                       e.currentTarget.src = '/assets/images/software_blueprint.svg';
@@ -806,6 +822,32 @@ export const SoftwareView = () => {
                       display: 'block'
                     }}
                   />
+                  {gallery.length > 0 && (
+                    <div style={{ display: 'flex', gap: '0.45rem', flexWrap: 'wrap', marginTop: '0.75rem' }}>
+                      {gallery.map((g) => {
+                        const isSel = displayImg === g.src;
+                        return (
+                          <button
+                            key={g.src}
+                            type="button"
+                            onClick={() => setActiveSpecImage(g)}
+                            style={{
+                              padding: '0.32rem 0.65rem',
+                              borderRadius: '8px',
+                              fontSize: '0.74rem',
+                              fontWeight: 700,
+                              cursor: 'pointer',
+                              border: isSel ? '1.5px solid #0071ba' : '1px solid #cbd5e1',
+                              backgroundColor: isSel ? '#0071ba' : '#f8fafc',
+                              color: isSel ? '#ffffff' : '#0f172a'
+                            }}
+                          >
+                            {g.title}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
                 </div>
 
                 <div>

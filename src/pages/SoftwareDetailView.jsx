@@ -59,6 +59,16 @@ export const SoftwareDetailView = () => {
             }}
           >
             <div>
+              {software.logo && (
+                <div style={{ marginBottom: '0.85rem' }}>
+                  <img
+                    src={software.logo}
+                    alt={`${software.name} logo`}
+                    style={{ height: '48px', width: 'auto', objectFit: 'contain', borderRadius: '8px', backgroundColor: '#ffffff', padding: '4px 10px', border: '1px solid #e2e8f0' }}
+                  />
+                </div>
+              )}
+
               <span
                 style={{
                   display: 'inline-block',
@@ -287,6 +297,32 @@ export const SoftwareDetailView = () => {
             </ul>
           </div>
         </div>
+
+        {software.gallery?.length > 0 && (
+          <div style={{ marginTop: '3rem' }}>
+            <h2
+              style={{
+                fontFamily: 'var(--font-display)',
+                fontSize: '1.5rem',
+                fontWeight: 900,
+                color: '#0f172a',
+                margin: '0 0 1.25rem'
+              }}
+            >
+              Platform Workflow Screens
+            </h2>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: '1.25rem' }}>
+              {software.gallery.map((item) => (
+                <figure key={item.src} style={{ margin: 0, backgroundColor: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '14px', overflow: 'hidden' }}>
+                  <img src={item.src} alt={item.alt} loading="lazy" style={{ width: '100%', height: 'auto', display: 'block', borderBottom: '1px solid #e2e8f0' }} />
+                  <figcaption style={{ padding: '0.75rem 1rem', fontSize: '0.86rem', fontWeight: 700, color: '#0f172a' }}>
+                    {item.title}
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        )}
       </section>
 
       {/* Other Software Suites */}

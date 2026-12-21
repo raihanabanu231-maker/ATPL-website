@@ -42,7 +42,17 @@ export const SOFTWARE_CATALOG = [
     color: '#f59e0b',
     theme: 'light',
     image: '/assets/images/software_labeler.jpg',
-    imageAlt: 'Perfect Labeler barcode label design software',
+    imageAlt: 'Perfect Labeler cloud barcode labeling dashboard',
+    logo: '/assets/images/perfect-labeler/logo.jpg',
+    gallery: [
+      { title: '1. Cloud Dashboard', src: '/assets/images/perfect-labeler/dashboard.jpg', alt: 'Perfect Labeler dashboard showing connector agents, printers and daily label volume' },
+      { title: '2. Team Members & Access', src: '/assets/images/perfect-labeler/team-members.jpg', alt: 'Perfect Labeler team members, operator roles and print setup status' },
+      { title: '3. Label Templates', src: '/assets/images/perfect-labeler/templates.jpg', alt: 'Perfect Labeler template library with published barcode and QR label layouts' },
+      { title: '4. Manage Printers & Agents', src: '/assets/images/perfect-labeler/printers.jpg', alt: 'Perfect Labeler connector agents and registered printers across branches' },
+      { title: '5. Printer Configuration', src: '/assets/images/perfect-labeler/printer-detail.jpg', alt: 'Perfect Labeler live printer status, DPI, darkness, speed and calibration tools' },
+      { title: '6. Live Print Queue', src: '/assets/images/perfect-labeler/print-queue.jpg', alt: 'Perfect Labeler live print queue showing active batch progress per printer' },
+      { title: '7. Print Audit Log', src: '/assets/images/perfect-labeler/print-audit.jpg', alt: 'Perfect Labeler print audit log with CSV and PDF export and EPC filters' }
+    ],
     portalUrl: 'https://perfectlabeler.atplgroup.org/',
     brochureUrl: '/assets/images/brochures/brochure_perfect_labeler.png',
     videoUrl: null,
