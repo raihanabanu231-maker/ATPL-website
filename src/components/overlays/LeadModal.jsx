@@ -230,6 +230,7 @@ export const LeadModal = () => {
     email: '',
     phone: '',
     product: '',
+    customProduct: '',
     location: '',
     requirements: ''
   });
@@ -300,9 +301,18 @@ export const LeadModal = () => {
       setErrorMessage('Please enter a valid phone number (10–15 digits, numbers only).');
       return;
     }
+    if (formData.product === OTHER_PRODUCT_OPTION && formData.customProduct.trim().length < 2) {
+      setErrorMessage('Please specify your custom requirement.');
+      return;
+    }
 
     setErrorMessage('');
     setIsSubmitting(true);
+
+    const resolvedSolution =
+      formData.product === OTHER_PRODUCT_OPTION
+        ? `Other: ${formData.customProduct.trim()}`
+        : formData.product || 'General Website Enquiry';
 
     const combinedNotes = [
       formData.requirements.trim(),
@@ -316,7 +326,7 @@ export const LeadModal = () => {
       company: cleanCompany,
       email: cleanEmail,
       phone: cleanPhone,
-      solution: formData.product || 'General Website Enquiry',
+      solution: resolvedSolution,
       notes: combinedNotes,
       priority: 'High',
       source: isHardwareOnly
@@ -335,6 +345,7 @@ export const LeadModal = () => {
         email: '',
         phone: '',
         product: isSoftwareOnly ? SOFTWARE_PRODUCTS[0] : isHardwareOnly ? HARDWARE_PRODUCTS[0] : '',
+        customProduct: '',
         location: '',
         requirements: ''
       });
@@ -634,12 +645,35 @@ export const LeadModal = () => {
                       fieldStyle={fieldStyle}
                       onSelect={(grp, item) => {
                         setProductGroup(grp);
-                        setFormData((prev) => ({ ...prev, product: item }));
+                        setFormData((prev) => ({
+                          ...prev,
+                          product: item,
+                          customProduct: item === OTHER_PRODUCT_OPTION ? prev.customProduct : ''
+                        }));
                       }}
                     />
                   </div>
                 </div>
               ) : null}
+
+              {formData.product === OTHER_PRODUCT_OPTION && (
+                <div>
+                  <label htmlFor="enquiry-custom-product" style={labelStyle}>
+                    Specify Custom Requirement <span style={{ color: '#0071ba' }}>*</span>
+                  </label>
+                  <input
+                    id="enquiry-custom-product"
+                    type="text"
+                    required
+                    placeholder="e.g. Custom RFID tunnel, label printer setup, or ERP integration"
+                    value={formData.customProduct}
+                    onChange={(e) => setFormData({ ...formData, customProduct: e.target.value })}
+                    onFocus={onFocus}
+                    onBlur={onBlur}
+                    style={fieldStyle}
+                  />
+                </div>
+              )}
 
               <div style={{ display: 'grid', gridTemplateColumns: isHardwareOnly || isSoftwareOnly ? 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))' : '1fr', gap: '0.9rem' }}>
                 {(isHardwareOnly || isSoftwareOnly) && (
