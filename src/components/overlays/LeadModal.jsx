@@ -54,6 +54,8 @@ const findMatchingProduct = (list, query) => {
  * - Normal mode: Level 1 shows "Hardware >" and "Software >"; hovering/clicking opens Level 2 products.
  * - Hardware-only or Software-only mode: shows only that category's products directly.
  */
+const OTHER_PRODUCT_OPTION = 'Other / Custom Requirement';
+
 const ProductMultiDropdown = ({
   isSoftwareOnly,
   selectedProduct,
@@ -61,25 +63,36 @@ const ProductMultiDropdown = ({
   fieldStyle
 }) => {
   const [open, setOpen] = useState(false);
+  const [searchText, setSearchText] = useState(selectedProduct || '');
   const containerRef = useRef(null);
   const grp = isSoftwareOnly ? 'software' : 'hardware';
-  const list = isSoftwareOnly ? SOFTWARE_PRODUCTS : HARDWARE_PRODUCTS;
-  const placeholder = isSoftwareOnly ? 'Type or select a software product...' : 'Type or select a hardware product...';
-  const query = (selectedProduct || '').trim().toLowerCase();
-  const filtered = query
-    ? list.filter((item) => item.toLowerCase().includes(query))
+  const baseList = isSoftwareOnly ? SOFTWARE_PRODUCTS : HARDWARE_PRODUCTS;
+  const list = [...baseList, OTHER_PRODUCT_OPTION];
+  const placeholder = isSoftwareOnly ? 'Search & select a software product...' : 'Search & select a hardware product...';
+  const query = searchText.trim().toLowerCase();
+  const isExactSelection = list.includes(searchText);
+  const filtered = query && !isExactSelection
+    ? [
+        ...baseList.filter((item) => item.toLowerCase().includes(query)),
+        OTHER_PRODUCT_OPTION
+      ]
     : list;
+
+  useEffect(() => {
+    setSearchText(selectedProduct || '');
+  }, [selectedProduct]);
 
   useEffect(() => {
     if (!open) return undefined;
     const onDocClick = (e) => {
       if (containerRef.current && !containerRef.current.contains(e.target)) {
         setOpen(false);
+        setSearchText((curr) => (list.includes(curr) ? curr : (selectedProduct || '')));
       }
     };
     document.addEventListener('mousedown', onDocClick);
     return () => document.removeEventListener('mousedown', onDocClick);
-  }, [open]);
+  }, [open, selectedProduct]);
 
   return (
     <div ref={containerRef} style={{ position: 'relative' }}>
@@ -88,11 +101,19 @@ const ProductMultiDropdown = ({
         type="text"
         autoComplete="off"
         placeholder={placeholder}
-        value={selectedProduct || ''}
+        value={searchText}
         onFocus={() => setOpen(true)}
         onChange={(e) => {
-          onSelect(grp, e.target.value);
+          setSearchText(e.target.value);
           setOpen(true);
+        }}
+        onBlur={() => {
+          // Wait briefly so option onMouseDown fires first
+          setTimeout(() => {
+            if (!containerRef.current?.contains(document.activeElement)) {
+              setSearchText((curr) => (list.includes(curr) ? curr : (selectedProduct || '')));
+            }
+          }, 120);
         }}
         style={{
           ...fieldStyle,
@@ -121,7 +142,7 @@ const ProductMultiDropdown = ({
         <ChevronDown size={16} />
       </button>
 
-      {open && filtered.length > 0 && (
+      {open && (
         <ul
           role="listbox"
           style={{
@@ -143,12 +164,14 @@ const ProductMultiDropdown = ({
         >
           {filtered.map((item) => {
             const active = item === selectedProduct;
+            const isOther = item === OTHER_PRODUCT_OPTION;
             return (
               <li key={item}>
                 <button
                   type="button"
                   onMouseDown={(e) => {
                     e.preventDefault();
+                    setSearchText(item);
                     onSelect(grp, item);
                     setOpen(false);
                   }}
@@ -158,9 +181,11 @@ const ProductMultiDropdown = ({
                     padding: '0.5rem 0.7rem',
                     borderRadius: '7px',
                     border: 'none',
+                    borderTop: isOther ? '1px solid #e2e8f0' : 'none',
+                    marginTop: isOther ? '0.2rem' : 0,
                     backgroundColor: active ? '#eff6ff' : 'transparent',
-                    color: active ? '#0071ba' : '#0f172a',
-                    fontWeight: active ? 700 : 500,
+                    color: active ? '#0071ba' : isOther ? '#0369a1' : '#0f172a',
+                    fontWeight: active || isOther ? 700 : 500,
                     fontSize: '0.86rem',
                     cursor: 'pointer'
                   }}
