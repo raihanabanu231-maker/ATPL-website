@@ -725,6 +725,151 @@ export const SoftwareView = () => {
       />
 
       {/* =========================================================================
+          2B. CRAWLABLE SOFTWARE SUITES & PORTAL DIRECTORY (FULL TEXT, SPECS & LINKS)
+         ========================================================================= */}
+      <section
+        id="software-suites-directory"
+        aria-labelledby="software-directory-heading"
+        style={{
+          backgroundColor: '#ffffff',
+          borderBottom: '1px solid #e2e8f0',
+          padding: 'clamp(2.5rem, 5vw, 4rem) clamp(1rem, 3vw, 2rem)'
+        }}
+      >
+        <div style={{ maxWidth: '1240px', margin: '0 auto' }}>
+          <div style={{ textAlign: 'center', marginBottom: '2.25rem' }}>
+            <h2
+              id="software-directory-heading"
+              style={{
+                fontFamily: 'var(--font-display)',
+                fontSize: 'clamp(1.65rem, 3vw, 2.25rem)',
+                fontWeight: 900,
+                color: '#0f172a',
+                margin: '0 0 0.5rem'
+              }}
+            >
+              Complete ATPL Software Portfolio
+            </h2>
+            <p style={{ color: '#475569', maxWidth: '68ch', margin: '0 auto', fontSize: '0.98rem', lineHeight: 1.6 }}>
+              Explore all nine ATPL applications covering CRM and ERP workflows, mobile device management, barcode &amp; RFID label printing, warehouse management, product traceability, production monitoring and automated quality inspection.
+            </p>
+          </div>
+
+          <div
+            style={{
+              display: 'grid',
+              gap: '1.5rem',
+              gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 340px), 1fr))'
+            }}
+          >
+            {softwareProducts.map((prod) => {
+              const catalogMatch = SOFTWARE_CATALOG.find((c) => c.id === prod.id);
+              const slug = prod.slug || catalogMatch?.slug || prod.id;
+              const fullName = prod.name || `${prod.titlePrimary} ${prod.titleSecondary}`.trim();
+              const bullets = (prod.bulletPoints || catalogMatch?.bulletPoints || []).slice(0, 4);
+              const summary = (prod.paragraphs && prod.paragraphs[0]) || prod.authenticParagraph || prod.tagline;
+              return (
+                <article
+                  key={prod.id}
+                  style={{
+                    backgroundColor: '#f8fafc',
+                    border: '1px solid #e2e8f0',
+                    borderRadius: '16px',
+                    padding: '1.35rem',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '0.75rem'
+                  }}
+                >
+                  <div>
+                    <div style={{ fontSize: '0.75rem', fontWeight: 800, color: '#0071ba', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '0.25rem' }}>
+                      {prod.category}
+                    </div>
+                    <h3 style={{ margin: 0, fontSize: '1.22rem', fontWeight: 900, color: '#0f172a' }}>
+                      <a
+                        href={`/software/${slug}`}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          navigateToSoftware(slug);
+                        }}
+                        style={{ color: 'inherit', textDecoration: 'none' }}
+                      >
+                        {fullName}
+                      </a>
+                    </h3>
+                    <div style={{ fontSize: '0.86rem', fontWeight: 700, color: '#334155', marginTop: '0.2rem' }}>
+                      {prod.tagline}
+                    </div>
+                  </div>
+
+                  <p style={{ margin: 0, fontSize: '0.88rem', color: '#475569', lineHeight: 1.55 }}>
+                    {summary}
+                  </p>
+
+                  {bullets.length > 0 && (
+                    <ul style={{ margin: 0, paddingLeft: '1.15rem', display: 'flex', flexDirection: 'column', gap: '0.35rem', fontSize: '0.84rem', color: '#1e293b', lineHeight: 1.45 }}>
+                      {bullets.map((b, i) => (
+                        <li key={i}>{b}</li>
+                      ))}
+                    </ul>
+                  )}
+
+                  <div style={{ marginTop: 'auto', paddingTop: '0.5rem', display: 'flex', flexWrap: 'wrap', gap: '0.55rem' }}>
+                    <a
+                      href={`/software/${slug}`}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        navigateToSoftware(slug);
+                      }}
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '0.35rem',
+                        backgroundColor: '#0071ba',
+                        color: '#ffffff',
+                        borderRadius: '8px',
+                        padding: '0.5rem 0.9rem',
+                        fontSize: '0.82rem',
+                        fontWeight: 700,
+                        textDecoration: 'none'
+                      }}
+                    >
+                      <span>View Details</span>
+                      <ArrowRight size={14} />
+                    </a>
+
+                    {prod.portalUrl && (
+                      <a
+                        href={prod.portalUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        style={{
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '0.35rem',
+                          backgroundColor: '#ffffff',
+                          color: '#0071ba',
+                          border: '1px solid #bfdbfe',
+                          borderRadius: '8px',
+                          padding: '0.5rem 0.9rem',
+                          fontSize: '0.82rem',
+                          fontWeight: 700,
+                          textDecoration: 'none'
+                        }}
+                      >
+                        <ExternalLink size={13} />
+                        <span>Open portal</span>
+                      </a>
+                    )}
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* =========================================================================
           3. COMPACT FULL-SPECS MODAL (SHOWN ONLY WHEN "FULL SPECS" IS CLICKED)
          ========================================================================= */}
       {selectedSpecProduct && typeof document !== 'undefined' && createPortal((() => {

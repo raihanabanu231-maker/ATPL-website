@@ -358,8 +358,8 @@ export const ProductOrbitShowcase = ({
             >
                 <img
                     src={p.image}
-                    alt=""
-                    aria-hidden="true"
+                    alt={s < n ? (p.imageAlt || (p.tagline ? `${p.name} — ${p.tagline}` : p.name)) : ''}
+                    aria-hidden={s >= n ? 'true' : undefined}
                     draggable={false}
                     onError={(e) => {
                         e.currentTarget.onerror = null;

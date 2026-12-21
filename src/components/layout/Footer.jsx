@@ -262,6 +262,7 @@ export const Footer = () => {
                 { label: 'Software', view: 'software', path: '/software' },
                 { label: 'Hardware', view: 'hardware', path: '/hardware' },
                 { label: 'Partners', view: 'partners', path: '/partners' },
+                { label: 'Blog', view: 'blog', path: '/blog' },
                 { label: 'Contact Us', view: 'contact', path: '/contact' }
               ].map(({ label, view, path }) => (
                 <a
