@@ -4,7 +4,7 @@ import { useApp } from '../../context/AppContext';
 import { saveLeadToDatabase } from '../../services/dbService';
 import { X, CheckCircle2, Send, Cpu, Layers, ChevronRight, ChevronDown, Check } from 'lucide-react';
 
-const HARDWARE_PRODUCTS = [
+export const HARDWARE_PRODUCTS = [
   'Fixed UHF RFID Dock Portals',
   'Honeywell Mobile Computer',
   'Honeywell Wireless Scanner 1D / 2D',
@@ -28,7 +28,7 @@ const HARDWARE_PRODUCTS = [
   'Honeywell Vocollect SRX3'
 ];
 
-const SOFTWARE_PRODUCTS = [
+export const SOFTWARE_PRODUCTS = [
   'PerfectEdge MDM',
   'Perfect Labeler',
   'Perfect Flow 360',
@@ -54,9 +54,9 @@ const findMatchingProduct = (list, query) => {
  * - Normal mode: Level 1 shows "Hardware >" and "Software >"; hovering/clicking opens Level 2 products.
  * - Hardware-only or Software-only mode: shows only that category's products directly.
  */
-const OTHER_PRODUCT_OPTION = 'Other / Custom Requirement';
+export const OTHER_PRODUCT_OPTION = 'Other / Custom Requirement';
 
-const ProductMultiDropdown = ({
+export const ProductMultiDropdown = ({
   isSoftwareOnly,
   selectedProduct,
   onSelect,
@@ -382,12 +382,12 @@ export const LeadModal = () => {
 
   const fieldStyle = {
     width: '100%',
-    padding: '0.72rem 0.9rem',
+    padding: '0.54rem 0.8rem',
     borderRadius: '10px',
     border: '1px solid #cbd5e1',
     backgroundColor: '#ffffff',
     color: '#0f172a',
-    fontSize: '0.9rem',
+    fontSize: '0.88rem',
     outline: 'none',
     boxSizing: 'border-box',
     transition: 'border-color 0.16s ease, box-shadow 0.16s ease'
@@ -395,10 +395,10 @@ export const LeadModal = () => {
 
   const labelStyle = {
     display: 'block',
-    fontSize: '0.82rem',
+    fontSize: '0.79rem',
     fontWeight: 700,
     color: '#1e293b',
-    marginBottom: '0.35rem'
+    marginBottom: '0.24rem'
   };
 
   const onFocus = (e) => {
@@ -425,8 +425,7 @@ export const LeadModal = () => {
         justifyContent: 'center',
         backgroundColor: 'rgba(15, 23, 42, 0.58)',
         backdropFilter: 'blur(6px)',
-        overflowY: 'auto',
-        padding: 'clamp(0.75rem, 2.5vw, 1.5rem)'
+        padding: 'clamp(0.5rem, 1.5vw, 1rem)'
       }}
     >
       <div
@@ -436,11 +435,10 @@ export const LeadModal = () => {
         aria-labelledby="atpl-enquiry-heading"
         onClick={(e) => e.stopPropagation()}
         style={{
-          maxWidth: '640px',
+          maxWidth: '680px',
           width: '100%',
-          maxHeight: '92vh',
-          overflowY: 'auto',
-          padding: 'clamp(1.35rem, 3vw, 2rem)',
+          overflow: 'visible',
+          padding: 'clamp(1rem, 2.2vw, 1.4rem)',
           borderRadius: '18px',
           backgroundColor: '#ffffff',
           border: '1px solid #e2e8f0',
@@ -523,10 +521,10 @@ export const LeadModal = () => {
             <h2
               id="atpl-enquiry-heading"
               style={{
-                fontSize: '1.45rem',
+                fontSize: '1.3rem',
                 fontWeight: 900,
                 color: '#0f172a',
-                margin: '0 0 1.1rem 0',
+                margin: '0 0 0.7rem 0',
                 paddingRight: '2.25rem',
                 letterSpacing: '-0.02em'
               }}
@@ -545,19 +543,19 @@ export const LeadModal = () => {
                   backgroundColor: '#fef2f2',
                   border: '1px solid #fecaca',
                   color: '#b91c1c',
-                  fontSize: '0.84rem',
+                  fontSize: '0.82rem',
                   fontWeight: 600,
-                  padding: '0.65rem 0.85rem',
+                  padding: '0.5rem 0.75rem',
                   borderRadius: '8px',
-                  marginBottom: '1rem'
+                  marginBottom: '0.65rem'
                 }}
               >
                 {errorMessage}
               </div>
             )}
 
-            <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '0.95rem' }}>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '0.9rem' }}>
+            <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '0.7rem' }}>
                 <div>
                   <label htmlFor="enquiry-full-name" style={labelStyle}>
                     Full Name <span style={{ color: '#0071ba' }}>*</span>
@@ -736,13 +734,13 @@ export const LeadModal = () => {
                 <label htmlFor="enquiry-requirements" style={labelStyle}>Message</label>
                 <textarea
                   id="enquiry-requirements"
-                  rows={3}
+                  rows={2}
                   placeholder="Write your message or product requirement..."
                   value={formData.requirements}
                   onChange={(e) => setFormData({ ...formData, requirements: e.target.value })}
                   onFocus={onFocus}
                   onBlur={onBlur}
-                  style={{ ...fieldStyle, resize: 'vertical' }}
+                  style={{ ...fieldStyle, resize: 'none' }}
                 />
               </div>
 
@@ -751,7 +749,7 @@ export const LeadModal = () => {
                 disabled={isSubmitting}
                 style={{
                   width: '100%',
-                  padding: '0.9rem 1.25rem',
+                  padding: '0.72rem 1.2rem',
                   borderRadius: '10px',
                   border: 'none',
                   background: isSubmitting ? '#94a3b8' : 'linear-gradient(135deg, #001f3f 0%, #0071ba 100%)',

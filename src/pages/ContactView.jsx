@@ -7,6 +7,12 @@ import { useApp } from '../context/AppContext';
 import { useSetting } from '../components/editor/ContentContext';
 import { Editable } from '../components/editor/Editable';
 import {
+  HARDWARE_PRODUCTS,
+  SOFTWARE_PRODUCTS,
+  OTHER_PRODUCT_OPTION,
+  ProductMultiDropdown
+} from '../components/overlays/LeadModal';
+import {
   Mail,
   Phone,
   MapPin,
@@ -47,13 +53,15 @@ export const ContactView = () => {
   const cursorDotRef = useRef(null);
   const [activeOfficeIdx, setActiveOfficeIdx] = useState(0);
 
+  const [productGroup, setProductGroup] = useState('hardware');
   const [formData, setFormData] = useState({
     name: '',
     company: '',
     email: '',
     phone: '',
-    solution: 'Fixed UHF RFID Dock Portals',
-    industry: 'Automotive & EV Manufacturing',
+    product: '',
+    customProduct: '',
+    location: '',
     notes: '',
     consent: false,
     website: ''
@@ -65,9 +73,15 @@ export const ContactView = () => {
       const params = new URLSearchParams(window.location.search);
       const prod = params.get('product');
       if (prod && prod.trim()) {
+        const clean = prod.trim();
+        const isSw = SOFTWARE_PRODUCTS.some((s) => s.toLowerCase() === clean.toLowerCase());
+        const isHw = HARDWARE_PRODUCTS.some((h) => h.toLowerCase() === clean.toLowerCase());
+        setProductGroup(isSw ? 'software' : 'hardware');
         setFormData((prev) => ({
           ...prev,
-          notes: prev.notes || `Enquiry regarding: ${prod.trim()}`
+          product: (isSw || isHw) ? clean : OTHER_PRODUCT_OPTION,
+          customProduct: (isSw || isHw) ? '' : clean,
+          notes: prev.notes || `Enquiry regarding: ${clean}`
         }));
       }
     } catch {}
@@ -302,18 +316,33 @@ export const ContactView = () => {
       setFormError('Please enter a valid phone number (10–15 digits, numbers only).');
       return;
     }
+    if (formData.product === OTHER_PRODUCT_OPTION && formData.customProduct.trim().length < 2) {
+      setFormError('Please specify your custom requirement.');
+      return;
+    }
 
     setFormError('');
     setIsSubmitting(true);
+
+    const resolvedSolution =
+      formData.product === OTHER_PRODUCT_OPTION
+        ? `Other: ${formData.customProduct.trim()}`
+        : formData.product || 'General Website Enquiry';
+
+    const combinedNotes = [
+      formData.notes.trim(),
+      formData.location.trim() ? `Location: ${formData.location.trim()}` : '',
+      `Category: ${productGroup === 'software' ? 'Software' : 'Hardware'}`
+    ].filter(Boolean).join(' | ');
 
     const leadPayload = {
       name: cleanName,
       company: cleanCompany,
       email: cleanEmail,
       phone: cleanPhone,
-      solution: formData.solution,
-      industry: formData.industry,
-      notes: formData.notes,
+      solution: resolvedSolution,
+      industry: productGroup === 'software' ? 'Software' : 'Hardware',
+      notes: combinedNotes,
       priority: 'High',
       source: 'Website Contact Page',
       timestamp: new Date().toISOString()
@@ -339,9 +368,12 @@ export const ContactView = () => {
         company: '',
         email: '',
         phone: '',
-        solution: 'Fixed UHF RFID Dock Portals',
-        industry: 'Automotive & EV Manufacturing',
-        notes: ''
+        product: '',
+        customProduct: '',
+        location: '',
+        notes: '',
+        consent: false,
+        website: ''
       });
     }, 800);
   };
@@ -799,42 +831,85 @@ export const ContactView = () => {
 
                   <div className="grid-2" style={{ gap: '1rem' }}>
                     <div className="form-group">
-                      <label>Solution Scope</label>
+                      <label htmlFor="contact-category">Our Products</label>
                       <select
+                        id="contact-category"
                         className="form-control"
-                        value={formData.solution}
-                        onChange={(e) => setFormData({ ...formData, solution: e.target.value })}
+                        value={productGroup}
+                        onChange={(e) => {
+                          const grp = e.target.value;
+                          setProductGroup(grp);
+                          setFormData((prev) => ({ ...prev, product: '', customProduct: '' }));
+                        }}
                       >
-                        <option value="Fixed UHF RFID Dock Portals">Fixed UHF RFID Dock Portals</option>
-                        <option value="Perfect Warehouse (WMS) & ERP">Perfect Warehouse (WMS) &amp; ERP</option>
-                        <option value="Perfect Trace (GS1 Serialization)">Perfect Trace™ Serialization</option>
-                        <option value="Computer Vision System (Defect Detection)">Computer Vision System</option>
-                        <option value="Barcode Printers, Scanners & Mobility">Printers, Scanners & Mobility</option>
-                        <option value="Annual Maintenance Contract (AMC) & Field SLA">AMC & Field Service</option>
+                        <option value="hardware">Hardware</option>
+                        <option value="software">Software</option>
                       </select>
                     </div>
                     <div className="form-group">
-                      <label>Industry Sector</label>
-                      <select
-                        className="form-control"
-                        value={formData.industry}
-                        onChange={(e) => setFormData({ ...formData, industry: e.target.value })}
-                      >
-                        <option value="Automotive & EV Manufacturing">Automotive &amp; EV</option>
-                        <option value="Pharmaceuticals & Life Sciences">Pharma &amp; Life Sciences</option>
-                        <option value="Electronics & SMT Assembly">Electronics &amp; SMT</option>
-                        <option value="FMCG, Cold-Chain & 3PL Logistics">FMCG &amp; 3PL Logistics</option>
-                        <option value="Heavy Engineering & Defense">Heavy Engineering</option>
-                      </select>
+                      <label htmlFor="enquiry-product">
+                        {productGroup === 'software' ? 'Software Product' : 'Hardware Product'}
+                      </label>
+                      <ProductMultiDropdown
+                        isSoftwareOnly={productGroup === 'software'}
+                        selectedProduct={formData.product}
+                        fieldStyle={{
+                          width: '100%',
+                          padding: '0.72rem 0.9rem',
+                          borderRadius: '10px',
+                          border: '1px solid #cbd5e1',
+                          backgroundColor: '#ffffff',
+                          color: '#0f172a',
+                          fontSize: '0.9rem',
+                          outline: 'none',
+                          boxSizing: 'border-box'
+                        }}
+                        onSelect={(grp, item) => {
+                          setProductGroup(grp);
+                          setFormData((prev) => ({
+                            ...prev,
+                            product: item,
+                            customProduct: item === OTHER_PRODUCT_OPTION ? prev.customProduct : ''
+                          }));
+                        }}
+                      />
                     </div>
                   </div>
 
+                  {formData.product === OTHER_PRODUCT_OPTION && (
+                    <div className="form-group">
+                      <label htmlFor="contact-custom-product">Specify Custom Requirement *</label>
+                      <input
+                        id="contact-custom-product"
+                        type="text"
+                        className="form-control"
+                        required
+                        placeholder="e.g. Custom RFID tunnel, label printer setup, or ERP integration"
+                        value={formData.customProduct}
+                        onChange={(e) => setFormData({ ...formData, customProduct: e.target.value })}
+                      />
+                    </div>
+                  )}
+
                   <div className="form-group">
-                    <label>Requirements</label>
+                    <label htmlFor="contact-location">City / Location</label>
+                    <input
+                      id="contact-location"
+                      type="text"
+                      className="form-control"
+                      placeholder="e.g. Chennai, Tamil Nadu"
+                      value={formData.location}
+                      onChange={(e) => setFormData({ ...formData, location: e.target.value })}
+                    />
+                  </div>
+
+                  <div className="form-group">
+                    <label htmlFor="contact-message">Message</label>
                     <textarea
+                      id="contact-message"
                       className="form-control"
                       rows={3}
-                      placeholder="Briefly describe your facility setup or product requirement..."
+                      placeholder="Write your message or product requirement..."
                       value={formData.notes}
                       onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
                     />
