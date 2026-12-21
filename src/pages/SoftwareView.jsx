@@ -693,7 +693,7 @@ export const SoftwareView = () => {
                 gap: '0.45rem'
               }}
             >
-              <span>Talk to Our Team</span>
+              <span>Enquiry Now</span>
             </a>
           </div>
         </motion.div>
@@ -1306,26 +1306,7 @@ export const SoftwareView = () => {
                 textDecoration: 'none'
               }}
             >
-              Talk to Our Team
-            </a>
-            <a
-              href="/contact"
-              onClick={(e) => {
-                e.preventDefault();
-                openDemoModal({ mode: 'software', solution: 'Software Enquiry', notes: 'Initiated from Software Closing CTA' });
-              }}
-              style={{
-                backgroundColor: 'rgba(255, 255, 255, 0.08)',
-                color: '#ffffff',
-                border: '1px solid rgba(148, 163, 184, 0.35)',
-                borderRadius: '10px',
-                padding: '0.85rem 1.6rem',
-                fontSize: '0.95rem',
-                fontWeight: 700,
-                textDecoration: 'none'
-              }}
-            >
-              Enquire Now
+              Enquiry Now
             </a>
           </div>
         </div>

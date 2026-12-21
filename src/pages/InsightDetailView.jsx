@@ -431,7 +431,7 @@ export const InsightDetailView = () => {
               }}
             >
               <PhoneCall size={16} />
-              <span>Talk to an Architect</span>
+              <span>Enquiry Now</span>
             </button>
           </div>
         </div>

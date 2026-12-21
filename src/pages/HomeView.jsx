@@ -247,7 +247,7 @@ export const HomeView = () => {
                     }}
                   >
                     <PhoneCall size={15} />
-                    <span>Enquire Now</span>
+                    <span>Enquiry Now</span>
                   </a>
                 </div>
               </motion.div>
@@ -372,7 +372,7 @@ export const HomeView = () => {
               }}
             >
               <PhoneCall size={17} color="#ffffff" />
-              <span>Talk to Our Solutions Team</span>
+              <span>Enquiry Now</span>
             </a>
           </div>
         </div>

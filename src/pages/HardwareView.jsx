@@ -152,7 +152,7 @@ export const HardwareView = () => {
               gap: '0.5rem'
             }}
           >
-            <span>Talk to a Hardware Specialist</span>
+            <span>Enquiry Now</span>
             <ArrowRight size={16} />
           </a>
         </div>

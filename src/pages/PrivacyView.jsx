@@ -1,212 +1,244 @@
 import React from 'react';
-import LegalLayout, { LegalContact } from '../components/layout/LegalLayout';
+import LegalLayout from '../components/layout/LegalLayout';
 
 export const PrivacyView = () => {
   const sections = [
     {
       id: 'who-we-are',
-      title: 'Who we are',
+      title: '1. Who we are',
       body: (
         <>
           <p>
-            Archery Technocrats Private Limited (&ldquo;ATPL&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;) provides
-            industrial automation, AIDC hardware and enterprise shopfloor software
-            from offices in Chennai, Hosur and Madurai. This policy explains what
-            personal information we collect through atplgroup.com, why we collect
-            it, and the choices you have.
+            Archery Technocrats Private Limited provides industrial automation, barcode,
+            RFID, mobility, IoT, tracking and traceability, and software solutions,
+            including Perfect Audit, Perfect PMS, Perfect Trace, Perfect Verifier,
+            Perfect Warehouse, Computer Vision and Perfect Edge MDM, together with
+            hardware, installation, training and annual maintenance services.
           </p>
           <p>
-            It applies to this website only. Data processed inside our customer
-            software portals is handled under the agreement we sign with each
-            customer.
+            <strong>Registered office and head office:</strong> Flat AF-3, A-Block,
+            Sripathy Towers, Plot No 1-4, Syndicate Bank Colony,
+            Pallavaram-Thoraipakkam Radial Road, Kovilambakkam, Chennai, Tamil Nadu – 600117.
           </p>
         </>
       )
     },
     {
       id: 'information-we-collect',
-      title: 'Information we collect',
-      body: (
-        <>
-          <p>We collect only what we need to respond to you and run the site.</p>
-          <div className="legal-table-wrap">
-            <table className="legal-table">
-              <thead>
-                <tr>
-                  <th scope="col">Where</th>
-                  <th scope="col">What we collect</th>
-                  <th scope="col">Why</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>Contact form</td>
-                  <td>
-                    Name, work email, phone number, company, solution scope,
-                    industry sector and your message
-                  </td>
-                  <td>To reply to your enquiry and prepare a proposal</td>
-                </tr>
-                <tr>
-                  <td>Newsletter</td>
-                  <td>Email address</td>
-                  <td>To send product updates and insights</td>
-                </tr>
-                <tr>
-                  <td>Phone, email, WhatsApp</td>
-                  <td>The details you share when you contact us</td>
-                  <td>To respond and keep a record of the conversation</td>
-                </tr>
-                <tr>
-                  <td>Site visits</td>
-                  <td>
-                    IP address, browser and device type, pages viewed and
-                    referring page
-                  </td>
-                  <td>To keep the site secure and understand how it is used</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <p>
-            We do not ask for sensitive personal information such as financial
-            account details or government ID numbers through this site.
-          </p>
-        </>
-      )
-    },
-    {
-      id: 'how-we-use-it',
-      title: 'How we use your information',
+      title: '2. Information we collect',
       body: (
         <ul>
-          <li>Respond to enquiries, quotations and support requests.</li>
-          <li>Send newsletters, only to people who have subscribed.</li>
-          <li>Maintain the security and performance of the website.</li>
-          <li>Meet legal, accounting and regulatory obligations.</li>
+          <li>
+            <strong>Website visitors and enquiries:</strong> When you use our contact,
+            demo request or service request forms, or contact us by email, phone,
+            WhatsApp or chat, we collect your name, email address, phone number,
+            company, subject and message.
+          </li>
+          <li>
+            <strong>Customers and partners:</strong> Business contact details, order,
+            delivery, installation, service and support records, and invoicing details
+            needed to supply products and services.
+          </li>
+          <li>
+            <strong>Software and cloud services:</strong> Account details of the users
+            our customers authorise (name, email, mobile number, role), the business
+            data our customers enter or process through our applications, and usage
+            and audit logs.
+          </li>
+          <li>
+            <strong>Perfect Edge MDM:</strong> Device information (serial number,
+            model, app version, battery level, network type, IP address and status),
+            device settings status (such as Wi-Fi, Bluetooth and airplane mode),
+            device location where the customer&rsquo;s administrator has enabled it,
+            audit and incident logs, and voice messages sent through push-to-talk.
+          </li>
+          <li>
+            <strong>Technical data:</strong> IP address, browser type, device type,
+            pages visited and cookie identifiers, collected automatically when you
+            use our website.
+          </li>
         </ul>
       )
     },
     {
-      id: 'consent-and-law',
-      title: 'Consent and applicable law',
+      id: 'how-we-use-information',
+      title: '3. How we use information',
+      body: (
+        <ul>
+          <li>To respond to enquiries, schedule demos and provide quotations.</li>
+          <li>
+            To supply, install, support and maintain products and services, including
+            annual maintenance contracts.
+          </li>
+          <li>To operate, secure and improve our software, cloud services and website.</li>
+          <li>
+            To send service notices and, where permitted, information about our
+            products, with an option to unsubscribe.
+          </li>
+          <li>To meet legal, tax, accounting and security obligations.</li>
+        </ul>
+      )
+    },
+    {
+      id: 'customer-data',
+      title: '4. Our role: customer data',
       body: (
         <p>
-          We process personal data with your consent, which you give when you
-          submit a form or subscribe, or where the law allows us to process it for
-          a legitimate purpose. We follow the Digital Personal Data Protection
-          Act, 2023 and the Information Technology Act, 2000, and the rules made
-          under them. You can withdraw consent at any time (see &ldquo;Your rights&rdquo;).
+          For business data processed through our applications on behalf of our
+          customers, the customer decides why and how the data is used, and ATPL acts
+          as a service provider under a written agreement. Requests about that data
+          should first go to the customer&rsquo;s organization.
+        </p>
+      )
+    },
+    {
+      id: 'mdm-accessibility',
+      title: '5. Perfect Edge MDM and the Accessibility service',
+      body: (
+        <p>
+          The Perfect Edge MDM device app is installed on company-owned devices that
+          are managed by the customer&rsquo;s organization. The app uses Android&rsquo;s
+          Accessibility service only to carry out remote support actions started by
+          the customer&rsquo;s authorised administrator, to apply device policies such as
+          airplane mode, and to detect the hardware push-to-talk key. The app does not
+          collect or send passwords, personal messages or other screen content through
+          the Accessibility service. Remote screen sharing requires approval on the
+          device for each session. The Accessibility service can be turned off at any
+          time in Android Settings &gt; Accessibility.
+        </p>
+      )
+    },
+    {
+      id: 'cookies',
+      title: '6. Cookies and similar technologies',
+      body: (
+        <p>
+          Our website uses cookies and similar technologies for essential site
+          functions, performance and analytics, and to support features such as chat
+          and embedded maps and videos. You can control cookies through your browser
+          settings.
         </p>
       )
     },
     {
       id: 'sharing',
-      title: 'Who we share it with',
+      title: '7. Sharing of information',
       body: (
         <>
-          <p>We do not sell your personal information. We share it only with:</p>
+          <p>We do not sell personal data. We share it only with:</p>
           <ul>
             <li>
-              Service providers that host the site, deliver email or help us run
-              it, under confidentiality obligations.
+              the customer&rsquo;s organization, for the services we deliver to it;
             </li>
             <li>
-              Our OEM partners (for example Honeywell or Zebra), only when your
-              enquiry needs their involvement, such as a product quotation or
-              support case.
+              service providers that host or support our systems, send email or
+              messages, or provide analytics, under contract and only to the extent
+              needed;
             </li>
             <li>
-              Authorities or professional advisers, where the law requires it.
+              authorities or advisers where required by law or to protect our rights.
             </li>
           </ul>
         </>
       )
     },
     {
-      id: 'cookies',
-      title: 'Cookies and similar technologies',
+      id: 'data-location',
+      title: '8. Data location and transfers',
       body: (
         <p>
-          The site may use cookies and similar tools that are needed for it to
-          work, and to measure how pages are used. You can block or delete cookies
-          in your browser settings. Some parts of the site may not work as
-          expected if you block all of them.
+          Our cloud services are hosted with third-party infrastructure providers,
+          including in India. If data is transferred outside India, we use appropriate
+          safeguards as required by applicable law.
         </p>
       )
     },
     {
       id: 'retention',
-      title: 'How long we keep it',
+      title: '9. Retention',
       body: (
         <p>
-          We keep personal information only as long as needed for the purpose it
-          was collected, or as the law requires. When it is no longer needed, we
-          delete it or make it anonymous.
+          We keep personal data only as long as needed for the purposes described
+          above, for the term of the customer&rsquo;s agreement, or as required by law,
+          which is generally as long as the customer&rsquo;s agreement is in force and as
+          required by law. After that we delete or anonymise it.
         </p>
       )
     },
     {
       id: 'security',
-      title: 'How we protect it',
+      title: '10. Security',
       body: (
         <p>
-          We use reasonable technical and organisational safeguards, including
-          encrypted connections (HTTPS) and restricted access to stored data. No
-          method of transmission or storage is completely secure, so we cannot
-          guarantee absolute security.
+          We use measures such as encrypted connections, role-based access controls,
+          authentication and activity logging. No system is completely secure, and
+          we cannot guarantee absolute security.
         </p>
       )
     },
     {
       id: 'your-rights',
-      title: 'Your rights',
+      title: '11. Your rights',
       body: (
-        <>
-          <p>You can ask us to:</p>
-          <ul>
-            <li>Tell you what personal data we hold about you.</li>
-            <li>Correct or update it.</li>
-            <li>Delete it, where we are not required to keep it.</li>
-            <li>Stop sending you newsletters or other messages.</li>
-            <li>Withdraw consent you gave earlier.</li>
-          </ul>
-          <p>
-            Email us at the address in &ldquo;Contact us&rdquo; with the subject &ldquo;Privacy
-            request&rdquo;. We may need to confirm who you are before acting on it.
-          </p>
-        </>
+        <p>
+          Under applicable Indian data protection law, including the Digital Personal
+          Data Protection Act, 2023, you may request access to your personal data,
+          correction or erasure, and may withdraw consent where processing is based
+          on consent. To exercise these rights, contact us using the details below.
+          For data held for a customer, we may refer your request to that customer.
+        </p>
+      )
+    },
+    {
+      id: 'children',
+      title: '12. Children',
+      body: (
+        <p>
+          Our website and services are intended for businesses and are not directed
+          at children.
+        </p>
       )
     },
     {
       id: 'third-party-links',
-      title: 'Links to other sites',
+      title: '13. Third-party links',
       body: (
         <p>
-          Our site links to other websites, including our customer portals, social
-          profiles and WhatsApp. They have their own privacy practices, and this
-          policy does not cover them.
+          Our website links to third-party sites such as social media pages. We are
+          not responsible for their privacy practices.
         </p>
       )
     },
     {
       id: 'changes',
-      title: 'Changes to this policy',
+      title: '14. Changes to this policy',
       body: (
         <p>
-          If we change this policy, we will post the new version here and update
-          the date at the top.
+          We may update this policy from time to time. The latest version will
+          always be on this page with its date.
         </p>
       )
     },
     {
       id: 'contact',
-      title: 'Contact us',
+      title: '15. Contact and grievances',
       body: (
-        <>
-          <p>Questions or complaints about your personal data? Write to us:</p>
-          <LegalContact subject="Privacy request" />
-        </>
+        <address className="legal-contact">
+          <strong>Grievance Officer: P. Amarnath Paramasivam, Managing Director</strong>
+          <span>
+            Email:{' '}
+            <a href="mailto:softwaresupport@atplgroup.com">softwaresupport@atplgroup.com</a>
+            {' | '}
+            <a href="mailto:sales@atplgroup.com">sales@atplgroup.com</a>
+            {' | '}
+            <a href="mailto:support@atplgroup.com">support@atplgroup.com</a>
+          </span>
+          <span>
+            Phone: <a href="tel:04435537618">044 3553 7618</a>
+            {' | '}
+            Toll free: <a href="tel:1800120774777">1800-120-774777</a>
+          </span>
+        </address>
       )
     }
   ];
@@ -215,10 +247,10 @@ export const PrivacyView = () => {
     <LegalLayout
       title="Privacy Policy"
       metaTitle="Privacy Policy | ATPL Group"
-      description="How Archery Technocrats Private Limited collects, uses and protects personal information on atplgroup.com."
+      description="How Archery Technocrats Private Limited collects, uses and protects personal information across atplgroup.com, software products, hardware sales, AMC services, and Perfect Edge MDM."
       path="/privacy"
-      intro="What we collect when you use our website, why we collect it, and how you can control it."
-      updated="18 December 2026"
+      intro="Archery Technocrats Private Limited (“ATPL”, “we”, “us”, “our”) respects your privacy. This policy explains what personal data we collect through our website (https://atplgroup.com), our software products and services, our hardware sales and annual maintenance services, and our mobile device management service (Perfect Edge MDM), and how we use and protect it."
+      updated="2 November 2026"
       sections={sections}
       related={{ to: '/terms', label: 'Terms & Conditions' }}
     />
