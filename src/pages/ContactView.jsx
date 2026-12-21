@@ -4,6 +4,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { motion } from 'framer-motion';
 import { useApp } from '../context/AppContext';
+import { submitWebsiteEnquiry, saveLeadToDatabase } from '../services/dbService';
 import { useSetting } from '../components/editor/ContentContext';
 import { Editable } from '../components/editor/Editable';
 import {
@@ -44,7 +45,7 @@ const ATPL_PALETTE = {
 };
 
 export const ContactView = () => {
-  const { addLead, siteSettings } = useApp();
+  const { addLead, addToast, siteSettings } = useApp();
   const phoneDesk = useSetting('settings.phone', '044 3553 7618');
   const phoneToll = useSetting('settings.tollfree', '1800 120 774777');
   const emailMain = useSetting('settings.email', 'info@atplgroup.com');
@@ -288,7 +289,7 @@ export const ContactView = () => {
     };
   }, [addLead, siteSettings]);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (formData.website) return;
     if (!formData.consent) {
@@ -348,20 +349,31 @@ export const ContactView = () => {
       timestamp: new Date().toISOString()
     };
 
-    setTimeout(() => {
+    try {
       if (typeof navigator !== 'undefined' && !navigator.onLine) {
-        try {
-          const queued = JSON.parse(localStorage.getItem('atpl_offline_leads') || '[]');
-          queued.push(leadPayload);
-          localStorage.setItem('atpl_offline_leads', JSON.stringify(queued));
-          setIsOfflineSaved(true);
-        } catch (err) {}
+        const queued = JSON.parse(localStorage.getItem('atpl_offline_leads') || '[]');
+        queued.push(leadPayload);
+        localStorage.setItem('atpl_offline_leads', JSON.stringify(queued));
+        setIsOfflineSaved(true);
       } else {
-        addLead(leadPayload);
+        const crmRes = await submitWebsiteEnquiry({
+          fullName: cleanName,
+          company: cleanCompany,
+          email: cleanEmail,
+          phoneNumber: cleanPhone,
+          ourProducts: productGroup === 'software' ? 'Software' : 'Hardware',
+          product: resolvedSolution,
+          cityLocation: formData.location.trim(),
+          message: formData.notes.trim()
+        });
+        saveLeadToDatabase(leadPayload).catch(() => {});
+        addLead({ ...leadPayload, crmLeadId: crmRes?.data?.leadId }, { skipRemoteSync: true, silentToast: true });
+        if (addToast) {
+          addToast('Enquiry Sent to CRM', crmRes?.message || 'Enquiry submitted successfully.', 'success');
+        }
         setIsOfflineSaved(false);
       }
 
-      setIsSubmitting(false);
       setIsSuccess(true);
       setFormData({
         name: '',
@@ -375,7 +387,11 @@ export const ContactView = () => {
         consent: false,
         website: ''
       });
-    }, 800);
+    } catch (err) {
+      setFormError(err?.message || 'Failed to submit enquiry. Please try again.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const whatsappDesks = [

@@ -1,3 +1,33 @@
+export const CRM_API_URL = 'https://perfectflow360.atplgroup.org/api/marketing/public/enquiry';
+
+/**
+ * Submit public website enquiry directly to PerfectFlow360 CRM (triggers CRM lead & notifications)
+ */
+export const submitWebsiteEnquiry = async (formData) => {
+  const response = await fetch(CRM_API_URL, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+      fullName: formData.fullName,
+      company: formData.company,
+      email: formData.email || '',
+      phoneNumber: formData.phoneNumber,
+      ourProducts: formData.ourProducts || 'Hardware',
+      hardwareProduct: formData.product || '',
+      cityLocation: formData.cityLocation || '',
+      message: formData.message || ''
+    })
+  });
+
+  const result = await response.json().catch(() => ({}));
+  if (!response.ok || !result.success) {
+    throw new Error(result.message || 'Failed to submit enquiry');
+  }
+  return result;
+};
+
 /**
  * Save new lead via backend API (keeps database credentials off the client)
  */

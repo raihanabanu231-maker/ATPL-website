@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { useApp } from '../../context/AppContext';
-import { saveLeadToDatabase } from '../../services/dbService';
+import { saveLeadToDatabase, submitWebsiteEnquiry } from '../../services/dbService';
 import { X, CheckCircle2, Send, Cpu, Layers, ChevronRight, ChevronDown, Check } from 'lucide-react';
 
 export const HARDWARE_PRODUCTS = [
@@ -228,7 +228,7 @@ export const ProductMultiDropdown = ({
  * Website-wide Enquiry modal matching the Contact page "Send an Enquiry" form size & layout.
  */
 export const LeadModal = () => {
-  const { demoModalOpen, closeDemoModal, demoModalPrefill, addLead, currentView } = useApp();
+  const { demoModalOpen, closeDemoModal, demoModalPrefill, addLead, addToast, currentView } = useApp();
 
   const isHardwareOnly =
     (typeof demoModalPrefill === 'object' && demoModalPrefill?.mode === 'hardware') ||
@@ -360,8 +360,21 @@ export const LeadModal = () => {
     };
 
     try {
-      await saveLeadToDatabase(payload);
-      addLead(payload, { skipRemoteSync: true, silentToast: true });
+      const crmRes = await submitWebsiteEnquiry({
+        fullName: cleanName,
+        company: cleanCompany,
+        email: cleanEmail,
+        phoneNumber: cleanPhone,
+        ourProducts: productGroup === 'software' ? 'Software' : 'Hardware',
+        product: resolvedSolution,
+        cityLocation: formData.location.trim(),
+        message: formData.requirements.trim()
+      });
+      saveLeadToDatabase(payload).catch(() => {});
+      addLead({ ...payload, crmLeadId: crmRes?.data?.leadId }, { skipRemoteSync: true, silentToast: true });
+      if (addToast) {
+        addToast('Enquiry Sent to CRM', crmRes?.message || 'Your enquiry has been forwarded to our team.', 'success');
+      }
       setFormData({
         name: '',
         company: '',
@@ -373,8 +386,8 @@ export const LeadModal = () => {
         requirements: ''
       });
       setIsSuccess(true);
-    } catch {
-      setErrorMessage('Unable to submit right now. Please try again.');
+    } catch (err) {
+      setErrorMessage(err?.message || 'Unable to submit right now. Please try again.');
     } finally {
       setIsSubmitting(false);
     }
