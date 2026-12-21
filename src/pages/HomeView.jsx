@@ -220,7 +220,7 @@ export const HomeView = () => {
                 <Editable id="home.hero.sub" multiline>Archery Technocrats delivers integrated AIDC hardware, RFID systems, barcode solutions and enterprise software to streamline manufacturing, warehousing and business operations.</Editable>
               </motion.p>
 
-              {/* Action CTAs: Clean side-by-side Primary + Secondary */}
+              {/* Action CTA */}
               <motion.div
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -229,40 +229,24 @@ export const HomeView = () => {
               >
                 <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.75rem' }}>
                   <a
-                    href="/software"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      setCurrentView('software');
-                    }}
-                    className="hero-cta-btn-primary"
-                    style={{ position: 'relative', zIndex: 1, padding: '0.8rem 1.35rem', fontSize: '0.92rem', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}
-                  >
-                    <span>Explore Our Solutions</span>
-                    <ArrowRight size={16} />
-                  </a>
-                  <a
                     href="/contact"
                     onClick={(e) => {
                       e.preventDefault();
                       openDemoModal({ mode: 'enquiry', solution: 'Home Hero Enquiry', notes: 'Initiated from Homepage Hero' });
                     }}
+                    className="hero-cta-btn-primary"
                     style={{
                       position: 'relative',
                       zIndex: 1,
-                      padding: '0.78rem 1.3rem',
+                      padding: '0.8rem 1.35rem',
                       fontSize: '0.92rem',
-                      fontWeight: 700,
-                      borderRadius: '10px',
-                      border: '1.5px solid #cbd5e1',
-                      backgroundColor: '#ffffff',
-                      color: '#0f172a',
                       textDecoration: 'none',
                       display: 'inline-flex',
                       alignItems: 'center',
                       gap: '0.5rem'
                     }}
                   >
-                    <PhoneCall size={15} color="#0071ba" />
+                    <PhoneCall size={15} />
                     <span>Enquire Now</span>
                   </a>
                 </div>
