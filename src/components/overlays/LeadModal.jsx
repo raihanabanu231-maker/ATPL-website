@@ -63,30 +63,24 @@ const ProductMultiDropdown = ({
   fieldStyle
 }) => {
   const [open, setOpen] = useState(false);
-  const [searchText, setSearchText] = useState(selectedProduct || '');
+  const [searchText, setSearchText] = useState('');
   const containerRef = useRef(null);
+  const searchInputRef = useRef(null);
   const grp = isSoftwareOnly ? 'software' : 'hardware';
   const baseList = isSoftwareOnly ? SOFTWARE_PRODUCTS : HARDWARE_PRODUCTS;
-  const list = [...baseList, OTHER_PRODUCT_OPTION];
-  const placeholder = isSoftwareOnly ? 'Search & select a software product...' : 'Search & select a hardware product...';
+  const placeholder = isSoftwareOnly ? 'Select a software product...' : 'Select a hardware product...';
   const query = searchText.trim().toLowerCase();
-  const isExactSelection = list.includes(searchText);
-  const filtered = query && !isExactSelection
-    ? [
-        ...baseList.filter((item) => item.toLowerCase().includes(query)),
-        OTHER_PRODUCT_OPTION
-      ]
-    : list;
-
-  useEffect(() => {
-    setSearchText(selectedProduct || '');
-  }, [selectedProduct]);
+  const matchingProducts = query
+    ? baseList.filter((item) => item.toLowerCase().includes(query))
+    : baseList;
 
   useEffect(() => {
     if (!open) return undefined;
+    setTimeout(() => searchInputRef.current?.focus(), 0);
     const onDocClick = (e) => {
       if (containerRef.current && !containerRef.current.contains(e.target)) {
         setOpen(false);
+        setSearchText('');
       }
     };
     document.addEventListener('mousedown', onDocClick);
@@ -95,100 +89,136 @@ const ProductMultiDropdown = ({
 
   return (
     <div ref={containerRef} style={{ position: 'relative' }}>
-      <input
-        id="enquiry-product"
-        type="text"
-        autoComplete="off"
-        placeholder={placeholder}
-        value={searchText}
-        onFocus={() => setOpen(true)}
-        onChange={(e) => {
-          const val = e.target.value;
-          setSearchText(val);
-          onSelect(grp, val);
-          setOpen(true);
-        }}
-        style={{
-          ...fieldStyle,
-          paddingRight: '2.2rem',
-          color: '#0f172a'
-        }}
-      />
       <button
+        id="enquiry-product"
         type="button"
-        aria-label="Toggle product list"
+        aria-haspopup="listbox"
+        aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
         style={{
-          position: 'absolute',
-          right: '0.55rem',
-          top: '50%',
-          transform: 'translateY(-50%)',
-          background: 'transparent',
-          border: 'none',
-          color: '#64748b',
+          ...fieldStyle,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          textAlign: 'left',
           cursor: 'pointer',
-          padding: '0.2rem',
-          display: 'inline-flex',
-          alignItems: 'center'
+          color: selectedProduct ? '#0f172a' : '#64748b'
         }}
       >
-        <ChevronDown size={16} />
+        <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+          {selectedProduct || placeholder}
+        </span>
+        <ChevronDown size={16} color="#64748b" style={{ flexShrink: 0, marginLeft: '0.5rem' }} />
       </button>
 
       {open && (
-        <ul
-          role="listbox"
+        <div
           style={{
             position: 'absolute',
             left: 0,
             right: 0,
             top: 'calc(100% + 4px)',
             zIndex: 50,
-            maxHeight: '220px',
-            overflowY: 'auto',
-            margin: 0,
-            padding: '0.35rem',
-            listStyle: 'none',
             backgroundColor: '#ffffff',
             border: '1px solid #cbd5e1',
             borderRadius: '10px',
-            boxShadow: '0 12px 28px rgba(15, 23, 42, 0.16)'
+            boxShadow: '0 12px 28px rgba(15, 23, 42, 0.16)',
+            overflow: 'hidden'
           }}
         >
-          {filtered.map((item) => {
-            const active = item === selectedProduct;
-            const isOther = item === OTHER_PRODUCT_OPTION;
-            return (
-              <li key={item}>
-                <button
-                  type="button"
-                  onMouseDown={(e) => {
-                    e.preventDefault();
-                    setSearchText(item);
-                    onSelect(grp, item);
-                    setOpen(false);
-                  }}
-                  style={{
-                    width: '100%',
-                    textAlign: 'left',
-                    padding: '0.5rem 0.7rem',
-                    borderRadius: '7px',
-                    border: 'none',
-                    borderTop: isOther ? '1px solid #e2e8f0' : 'none',
-                    marginTop: isOther ? '0.2rem' : 0,
-                    backgroundColor: active ? '#eff6ff' : 'transparent',
-                    color: active ? '#0071ba' : isOther ? '#0369a1' : '#0f172a',
-                    fontWeight: active || isOther ? 700 : 500,
-                    fontSize: '0.86rem',
-                    cursor: 'pointer'
-                  }}
-                >
-                  {item}
-                </button>
+          <div style={{ padding: '0.45rem', borderBottom: '1px solid #e2e8f0', backgroundColor: '#f8fafc' }}>
+            <input
+              ref={searchInputRef}
+              type="text"
+              placeholder="Search ATPL products..."
+              value={searchText}
+              onChange={(e) => setSearchText(e.target.value)}
+              style={{
+                width: '100%',
+                padding: '0.45rem 0.65rem',
+                borderRadius: '7px',
+                border: '1px solid #cbd5e1',
+                fontSize: '0.84rem',
+                color: '#0f172a',
+                backgroundColor: '#ffffff',
+                outline: 'none',
+                boxSizing: 'border-box'
+              }}
+            />
+          </div>
+
+          <ul
+            role="listbox"
+            style={{
+              maxHeight: '210px',
+              overflowY: 'auto',
+              margin: 0,
+              padding: '0.35rem',
+              listStyle: 'none'
+            }}
+          >
+            {matchingProducts.length === 0 ? (
+              <li style={{ padding: '0.45rem 0.7rem', fontSize: '0.82rem', color: '#64748b' }}>
+                No matching ATPL product found.
               </li>
-            );
-          })}
-        </ul>
+            ) : (
+              matchingProducts.map((item) => {
+                const active = item === selectedProduct;
+                return (
+                  <li key={item}>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        onSelect(grp, item);
+                        setOpen(false);
+                        setSearchText('');
+                      }}
+                      style={{
+                        width: '100%',
+                        textAlign: 'left',
+                        padding: '0.5rem 0.7rem',
+                        borderRadius: '7px',
+                        border: 'none',
+                        backgroundColor: active ? '#eff6ff' : 'transparent',
+                        color: active ? '#0071ba' : '#0f172a',
+                        fontWeight: active ? 700 : 500,
+                        fontSize: '0.86rem',
+                        cursor: 'pointer'
+                      }}
+                    >
+                      {item}
+                    </button>
+                  </li>
+                );
+              })
+            )}
+
+            <li style={{ borderTop: '1px solid #e2e8f0', marginTop: '0.25rem', paddingTop: '0.25rem' }}>
+              <button
+                type="button"
+                onClick={() => {
+                  onSelect(grp, OTHER_PRODUCT_OPTION);
+                  setOpen(false);
+                  setSearchText('');
+                }}
+                style={{
+                  width: '100%',
+                  textAlign: 'left',
+                  padding: '0.5rem 0.7rem',
+                  borderRadius: '7px',
+                  border: 'none',
+                  backgroundColor: selectedProduct === OTHER_PRODUCT_OPTION ? '#eff6ff' : 'transparent',
+                  color: '#0369a1',
+                  fontWeight: 700,
+                  fontSize: '0.86rem',
+                  cursor: 'pointer'
+                }}
+              >
+                {OTHER_PRODUCT_OPTION}
+              </button>
+            </li>
+          </ul>
+        </div>
       )}
     </div>
   );
