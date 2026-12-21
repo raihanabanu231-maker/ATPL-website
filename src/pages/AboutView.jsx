@@ -1183,7 +1183,7 @@ export const AboutView = () => {
               display: 'inline-block'
             }}
           >
-            <Editable id="about.about-us-3ffb81">About Archery Technocrats</Editable>
+            <Editable id="about.about-us-3ffb81">About Us</Editable>
           </h1>
           <p
             className="atpl-fade-top"
