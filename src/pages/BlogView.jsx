@@ -1,8 +1,9 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import confetti from 'canvas-confetti';
 import { useApp } from '../context/AppContext';
 import { fetchInsightsPosts, fetchInsightBySlug } from '../services/insightsService';
 import { INITIAL_INSIGHTS_POSTS } from '../data/seedInsightsPosts';
-import { ArrowLeft, Calendar, Clock, ChevronRight } from 'lucide-react';
+import { ArrowLeft, Calendar, Clock, ChevronRight, Sparkles, X } from 'lucide-react';
 
 const formatBlogDate = (iso) => {
   if (!iso) return '';
@@ -32,6 +33,7 @@ export const BlogView = () => {
       : null
   );
   const [loadingDetail, setLoadingDetail] = useState(false);
+  const [celebratePost, setCelebratePost] = useState(null);
 
   useEffect(() => {
     let mounted = true;
@@ -93,6 +95,30 @@ export const BlogView = () => {
 
   const heroFeatured = posts[0];
   const heroSidePosts = posts.slice(1, 4);
+
+  useEffect(() => {
+    if (isDetail || !heroFeatured || typeof window === 'undefined') return;
+    try {
+      const seenSlug = window.localStorage.getItem('atpl_blog_celebrated_slug');
+      if (seenSlug !== heroFeatured.slug) {
+        setCelebratePost(heroFeatured);
+        confetti({
+          particleCount: 75,
+          spread: 68,
+          origin: { y: 0.72 }
+        });
+      }
+    } catch {}
+  }, [isDetail, heroFeatured]);
+
+  const dismissCelebration = () => {
+    if (celebratePost && typeof window !== 'undefined') {
+      try {
+        window.localStorage.setItem('atpl_blog_celebrated_slug', celebratePost.slug);
+      } catch {}
+    }
+    setCelebratePost(null);
+  };
 
   const pageSize = 9;
   const totalPages = Math.max(1, Math.ceil(filteredPosts.length / pageSize));
@@ -544,6 +570,105 @@ export const BlogView = () => {
           </div>
         )}
       </section>
+
+      {celebratePost && (
+        <div
+          role="dialog"
+          aria-label="New blog announcement"
+          style={{
+            position: 'fixed',
+            bottom: '1.5rem',
+            right: '1.5rem',
+            zIndex: 99990,
+            width: 'min(92vw, 390px)',
+            background: 'linear-gradient(135deg, #07172c 0%, #0d2b52 100%)',
+            color: '#ffffff',
+            borderRadius: '16px',
+            border: '1px solid rgba(56, 189, 248, 0.4)',
+            boxShadow: '0 22px 55px rgba(2, 8, 20, 0.45)',
+            padding: '1.2rem 1.25rem'
+          }}
+        >
+          <button
+            type="button"
+            aria-label="Close announcement"
+            onClick={dismissCelebration}
+            style={{
+              position: 'absolute',
+              top: '0.75rem',
+              right: '0.75rem',
+              width: '30px',
+              height: '30px',
+              borderRadius: '999px',
+              border: '1px solid rgba(255,255,255,0.2)',
+              backgroundColor: 'rgba(255,255,255,0.08)',
+              color: '#ffffff',
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              cursor: 'pointer'
+            }}
+          >
+            <X size={15} />
+          </button>
+
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.76rem', fontWeight: 800, color: '#38bdf8', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '0.45rem' }}>
+            <Sparkles size={14} />
+            <span>New on ATPL Blog</span>
+          </div>
+
+          <h3 style={{ margin: '0 0 0.45rem', fontSize: '1.05rem', fontWeight: 800, lineHeight: 1.32, paddingRight: '1.75rem', color: '#ffffff' }}>
+            {celebratePost.title}
+          </h3>
+
+          <p style={{ margin: '0 0 0.9rem', fontSize: '0.85rem', lineHeight: 1.5, color: '#cbd5e1', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
+            {celebratePost.excerpt}
+          </p>
+
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
+            <a
+              href={`/blog/${celebratePost.slug}`}
+              onClick={(e) => {
+                e.preventDefault();
+                const slug = celebratePost.slug;
+                dismissCelebration();
+                navigateToBlog(slug);
+              }}
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.35rem',
+                backgroundColor: '#0071ba',
+                color: '#ffffff',
+                borderRadius: '9px',
+                padding: '0.5rem 0.95rem',
+                fontSize: '0.84rem',
+                fontWeight: 700,
+                textDecoration: 'none'
+              }}
+            >
+              <span>Read Now</span>
+              <ChevronRight size={15} />
+            </a>
+            <button
+              type="button"
+              onClick={dismissCelebration}
+              style={{
+                background: 'transparent',
+                border: '1px solid rgba(148, 163, 184, 0.35)',
+                color: '#cbd5e1',
+                borderRadius: '9px',
+                padding: '0.5rem 0.85rem',
+                fontSize: '0.82rem',
+                fontWeight: 600,
+                cursor: 'pointer'
+              }}
+            >
+              Dismiss
+            </button>
+          </div>
+        </div>
+      )}
     </main>
   );
 };

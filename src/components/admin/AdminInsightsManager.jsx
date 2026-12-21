@@ -1,4 +1,5 @@
 import React, { useEffect, useState, useCallback } from 'react';
+import confetti from 'canvas-confetti';
 import { Plus, Pencil, Trash2, Eye, EyeOff, FileText, ExternalLink } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { INSIGHTS_CATEGORIES } from '../../data/seedInsightsPosts';
@@ -61,7 +62,16 @@ export const AdminInsightsManager = () => {
     try {
       if (form.id) await call(`/api/insights/${encodeURIComponent(form.id)}`, { method: 'PUT', body: JSON.stringify(payload(form)) }, token);
       else await call('/api/insights', { method: 'POST', body: JSON.stringify(payload(form)) }, token);
-      addToast(form.id ? 'Article updated' : 'Article created', form.status === 'published' ? 'It is live on the Insights page.' : 'Saved as a draft.', 'success');
+      if (!form.id || form.status === 'published') {
+        try {
+          confetti({ particleCount: 90, spread: 70, origin: { y: 0.6 } });
+        } catch {}
+      }
+      addToast(
+        form.id ? 'Article updated' : 'New blog post published!',
+        form.status === 'published' ? 'It is live on the Blog page.' : 'Saved as a draft.',
+        'success'
+      );
       setForm(null); load();
     } catch (x) { addToast('Save failed', x.message, 'error'); } finally { setSaving(false); }
   };
@@ -104,7 +114,7 @@ export const AdminInsightsManager = () => {
         {form && (
           <>
             <Field label="Title *"><input style={inputStyle} value={form.title} onChange={(e) => set('title', e.target.value)} /></Field>
-            <Field label="Category"><select style={inputStyle} value={form.category} onChange={(e) => set('category', e.target.value)}>{INSIGHTS_CATEGORIES.filter((c) => c !== 'All').map((c) => <option key={c} value={c}>{c}</option>)}</select></Field>
+            <Field label="Category"><select style={inputStyle} value={form.category} onChange={(e) => set('category', e.target.value)}>{Array.from(new Set(['Company News', 'New Products', 'Events', 'Tips & Guides', ...INSIGHTS_CATEGORIES.filter((c) => c !== 'All')])).map((c) => <option key={c} value={c}>{c}</option>)}</select></Field>
             <Field label="Short summary" hint="Shown in the article list and search results."><textarea rows={3} style={{ ...inputStyle, resize: 'vertical' }} value={form.excerpt} onChange={(e) => set('excerpt', e.target.value)} /></Field>
             <ImagePicker label="Cover image" value={form.coverImage} onChange={(v) => set('coverImage', v)} />
             <Field label="Article text *" hint="HTML is supported, for example <h2>Heading</h2> and <p>Paragraph</p>.">
