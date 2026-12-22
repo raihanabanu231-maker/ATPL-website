@@ -45,22 +45,6 @@ const ViewLoadingFallback = () => <AtplLoadingPage />;
 const MainAppContent = () => {
   const { currentView, setCurrentView, authSession } = useApp();
   const [searchOpen, setSearchOpen] = useState(false);
-  const [bootPhase, setBootPhase] = useState('done');
-
-  useEffect(() => {
-    if (typeof window === 'undefined') return undefined;
-    try {
-      if (window.sessionStorage.getItem('atpl_boot_seen')) return undefined;
-      window.sessionStorage.setItem('atpl_boot_seen', '1');
-    } catch {}
-    setBootPhase('show');
-    const t1 = setTimeout(() => setBootPhase('fade'), 450);
-    const t2 = setTimeout(() => setBootPhase('done'), 780);
-    return () => {
-      clearTimeout(t1);
-      clearTimeout(t2);
-    };
-  }, []);
 
   // Scroll smoothly to deep-linked hardware section anchors without mutating browser history on popstate
   useEffect(() => {
@@ -260,12 +244,6 @@ const MainAppContent = () => {
           <ErrorBoundary title="Cookie Consent">
             <CookieConsent />
           </ErrorBoundary>
-          {bootPhase !== 'done' && (
-            <AtplLoadingPage
-              fullScreen
-              fadingOut={bootPhase === 'fade'}
-            />
-          )}
         </div>
       </ErrorBoundary>
     </SmoothScrollProvider>
