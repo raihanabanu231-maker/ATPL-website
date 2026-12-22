@@ -386,6 +386,11 @@ export const LeadModal = () => {
       if (addToast) {
         addToast('Enquiry Sent to CRM', crmRes?.message || 'Your enquiry has been forwarded to our team.', 'success');
       }
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: 'generate_lead',
+        form_name: isPartnerMode ? 'partner_request_modal' : 'enquiry_modal'
+      });
       setFormData({
         name: '',
         company: '',

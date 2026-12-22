@@ -371,6 +371,8 @@ export const ContactView = () => {
         if (addToast) {
           addToast('Enquiry Sent to CRM', crmRes?.message || 'Enquiry submitted successfully.', 'success');
         }
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ event: 'generate_lead', form_name: 'contact_page_enquiry' });
         setIsOfflineSaved(false);
       }
 
