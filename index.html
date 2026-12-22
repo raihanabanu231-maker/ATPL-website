@@ -2,9 +2,21 @@
 <html lang="en">
   <head>
     <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      var _atplConsentState = 'denied';
+      try {
+        if (localStorage.getItem('atpl_cookie_consent') === 'accepted_all') {
+          _atplConsentState = 'granted';
+        }
+      } catch (e) {}
+      gtag('consent', 'default', {
+        analytics_storage: _atplConsentState,
+        ad_storage: _atplConsentState,
+        ad_user_data: _atplConsentState,
+        ad_personalization: _atplConsentState
+      });
       if (!/^\/(admin|login)(\/|$)/i.test(window.location.pathname)) {
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
         gtag('js', new Date());
         var gtm = document.createElement('script');
         gtm.async = true;
@@ -42,7 +54,7 @@
     <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(self)" />
 
     <!-- Google Analytics & Meta Pixel (Deferred on Idle for 100/100 Core Web Vitals) -->
-    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date);gtag("config","G-ATPLINDIA9",{anonymize_ip:!0});function _initThirdPartyTracking(){if(!window._tpTrackingInit){window._tpTrackingInit=!0;var a=document.createElement("script");a.src="https://www.googletagmanager.com/gtag/js?id=G-ATPLINDIA9";a.async=!0;document.head.appendChild(a);!function(a,e,t,n,c,i,o){a.fbq||(c=a.fbq=function(){c.callMethod?c.callMethod.apply(c,arguments):c.queue.push(arguments)},a._fbq||(a._fbq=c),c.push=c,c.loaded=!0,c.version="2.0",c.queue=[],(i=e.createElement(t)).async=!0,i.src="https://connect.facebook.net/en_US/fbevents.js",(o=e.getElementsByTagName(t)[0]).parentNode.insertBefore(i,o))}(window,document,"script");fbq("init","103740024727332");fbq("track","PageView")}}"requestIdleCallback"in window?requestIdleCallback((function(){setTimeout(_initThirdPartyTracking,800)})):window.addEventListener("load",(function(){setTimeout(_initThirdPartyTracking,1e3)}));</script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date);gtag("config","G-ATPLINDIA9",{anonymize_ip:!0});function _initThirdPartyTracking(){if(!window._tpTrackingInit){window._tpTrackingInit=!0;var a=document.createElement("script");a.src="https://www.googletagmanager.com/gtag/js?id=G-ATPLINDIA9";a.async=!0;document.head.appendChild(a);!function(a,e,t,n,c,i,o){a.fbq||(c=a.fbq=function(){c.callMethod?c.callMethod.apply(c,arguments):c.queue.push(arguments)},a._fbq||(a._fbq=c),c.push=c,c.loaded=!0,c.version="2.0",c.queue=[],(i=e.createElement(t)).async=!0,i.src="https://connect.facebook.net/en_US/fbevents.js",(o=e.getElementsByTagName(t)[0]).parentNode.insertBefore(i,o))}(window,document,"script");var fbConsent="revoke";try{if(localStorage.getItem("atpl_cookie_consent")==="accepted_all")fbConsent="grant"}catch(e){}fbq("consent",fbConsent);fbq("init","2394736351298155");fbq("track","PageView")}}"requestIdleCallback"in window?requestIdleCallback((function(){setTimeout(_initThirdPartyTracking,800)})):window.addEventListener("load",(function(){setTimeout(_initThirdPartyTracking,1e3)}));</script>
 
     <!-- GEO / Regional Meta Tags -->
     <meta name="geo.region" content="IN-TN" />

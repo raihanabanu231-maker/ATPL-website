@@ -16,6 +16,12 @@ export const CookieConsent = () => {
     } catch (e) { }
   }, []);
 
+  useEffect(() => {
+    const onOpenSettings = () => setIsVisible(true);
+    window.addEventListener('atpl:open-cookie-settings', onOpenSettings);
+    return () => window.removeEventListener('atpl:open-cookie-settings', onOpenSettings);
+  }, []);
+
   // Add / remove bottom padding on body so content is never covered
   useEffect(() => {
     if (isVisible) {
@@ -30,11 +36,34 @@ export const CookieConsent = () => {
     };
   }, [isVisible]);
 
+  const applyConsentUpdate = (granted) => {
+    const state = granted ? 'granted' : 'denied';
+    try {
+      const gtagFn =
+        typeof window.gtag === 'function'
+          ? window.gtag
+          : function () {
+              window.dataLayer = window.dataLayer || [];
+              window.dataLayer.push(arguments);
+            };
+      gtagFn('consent', 'update', {
+        analytics_storage: state,
+        ad_storage: state,
+        ad_user_data: state,
+        ad_personalization: state
+      });
+      if (typeof window.fbq === 'function') {
+        window.fbq('consent', granted ? 'grant' : 'revoke');
+      }
+    } catch (e) { }
+  };
+
   const handleAcceptAll = () => {
     try {
       localStorage.setItem('atpl_cookie_consent', 'accepted_all');
       localStorage.setItem('atpl_cookie_consent_timestamp', new Date().toISOString());
     } catch (e) { }
+    applyConsentUpdate(true);
     setIsVisible(false);
   };
 
@@ -43,12 +72,17 @@ export const CookieConsent = () => {
       localStorage.setItem('atpl_cookie_consent', 'essential_only');
       localStorage.setItem('atpl_cookie_consent_timestamp', new Date().toISOString());
     } catch (e) { }
+    applyConsentUpdate(false);
     setIsVisible(false);
   };
 
   const handleDismiss = () => {
     try {
-      localStorage.setItem('atpl_cookie_consent', 'dismissed');
+      const stored = localStorage.getItem('atpl_cookie_consent');
+      if (stored !== 'accepted_all' && stored !== 'essential_only') {
+        localStorage.setItem('atpl_cookie_consent', 'dismissed');
+        applyConsentUpdate(false);
+      }
     } catch (e) { }
     setIsVisible(false);
   };

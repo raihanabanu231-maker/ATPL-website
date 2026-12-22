@@ -423,6 +423,22 @@ export const Footer = () => {
                 {idx < arr.length - 1 && <span style={{ color: 'rgba(148, 163, 184, 0.35)' }}>·</span>}
               </React.Fragment>
             ))}
+            <span style={{ color: 'rgba(148, 163, 184, 0.35)' }}>·</span>
+            <button
+              type="button"
+              className="atpl-corp-link"
+              onClick={() => window.dispatchEvent(new CustomEvent('atpl:open-cookie-settings'))}
+              style={{
+                background: 'none',
+                border: 'none',
+                padding: 0,
+                cursor: 'pointer',
+                fontSize: '0.8rem',
+                color: '#e2e8f0'
+              }}
+            >
+              Cookie settings
+            </button>
           </div>
         </div>
       </div>
