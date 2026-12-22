@@ -15,6 +15,7 @@ import { Toaster } from 'sonner';
 import { ContentProvider } from './components/editor/ContentContext';
 import { EditBar } from './components/editor/EditBar';
 import { AtplLoadingPage } from './components/shared/AtplLoadingPage';
+import { WhatsAppFloat } from './components/overlays/WhatsAppFloat';
 import { motion, AnimatePresence } from 'framer-motion';
 
 // Code-split interactive modals to keep initial bundle lean
@@ -256,6 +257,7 @@ const MainAppContent = () => {
           <ErrorBoundary title="Cookie Consent">
             <CookieConsent />
           </ErrorBoundary>
+          <WhatsAppFloat />
           {sectionLoading && <AtplLoadingPage fullScreen />}
         </div>
       </ErrorBoundary>
