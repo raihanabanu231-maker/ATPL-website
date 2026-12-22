@@ -305,6 +305,7 @@ async function run() {
 
   // Generate noindex SPA entry shells for /admin and /login so static hosts never 404 them
   const adminShellHtml = baseHtml
+    .replace(/<script>[\s\S]*?GTM-5QM65T27[\s\S]*?<\/script>/i, '')
     .replace(/<title>[\s\S]*?<\/title>/i, '<title>ATPL Admin | Archery Technocrats</title>')
     .replace(/<meta\s+name="robots"\s+content="[^"]*"/i, '<meta name="robots" content="noindex, nofollow"');
   for (const adminRoute of ['admin', 'login']) {
