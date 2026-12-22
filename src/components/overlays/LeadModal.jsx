@@ -230,12 +230,16 @@ export const ProductMultiDropdown = ({
 export const LeadModal = () => {
   const { demoModalOpen, closeDemoModal, demoModalPrefill, addLead, addToast, currentView } = useApp();
 
+  const isPartnerMode =
+    typeof demoModalPrefill === 'object' && demoModalPrefill?.mode === 'partner';
   const isHardwareOnly =
-    (typeof demoModalPrefill === 'object' && demoModalPrefill?.mode === 'hardware') ||
-    (currentView === 'hardware' && demoModalPrefill?.mode !== 'software');
+    !isPartnerMode &&
+    ((typeof demoModalPrefill === 'object' && demoModalPrefill?.mode === 'hardware') ||
+      (currentView === 'hardware' && demoModalPrefill?.mode !== 'software'));
   const isSoftwareOnly =
-    (typeof demoModalPrefill === 'object' && demoModalPrefill?.mode === 'software') ||
-    (currentView === 'software' && demoModalPrefill?.mode !== 'hardware');
+    !isPartnerMode &&
+    ((typeof demoModalPrefill === 'object' && demoModalPrefill?.mode === 'software') ||
+      (currentView === 'software' && demoModalPrefill?.mode !== 'hardware'));
 
   const sourceContext =
     typeof demoModalPrefill === 'string'
@@ -254,6 +258,8 @@ export const LeadModal = () => {
     phone: '',
     product: '',
     customProduct: '',
+    partnerType: 'OEM / Hardware Manufacturer',
+    partnerFocus: 'AIDC & Barcode Scanners',
     location: '',
     requirements: ''
   });
@@ -332,15 +338,18 @@ export const LeadModal = () => {
     setErrorMessage('');
     setIsSubmitting(true);
 
-    const resolvedSolution =
-      formData.product === OTHER_PRODUCT_OPTION
-        ? `Other: ${formData.customProduct.trim()}`
-        : formData.product || 'General Website Enquiry';
+    const resolvedSolution = isPartnerMode
+      ? `${formData.partnerType} — ${formData.partnerFocus}`
+      : formData.product === OTHER_PRODUCT_OPTION
+      ? `Other: ${formData.customProduct.trim()}`
+      : formData.product || 'General Website Enquiry';
 
     const combinedNotes = [
       formData.requirements.trim(),
       formData.location.trim() ? `Location: ${formData.location.trim()}` : '',
-      `Category: ${productGroup === 'software' ? 'Software' : 'Hardware'}`,
+      isPartnerMode
+        ? `Partnership Type: ${formData.partnerType} | Focus: ${formData.partnerFocus}`
+        : `Category: ${productGroup === 'software' ? 'Software' : 'Hardware'}`,
       contextNotes
     ].filter(Boolean).join(' | ');
 
@@ -352,7 +361,9 @@ export const LeadModal = () => {
       solution: resolvedSolution,
       notes: combinedNotes,
       priority: 'High',
-      source: isHardwareOnly
+      source: isPartnerMode
+        ? 'Partner Request Form'
+        : isHardwareOnly
         ? 'Hardware Enquiry'
         : isSoftwareOnly
         ? 'Software Enquiry'
@@ -365,7 +376,7 @@ export const LeadModal = () => {
         company: cleanCompany,
         email: cleanEmail,
         phoneNumber: cleanPhone,
-        ourProducts: productGroup === 'software' ? 'Software' : 'Hardware',
+        ourProducts: isPartnerMode ? 'Partner Request' : productGroup === 'software' ? 'Software' : 'Hardware',
         product: resolvedSolution,
         cityLocation: formData.location.trim(),
         message: formData.requirements.trim()
@@ -382,6 +393,8 @@ export const LeadModal = () => {
         phone: '',
         product: isSoftwareOnly ? SOFTWARE_PRODUCTS[0] : isHardwareOnly ? HARDWARE_PRODUCTS[0] : '',
         customProduct: '',
+        partnerType: 'OEM / Hardware Manufacturer',
+        partnerFocus: 'AIDC & Barcode Scanners',
         location: '',
         requirements: ''
       });
@@ -542,7 +555,9 @@ export const LeadModal = () => {
                 letterSpacing: '-0.02em'
               }}
             >
-              {isHardwareOnly
+              {isPartnerMode
+                ? 'Partner Request Form'
+                : isHardwareOnly
                 ? 'Hardware Enquiry'
                 : isSoftwareOnly
                 ? 'Software Enquiry'
@@ -640,7 +655,50 @@ export const LeadModal = () => {
                 </div>
               </div>
 
-              {!isHardwareOnly && !isSoftwareOnly ? (
+              {isPartnerMode ? (
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '0.7rem' }}>
+                  <div>
+                    <label htmlFor="partner-type" style={labelStyle}>
+                      Partnership Type
+                    </label>
+                    <select
+                      id="partner-type"
+                      value={formData.partnerType}
+                      onChange={(e) => setFormData((prev) => ({ ...prev, partnerType: e.target.value }))}
+                      onFocus={onFocus}
+                      onBlur={onBlur}
+                      style={{ ...fieldStyle, cursor: 'pointer', color: '#0f172a' }}
+                    >
+                      <option value="OEM / Hardware Manufacturer">OEM / Hardware Manufacturer</option>
+                      <option value="System Integrator">System Integrator</option>
+                      <option value="Channel / Reseller Partner">Channel / Reseller Partner</option>
+                      <option value="Software / ERP Alliance">Software / ERP Alliance</option>
+                      <option value="Technology / Service Partner">Technology / Service Partner</option>
+                      <option value="Other">Other</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label htmlFor="partner-focus" style={labelStyle}>
+                      Technology Focus Area
+                    </label>
+                    <select
+                      id="partner-focus"
+                      value={formData.partnerFocus}
+                      onChange={(e) => setFormData((prev) => ({ ...prev, partnerFocus: e.target.value }))}
+                      onFocus={onFocus}
+                      onBlur={onBlur}
+                      style={{ ...fieldStyle, cursor: 'pointer', color: '#0f172a' }}
+                    >
+                      <option value="AIDC & Barcode Scanners">AIDC &amp; Barcode Scanners</option>
+                      <option value="Industrial & RFID Printers">Industrial &amp; RFID Printers</option>
+                      <option value="RAIN RFID & Portals">RAIN RFID &amp; Portals</option>
+                      <option value="Machine Vision & Automation">Machine Vision &amp; Automation</option>
+                      <option value="Enterprise Software & WMS">Enterprise Software &amp; WMS</option>
+                      <option value="Other / Multiple">Other / Multiple</option>
+                    </select>
+                  </div>
+                </div>
+              ) : !isHardwareOnly && !isSoftwareOnly ? (
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '0.9rem' }}>
                   <div>
                     <label htmlFor="enquiry-category" style={labelStyle}>
@@ -748,7 +806,7 @@ export const LeadModal = () => {
                 <textarea
                   id="enquiry-requirements"
                   rows={2}
-                  placeholder="Write your message or product requirement..."
+                  placeholder={isPartnerMode ? 'Tell us about your products, territory, or partnership proposal...' : 'Write your message or product requirement...'}
                   value={formData.requirements}
                   onChange={(e) => setFormData({ ...formData, requirements: e.target.value })}
                   onFocus={onFocus}
@@ -778,7 +836,7 @@ export const LeadModal = () => {
                 }}
               >
                 <Send size={16} />
-                <span>{isSubmitting ? 'Submitting...' : 'Submit Enquiry'}</span>
+                <span>{isSubmitting ? 'Submitting...' : isPartnerMode ? 'Submit Partner Request' : 'Submit Enquiry'}</span>
               </button>
             </form>
           </div>

@@ -25,8 +25,8 @@ export const AtplLogo = ({
           ...(lightText
             ? {
                 backgroundColor: '#ffffff',
-                padding: '6px 12px',
-                borderRadius: '10px',
+                padding: '10px 18px',
+                borderRadius: '12px',
                 boxShadow: '0 2px 10px rgba(0, 0, 0, 0.25)'
               }
             : {})
