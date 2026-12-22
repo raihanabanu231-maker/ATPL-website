@@ -43,8 +43,20 @@ const AdminLayout = lazy(() => ROUTE_LOADERS.admin().then(m => ({ default: m.Adm
 const ViewLoadingFallback = () => <AtplLoadingPage fullScreen />;
 
 const MainAppContent = () => {
-  const { currentView, setCurrentView, authSession } = useApp();
+  const { currentView, setCurrentView, authSession, currentInsightSlug, currentSoftwareSlug } = useApp();
   const [searchOpen, setSearchOpen] = useState(false);
+  const [sectionLoading, setSectionLoading] = useState(false);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return undefined;
+    if (currentView === 'admin' || currentView === 'login') {
+      setSectionLoading(false);
+      return undefined;
+    }
+    setSectionLoading(true);
+    const timer = setTimeout(() => setSectionLoading(false), 10000);
+    return () => clearTimeout(timer);
+  }, [currentView, currentInsightSlug, currentSoftwareSlug]);
 
   // Scroll smoothly to deep-linked hardware section anchors without mutating browser history on popstate
   useEffect(() => {
@@ -244,6 +256,7 @@ const MainAppContent = () => {
           <ErrorBoundary title="Cookie Consent">
             <CookieConsent />
           </ErrorBoundary>
+          {sectionLoading && <AtplLoadingPage fullScreen />}
         </div>
       </ErrorBoundary>
     </SmoothScrollProvider>
