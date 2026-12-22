@@ -1393,28 +1393,6 @@ export const AboutView = () => {
                     }}
                   />
                 </div>
-                <span
-                  style={{
-                    position: 'absolute',
-                    left: '1.65rem',
-                    bottom: '1.65rem',
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '0.45rem',
-                    padding: '0.42rem 0.9rem',
-                    borderRadius: '999px',
-                    background: 'rgba(6, 19, 34, 0.86)',
-                    backdropFilter: 'blur(8px)',
-                    color: '#ffffff',
-                    fontSize: '0.78rem',
-                    fontWeight: 700,
-                    border: '1px solid rgba(41, 166, 232, 0.45)',
-                    zIndex: 2
-                  }}
-                >
-                  <span style={{ width: '7px', height: '7px', borderRadius: '50%', backgroundColor: ATPL_THEME.coral }} />
-                  Est. {ATPL_STATS.years.foundedYear} • Chennai
-                </span>
               </div>
 
               <div>
