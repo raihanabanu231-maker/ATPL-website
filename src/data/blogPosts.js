@@ -25,9 +25,9 @@ export const BLOG_POSTS = [
     updatedAt: '2026-12-22T00:00:00.000Z',
     readingTime: '6 min read',
     status: 'published',
-    seoTitle: 'RFID Technology in Manufacturing | Industrial AIDC Solutions',
+    seoTitle: 'RFID Technology in Manufacturing | ATPL Blog',
     seoDescription:
-      'Discover how RFID technology, industrial RFID readers and AIDC solutions improve manufacturing traceability, asset tracking and real-time inventory visibility.',
+      'How RFID tags, industrial readers and AIDC software support manufacturing asset tracking, WIP monitoring and product traceability.',
     keywords:
       'RFID Technology, Industrial RFID Solutions, AIDC Solutions, RFID Readers, RFID Tags, RFID Asset Tracking, Product Traceability',
     ctaHeading: 'Looking to implement RFID or AIDC solutions in your manufacturing facility?',
@@ -124,9 +124,9 @@ export const BLOG_POSTS = [
     updatedAt: '2026-12-22T00:00:00.000Z',
     readingTime: '7 min read',
     status: 'published',
-    seoTitle: 'Warehouse Management System | WMS Software & Automation',
+    seoTitle: 'WMS: Barcode & RFID Inventory Automation | ATPL',
     seoDescription:
-      'Learn how warehouse management systems, barcode scanning and RFID technology improve inventory accuracy, warehouse automation and supply chain operations.',
+      'How warehouse management systems, barcode scanning and RFID technology support receiving, putaway, picking, packing and dispatch.',
     keywords:
       'Warehouse Management System, WMS Software, Warehouse Automation, Inventory Management System, Barcode Scanning, RFID Inventory Tracking, Supply Chain Management',
     ctaHeading: 'Looking to improve your warehouse operations?',
@@ -215,9 +215,9 @@ export const BLOG_POSTS = [
     updatedAt: '2026-12-22T00:00:00.000Z',
     readingTime: '6 min read',
     status: 'published',
-    seoTitle: 'Industrial Machine Vision Systems | Automated Quality Inspection',
+    seoTitle: 'Industrial Machine Vision Inspection | ATPL Blog',
     seoDescription:
-      'Explore industrial machine vision systems, AI-powered inspection and automated defect detection for manufacturing quality control and industrial automation.',
+      'How industrial cameras, image processing and AI-based analysis support automated inspection, defect detection and quality control.',
     keywords:
       'Industrial Machine Vision Systems, Machine Vision Inspection, Industrial Automation, Barcode Verification, Vision Inspection Systems, AI-Powered Quality Inspection, Manufacturing Automation',
     ctaHeading: 'Planning to implement machine vision or automated quality inspection?',

@@ -3,12 +3,14 @@
  * Can be customized and persisted via the Admin SEO & Keywords Manager.
  */
 
+import { SITE_BASE_URL, DEFAULT_OG_IMAGE } from '../config/siteConfig';
+
 export const INITIAL_SEO_DATA = {
   global: {
     siteName: 'Archery Technocrats Private Limited (ATPL Group)',
     titleSuffix: ' | Archery Technocrats',
-    baseUrl: 'https://atplgroup.com',
-    defaultOgImage: 'https://atplgroup.com/og-image.png',
+    baseUrl: SITE_BASE_URL,
+    defaultOgImage: DEFAULT_OG_IMAGE,
     googleVerificationCode: 'google-site-verification-atpl-india',
     bingVerificationCode: '',
     twitterHandle: '@ATPLGroup',
@@ -29,8 +31,8 @@ export const INITIAL_SEO_DATA = {
       id: 'home',
       name: 'Homepage',
       route: '/',
-      title: 'Archery Technocrats | Factory Automation & RFID Systems',
-      description: 'Archery Technocrats engineers smart factory automation, RFID tracking systems, warehouse management software (WMS), and enterprise AIDC hardware across India.',
+      title: 'Archery Technocrats | AIDC, RFID & Automation',
+      description: 'Integrated AIDC hardware, barcode scanners, RFID systems, industrial printers, automation and enterprise software from Archery Technocrats.',
       keywords: [
         'Archery Technocrats',
         'ATPL Group',
@@ -54,8 +56,8 @@ export const INITIAL_SEO_DATA = {
       id: 'software',
       name: 'Software Suite',
       route: '/software',
-      title: 'Enterprise Software Suite | PerfectEdge MDM & Perfect Labeler | ATPL',
-      description: 'Discover ATPL software solutions: PerfectEdge MDM (Mobile Device Fleet Management & Kiosk Lockdown), Perfect Labeler (AI Cloud Barcode Printing), Perfect Flow 360 CRM, and Archery WMS.',
+      title: 'Enterprise & Shopfloor Software | Archery Technocrats',
+      description: 'Explore ATPL software: PerfectEdge MDM, Perfect Labeler, PerfectFlow360, Perfect Warehouse, Perfect Trace, Perfect PMS, Audit, Verifier and Vision.',
       keywords: [
         'PerfectEdge MDM',
         'Perfect Labeler',
@@ -81,8 +83,8 @@ export const INITIAL_SEO_DATA = {
       id: 'hardware',
       name: 'Hardware & AIDC Devices',
       route: '/hardware',
-      title: 'Enterprise AIDC & RFID Hardware | Scanners, Printers & Terminals | ATPL',
-      description: 'Authorized distributor of industrial barcode scanners, RFID readers, Zebra & Honeywell thermal printers, mobile computers, and automatic print & apply labelers.',
+      title: 'AIDC, Barcode & RFID Hardware | Archery Technocrats',
+      description: 'Barcode scanners, industrial and RFID printers, mobile computers, rugged tablets, laser marking and machine vision hardware from ATPL.',
       keywords: [
         'Zebra Barcode Printers',
         'Honeywell Industrial Scanners',
@@ -125,8 +127,8 @@ export const INITIAL_SEO_DATA = {
       id: 'partners',
       name: 'Technology Partners',
       route: '/partners',
-      title: 'Global Technology Partners & Alliances | Zebra, Honeywell, Datalogic | ATPL',
-      description: 'Certified Premier Partner of Zebra Technologies, Honeywell Safety & Productivity Solutions, Datalogic, Cognex Machine Vision, and Impinj RFID.',
+      title: 'Technology Partners & OEM Alliances | ATPL',
+      description: 'Global OEM and technology partnerships for AIDC, barcode scanning, RFID, industrial printing and automation solutions.',
       keywords: [
         'Zebra Premier Solution Partner',
         'Honeywell Authorized Partner',
@@ -231,8 +233,8 @@ export const INITIAL_SEO_DATA = {
       id: 'about',
       name: 'About Company',
       route: '/about',
-      title: 'About Archery Technocrats | Pioneers in Industrial Automation & AIDC',
-      description: 'Founded with a mission to target perfection, Archery Technocrats Private Limited delivers world-class industrial automation, IoT tracking, and enterprise software.',
+      title: 'About Archery Technocrats | AIDC & Automation',
+      description: 'Chennai-based provider of AIDC hardware, barcode and RFID systems, industrial automation and enterprise software, with branches in Hosur and Madurai.',
       keywords: [
         'About Archery Technocrats',
         'ATPL History',
@@ -251,8 +253,8 @@ export const INITIAL_SEO_DATA = {
       id: 'contact',
       name: 'Contact & Inquiries',
       route: '/contact',
-      title: 'Contact ATPL Group | Request a Demo & Engineering Consultation',
-      description: 'Get in touch with ATPL industrial automation specialists. Request an on-site demonstration, system quotation, or 24/7 technical support.',
+      title: 'Contact Archery Technocrats | Chennai & Branches',
+      description: 'Contact Archery Technocrats for AIDC hardware, RFID systems, barcode printers or enterprise software across Chennai, Hosur and Madurai.',
       keywords: [
         'Contact Archery Technocrats',
         'Factory Automation Inquiry',
@@ -272,8 +274,8 @@ export const INITIAL_SEO_DATA = {
       id: 'privacy',
       name: 'Privacy Policy',
       route: '/privacy',
-      title: 'Privacy Policy | Archery Technocrats Private Limited',
-      description: 'Learn how Archery Technocrats collects, protects, and handles personal data and enterprise information in compliance with data privacy laws.',
+      title: 'Privacy Policy | Archery Technocrats',
+      description: 'How Archery Technocrats Private Limited collects, uses and protects personal information on our website, software and services.',
       keywords: [
         'ATPL Privacy Policy',
         'Data Protection Policy',
@@ -291,8 +293,8 @@ export const INITIAL_SEO_DATA = {
       id: 'terms',
       name: 'Terms of Service',
       route: '/terms',
-      title: 'Terms of Service & SLA Conditions | ATPL Group',
-      description: 'Terms and conditions governing the use of ATPL Group websites, enterprise software licenses, hardware support services, and system integration agreements.',
+      title: 'Terms & Conditions | Archery Technocrats',
+      description: 'Terms and conditions for using the Archery Technocrats Private Limited website, software and hardware support services.',
       keywords: [
         'Terms of Service',
         'Software License Terms',

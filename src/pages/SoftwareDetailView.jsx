@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { ArrowLeft, ArrowRight, CheckCircle2, ExternalLink, FileText, PlayCircle } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { SOFTWARE_CATALOG, getSoftwareBySlug } from '../data/softwareCatalog';
+import { SITE_BASE_URL } from '../config/siteConfig';
 
 export const SoftwareDetailView = () => {
   const { currentSoftwareSlug, navigateToSoftware, setCurrentView, openDemoModal } = useApp();
@@ -13,7 +14,7 @@ export const SoftwareDetailView = () => {
     const descEl = document.querySelector('meta[name="description"]');
     if (descEl) descEl.setAttribute('content', software.metaDescription);
     const canonicalEl = document.querySelector('link[rel="canonical"]');
-    if (canonicalEl) canonicalEl.setAttribute('href', `https://atplgroup.com/software/${software.slug}`);
+    if (canonicalEl) canonicalEl.setAttribute('href', `${SITE_BASE_URL}/software/${software.slug}`);
   }, [software]);
 
   const otherSuites = SOFTWARE_CATALOG.filter((item) => item.id !== software.id);

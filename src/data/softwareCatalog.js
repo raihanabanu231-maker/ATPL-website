@@ -15,8 +15,8 @@ export const SOFTWARE_CATALOG = [
     portalUrl: 'https://perfectedgemdm.atplgroup.org/',
     brochureUrl: '/assets/images/brochures/brochure_perfectedge_mdm.png',
     videoUrl: null,
-    metaTitle: 'PerfectEdge MDM | Mobile Device Management Software | ATPL Group',
-    metaDescription: 'PerfectEdge MDM helps businesses centrally manage rugged Android scanners, tablets and mobile computers across plants, warehouses and field locations.',
+    metaTitle: 'PerfectEdge MDM | Android Device Management | ATPL',
+    metaDescription: 'Manage rugged Android scanners, tablets and mobile computers centrally with kiosk lockdown, app controls and device telemetry.',
     paragraphs: [
       'PerfectEdge MDM helps businesses centrally manage rugged Android scanners, tablets and mobile computers across plants, warehouses and field locations through a web-based console.',
       'IT teams can configure device policies, control application access and monitor device status from one place.'
@@ -56,8 +56,8 @@ export const SOFTWARE_CATALOG = [
     portalUrl: 'https://perfectlabeler.atplgroup.org/',
     brochureUrl: '/assets/images/brochures/brochure_perfect_labeler.png',
     videoUrl: null,
-    metaTitle: 'Perfect Labeler | Barcode Label Design & Printing Software | ATPL Group',
-    metaDescription: 'Perfect Labeler is a cloud-based barcode labeling application that helps teams design, manage and print industrial labels across multiple branches.',
+    metaTitle: 'Perfect Labeler | Cloud Barcode Labeling | ATPL',
+    metaDescription: 'Cloud-based barcode labeling application to design, manage and batch-print industrial labels from Excel, PDFs and reusable templates.',
     paragraphs: [
       'Perfect Labeler is a cloud-based barcode labeling application that helps teams design, manage and print industrial labels across multiple branches.',
       'It supports reusable templates and variable data workflows, helping reduce repetitive label preparation and printing tasks.'
@@ -87,8 +87,8 @@ export const SOFTWARE_CATALOG = [
     portalUrl: 'https://perfectflow360.atplgroup.org',
     brochureUrl: '/assets/images/brochures/brochure_perfect_flow_360.png',
     videoUrl: null,
-    metaTitle: 'PerfectFlow360 | Business Management, CRM & ERP Software | ATPL Group',
-    metaDescription: 'PerfectFlow360 is an integrated business management platform connecting customer enquiries, quotations, employee attendance, field visits and order follow-ups.',
+    metaTitle: 'PerfectFlow360 | Business Management & CRM | ATPL',
+    metaDescription: 'Integrated business management platform for enquiries, quotations, approvals, employee attendance, field visits and order follow-ups.',
     paragraphs: [
       'PerfectFlow360 is an integrated business management platform that connects customer management, sales coordination and field operations.',
       'It helps teams manage enquiries, customer communication, quotations, employee attendance, field visits and order follow-ups through a centralized workspace.'
@@ -116,8 +116,8 @@ export const SOFTWARE_CATALOG = [
     imageAlt: 'Perfect Warehouse WMS software application',
     brochureUrl: 'https://atplgroup.com/wp-content/uploads/2024/04/Warehouse-Management-System.pdf',
     videoUrl: 'https://www.youtube.com/watch?v=27tgTz-Bclw',
-    metaTitle: 'Perfect Warehouse | Warehouse Management System (WMS) | ATPL Group',
-    metaDescription: 'Perfect Warehouse guides warehouse teams through goods receipt, putaway, FIFO picking and dispatch verification using barcode and RFID-enabled workflows.',
+    metaTitle: 'Perfect Warehouse | WMS & Inventory Software | ATPL',
+    metaDescription: 'Barcode and RFID-enabled warehouse workflows for goods receipt, putaway, FIFO picking, dispatch verification and stock visibility.',
     paragraphs: [
       'Perfect Warehouse guides warehouse teams through goods receipt, putaway, FIFO picking and dispatch verification using barcode and RFID-enabled workflows.',
       'It helps teams maintain more consistent stock movement records and operational visibility across warehouse activities.'
@@ -145,8 +145,8 @@ export const SOFTWARE_CATALOG = [
     imageAlt: 'Perfect Trace manufacturing traceability software',
     brochureUrl: 'https://atplgroup.com/wp-content/uploads/2024/04/Audit-Management-System.pdf',
     videoUrl: 'https://www.youtube.com/watch?v=4urwO-BZy08',
-    metaTitle: 'Perfect Trace | Manufacturing Traceability Software | ATPL Group',
-    metaDescription: 'Perfect Trace is a traceability platform for product and batch tracking across manufacturing, packaging and supply chain stages with serialized identification.',
+    metaTitle: 'Perfect Trace | Item & Batch Traceability | ATPL',
+    metaDescription: 'Track products and batches across manufacturing, packaging and supply chain stages with serialized barcode records and aggregation.',
     paragraphs: [
       'Perfect Trace is a traceability platform for product and batch tracking across manufacturing, packaging and supply chain stages.',
       'It supports serialized identification and parent-child relationships to help teams trace items through defined production and packaging workflows.'
@@ -174,8 +174,8 @@ export const SOFTWARE_CATALOG = [
     imageAlt: 'Perfect PMS production monitoring system dashboard',
     brochureUrl: 'https://atplgroup.com/wp-content/uploads/2024/04/Production-Monitoring-System.pdf',
     videoUrl: 'https://www.youtube.com/watch?v=27tgTz-Bclw',
-    metaTitle: 'Perfect PMS | Production Monitoring System (MES & OEE) | ATPL Group',
-    metaDescription: 'Perfect PMS connects with supported shopfloor PLCs, stack lights and inline sensors to capture machine and production signals and monitor OEE.',
+    metaTitle: 'Perfect PMS | Production Monitoring System | ATPL',
+    metaDescription: 'Connect shopfloor PLCs, stack lights and sensors to monitor machine activity, cycle counts, rejection reasons and OEE performance.',
     paragraphs: [
       'Perfect PMS connects with supported shopfloor PLCs, stack lights and inline sensors to capture machine and production signals.',
       'It helps teams monitor machine utilization, cycle counts, rejection reasons and production interruptions through operational dashboards.'
@@ -203,8 +203,8 @@ export const SOFTWARE_CATALOG = [
     imageAlt: 'Perfect Audit ISO audit software',
     brochureUrl: 'https://atplgroup.com/wp-content/uploads/2024/04/Audit-Management-System.pdf',
     videoUrl: 'https://www.youtube.com/watch?v=4urwO-BZy08',
-    metaTitle: 'Perfect Audit | ISO Audit & Compliance Software | ATPL Group',
-    metaDescription: 'Perfect Audit helps organizations replace paper-based factory checklists with structured digital inspection and audit workflows for ISO 9001, IATF 16949, EHS and 5S.',
+    metaTitle: 'Perfect Audit | Digital Inspection & ISO Audit | ATPL',
+    metaDescription: 'Digitize factory inspection checklists, record audit evidence and assign corrective actions for ISO 9001, IATF 16949, EHS and 5S audits.',
     paragraphs: [
       'Perfect Audit helps organizations replace paper-based factory checklists with structured digital inspection and audit workflows.',
       'Teams can record findings, attach evidence, assign corrective actions and maintain audit-ready records for supported quality and compliance processes.'
@@ -232,8 +232,8 @@ export const SOFTWARE_CATALOG = [
     imageAlt: 'Perfect Verifier barcode and component verification software',
     brochureUrl: 'https://atplgroup.com/wp-content/uploads/2024/04/Quality-Verifier.pdf',
     videoUrl: null,
-    metaTitle: 'Perfect Verifier | Barcode & Component Verification | ATPL Group',
-    metaDescription: 'Perfect Verifier supports inline verification at assembly and packing stations by checking scanned barcodes and components against active work orders and BOMs.',
+    metaTitle: 'Perfect Verifier | Barcode & BOM Verification | ATPL',
+    metaDescription: 'Inline verification at assembly and packing stations comparing scanned barcodes and components against active work orders and BOMs.',
     paragraphs: [
       'Perfect Verifier supports inline verification at assembly and packing stations by checking scanned barcodes and components against active work orders and bills of materials.',
       'It helps identify mismatches before products move to the next process stage.'
@@ -261,8 +261,8 @@ export const SOFTWARE_CATALOG = [
     imageAlt: 'ATPL Computer Vision System machine vision inspection',
     brochureUrl: 'https://atplgroup.com/wp-content/uploads/2024/04/Vision-System.pdf',
     videoUrl: 'https://www.youtube.com/watch?v=27tgTz-Bclw',
-    metaTitle: 'Computer Vision System | Machine Vision Inspection | ATPL Group',
-    metaDescription: 'The ATPL Computer Vision System uses machine vision and AI/ML-based image analysis to capture engraved characters and inspect product surfaces.',
+    metaTitle: 'Computer Vision System | Automated Inspection | ATPL',
+    metaDescription: 'AI and machine vision system to capture engraved characters, verify identification and inspect product surfaces for defects.',
     paragraphs: [
       'The ATPL Computer Vision System uses machine vision and AI/ML-based image analysis to capture engraved characters and inspect product surfaces.',
       'It supports identification and quality inspection workflows for applicable metal and plastic components.'

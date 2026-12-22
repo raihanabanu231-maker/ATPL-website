@@ -3,31 +3,32 @@ import path from 'path';
 import { pathToFileURL } from 'url';
 import { SOFTWARE_CATALOG } from '../src/data/softwareCatalog.js';
 import { BLOG_POSTS } from '../src/data/blogPosts.js';
+import { SITE_BASE_URL } from '../src/config/siteConfig.js';
 
-const BASE_URL = 'https://atplgroup.com';
+const BASE_URL = SITE_BASE_URL;
 
 const ROUTE_META = {
   software: {
-    title: 'Industrial & Enterprise Software Solutions | Archery Technocrats',
-    description: 'Explore ATPL software for CRM and ERP, Android mobile device management, barcode label printing, warehouse management, product traceability, production monitoring and quality inspection.',
+    title: 'Enterprise & Shopfloor Software | Archery Technocrats',
+    description: 'Explore ATPL software: PerfectEdge MDM, Perfect Labeler, PerfectFlow360, Perfect Warehouse, Perfect Trace, Perfect PMS, Audit, Verifier and Vision.',
     keywords: 'Enterprise Software Solutions, Business Management Software, CRM Software, ERP Software, Mobile Device Management Software, Barcode Label Printing Software, Warehouse Management System, Machine Vision Systems, Manufacturing Traceability Software',
     h1: 'Enterprise Software for Smarter Shopfloor & Business Operations'
   },
   hardware: {
-    title: 'Industrial AIDC Hardware, Barcode & RFID Solutions | Archery Technocrats',
-    description: 'Explore industrial AIDC hardware from Archery Technocrats, including barcode scanners, industrial printers, RFID readers and tags, rugged mobile computers, laser marking and machine vision solutions.',
+    title: 'AIDC, Barcode & RFID Hardware | Archery Technocrats',
+    description: 'Barcode scanners, industrial and RFID printers, mobile computers, rugged tablets, laser marking and machine vision hardware from ATPL.',
     keywords: 'AIDC Hardware, Industrial Barcode Scanner, Handheld Barcode Scanner, Barcode Printer, Industrial Barcode Printer, RFID Reader, RFID Tags, RFID Labels, Rugged Mobile Computer, Industrial Tablet, Laser Marking Machine, Machine Vision Scanner',
     h1: 'Enterprise AIDC, Barcode & RFID Hardware Solutions'
   },
   partners: {
-    title: 'Technology Partners & Industrial Automation Solutions | Archery Technocrats',
-    description: "Explore Archery Technocrats' global OEM and technology partnerships for AIDC, barcode, RFID, industrial printing and automation solutions.",
+    title: 'Technology Partners & OEM Alliances | ATPL',
+    description: 'Global OEM and technology partnerships for AIDC, barcode scanning, RFID, industrial printing and automation solutions.',
     keywords: 'Industrial Automation Solutions, AIDC Solutions, RFID Solutions, Industrial Automation Equipment, Automation Suppliers, Industrial Technology Partners, Industrial Hardware Partners, Barcode Technology, OEM Technology Partners',
     h1: 'Industrial Technology Partners for AIDC, Automation & Enterprise Solutions'
   },
   blog: {
-    title: 'Industrial Technology Insights & Industry Updates | Archery Technocrats Blog',
-    description: 'Explore the latest insights, innovations and industry developments in industrial automation, AIDC, barcode and RFID technology, warehouse management, machine vision and enterprise software.',
+    title: 'Industrial Automation & AIDC Blog | ATPL',
+    description: 'Articles and updates on industrial automation, AIDC, barcode and RFID technology, warehouse management, machine vision and software.',
     keywords: 'Industrial Automation Blog, AIDC Solutions, RFID Technology, Warehouse Management System, Machine Vision Inspection, Archery Technocrats',
     h1: 'Industrial Technology Insights & Industry Updates'
   },
@@ -43,26 +44,26 @@ const ROUTE_META = {
     ])
   ),
   about: {
-    title: 'About Archery Technocrats | Industrial AIDC & Automation Solutions',
-    description: 'Learn about Archery Technocrats, an industrial technology solutions provider delivering AIDC hardware, barcode and RFID systems, industrial automation and enterprise software.',
+    title: 'About Archery Technocrats | AIDC & Automation',
+    description: 'Chennai-based provider of AIDC hardware, barcode and RFID systems, industrial automation and enterprise software, with branches in Hosur and Madurai.',
     keywords: 'Archery Technocrats, AIDC solutions provider, industrial automation solutions, RFID solutions, barcode solutions, industrial hardware solutions, enterprise software solutions',
     h1: 'About Archery Technocrats'
   },
   contact: {
-    title: 'Contact ATPL Group | Chennai, Hosur & Madurai Engineering Hubs',
-    description: 'Send an enquiry to Archery Technocrats for barcode printers, RFID portals, WMS software, or AMC support across Chennai, Hosur, and Madurai.',
+    title: 'Contact Archery Technocrats | Chennai & Branches',
+    description: 'Contact Archery Technocrats for AIDC hardware, RFID systems, barcode printers or enterprise software across Chennai, Hosur and Madurai.',
     keywords: 'Contact Archery Technocrats, ATPL Chennai Office, ATPL Hosur Branch, ATPL Madurai Branch',
     h1: 'Contact Archery Technocrats'
   },
   privacy: {
-    title: 'Privacy Policy | ATPL Group',
-    description: 'How Archery Technocrats Private Limited collects, uses and protects personal information on atplgroup.com.',
+    title: 'Privacy Policy | Archery Technocrats',
+    description: 'How Archery Technocrats Private Limited collects, uses and protects personal information on our website, software and services.',
     keywords: 'ATPL Privacy Policy, DPDP Act 2023',
     h1: 'Privacy Policy'
   },
   terms: {
-    title: 'Terms & Conditions | ATPL Group',
-    description: 'Terms for using atplgroup.com, the website of Archery Technocrats Private Limited.',
+    title: 'Terms & Conditions | Archery Technocrats',
+    description: 'Terms and conditions for using the Archery Technocrats Private Limited website, software and hardware support services.',
     keywords: 'ATPL Terms & Conditions, Terms of Service',
     h1: 'Terms & Conditions'
   },

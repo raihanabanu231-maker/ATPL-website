@@ -3,6 +3,8 @@
  * Supports OpenGraph, Twitter Cards, Canonical URLs, Robots, and Keywords
  */
 
+import { SITE_BASE_URL, DEFAULT_OG_IMAGE } from '../config/siteConfig';
+
 const setMetaTag = (selector, attributeName, attributeValue, content) => {
   if (typeof document === 'undefined') return;
   let element = document.head.querySelector(selector);
@@ -50,13 +52,13 @@ export const applyPageSEO = (pageKey, seoData) => {
   setMetaTag('meta[name="robots"]', 'name', 'robots', currentPage.robots || 'index, follow');
 
   // Canonical URL
-  const canonicalUrl = currentPage.canonical || `${globalConfig.baseUrl || 'https://atplgroup.com'}${currentPage.route || '/'}`;
+  const canonicalUrl = currentPage.canonical || `${globalConfig.baseUrl || SITE_BASE_URL}${currentPage.route || '/'}`;
   setLinkTag('canonical', canonicalUrl);
 
   // Open Graph
   const ogTitle = currentPage.ogTitle || siteTitle;
   const ogDescription = currentPage.ogDescription || currentPage.description || '';
-  const ogImage = currentPage.ogImage || globalConfig.defaultOgImage || 'https://atplgroup.com/og-image.png';
+  const ogImage = currentPage.ogImage || globalConfig.defaultOgImage || DEFAULT_OG_IMAGE;
 
   setMetaTag('meta[property="og:title"]', 'property', 'og:title', ogTitle);
   setMetaTag('meta[property="og:description"]', 'property', 'og:description', ogDescription);
@@ -83,8 +85,8 @@ export const applyArticleSEO = (post) => {
 
   const fullTitle = `${post.seoTitle || post.title} | ATPL Insights`;
   const description = post.seoDescription || post.excerpt || '';
-  const canonicalUrl = `https://atplgroup.com/insights/${post.slug}`;
-  const ogImage = post.ogImage || post.coverImage || 'https://atplgroup.com/og-image.png';
+  const canonicalUrl = `${SITE_BASE_URL}/insights/${post.slug}`;
+  const ogImage = post.ogImage || post.coverImage || DEFAULT_OG_IMAGE;
 
   document.title = fullTitle;
 
