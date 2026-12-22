@@ -86,6 +86,30 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://atplgroup.com/blog</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://atplgroup.com/blog/rfid-technology-manufacturing-asset-tracking</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://atplgroup.com/blog/warehouse-management-system-barcode-rfid-automation</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://atplgroup.com/blog/industrial-machine-vision-systems-quality-inspection</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://atplgroup.com/contact</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>

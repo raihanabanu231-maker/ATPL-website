@@ -2,6 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import { pathToFileURL } from 'url';
 import { SOFTWARE_CATALOG } from '../src/data/softwareCatalog.js';
+import { BLOG_POSTS } from '../src/data/blogPosts.js';
 
 const BASE_URL = 'https://atplgroup.com';
 
@@ -25,11 +26,22 @@ const ROUTE_META = {
     h1: 'Industrial Technology Partners for AIDC, Automation & Enterprise Solutions'
   },
   blog: {
-    title: 'Our Blog | Archery Technocrats',
-    description: 'Company updates, new products, and tips on barcode, RFID, and industrial automation from Archery Technocrats.',
-    keywords: 'ATPL Blog, Barcode RFID Articles, Industrial Automation Insights, Archery Technocrats Updates',
-    h1: 'Our Blog'
+    title: 'Industrial Technology Insights & Industry Updates | Archery Technocrats Blog',
+    description: 'Explore the latest insights, innovations and industry developments in industrial automation, AIDC, barcode and RFID technology, warehouse management, machine vision and enterprise software.',
+    keywords: 'Industrial Automation Blog, AIDC Solutions, RFID Technology, Warehouse Management System, Machine Vision Inspection, Archery Technocrats',
+    h1: 'Industrial Technology Insights & Industry Updates'
   },
+  ...Object.fromEntries(
+    BLOG_POSTS.map((post) => [
+      `blog/${post.slug}`,
+      {
+        title: post.seoTitle,
+        description: post.seoDescription,
+        keywords: post.keywords,
+        h1: post.title
+      }
+    ])
+  ),
   about: {
     title: 'About Archery Technocrats | Industrial AIDC & Automation Solutions',
     description: 'Learn about Archery Technocrats, an industrial technology solutions provider delivering AIDC hardware, barcode and RFID systems, industrial automation and enterprise software.',
@@ -80,6 +92,7 @@ const buildNoscriptNav = () => `
   <a href="/hardware">Hardware</a> |
   <a href="/software">Software</a> |
   <a href="/partners">Partners</a> |
+  <a href="/blog">Blog</a> |
   <a href="/about">About Us</a> |
   <a href="/contact">Contact Us</a>
 </nav>`;
@@ -258,6 +271,52 @@ const injectRouteSeo = (baseHtml, routeKey, renderedHtml) => {
         }
       };
       out = out.replace(/<\/head>/i, `<script type="application/ld+json">${JSON.stringify(appSchema)}</script></head>`);
+    }
+  }
+  if (routeKey.startsWith('blog/')) {
+    const blogSlug = routeKey.replace(/^blog\//, '');
+    const post = BLOG_POSTS.find((item) => item.slug === blogSlug);
+    if (post) {
+      const articleSchema = {
+        '@context': 'https://schema.org',
+        '@type': 'Article',
+        headline: post.title,
+        description: post.seoDescription,
+        image: [`${BASE_URL}${post.coverImage}`],
+        datePublished: post.publishedAt,
+        dateModified: post.updatedAt || post.publishedAt,
+        author: {
+          '@type': 'Organization',
+          name: post.author?.name || 'Archery Technocrats Editorial Team',
+          url: `${BASE_URL}/`
+        },
+        publisher: {
+          '@type': 'Organization',
+          name: 'Archery Technocrats Private Limited',
+          url: `${BASE_URL}/`,
+          logo: {
+            '@type': 'ImageObject',
+            url: `${BASE_URL}/og-image.png`
+          }
+        },
+        mainEntityOfPage: {
+          '@type': 'WebPage',
+          '@id': `${BASE_URL}/blog/${post.slug}`
+        }
+      };
+      const breadcrumbSchema = {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${BASE_URL}/` },
+          { '@type': 'ListItem', position: 2, name: 'Blog', item: `${BASE_URL}/blog` },
+          { '@type': 'ListItem', position: 3, name: post.title, item: `${BASE_URL}/blog/${post.slug}` }
+        ]
+      };
+      out = out.replace(
+        /<\/head>/i,
+        `<script type="application/ld+json">${JSON.stringify(articleSchema)}</script><script type="application/ld+json">${JSON.stringify(breadcrumbSchema)}</script></head>`
+      );
     }
   }
   out = injectPrerenderedBody(out, renderedHtml);
