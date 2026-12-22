@@ -1,7 +1,7 @@
 export const BLOG_CATEGORIES = [
   'All',
   'Automotive & EV',
-  'RAIN RFID & Hardware',
+  'RFID & Hardware',
   'Industry 4.0 & Machine Vision',
   'Supply Chain & WMS',
   'Pharma & Compliance'
@@ -12,7 +12,7 @@ export const BLOG_POSTS = [
     id: 'blog-rfid-manufacturing',
     slug: 'rfid-technology-manufacturing-asset-tracking',
     title: 'RFID Technology in Manufacturing: Improving Real-Time Asset Tracking and Product Traceability',
-    category: 'RAIN RFID & Hardware',
+    category: 'RFID & Hardware',
     excerpt:
       'Explore how RFID tags, industrial readers and connected software help manufacturers improve asset tracking, inventory visibility and product traceability.',
     coverImage: '/assets/images/atpl_rfid_portal_showcase.webp',

@@ -1,9 +1,10 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useApp } from '../context/AppContext';
 import { BLOG_CATEGORIES, BLOG_POSTS } from '../data/blogPosts';
+import { SITE_BASE_URL } from '../config/siteConfig';
 import { ArrowLeft, ArrowRight, Calendar, Clock, ChevronRight, PhoneCall } from 'lucide-react';
 
-const SITE_URL = 'https://atplgroup.com';
+const SITE_URL = SITE_BASE_URL;
 
 const formatBlogDate = (iso) => {
   if (!iso) return '';
@@ -61,9 +62,9 @@ export const BlogView = () => {
       });
     } else {
       setPageSeo({
-        title: 'Industrial Technology Insights & Industry Updates | Archery Technocrats Blog',
+        title: 'Industrial Automation & AIDC Blog | ATPL',
         description:
-          'Explore the latest insights, innovations and industry developments in industrial automation, AIDC, barcode and RFID technology, warehouse management, machine vision and enterprise software.',
+          'Articles and updates on industrial automation, AIDC, barcode and RFID technology, warehouse management, machine vision and software.',
         path: '/blog'
       });
     }
