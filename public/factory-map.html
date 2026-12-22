@@ -2899,17 +2899,17 @@
         <div class="panel-ctrl-bar">
           <select id="stationSelect" class="panel-station-select"
             onchange="userClosed=false;stopTour();sel(Number(this.value), false);setPanelOpen(true,true)">
-            <option value="0">01 · Perfect Trace (GS1 Serialization)</option>
-            <option value="1">02 · Perfect Audit (ISO Paperless CAPA)</option>
-            <option value="2">03 · Perfect Store (WMS 4.0 3D Heatmaps)</option>
-            <option value="3">04 · RFID Portals (Fixed UHF Infrastructure)</option>
-            <option value="4">05 · Vision AI (Deep Learning Defect QC)</option>
-            <option value="5">06 · ERP Sync (SAP / Oracle Middleware)</option>
-            <option value="6">07 · Inspection Drones (High-Bay LiDAR)</option>
-            <option value="7">08 · Scanners (Conveyor DPM Imagers)</option>
-            <option value="8">09 · Printers (Perfect Labeler Cloud)</option>
-            <option value="9">10 · Software (Perfect Edge MDM Fleet)</option>
-            <option value="10">11 · PMS (PerfectSolvEdge MES Telemetry)</option>
+            <option value="0">01 · Perfect Trace (Item &amp; Batch Traceability)</option>
+            <option value="1">02 · Perfect Verifier (Barcode &amp; BOM Verification)</option>
+            <option value="2">03 · Perfect Warehouse (WMS &amp; Inventory)</option>
+            <option value="3">04 · RFID Portals (UHF Identification)</option>
+            <option value="4">05 · PerfectFlow360 (CRM &amp; Operations)</option>
+            <option value="5">06 · Computer Vision System (AI Inspection)</option>
+            <option value="6">07 · Perfect Audit (ISO &amp; Digital Checklists)</option>
+            <option value="7">08 · Scanners (Barcode &amp; DPM Capture)</option>
+            <option value="8">09 · Perfect Labeler (Cloud Barcode Labeling)</option>
+            <option value="9">10 · PerfectEdge MDM (Android Device Management)</option>
+            <option value="10">11 · Perfect PMS (Production Monitoring)</option>
           </select>
         </div>
 
@@ -3111,32 +3111,30 @@
     // [name, tag, description, ARCHIE lesson, [specs], x, y, imageFile, clientCaseStudy, diagramType]
     // =====================================================================
     const S = [
-      ["Perfect Trace", "GS1 SUPPLY CHAIN TRACEABILITY", "Assigns verifiable cryptographic identities (Item -> Bundle -> Case -> Pallet) with sub-millisecond line validation, ensuring full DSCSA & DGFT compliance.", "In high-speed regulated manufacturing, product recall risks and counterfeit leakage destroy enterprise value. Perfect Trace tracks units at line speeds up to 450 packs/min.", ["Item -> Bundle -> Case -> Pallet 4-tier aggregation", "Sub-8ms cryptographic QR and DataMatrix verification", "1-Click backward/forward recall genealogy tracking with SAP S/4HANA", "21 CFR Part 11 & GS1 EPCIS compliance"], 716, 483, "trace.webp", { head: "Sub-8ms DPM battery cell tracking slashed pack allocation from 2 hours to 2 minutes", metric: "-98% Allocation Time · 100% AIS-156 Compliance" }, "trace"],
+      ["Perfect Trace", "TRACEABILITY & SUPPLY CHAIN AGGREGATION", "Track products and batches across manufacturing, packaging and supply chain stages with serialized identification and parent-child relationships.", "Perfect Trace supports multi-tier parent-child aggregation across item, carton, shipper and pallet levels with serialized barcode records.", ["Item, carton, shipper and pallet parent-child aggregation", "Serialized barcode records across production & packaging", "Batch genealogy lookup for traceability investigations", "ERP & shopfloor traceability integration"], 716, 483, "trace.webp", { head: "End-to-end item & batch traceability across production and packaging stages", metric: "4-Tier Aggregation · Serialized Traceability" }, "trace"],
 
-      ["ERP Sync", "ATPL MIDDLEWARE · ENTERPRISE INTEGRATION", "Bi-directional middleware connecting IIoT and edge devices with SAP S/4HANA, Oracle Cloud, and Microsoft Dynamics in real-time.", "Many industries struggle to integrate IIoT/edge devices with legacy ERP. ATPL middleware eliminates data silos and updates financial books instantly.", ["Certified SAP S/4HANA & ECC bi-directional IDOC connectors", "Oracle Fusion Cloud & NetSuite REST API adapters", "Sub-50ms deterministic shopfloor data synchronization", "Standard ERP <-> ATPL Middleware <-> Edge Hardware bridge"], 368, 332, "erp_sync.webp", { head: "Syncing 5,000+ IIoT devices and shopfloor PLC telemetry straight to SAP S/4HANA", metric: "3.2M Records / Day · 48ms Sync Latency" }, "middleware"],
+      ["Perfect Verifier", "BARCODE & COMPONENT VERIFICATION", "Inline verification at assembly and packing stations comparing scanned barcodes and components against active work orders and bills of materials.", "Perfect Verifier helps prevent wrong-part and duplicate-serial errors on assembly and packaging lines.", ["Work order and BOM barcode validation", "Wrong-part and duplicate-serial error prevention", "Line-level PASS/FAIL verification logging", "Compatible with handheld & fixed-mount scanners"], 368, 332, "erp_sync.webp", { head: "Inline barcode and component verification against active work orders and BOMs", metric: "Zero Wrong-Part Errors · Real-Time BOM Check" }, "middleware"],
 
-      ["Perfect Warehouse", "PERFECT WAREHOUSE · WMS 4.0", "Industrial warehouse management app that optimizes inventory tracking, 3D bin heatmap slotting, and FIFO/FEFO order fulfillment with real-time ERP sync.", "Zero phantom inventory. Perfect Store continuously builds dynamic 3D heatmaps of racking aisles and optimizes forklift travel paths via AI slotting.", ["Dynamic 3D warehouse bin heatmap & slotting AI", "Automated Pallet & Carton level RFID gate integration", "Native SAP S/4HANA & Oracle Cloud bi-directional sync", "FIFO / FEFO expiry-aware picking route optimization"], 280, 164, "warehouse.webp", { head: "120,000 sq.ft distribution hub with dynamic 3D bin heatmaps and RFID portals", metric: "-65% Dock-to-Stock · +38% Forklift Speed · 99.98% Accuracy" }, "store"],
+      ["Perfect Warehouse", "WAREHOUSE & INVENTORY MANAGEMENT SYSTEM", "Barcode and RFID-enabled warehouse workflows for goods receipt, putaway, FIFO picking, dispatch verification and real-time stock visibility.", "Perfect Warehouse guides store and warehouse teams through scanner-guided inward and outward workflows with bin and putaway mapping.", ["Goods Receipt Note (GRN) & bin putaway mapping", "FIFO picking and dispatch verification", "Inventory ageing, stock movement & dispatch reports", "Barcode and RFID-enabled warehouse workflows"], 280, 164, "warehouse.webp", { head: "Warehouse operations with scanner-guided receiving, putaway, FIFO picking and dispatch", metric: "Real-Time Stock Visibility · FIFO Control" }, "store"],
 
-      ["RFID Portals", "INDUSTRIAL AIDC INFRASTRUCTURE", "Fixed UHF RFID dock-door portals with beam-steered phased antenna arrays, capturing 1,200+ pallet tags in milliseconds without line-of-sight.", "Manual scanning creates shipping bottleneck queues. Multi-directional UHF portals verify inbound and outbound dock shipments instantly.", ["1,400+ tags/second ultra-dense read rate", "Multi-axis circular polarized antenna arrays", "Direct Industrial Ethernet / Modbus TCP connectivity", "Zero forklift stoppage pallet gate verification"], 214, 398, "rfid.webp", { head: "18 dock-door UHF portals reading 1,400+ tags/second with zero forklift stoppage", metric: "1,400+ Tags/Sec · Zero Mismatch · 0.8s Verification" }, "rfid"],
+      ["RFID Portals", "INDUSTRIAL RFID & AIDC HARDWARE", "Fixed UHF RFID readers, antennas and tags supporting automated item identification, pallet tracking and inventory visibility.", "Industrial RFID hardware captures tagged pallets, cartons and assets at dock doors and production checkpoints.", ["Fixed UHF RFID readers, portals and antennas", "On-metal and label RFID tag identification", "Dock-door and conveyor checkpoint tracking", "Integration with warehouse and traceability software"], 214, 398, "rfid.webp", { head: "UHF RFID readers, antennas and tags for automated dock and asset tracking", metric: "Multi-Tag Capture · Real-Time Visibility" }, "rfid"],
 
-      ["PerfectFlow 360", "ENTERPRISE CRM & FIELD OPERATIONS", "Centralized lead management, quotation generation, employee GPS attendance, and live delivery status across multi-branch distribution operations.", "Eliminate disconnected sales spreadsheets. PerfectFlow 360 unifies customer relationship management, digital approvals, and field dispatch tracking in real-time.", ["Complete lead pipeline & instant sales quotation approvals", "Centralized employee attendance, working hours & GPS logs", "Live product dispatch and delivery milestone tracking", "Direct two-way ERP connector with SAP S/4HANA & Oracle Cloud"], 540, 500, "flow360.webp", { head: "Streamlined multi-branch field operations, quotation approvals, and dispatch tracking", metric: "-40% Order-to-Dispatch · 100% Field Visibility" }, "flow360"],
+      ["PerfectFlow360", "BUSINESS MANAGEMENT, CRM & FIELD OPERATIONS", "Integrated business management platform connecting customer enquiries, quotations, approvals, employee attendance, field visits and order follow-ups.", "PerfectFlow360 coordinates sales pipelines, quotation approvals, field team check-ins and dispatch follow-ups in one centralized workspace.", ["Lead & enquiry capture with communication history", "Sales pipeline, quotation and approval workflows", "Employee attendance, working hours & field visit check-ins", "Order delivery tracking and dispatch visibility"], 540, 500, "flow360.webp", { head: "Connected CRM, quotation approvals, field attendance and order follow-up workflows", metric: "Centralized Operations · Live Field Visibility" }, "flow360"],
 
-      ["Vision AI", "PERFECT AI VISION SYSTEM", "AI-powered deep learning vision for automated quality control, defect detection, and surface inspection on castings with real-time PASS/FAIL grading.", "Running edge TensorRT neural inference models on NVIDIA GPUs, classifying microscopic flaws and triggering reject gates in 6.2ms.", ["Sub-8 millisecond edge neural defect classification", "Microscopic surface scratch, porosity, and void detection", "Automated PASS/FAIL defect detection for castings & harnesses", "Zero escape defect rate with automated pneumatic rejection"], 855, 161, "vision_ai.webp", { head: "NVIDIA edge TensorRT vision detecting microscopic casting voids at 6.2ms", metric: "6.2ms Inference · <0.01% False Rejects · Zero Escape" }, "vision"],
+      ["Computer Vision System", "AI & MACHINE VISION INSPECTION", "AI and machine vision system that captures engraved characters and inspects product surfaces for automated quality control and defect detection.", "Computer Vision System supports optical character capture and surface inspection records across manufacturing lines.", ["AI/ML character engraving capture (OCR/OCV)", "Automated surface defect & damage identification", "Inspection image logging and quality records", "Line-level PASS/FAIL inspection support"], 855, 161, "vision_ai.webp", { head: "AI/ML character engraving capture and automated surface defect inspection", metric: "Automated QC · Traceable Inspection Logs" }, "vision"],
 
-      ["Perfect Audit", "SAAS ISO INTERNAL AUDIT MANAGEMENT", "A SaaS-based ISO internal audit management solution that eliminates paperwork, captures timestamped photo evidence, and executes automated CAPA workflows.", "Digital checklists eliminate paper audits, ensuring ISO 9001:2015 & 21 CFR Part 11 compliance with real-time audit readiness across multi-plant operations.", ["100% paperless digital inspection checklists", "Time-stamped photo & video audit trail capture", "Automated CAPA routing & ISO 9001 compliance analytics", "Multi-plant auditor assignment & executive dashboards"], 95, 95, "pms.webp", { head: "Digitized 14 plants with paperless ISO checklists and automated CAPA routing", metric: "-70% Audit Prep Time · 100% Paperless ISO 9001" }, "audit"],
+      ["Perfect Audit", "ISO AUDIT & DIGITAL INSPECTION SOFTWARE", "Digitize factory inspection checklists, record audit evidence and assign corrective actions for ISO 9001, IATF 16949, EHS and 5S audits.", "Perfect Audit replaces paper-based checklists with structured digital inspection workflows and corrective action tracking.", ["Digital inspection checklists for ISO, IATF, EHS & 5S", "Photo and timestamped audit evidence capture", "Corrective action assignment and closure tracking", "Structured audit history and compliance reports"], 95, 95, "pms.webp", { head: "Paperless ISO inspection checklists with photo evidence and corrective action tracking", metric: "Digital Checklists · Structured Audit Trail" }, "audit"],
 
-      ["Inspection Drones", "AI-ENABLED AERIAL STOCK AUDIT (ROADMAP)", "Concept shown in ATPL's 'Perfect Store with AI' vision: autonomous drones navigating indoor GPS-denied aisles to audit 40ft high-bay racks.", "Part of ATPL's innovation roadmap alongside AI/ML and computer vision for automated nighttime warehouse stocktaking.", ["Indoor LiDAR & optical SLAM GPS-denied autonomous flight", "High-resolution 4K barcode & RFID dual scanning sensors", "Reduces high-bay annual stocktaking duration by 80%", "Automated battery dock charging & nocturnal scanning route"], 640, 137, "drones.webp", { head: "Autonomous LiDAR SLAM drones auditing 40ft high-bay racks in -30°C cold bays", metric: "120 Pallets Audited / Min · -80% Stocktaking Time" }, "drones"],
+      ["Scanners", "BARCODE & DPM SCANNING HARDWARE", "Handheld, wireless, fixed-mount and Direct Part Marking (DPM) barcode scanners for manufacturing, warehousing and logistics.", "Industrial 1D/2D and DPM scanners capture printed labels and directly marked codes across shopfloor and conveyor workflows.", ["1D/2D handheld and wireless barcode scanners", "Direct Part Marking (DPM) code reading", "Fixed-mount conveyor vision & barcode scanners", "Rugged industrial enclosures for shopfloor use"], 311, 298, "scanners.webp", { head: "Industrial handheld, wireless, DPM and fixed conveyor barcode scanners", metric: "1D / 2D & DPM · Shopfloor Ready" }, "scanners"],
 
-      ["Scanners", "OPTICAL BARCODE CAPTURE & VERIFICATION", "Decodes low-contrast, curved, dot-peen, and laser-etched 2D codes at conveyor speeds up to 6 meters/sec.", "Automotive engine blocks and aerospace parts use Direct Part Marking (DPM) that standard scanners cannot read. Liquid-lens imagers dynamically adapt focal length.", ["High-speed decoding up to 60 scans/sec on moving conveyors", "Patented DPM algorithms for dot-peen, laser etch, and cast codes", "IP67 sealed industrial cast metal casing with oil resistance", "Honeywell, Zebra & Datalogic OEM integration certified"], 311, 298, "scanners.webp", { head: "Liquid-lens barcode capture on curved tire treads moving at 120 meters/minute", metric: "+50% Dispatch Accuracy · 120 m/min Scanning Speed" }, "scanners"],
+      ["Perfect Labeler", "CLOUD-BASED BARCODE & RFID LABELING", "Cloud-based barcode labeling application to design, manage and batch-print industrial labels from Excel, PDFs and reusable templates.", "Perfect Labeler connects multi-branch teams to industrial label printers with reusable templates, AI prompt assistance and print audit logs.", ["Visual label designer with AI prompt assistance", "Batch printing from Excel, PDFs and manual entry", "Centralized multi-branch template library", "Multi-brand printer connectivity & print audit logs"], 110, 308, "printers.webp", { head: "Cloud barcode and RFID label design and batch printing across branches", metric: "Centralized Templates · Print Audit Logs" }, "labeler"],
 
-      ["Printers", "PERFECT LABELER · CLOUD PRINTING PLATFORM", "Cloud-native label operations platform connecting enterprise data, label workflows, and industrial printers (Zebra, Honeywell, TSC).", "Perfect Labeler helps teams design, connect, automate, print, monitor and trace labels on one platform with Archie AI assistant and instant AI template prompts.", ["Visual WYSIWYG cloud label template designer", "Universal printer connectivity (Zebra ZPL, TSC, Honeywell)", "Multi-tenant cloud SaaS with regulatory revision audit trails", "Batch & N-up high-throughput industrial printing"], 110, 308, "printers.webp", { head: "Unified 200+ industrial Zebra & Honeywell printers with 21 CFR Part 11 audit trails", metric: "200+ Printers Unified · -90% Template Authoring Time" }, "labeler"],
+      ["PerfectEdge MDM", "MOBILE DEVICE MANAGEMENT & KIOSK LOCKDOWN", "Centrally manage rugged Android scanners, tablets and mobile computers with kiosk lockdown, app controls and device telemetry.", "PerfectEdge MDM lets IT teams enroll devices via QR, push group commands, monitor battery health and track device locations from a multi-tenant cloud console.", ["Multi-tenant cloud console & QR-based enrollment", "Kiosk lockdown and application allowlisting", "Device health, battery monitoring & location tracking", "Centralized group device commands & remote support"], 995, 577, "software_lab.webp", { head: "Centralized Android MDM for enterprise POS and rugged handheld fleets", metric: "Multi-Tenant Console · Kiosk Lockdown" }, "mdm"],
 
-      ["Software", "PERFECT EDGE MDM & SAAS PLATFORMS", "Perfect Edge MDM gives centralised control over rugged handhelds, tablets and smartphones: enrolment, policy security, remote support, and analytics.", "As enterprises deploy thousands of frontline devices, IT teams struggle with downtime. Perfect Edge MDM delivers remote screen control, tamper-proof kiosk lockdown, and push-to-talk.", ["Zero-touch remote device enrollment & configuration", "Remote desktop screen takeover for rapid IT resolution", "Built-in Push-to-Talk (PTT) communication for frontline teams", "Real-time device battery, GPS, and security compliance telemetry"], 995, 577, "software_lab.webp", { head: "Centralized remote control and zero-touch enrollment for 5,000+ rugged handhelds", metric: "5,000+ Devices Managed · 85% Faster Remote IT Support" }, "mdm"],
-
-      ["PMS", "PERFECT SOLVEDGE & PRODUCTION MES", "Production monitoring station and in-house Generative AI support platform delivering 24/7 technical troubleshooting and live OEE telemetry.", "Calculates Overall Equipment Effectiveness (OEE) at 10ms intervals, alerting maintenance teams before critical machine failure.", ["Live OEE gauge tracking (Availability, Performance, Quality)", "Automated Pareto root-cause downtime categorization", "Generative AI trained on industrial AIDC hardware & software", "Multilingual 24/7 autonomous support layer"], 1006, 313, "supercomputer.webp", { head: "Real-time OEE tracking at 10ms intervals paired with Archie AI predictive alerts", metric: "+22% OEE Boost · -45% Unplanned Downtime" }, "solvedge"]
+      ["Perfect PMS", "PRODUCTION MONITORING SYSTEM", "Connect shopfloor PLCs, stack lights and sensors to monitor machine activity, cycle counts, rejection reasons and OEE performance.", "Perfect PMS captures real-time shopfloor production signals to track machine utilization, cycle times and rejection Pareto analysis.", ["Shopfloor PLC, stack light and sensor signal capture", "Real-time machine status and cycle count tracking", "Rejection reason logging and downtime visibility", "OEE and shift performance dashboards"], 1006, 313, "supercomputer.webp", { head: "Real-time production monitoring with machine signals, cycle counts and defect tracking", metric: "Live OEE Visibility · Rejection Tracking" }, "solvedge"]
     ];
 
-    const MS = [8, 48, 12, 6, 15, 6.2, 9, 14, 10, 11, 20, 10];
+    const MS = [8, 12, 12, 6, 15, 6.2, 9, 10, 11, 20, 10];
 
     // Preload Project Station Photos
     const ST_IMGS = {};
@@ -4434,35 +4432,43 @@
 `,
 
       products: `
-<h3>FLAGSHIP PRODUCT SUITE (Slides 9–14)</h3>
+<h3>ATPL SOFTWARE SUITE</h3>
 <div class="grid">
   <div class="card">
-    <b>Perfect Trace</b>
-    End-to-end GS1 item-to-pallet serialization & aggregation integrated with SAP S/4HANA.
-  </div>
-  <div class="card">
-    <b>Perfect Store</b>
-    WMS 4.0 warehouse management app with 3D heatmap slotting and RFID dock portals.
-  </div>
-  <div class="card">
-    <b>Perfect Audit</b>
-    SaaS-based ISO internal audit management & paperless CAPA workflows with photo evidence.
-  </div>
-  <div class="card">
-    <b>Perfect AI Vision System</b>
-    Deep learning neural inspection for automated defect detection, porosity & PASS/FAIL grading.
-  </div>
-  <div class="card">
-    <b>Perfect Edge MDM</b>
-    Centralized mobile device management for 5,000+ rugged handhelds, tablets & Push-To-Talk.
+    <b>PerfectEdge MDM</b>
+    Centralized Android device management with QR enrollment, kiosk lockdown and telemetry.
   </div>
   <div class="card">
     <b>Perfect Labeler</b>
-    Cloud-native intelligent labeling platform orchestrating Zebra, TSC & Honeywell printers.
+    Cloud-based barcode and RFID label design and batch printing across branches.
   </div>
   <div class="card">
-    <b>PerfectSolvEdge</b>
-    In-house Generative AI chatbot platform streamlining 24/7 multilingual technical support.
+    <b>PerfectFlow360</b>
+    Business management and CRM connecting enquiries, quotations, attendance and follow-ups.
+  </div>
+  <div class="card">
+    <b>Perfect Warehouse</b>
+    Barcode and RFID-enabled warehouse workflows for receiving, putaway, FIFO picking and dispatch.
+  </div>
+  <div class="card">
+    <b>Perfect Trace</b>
+    End-to-end item and batch traceability across manufacturing, packaging and supply chain stages.
+  </div>
+  <div class="card">
+    <b>Perfect PMS</b>
+    Production monitoring system tracking machine signals, cycle counts, defects and OEE.
+  </div>
+  <div class="card">
+    <b>Perfect Audit</b>
+    Digital inspection checklists and corrective action workflows for ISO and quality audits.
+  </div>
+  <div class="card">
+    <b>Perfect Verifier</b>
+    Inline barcode and component verification against active work orders and BOMs.
+  </div>
+  <div class="card">
+    <b>Computer Vision System</b>
+    AI and machine vision system for engraved character capture and surface defect inspection.
   </div>
 </div>
 
