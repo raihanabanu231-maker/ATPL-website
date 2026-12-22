@@ -1413,7 +1413,7 @@ export const AboutView = () => {
                   }}
                 >
                   <span style={{ width: '7px', height: '7px', borderRadius: '50%', backgroundColor: ATPL_THEME.coral }} />
-                  Est. {ATPL_STATS.years.foundedYear} • Chennai &amp; Hosur
+                  Est. {ATPL_STATS.years.foundedYear} • Chennai
                 </span>
               </div>
 
