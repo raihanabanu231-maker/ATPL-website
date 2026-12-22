@@ -40,7 +40,7 @@ const BlogView = lazy(() => ROUTE_LOADERS.blog().then(m => ({ default: m.BlogVie
 const AdminLogin = lazy(() => ROUTE_LOADERS.login().then(m => ({ default: m.AdminLogin })));
 const AdminLayout = lazy(() => ROUTE_LOADERS.admin().then(m => ({ default: m.AdminLayout })));
 
-const ViewLoadingFallback = () => <AtplLoadingPage />;
+const ViewLoadingFallback = () => <AtplLoadingPage fullScreen />;
 
 const MainAppContent = () => {
   const { currentView, setCurrentView, authSession } = useApp();
