@@ -37,30 +37,28 @@ const COMPARISON_TABS = {
   },
   mdm: {
     id: 'mdm',
-    tabLabel: 'Perfect MDM',
-    pillLabel: 'Perfect MDM',
+    tabLabel: 'Perfect Edge MDM',
+    pillLabel: 'Perfect Edge MDM',
     subtitle: 'Centralized rugged device, scanner, and RFID fleet governance across every shop floor.',
     art: mdmArt,
-    artAlt: 'ATPL Perfect MDM enterprise device management hub',
+    artAlt: 'ATPL Perfect Edge MDM enterprise device management hub',
     atplPoints: [
-      'Zero-Touch Fleet Provisioning',
-      'Live Device Health Telemetry',
-      'Instant Remote Kiosk Lock',
-      'OTA App & Firmware Rollouts',
-      'Unified Android & Scanner Policy',
-      'Shift-Ready Battery Alerts',
-      'Zero On-Prem Server Overhead',
-      'Direct ATPL Support Desk'
+      'Multi-Tenant Cloud Console',
+      'Device Health & Battery Monitoring',
+      'Device Location Tracking',
+      'QR-Based Device Enrollment',
+      'Centralized Group Device Commands',
+      'Built for Enterprise POS & Rugged Handhelds',
+      'Dedicated ATPL Engineering Support'
     ],
     otherPoints: [
-      'Manual USB Device Staging',
-      'Blind Field Hardware Outages',
-      'Unrestricted Personal App Use',
-      'Plant-by-Plant Manual Updates',
-      'Fragmented Vendor Consoles',
-      'Mid-Shift Dead Battery Stops',
-      'Expensive Server Maintenance',
-      'Slow Ticket Escalations'
+      'Complex Device Administration',
+      'Limited Device-Specific Customization',
+      'Manual Device Monitoring',
+      'Individual Device Configuration',
+      'Time-Consuming Fleet Updates',
+      'Generic Device Management Tools',
+      'Standardized Support Workflows'
     ]
   },
   wms: {

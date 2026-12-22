@@ -22,17 +22,16 @@ export const SOFTWARE_COMPARISONS = {
   },
   mdm: {
     id: 'mdm',
-    name: 'Perfect MDM',
+    name: 'Perfect Edge MDM',
     subtitle: 'Centralized fleet lockdown, battery health telemetry, and remote control for shopfloor devices.',
     rows: [
-      { id: 0, atpl: 'Multi-Location Cloud Console', problem: 'Scattered Device Spreadsheets' },
-      { id: 1, atpl: 'Tamper-Proof Kiosk Lockdown', problem: 'Unrestricted Apps & Gaming' },
-      { id: 2, atpl: 'Real-Time Battery Analytics', problem: 'Mid-Shift Dead Battery Halts' },
-      { id: 3, atpl: 'Live Online & GPS Tracking', problem: 'Manual Floor Device Hunts' },
-      { id: 4, atpl: 'Zero-Touch Remote Enroll', problem: 'One-by-One USB Cable Setup' },
-      { id: 5, atpl: 'Group Policy Push in Seconds', problem: 'Slow Plant-by-Plant Updates' },
-      { id: 6, atpl: 'Built for Industrial Handhelds', problem: 'Consumer-Only Phone Tools' },
-      { id: 7, atpl: 'Dedicated ATPL Engineering', problem: 'Generic Helpdesk Scripts' }
+      { id: 0, atpl: 'Multi-Tenant Cloud Console', problem: 'Complex Device Administration' },
+      { id: 1, atpl: 'Device Health & Battery Monitoring', problem: 'Limited Device-Specific Customization' },
+      { id: 2, atpl: 'Device Location Tracking', problem: 'Manual Device Monitoring' },
+      { id: 3, atpl: 'QR-Based Device Enrollment', problem: 'Individual Device Configuration' },
+      { id: 4, atpl: 'Centralized Group Device Commands', problem: 'Time-Consuming Fleet Updates' },
+      { id: 5, atpl: 'Built for Enterprise POS & Rugged Handhelds', problem: 'Generic Device Management Tools' },
+      { id: 6, atpl: 'Dedicated ATPL Engineering Support', problem: 'Standardized Support Workflows' }
     ]
   },
   wms: {
@@ -54,7 +53,7 @@ export const SOFTWARE_COMPARISONS = {
 
 export const PRODUCT_TABS = [
   { id: 'labeler', label: 'Perfect Labeler' },
-  { id: 'mdm', label: 'Perfect MDM' },
+  { id: 'mdm', label: 'Perfect Edge MDM' },
   { id: 'wms', label: 'WMS' }
 ];
 
