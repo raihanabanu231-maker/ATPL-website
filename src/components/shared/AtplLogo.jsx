@@ -12,7 +12,7 @@ export const AtplLogo = ({
   lightText = false,
   onClick = undefined
 }) => {
-  if (showText && !lightText) {
+  if (showText) {
     const imgHeight = Math.max(30, size);
     return (
       <div
@@ -21,13 +21,21 @@ export const AtplLogo = ({
           display: 'inline-flex',
           alignItems: 'center',
           cursor: onClick ? 'pointer' : 'default',
-          userSelect: 'none'
+          userSelect: 'none',
+          ...(lightText
+            ? {
+                backgroundColor: '#ffffff',
+                padding: '6px 12px',
+                borderRadius: '10px',
+                boxShadow: '0 2px 10px rgba(0, 0, 0, 0.25)'
+              }
+            : {})
         }}
         className={className}
       >
         <img
           src="/atpl-official-logo.png"
-          alt="Archery Technocrats — Target Perfection"
+          alt="Archery Technocrats® — Target Perfection"
           className="atpl-navbar-logo-img"
           style={{
             height: `${imgHeight}px`,
@@ -35,8 +43,7 @@ export const AtplLogo = ({
             maxWidth: 'clamp(170px, 44vw, 340px)',
             objectFit: 'contain',
             display: 'block',
-            mixBlendMode: 'multiply',
-            filter: 'brightness(1.04) contrast(1.05)'
+            ...(lightText ? {} : { mixBlendMode: 'multiply', filter: 'brightness(1.04) contrast(1.05)' })
           }}
         />
       </div>
