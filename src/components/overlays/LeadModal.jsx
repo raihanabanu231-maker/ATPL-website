@@ -391,6 +391,9 @@ export const LeadModal = () => {
         event: 'generate_lead',
         form_name: isPartnerMode ? 'partner_request_modal' : 'enquiry_modal'
       });
+      if (typeof window.fbq === 'function') {
+        window.fbq('track', 'Lead');
+      }
       setFormData({
         name: '',
         company: '',

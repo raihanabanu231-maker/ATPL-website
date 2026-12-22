@@ -373,6 +373,9 @@ export const ContactView = () => {
         }
         window.dataLayer = window.dataLayer || [];
         window.dataLayer.push({ event: 'generate_lead', form_name: 'contact_page_enquiry' });
+        if (typeof window.fbq === 'function') {
+          window.fbq('track', 'Lead');
+        }
         setIsOfflineSaved(false);
       }
 
