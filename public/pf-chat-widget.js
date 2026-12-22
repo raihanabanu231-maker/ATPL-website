@@ -552,7 +552,7 @@
     '.pf-call-card.video .pf-call-sub { margin-top: 6px; }',
     '.pf-call-card.video .pf-call-actions { margin-top: 20px; gap: 24px; }',
     /* launcher */
-    '#pf-chat-launcher { position: fixed; bottom: 20px; right: 20px; width: 58px; height: 58px; border-radius: 50%; background: #ffffff; box-shadow: 0 6px 20px rgba(0,113,186,0.28); border: 2px solid #0071ba; cursor: pointer; display: flex; align-items: center; justify-content: center; color: #0f172a; padding: 0; overflow: hidden; z-index: 9999999; transition: transform 0.18s ease, box-shadow 0.18s ease; }',
+    '#pf-chat-launcher { position: fixed; bottom: 20px; right: 20px; width: 58px; height: 58px; border-radius: 50%; background: linear-gradient(135deg, #07172c 0%, #0071ba 100%); box-shadow: 0 8px 22px rgba(7,23,44,0.38); border: 2px solid #ffffff; cursor: pointer; display: flex; align-items: center; justify-content: center; color: #ffffff; padding: 0; overflow: hidden; z-index: 9999999; transition: transform 0.18s ease, box-shadow 0.18s ease; }',
     '#pf-chat-launcher:hover { transform: scale(1.06); box-shadow: 0 10px 26px rgba(0,113,186,0.38); }',
     '.pf-launcher-badge { position: absolute; top: -3px; right: -3px; background: #38474F; color: #FFF; font-size: 11px; font-weight: bold; width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 2px solid #FFF; }',
 
@@ -591,7 +591,7 @@
   var launcher = document.createElement('button');
   launcher.id = 'pf-chat-launcher';
   launcher.innerHTML = '<div id="pf-launcher-icon" style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;"><img src="/archie-avatar.png" alt="Archie AI" style="width:46px;height:46px;object-fit:contain;display:block;" /></div>' +
-    '<div id="pf-launcher-close" style="display:none; font-size:22px; font-weight:700; line-height:1; color:#0f172a;">✕</div>' +
+    '<div id="pf-launcher-close" style="display:none; font-size:22px; font-weight:700; line-height:1; color:#ffffff;">✕</div>' +
     '<div class="pf-launcher-badge" id="pf-launcher-badge" style="display:none;">0</div>';
 
   var chatWindow = document.createElement('div');
