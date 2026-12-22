@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { useApp } from '../context/AppContext';
 import { MagneticButton } from '../components/ui/magnetic-button';
 import { fetchPublicSoftware } from '../services/softwareService';
@@ -19,7 +19,25 @@ export const SoftwareView = () => {
   const [selectedSpecProduct, setSelectedSpecProduct] = useState(null);
   const [activeSpecImage, setActiveSpecImage] = useState(null);
   const [zoomedImage, setZoomedImage] = useState(null);
+  const [galleryPaused, setGalleryPaused] = useState(false);
   const [customSoftware, setCustomSoftware] = useState([]);
+
+  useEffect(() => {
+    if (!selectedSpecProduct || galleryPaused || zoomedImage) return undefined;
+    const catalogEntry = SOFTWARE_CATALOG.find((c) => c.id === selectedSpecProduct.id);
+    const gallery = selectedSpecProduct.gallery || catalogEntry?.gallery || [];
+    if (gallery.length < 2) return undefined;
+
+    const timer = setInterval(() => {
+      setActiveSpecImage((prev) => {
+        const currentSrc = prev?.src || selectedSpecProduct.image;
+        const idx = gallery.findIndex((g) => g.src === currentSrc);
+        const nextIdx = idx === -1 ? 1 % gallery.length : (idx + 1) % gallery.length;
+        return gallery[nextIdx];
+      });
+    }, 2800);
+    return () => clearInterval(timer);
+  }, [selectedSpecProduct, galleryPaused, zoomedImage]);
   useEffect(() => {
     let live = true;
     fetchPublicSoftware().then((l) => { if (live) setCustomSoftware(l); });
@@ -806,7 +824,11 @@ export const SoftwareView = () => {
                 gap: '1.75rem',
                 alignItems: 'flex-start'
               }}>
-                <div style={{ flex: '1.35 1 460px', minWidth: 0 }}>
+                <div
+                  style={{ flex: '1.35 1 460px', minWidth: 0 }}
+                  onMouseEnter={() => setGalleryPaused(true)}
+                  onMouseLeave={() => setGalleryPaused(false)}
+                >
                   {logoSrc && (
                     <div style={{ marginBottom: '0.85rem' }}>
                       <img
@@ -838,21 +860,46 @@ export const SoftwareView = () => {
                     title="Click to enlarge screenshot"
                     style={{ position: 'relative', cursor: 'zoom-in', borderRadius: '12px', overflow: 'hidden' }}
                   >
-                    <img
-                      src={displayImg}
-                      alt={displayAlt}
-                      onError={(e) => {
-                        e.currentTarget.onerror = null;
-                        e.currentTarget.src = '/assets/images/software_blueprint.svg';
-                      }}
-                      style={{
-                        width: '100%',
-                        borderRadius: '12px',
-                        border: isDark ? '1px solid rgba(255,255,255,0.16)' : '1px solid #e2e8f0',
-                        boxShadow: '0 10px 24px rgba(0,0,0,0.18)',
-                        display: 'block'
-                      }}
-                    />
+                    <AnimatePresence mode="wait">
+                      <motion.img
+                        key={displayImg}
+                        src={displayImg}
+                        alt={displayAlt}
+                        initial={{ opacity: 0, x: 24 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        exit={{ opacity: 0, x: -24 }}
+                        transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                        onError={(e) => {
+                          e.currentTarget.onerror = null;
+                          e.currentTarget.src = '/assets/images/software_blueprint.svg';
+                        }}
+                        style={{
+                          width: '100%',
+                          borderRadius: '12px',
+                          border: isDark ? '1px solid rgba(255,255,255,0.16)' : '1px solid #e2e8f0',
+                          boxShadow: '0 10px 24px rgba(0,0,0,0.18)',
+                          display: 'block'
+                        }}
+                      />
+                    </AnimatePresence>
+                    {gallery.length > 0 && (
+                      <span
+                        style={{
+                          position: 'absolute',
+                          top: '0.65rem',
+                          left: '0.65rem',
+                          padding: '0.28rem 0.65rem',
+                          borderRadius: '999px',
+                          backgroundColor: 'rgba(0, 113, 186, 0.9)',
+                          color: '#ffffff',
+                          fontSize: '0.72rem',
+                          fontWeight: 700,
+                          pointerEvents: 'none'
+                        }}
+                      >
+                        {(gallery.find((g) => g.src === displayImg) || gallery[0])?.title}
+                      </span>
+                    )}
                     <span
                       style={{
                         position: 'absolute',
