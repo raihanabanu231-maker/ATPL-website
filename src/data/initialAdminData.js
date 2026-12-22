@@ -231,7 +231,7 @@ export const ATPL_COMPANY_INFO = {
   phone: '044 3553 7618',
   salesPhone: '+91 63808 59963',
   servicePhone: '+91 72001 57626',
-  softwarePhone: '+91 93421 73484',
+  softwarePhone: '+91 755 025 9244',
   email: 'info@atplgroup.com',
   salesEmail: 'sales@atplgroup.com',
   serviceEmail: 'support@atplgroup.com',

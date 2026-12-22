@@ -424,28 +424,16 @@ export const BlogView = () => {
           <h1
             style={{
               fontFamily: 'var(--font-display)',
-              fontSize: 'clamp(2rem, 4vw, 3rem)',
+              fontSize: 'clamp(2.35rem, 4.5vw, 3.5rem)',
               fontWeight: 900,
-              lineHeight: 1.12,
+              lineHeight: 1.08,
               letterSpacing: '-0.03em',
-              margin: '0 0 0.75rem',
-              color: '#ffffff',
-              maxWidth: '24ch'
+              margin: '0 0 clamp(1.5rem, 3vw, 2.25rem)',
+              color: '#ffffff'
             }}
           >
-            Industrial Technology Insights &amp; Industry Updates
+            Blog
           </h1>
-          <p
-            style={{
-              color: '#cbd5e1',
-              fontSize: 'clamp(0.95rem, 1.3vw, 1.06rem)',
-              lineHeight: 1.6,
-              maxWidth: '72ch',
-              margin: '0 0 clamp(1.75rem, 3vw, 2.5rem)'
-            }}
-          >
-            Explore the latest insights, innovations and industry developments in industrial automation, AIDC, barcode and RFID technology, warehouse management, machine vision and enterprise software. Discover practical information shaping manufacturing, warehousing and supply chain operations.
-          </p>
 
           {heroFeatured && (
             <div

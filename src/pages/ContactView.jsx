@@ -411,10 +411,10 @@ export const ContactView = () => {
     {
       title: 'Software Support',
       subtitle: 'WMS, Trace & Vision AI Desk',
-      phone: '+91 93421 73484',
+      phone: '+91 755 025 9244',
       accent: ATPL_PALETTE.blue,
       icon: Laptop,
-      href: 'https://wa.me/919342173484?text=Hello%20ATPL%20Software%20Support%20Desk%2C%20I%20need%20technical%20assistance%20with%20Perfect%20Warehouse%20%2F%20Perfect%20Trace%20%2F%20Computer%20Vision%20System.'
+      href: 'https://wa.me/917550259244?text=Hello%20ATPL%20Software%20Support%20Desk%2C%20I%20need%20technical%20assistance%20with%20Perfect%20Warehouse%20%2F%20Perfect%20Trace%20%2F%20Computer%20Vision%20System.'
     },
     {
       title: 'Service & AMC Desk',
