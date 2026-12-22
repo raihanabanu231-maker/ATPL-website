@@ -552,8 +552,8 @@
     '.pf-call-card.video .pf-call-sub { margin-top: 6px; }',
     '.pf-call-card.video .pf-call-actions { margin-top: 20px; gap: 24px; }',
     /* launcher */
-    '#pf-chat-launcher { position: fixed; bottom: 20px; right: 20px; width: 58px; height: 58px; border-radius: 50%; background: linear-gradient(135deg, #07172c 0%, #0071ba 100%); box-shadow: 0 8px 22px rgba(7,23,44,0.38); border: 2px solid #ffffff; cursor: pointer; display: flex; align-items: center; justify-content: center; color: #ffffff; padding: 0; overflow: hidden; z-index: 9999999; transition: transform 0.18s ease, box-shadow 0.18s ease; }',
-    '#pf-chat-launcher:hover { transform: scale(1.06); box-shadow: 0 10px 26px rgba(0,113,186,0.38); }',
+    '#pf-chat-launcher { position: fixed; bottom: 20px; right: 20px; width: 58px; height: 58px; border-radius: 50%; background: #E85874; box-shadow: 0 6px 20px rgba(232,88,116,0.45); border: 2px solid #ffffff; cursor: pointer; display: flex; align-items: center; justify-content: center; color: #ffffff; padding: 0; overflow: hidden; z-index: 9999999; transition: transform 0.18s ease, background 0.18s ease, box-shadow 0.18s ease; }',
+    '#pf-chat-launcher:hover { transform: scale(1.06); background: #C4455D; box-shadow: 0 10px 26px rgba(232,88,116,0.55); }',
     '.pf-launcher-badge { position: absolute; top: -3px; right: -3px; background: #38474F; color: #FFF; font-size: 11px; font-weight: bold; width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 2px solid #FFF; }',
 
     '@media (max-width: 520px) { #pf-chat-window { right: 12px; left: 12px; width: auto; bottom: 88px; } .pf-h-title { font-size: 21px; } .pf-header-text { left: 96px; } .pf-robot { height: 96px; left: 8px; } }'
