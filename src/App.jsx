@@ -54,7 +54,7 @@ const MainAppContent = () => {
       return undefined;
     }
     setSectionLoading(true);
-    const timer = setTimeout(() => setSectionLoading(false), 3500);
+    const timer = setTimeout(() => setSectionLoading(false), 2000);
     return () => clearTimeout(timer);
   }, [currentView, currentInsightSlug, currentSoftwareSlug]);
 

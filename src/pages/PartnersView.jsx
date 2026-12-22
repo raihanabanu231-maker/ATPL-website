@@ -493,7 +493,7 @@ export const PartnersView = () => {
               href="/contact"
               onClick={(e) => {
                 e.preventDefault();
-                openDemoModal({ mode: 'partner', solution: 'OEM Partnership Request', notes: 'Initiated from Partners Hero' });
+                openDemoModal({ mode: 'partner', solution: 'OEM Partnership Enquiry', notes: 'Initiated from Partners Hero' });
               }}
               style={{
                 backgroundColor: '#ffffff',
@@ -814,7 +814,7 @@ export const PartnersView = () => {
               href="/contact"
               onClick={(e) => {
                 e.preventDefault();
-                openDemoModal({ mode: 'partner', solution: 'OEM Partnership Request', notes: 'Initiated from Partners CTA' });
+                openDemoModal({ mode: 'partner', solution: 'OEM Partnership Enquiry', notes: 'Initiated from Partners CTA' });
               }}
               style={{
                 backgroundColor: '#0071ba',
