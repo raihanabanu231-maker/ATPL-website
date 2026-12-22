@@ -202,7 +202,7 @@ export const Footer = () => {
           {/* Column 1: Brand & Overview */}
           <div>
             <div style={{ marginBottom: '1.15rem' }}>
-              <AtplLogo size={76} showText={true} lightText={true} />
+              <AtplLogo size={84} showText={true} lightText={true} />
             </div>
 
             <p style={{

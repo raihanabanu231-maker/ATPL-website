@@ -26,7 +26,7 @@ export const AtplLogo = ({
             ? {
                 backgroundColor: '#ffffff',
                 padding: '10px 18px',
-                borderRadius: '12px',
+                borderRadius: 0,
                 boxShadow: '0 2px 10px rgba(0, 0, 0, 0.25)'
               }
             : {})
