@@ -4166,23 +4166,6 @@
         if (pImg) pImg.src = 'assets/images/stations/trace.webp';
         $('pcs').style.display = 'block';
         $('pcs').innerHTML = '<b>★ ACTIVE MISSION TELEMETRY</b><em>"Bin Dispatch: Workstation #03 ➔ Inspection Gate"</em><div style="font-size:11.5px;color:#94a3b8;margin-bottom:4px;">Payload: High-precision machined parts</div><span style="display:inline-block;padding:3px 8px;border-radius:4px;background:rgba(56,189,248,0.2);color:#38bdf8;font-weight:700;font-size:11px;">Speed: 2.2 m/s · Status: DISPATCH</span>';
-      } else if (botId === 'DRONE-01') {
-        $('pt').innerHTML = '<i>🛸</i>AERIAL STOCK AUDIT DRONE';
-        $('pn').textContent = 'Drone-01 (High-Bay LiDAR Scanner)';
-        $('pd').textContent = 'Autonomous indoor drone performing aerial inventory audit of 40ft high-bay warehouse racks, reading RFID tags and 2D barcodes without scissor lifts.';
-        $('pl').textContent = 'Reduces annual high-bay physical inventory stocktaking time by 80% while completely eliminating human fall risks.';
-        $('psp').innerHTML = [
-          'Sensor Payload: Dual 4K Barcode Imagers + UHF RFID array',
-          'Flight Duration: 35 mins / battery charge with auto-docking',
-          'Scan Throughput: 120 pallets audited per minute',
-          'Indoor Localization: Optical SLAM + Ultra-Wideband (UWB)'
-        ].map(x => '<li>' + x + '</li>').join('');
-        $('cn').textContent = 'Drone-01 Aerial Telemetry';
-        $('cm').textContent = 'ALT: 8.5m';
-        const pImg = $('pPhotoImg');
-        if (pImg) pImg.src = 'assets/images/stations/drones.webp';
-        $('pcs').style.display = 'block';
-        $('pcs').innerHTML = '<b>★ AERIAL STOCK AUDIT IN PROGRESS</b><em>"High-Bay Rack Aisle 07 · Levels 4-6"</em><div style="font-size:11.5px;color:#94a3b8;margin-bottom:4px;">1,420 Pallets Audited in 12 mins</div><span style="display:inline-block;padding:3px 8px;border-radius:4px;background:rgba(168,85,247,0.2);color:#c084fc;font-weight:700;font-size:11px;">100% Scan Accuracy · Zero Discrepancy</span>';
       }
       $('t1').className = 'on';
       $('t2').className = '';
@@ -4365,8 +4348,6 @@
           reply = '👁️ <b>Perfect AI Vision System (Station 06)</b>: Powered by NVIDIA TensorRT edge GPUs, classifying casting and surface flaws in <b>6.2 milliseconds</b> with automated pneumatic rejection.';
         } else if (lower.includes('rfid') || lower.includes('portal') || lower.includes('04')) {
           reply = '📡 <b>RFID Portals (Station 04)</b>: Captures 1,400+ tags/second with beam-steered phased antenna arrays, verifying pallet shipments with zero forklift stoppage.';
-        } else if (lower.includes('drone') || lower.includes('08')) {
-          reply = '🛸 <b>Inspection Drones (Station 08)</b>: Autonomous indoor optical SLAM drones auditing 40ft high-bay warehouse racks at 120 pallets/minute without scissor lifts.';
         } else if (lower.includes('poc') || lower.includes('demo') || lower.includes('contact')) {
           reply = '🚀 We would love to set up an Enterprise Proof of Concept! <a href="javascript:void(0)" onclick="navigateParent(\'contact\')" style="color:#18e0ff;font-weight:800;text-decoration:underline;">Click here to connect with our solution architects</a> or visit our Sales Office at TIDEL Park Chennai.';
         } else {

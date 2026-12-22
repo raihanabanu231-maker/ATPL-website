@@ -166,22 +166,8 @@ export const ATPL_FACTORY_NODES = [
     targetView: 'hardware'
   },
   {
-    id: 'node-drones',
-    stepNumber: 11,
-    name: 'DRONES & REMOTE CONTROL',
-    category: 'AERIAL WAREHOUSE AUDIT',
-    icon: '🛸',
-    x: 91,
-    y: 24,
-    image: '/assets/images/stations/drones.webp',
-    tagline: 'Autonomous Indoor Optical SLAM Inventory Drones',
-    highlight: 'Optical SLAM drones navigating 15m high-bay racking aisles without GPS, auditing pallet barcodes safely without scissor lifts.',
-    roiMetric: '15x Faster Stocktaking',
-    targetView: 'hardware'
-  },
-  {
     id: 'node-dev',
-    stepNumber: 12,
+    stepNumber: 11,
     name: 'SOFTWARE DEVELOPMENT',
     category: 'R&D & ENGINEERING (CHENNAI & HOSUR)',
     icon: '💻',
@@ -195,7 +181,7 @@ export const ATPL_FACTORY_NODES = [
   },
   {
     id: 'node-ai',
-    stepNumber: 13,
+    stepNumber: 12,
     name: 'SUPER COMPUTER AI & ML',
     category: 'EDGE AI & VISION INTELLIGENCE',
     icon: '🧠',
@@ -209,7 +195,7 @@ export const ATPL_FACTORY_NODES = [
   },
   {
     id: 'node-erp',
-    stepNumber: 14,
+    stepNumber: 13,
     name: 'ERP SOLUTIONS & SYNC',
     category: 'ENTERPRISE INTEGRATION',
     icon: '🔄',
