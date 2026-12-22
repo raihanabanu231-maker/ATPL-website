@@ -12,6 +12,14 @@ export const SOFTWARE_CATALOG = [
     theme: 'dark',
     image: '/assets/images/software_mdm.jpg',
     imageAlt: 'PerfectEdge MDM mobile device management dashboard',
+    logo: '/assets/images/perfect-mdm/logo.jpg',
+    gallery: [
+      { title: '1. MDM Home Dashboard', src: '/assets/images/perfect-mdm/dashboard.jpg', alt: 'PerfectEdge MDM home dashboard showing total devices, active devices, user count, group details and system alerts' },
+      { title: '2. Device List & Battery', src: '/assets/images/perfect-mdm/device-list.jpg', alt: 'PerfectEdge MDM device list with online/offline status, battery percentage, serial numbers and locations' },
+      { title: '3. Device Control', src: '/assets/images/perfect-mdm/device-control.jpg', alt: 'PerfectEdge MDM device details and remote control toggles for WiFi, Bluetooth, Lock Device, Developer Option and USB Charging Only' },
+      { title: '4. System Alerts', src: '/assets/images/perfect-mdm/system-alerts.jpg', alt: 'PerfectEdge MDM system alerts showing Fall Detected incident details, device model, serial number, tenant and merchant' },
+      { title: '5. User Management', src: '/assets/images/perfect-mdm/users.jpg', alt: 'PerfectEdge MDM user management console showing active users, email, mobile number, organization and role' }
+    ],
     portalUrl: 'https://perfectedgemdm.atplgroup.org/',
     brochureUrl: '/assets/images/brochures/brochure_perfectedge_mdm.png',
     videoUrl: null,
