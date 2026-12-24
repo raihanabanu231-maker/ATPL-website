@@ -135,7 +135,6 @@ export function NumberTicker({
     <span
       ref={ref}
       className={className}
-      aria-label={`${prefix}${formattedTarget}${suffix}`}
       style={{
         display: 'inline-flex',
         alignItems: 'baseline',
@@ -145,18 +144,35 @@ export function NumberTicker({
         ...style,
       }}
     >
-      {prefix && <span aria-hidden="true">{prefix}</span>}
-      {chars.map((char, idx) => (
-        <RollingDigit
-          key={`${idx}-${char}`}
-          digit={char}
-          active={active}
-          delay={delay + idx * 0.08}
-          duration={duration + (direction === 'down' ? 0.15 : 0)}
-          reduced={Boolean(prefersReducedMotion)}
-        />
-      ))}
-      {suffix && <span aria-hidden="true">{suffix}</span>}
+      <span
+        style={{
+          position: 'absolute',
+          width: '1px',
+          height: '1px',
+          padding: 0,
+          margin: '-1px',
+          overflow: 'hidden',
+          clip: 'rect(0, 0, 0, 0)',
+          whiteSpace: 'nowrap',
+          border: 0
+        }}
+      >
+        {prefix}{formattedTarget}{suffix}
+      </span>
+      <span aria-hidden="true" style={{ display: 'inline-flex', alignItems: 'baseline' }}>
+        {prefix && <span>{prefix}</span>}
+        {chars.map((char, idx) => (
+          <RollingDigit
+            key={`${idx}-${char}`}
+            digit={char}
+            active={active}
+            delay={delay + idx * 0.08}
+            duration={duration + (direction === 'down' ? 0.15 : 0)}
+            reduced={Boolean(prefersReducedMotion)}
+          />
+        ))}
+        {suffix && <span>{suffix}</span>}
+      </span>
     </span>
   );
 }

@@ -30,8 +30,14 @@ export function ContentProvider({ children }) {
   const [resetKey, setResetKey] = useState(0);
   const [saving, setSaving] = useState(false);
 
-  // Load the saved content for everyone
+  // Load the saved content only when a backend API is enabled/local (avoids 404 console errors on static hosts)
   useEffect(() => {
+    const hasApi =
+      typeof window !== 'undefined' &&
+      (import.meta.env.VITE_ENABLE_CMS_API === 'true' ||
+        /^(localhost|127\.0\.0\.1)$/i.test(window.location.hostname) ||
+        isAdmin);
+    if (!hasApi) return undefined;
     let active = true;
     fetch('/api/site-content')
       .then((r) => (r.ok ? r.json() : null))

@@ -454,8 +454,14 @@ export const AppProvider = ({ children, initialPath = null }) => {
     }
   }, [seoData]);
 
-  // Hydrate SEO overrides from Express/PostgreSQL API on load
+  // Hydrate SEO overrides from Express/PostgreSQL API only when backend API is available
   useEffect(() => {
+    const hasApi =
+      typeof window !== 'undefined' &&
+      (import.meta.env.VITE_ENABLE_CMS_API === 'true' ||
+        /^(localhost|127\.0\.0\.1)$/i.test(window.location.hostname) ||
+        Boolean(authSession?.token));
+    if (!hasApi) return undefined;
     let active = true;
     fetch('/api/seo')
       .then((r) => (r.ok ? r.json() : null))
