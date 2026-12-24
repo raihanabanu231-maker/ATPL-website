@@ -100,7 +100,7 @@ const CLIENT_CASE_SUMMARIES = {
     detail: 'Liquid-lens optical scanners decoding curved dot-peen tyre bead serial codes at 6.0 m/s with pneumatic reject.'
   },
   'hindustan-unilever': {
-    solution: 'Perfect Store™ Multi-Plant WMS & SAP Sync',
+    solution: 'Perfect Stocks WMS Multi-Plant & SAP Sync',
     metric: '38% Faster Dock-to-Stock',
     detail: 'Synchronized automated 3D bin mapping and FIFO picking dispatch across 12 high-throughput regional DCs.'
   },

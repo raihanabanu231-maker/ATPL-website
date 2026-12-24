@@ -69,7 +69,7 @@ export const INITIAL_LEADS = [
     company: 'Ashok Leyland Ennore Plant',
     email: 'sundaram.g@ashokleyland.com',
     phone: '+91 99400 11223',
-    solution: 'Perfect Store™ WMS & SAP S/4HANA Middleware',
+    solution: 'Perfect Stocks WMS & SAP S/4HANA Middleware',
     budget: '₹40,00,000',
     status: 'In Review',
     priority: 'Medium',
@@ -99,7 +99,7 @@ export const INITIAL_PRODUCTS = [
   {
     id: 'PROD-SW-01',
     category: 'software',
-    name: 'Perfect Store™ (WMS)',
+    name: 'Perfect Stocks WMS',
     type: 'Industrial Warehouse Management & Middleware',
     version: 'v5.4 Enterprise',
     status: 'Active',

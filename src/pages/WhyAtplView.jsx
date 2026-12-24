@@ -440,7 +440,7 @@ export const WhyAtplView = () => {
       poster: '/assets/videos/posters/touch_computer_360.jpg',
       badge: 'IP68 & Drop-Tested 2.4m',
       telemetry: 'SUB-12MS SAP EWM SYNC',
-      description: 'Enterprise Android mobile computers integrated natively into Perfect Store™ WMS and SAP EWM with 3D spatial bin heatmaps and offline buffer caching.'
+      description: 'Enterprise Android mobile computers integrated natively into Perfect Stocks WMS and SAP EWM with 3D spatial bin heatmaps and offline buffer caching.'
     }
   ];
 

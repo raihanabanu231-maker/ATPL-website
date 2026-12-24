@@ -342,7 +342,7 @@ export const CaseStudyTemplatesSection = () => {
       sector: '3PL & Finished-Goods Dispatch',
       status: 'Template — Client Sign-Off Pending',
       problem: 'Manual pallet barcode checks forced forklift stops at dock doors and delayed SAP goods receipts.',
-      solution: 'Installed ATPL fixed RFID portals paired with Perfect Store™ WMS and handheld exceptions.',
+      solution: 'Installed ATPL fixed RFID portals paired with Perfect Stocks WMS and handheld exceptions.',
       result: 'Continuous drive-through pallet verification synced to ERP (insert audited dock time delta).'
     },
     {

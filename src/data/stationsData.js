@@ -8,7 +8,7 @@ export const FACTORY_STATIONS = [
     name: 'Smart Warehouse & Logistics Hub',
     tagline: 'High-Density Storage, Autonomous RFID & Handheld Mobility',
     zone: 'Zone A - Receiving & Storage',
-    robotGreeting: "Welcome to the Smart Warehouse Hub! Here, ATPL's Perfect Warehouse software pairs with long-range RFID readers and rugged handheld computers to achieve 99.98% inventory accuracy and instant dock-to-stock traceability.",
+    robotGreeting: "Welcome to the Smart Warehouse Hub! Here, ATPL's Perfect Stocks WMS software pairs with long-range RFID readers and rugged handheld computers to achieve 99.98% inventory accuracy and instant dock-to-stock traceability.",
     cameraPosition: { x: -35, y: 22, z: 45 },
     cameraTarget: { x: -25, y: 5, z: 15 },
     robotPosition: { x: -28, y: 7, z: 22 },
@@ -30,7 +30,7 @@ export const FACTORY_STATIONS = [
     },
     software: [
       {
-        name: 'PERFECT WAREHOUSE™',
+        name: 'PERFECT STOCKS WMS',
         tag: 'WMS Platform',
         desc: 'Enterprise Warehouse Management System with automated bin allocation, batch/lot tracking, cross-docking, and ERP bi-directional sync (SAP, Oracle, Microsoft Dynamics).'
       }

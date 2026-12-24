@@ -1,6 +1,6 @@
 export const PARALLAX_PRODUCTS = [
   {
-    title: "Perfect Store™ WMS",
+    title: "Perfect Stocks WMS",
     category: "WAREHOUSE SUITE",
     badge: "SAP / ORACLE READY",
     view: "software",

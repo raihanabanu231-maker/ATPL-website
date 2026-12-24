@@ -56,7 +56,7 @@ export const ATPL_FACTORY_NODES = [
   {
     id: 'node-warehouse',
     stepNumber: 3,
-    name: 'PERFECT WAREHOUSE™',
+    name: 'PERFECT STOCKS WMS',
     category: 'WAREHOUSE MANAGEMENT (WMS)',
     icon: '📦',
     x: 74,

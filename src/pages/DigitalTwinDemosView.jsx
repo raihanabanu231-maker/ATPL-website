@@ -69,7 +69,7 @@ export const FACTORY_PROJECT_STATIONS = [
   {
     index: 2,
     num: '03',
-    name: 'Perfect Warehouse™ (Store WMS)',
+    name: 'Perfect Stocks WMS',
     category: 'Intelligent Warehouse Management',
     challenge: 'Phantom inventory and uncoordinated forklift travel caused dock-to-stock delays of over 4 hours.',
     solution: 'Dynamic 3D bin heatmaps, automated RFID gate verification, and AI-directed FIFO picking paths.',
@@ -77,7 +77,7 @@ export const FACTORY_PROJECT_STATIONS = [
     telemetry: '+38% Forklift Speed',
     hardwareRef: 'vid-hw-touch-vehicle',
     hardwareName: 'Vehicle Mount Computer',
-    speechText: "Moving to Station 03: Perfect Warehouse! Perfect Store uses 3D bin heatmaps and RFID portals to cut dock-to-stock turnaround by 65% with 99.98% inventory accuracy.",
+    speechText: "Moving to Station 03: Perfect Stocks WMS! Perfect Stocks WMS uses 3D bin heatmaps and RFID portals to cut dock-to-stock turnaround by 65% with 99.98% inventory accuracy.",
     desc: 'Real-time 3D volumetric slotting and FIFO order fulfillment with native two-way SAP & Oracle sync.'
   },
   {
