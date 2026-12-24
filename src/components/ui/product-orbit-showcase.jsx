@@ -78,10 +78,8 @@ const ProjectCard = ({ p, i, w, h, x, y, from, reduce, mobile, onKnowMore, onVie
     const tag = p.screenData && p.screenData.tag;
     const base = 0.55 + i * 0.09;                 // text starts after the card has landed
     const item = reduce ? riseReduced : rise;
-    const fly = reduce
-        ? { x, y, opacity: 0 }
-        : { x: from.x - w / 2, y: from.y - h / 2, scale: 0.12, opacity: 0, rotate: (i % 2 ? 1 : -1) * 35 };
-    const text = (k) => ({ duration: 0.5, delay: base + k * 0.07, ease: [0.16, 1, 0.3, 1] });
+    const fly = { x, y, opacity: 0, scale: 0.98 };
+    const text = (k) => ({ duration: 0.25, delay: 0.05 + k * 0.04, ease: [0.16, 1, 0.3, 1] });
 
     const [hovered, setHovered] = useState(false);
     const mx = useMotionValue(0);
@@ -121,7 +119,7 @@ const ProjectCard = ({ p, i, w, h, x, y, from, reduce, mobile, onKnowMore, onVie
             initial={mobile ? { opacity: 0, y: 12 } : fly}
             animate={mobile ? { opacity: 1, y: 0 } : { x, y, scale: 1, opacity: 1, rotate: 0 }}
             exit={mobile ? { opacity: 0 } : { ...fly, transition: { duration: 0.45, delay: i * 0.02 } }}
-            transition={mobile ? { duration: 0.25, delay: i * 0.05 } : { type: 'spring', stiffness: 90, damping: 16, delay: 0.15 + i * 0.09 }}
+            transition={mobile ? { duration: 0.25, delay: i * 0.05 } : { duration: 0.28, delay: i * 0.04, ease: [0.16, 1, 0.3, 1] }}
         >
             <motion.article
                 className="rs-pcard"
@@ -264,7 +262,7 @@ export const ProductOrbitShowcase = ({
     const stageRef = useRef(null);
     const inView = useInView(sectionRef, { once: true, amount: 0.2 });
     const [width, setWidth] = useState(1100);
-    const [phase, setPhase] = useState('collapse'); // collapse -> ring -> split
+    const [phase] = useState('split'); // show cards directly without circle/ring motion
     const [mounted, setMounted] = useState(false);
 
     useEffect(() => {
@@ -291,22 +289,7 @@ export const ProductOrbitShowcase = ({
     const gridH = rows * cardH + (rows - 1) * GAP + 24;
     const ringCenter = { x: width / 2, y: ringH / 2 };
 
-    // collapse -> ring -> split (and stay split). Starts only once the section is on screen; skip ring only for reduced motion.
-    useEffect(() => {
-        if (!n) return undefined;
-        if (reduce) {
-            setPhase('split');
-            return undefined;
-        }
-        if (!inView) return undefined;
-        let t;
-        if (phase === 'collapse') {
-            t = setTimeout(() => setPhase('ring'), 700);
-        } else if (phase === 'ring') {
-            t = setTimeout(() => setPhase('split'), RING_MS);
-        }
-        return () => clearTimeout(t);
-    }, [phase, n, inView, mobile, reduce]);
+    // Circle/ring animation removed: cards render directly in the grid
 
     const sizes = useMemo(
         () =>
@@ -404,15 +387,9 @@ export const ProductOrbitShowcase = ({
                     ref={stageRef}
                     className="rs-stage"
                     initial={false}
-                    animate={mobile ? { height: phase === 'split' ? 'auto' : ringH } : { height: phase === 'split' ? gridH : ringH }}
-                    transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+                    animate={mobile ? { height: 'auto' } : { height: gridH }}
+                    transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
                 >
-                    <div
-                        className="rs-ringlayer"
-                        style={{ height: ringH, pointerEvents: phase === 'ring' ? 'auto' : 'none' }}
-                    >
-                        {ringCards}
-                    </div>
 
                     {mobile ? (
                         phase === 'split' ? (
