@@ -100,7 +100,10 @@ const buildNoscriptNav = () => `
 
 const injectPrerenderedBody = (html, renderedHtml) => {
   if (!renderedHtml) return html;
-  return html.replace(/<div id="root">[\s\S]*?<script\b/i, `<div id="root">${renderedHtml}</div><script`);
+  return html.replace(
+    /<div id="root">[\s\S]*?<script\b/i,
+    () => `<div id="root">${renderedHtml}</div><script`
+  );
 };
 
 const injectRouteSeo = (baseHtml, routeKey, renderedHtml) => {

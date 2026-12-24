@@ -44,7 +44,7 @@ const AdminLayout = lazy(() => ROUTE_LOADERS.admin().then(m => ({ default: m.Adm
 const ViewLoadingFallback = () => <AtplLoadingPage fullScreen />;
 
 const MainAppContent = () => {
-  const { currentView, setCurrentView, authSession, currentInsightSlug, currentSoftwareSlug } = useApp();
+  const { currentView, setCurrentView, authSession, currentInsightSlug, currentSoftwareSlug, demoModalOpen } = useApp();
   const [searchOpen, setSearchOpen] = useState(false);
   const [sectionLoading, setSectionLoading] = useState(false);
   const isInitialMountRef = useRef(true);
@@ -248,16 +248,20 @@ const MainAppContent = () => {
             </ErrorBoundary>
           )}
           <ToastContainer />
-          <ErrorBoundary title="Lead Modal">
-            <Suspense fallback={null}>
-              <LeadModal />
-            </Suspense>
-          </ErrorBoundary>
-          <ErrorBoundary title="Search Modal">
-            <Suspense fallback={null}>
-              <SearchModal isOpen={searchOpen} onClose={() => setSearchOpen(false)} />
-            </Suspense>
-          </ErrorBoundary>
+          {demoModalOpen && (
+            <ErrorBoundary title="Lead Modal">
+              <Suspense fallback={null}>
+                <LeadModal />
+              </Suspense>
+            </ErrorBoundary>
+          )}
+          {searchOpen && (
+            <ErrorBoundary title="Search Modal">
+              <Suspense fallback={null}>
+                <SearchModal isOpen={searchOpen} onClose={() => setSearchOpen(false)} />
+              </Suspense>
+            </ErrorBoundary>
+          )}
           {/* AI CoPilot disabled */}
           <ErrorBoundary title="Cookie Consent">
             <CookieConsent />
