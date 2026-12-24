@@ -190,7 +190,7 @@ export const CertificationsAndSlaSection = () => {
     },
     {
       q: 'Which industrial hardware brands does ATPL support?',
-      a: 'ATPL works with leading industrial technology brands, including Honeywell, Zebra, Brady, Datalogic and other technology partners. Product availability and compatibility depend on the requirement.'
+      a: 'ATPL works with leading industrial technology brands, including Brady, Zebra, Datalogic and other technology partners. Product availability and compatibility depend on the requirement.'
     },
     {
       q: 'Does ATPL provide industrial barcode scanners and printers?',

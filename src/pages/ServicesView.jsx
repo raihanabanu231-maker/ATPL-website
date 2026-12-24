@@ -59,7 +59,7 @@ export const ServicesView = () => {
     },
     {
       q: 'Do you support multi-vendor barcode and RFID hardware?',
-      a: 'Yes, our certified automation engineers service and maintain ATPL integrated systems as well as standard industrial OEM hardware including Zebra, Honeywell, Cognex, Datalogic, SATO, and TSC printers and scanners.'
+      a: 'Yes, our certified automation engineers service and maintain ATPL integrated systems as well as standard industrial OEM hardware including Zebra, Brady, Cognex, Datalogic, SATO, and TSC printers and scanners.'
     },
     {
       q: 'How do we log and track support tickets?',

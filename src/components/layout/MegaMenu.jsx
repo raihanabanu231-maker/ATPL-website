@@ -222,10 +222,10 @@ export const MEGA_MENU_CONFIG = {
         items: [
           {
             id: 'wms',
-            name: 'Perfect Store™ (WMS)',
+            name: 'Perfect Stocks WMS',
             desc: 'Warehouse management & 3D bin slotting',
             link: 'software',
-            anchor: 'wms',
+            anchor: 'warehouse',
             img: '/assets/images/software_warehouse.jpg',
             longDesc: 'High-density warehouse management with 3D heatmaps, FIFO/LIFO rules, pick-to-light, and bi-directional SAP/Oracle sync.'
           },
@@ -406,13 +406,13 @@ export const MEGA_MENU_CONFIG = {
         title: 'AIDC & BARCODE OEMS',
         items: [
           {
-            id: 'honeywell-partner',
-            name: 'Honeywell Scanning',
-            desc: 'Gold Tier partner & regional distributor',
+            id: 'brady-partner',
+            name: 'Brady Corporation',
+            desc: 'Authorized partner & industrial identification',
             link: 'partners',
             anchor: 'aidc',
-            img: '/logos/honeywell.png',
-            longDesc: 'Direct factory partnership for Honeywell Granit rugged scanners, Xenon imagers, and vehicle-mount terminals.'
+            img: '/logos/brady.svg',
+            longDesc: 'Direct partnership for Brady industrial barcode & RFID printers, high-performance labels, and rugged AIDC scanners.'
           },
           {
             id: 'zebra-partner',

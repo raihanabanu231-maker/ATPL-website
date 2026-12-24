@@ -113,21 +113,21 @@ export const SOFTWARE_CATALOG = [
   {
     id: 'warehouse',
     slug: 'perfect-warehouse',
-    name: 'Perfect Warehouse',
-    titlePrimary: 'PERFECT',
-    titleSecondary: 'WAREHOUSE',
+    name: 'Perfect Stocks WMS',
+    titlePrimary: 'PERFECT STOCKS',
+    titleSecondary: 'WMS',
     tagline: 'Warehouse Operations with Better Stock Visibility.',
-    category: 'Store Manager & Warehouse Management',
+    category: 'Warehouse Management System (WMS)',
     color: '#0f766e',
     theme: 'light',
     image: '/assets/images/software_warehouse.jpg',
-    imageAlt: 'Perfect Warehouse WMS software application',
+    imageAlt: 'Perfect Stocks WMS software application',
     brochureUrl: 'https://atplgroup.com/wp-content/uploads/2024/04/Warehouse-Management-System.pdf',
     videoUrl: 'https://www.youtube.com/watch?v=27tgTz-Bclw',
-    metaTitle: 'Perfect Warehouse | WMS & Inventory Software | ATPL',
+    metaTitle: 'Perfect Stocks WMS | Inventory & Warehouse Software | ATPL',
     metaDescription: 'Barcode and RFID-enabled warehouse workflows for goods receipt, putaway, FIFO picking, dispatch verification and stock visibility.',
     paragraphs: [
-      'Perfect Warehouse guides warehouse teams through goods receipt, putaway, FIFO picking and dispatch verification using barcode and RFID-enabled workflows.',
+      'Perfect Stocks WMS guides warehouse teams through goods receipt, putaway, FIFO picking and dispatch verification using barcode and RFID-enabled workflows.',
       'It helps teams maintain more consistent stock movement records and operational visibility across warehouse activities.'
     ],
     bulletPoints: [
@@ -289,5 +289,8 @@ export const SOFTWARE_CATALOG = [
 export function getSoftwareBySlug(slug) {
   if (!slug) return null;
   const clean = String(slug).toLowerCase().trim();
+  if (clean === 'perfect-stocks-wms' || clean === 'perfect-stock-wms' || clean === 'wms') {
+    return SOFTWARE_CATALOG.find((item) => item.id === 'warehouse') || null;
+  }
   return SOFTWARE_CATALOG.find((item) => item.slug === clean || item.id === clean) || null;
 }

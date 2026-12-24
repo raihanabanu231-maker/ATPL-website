@@ -10,11 +10,11 @@ const ALL_HARDWARE_VIDEO_PRODUCTS = [
   // 1. SCANNERS
   {
     id: 'vid-hw-scanner-wired',
-    title: 'Honeywell Mobile Computer',
+    title: 'Brady Mobile Computer',
     subtitle: 'Support mobile workflows across warehouses, manufacturing facilities and field operations with an enterprise handheld computer.',
     category: 'scanners',
     categoryName: 'Scanning',
-    oem: 'Honeywell / ATPL',
+    oem: 'Brady / ATPL',
     accentColor: '#00f0ff',
     badgeText: '1D / 2D High Speed',
     videoUrl: '/assets/videos/rotating_optimized.mp4',
@@ -35,7 +35,7 @@ const ALL_HARDWARE_VIDEO_PRODUCTS = [
   },
   {
     id: 'vid-hw-scanner-cordless',
-    title: 'Honeywell Wireless Scanner 1D / 2D',
+    title: 'Brady Wireless Scanner 1D / 2D',
     subtitle: 'Capture 1D and 2D barcodes with a wireless scanner designed for point-of-work mobility across retail, warehouse and logistics.',
     category: 'scanners',
     categoryName: 'Scanning',
@@ -60,7 +60,7 @@ const ALL_HARDWARE_VIDEO_PRODUCTS = [
   },
   {
     id: 'vid-hw-scanner-dpm',
-    title: 'Honeywell DPM Scanner',
+    title: 'Brady DPM Scanner',
     subtitle: 'Read directly marked codes on components and products where conventional labels may not be suitable.',
     category: 'scanners',
     categoryName: 'Scanning',
@@ -85,7 +85,7 @@ const ALL_HARDWARE_VIDEO_PRODUCTS = [
   },
   {
     id: 'vid-hw-scanner-conveyor',
-    title: 'Honeywell Fixed Conveyor Vision Scanner',
+    title: 'Brady Fixed Conveyor Vision Scanner',
     subtitle: 'Automate barcode capture on conveyor and production lines with fixed scanning equipment for high-throughput identification.',
     category: 'plc',
     categoryName: 'Machine Vision',
@@ -112,7 +112,7 @@ const ALL_HARDWARE_VIDEO_PRODUCTS = [
   // 2. PRINTERS
   {
     id: 'vid-hw-printer-industrial',
-    title: 'Honeywell PD45',
+    title: 'Brady PD45',
     subtitle: 'Print durable, high-quality barcode labels for production, inventory, shipping and product identification.',
     category: 'printers',
     categoryName: 'Printers',
@@ -162,7 +162,7 @@ const ALL_HARDWARE_VIDEO_PRODUCTS = [
   },
   {
     id: 'vid-hw-printer-mobile',
-    title: 'Honeywell Mobile Printer',
+    title: 'Brady Mobile Printer',
     subtitle: 'Print labels and receipts at the point of activity with a portable printer for receiving, picking, dispatch or field service.',
     category: 'printers',
     categoryName: 'Printers',
@@ -239,11 +239,11 @@ const ALL_HARDWARE_VIDEO_PRODUCTS = [
   // 3. MOBILITY
   {
     id: 'vid-hw-mobility-rugged',
-    title: 'Honeywell Rugged Device',
+    title: 'Brady Rugged Device',
     subtitle: 'Equip frontline teams with rugged mobile devices for data capture and business applications in warehouses, manufacturing and field sites.',
     category: 'mobility',
     categoryName: 'Mobile Computers',
-    oem: 'Honeywell / Zebra Partner',
+    oem: 'Brady / Zebra Partner',
     accentColor: '#00f0ff',
     badgeText: '15.2m Extreme Range',
     videoUrl: '/assets/videos/mobility_360.mp4',
@@ -264,11 +264,11 @@ const ALL_HARDWARE_VIDEO_PRODUCTS = [
   },
   {
     id: 'vid-hw-mobility-field',
-    title: 'Honeywell Field Mobility Device',
+    title: 'Brady Field Mobility Device',
     subtitle: 'Help field teams access business applications and capture operational data for service, inspection, delivery and field inventory workflows.',
     category: 'mobility',
     categoryName: 'Mobile Computers',
-    oem: 'Honeywell ScanPal EDA51',
+    oem: 'Brady Industrial Mobility',
     accentColor: '#00f0ff',
     badgeText: 'Qualcomm Octa-Core',
     videoUrl: '/assets/videos/mobility_field_360.mp4',
@@ -283,13 +283,13 @@ const ALL_HARDWARE_VIDEO_PRODUCTS = [
     blueprint: {
       controller: 'Qualcomm SDM450 Octa-Core with Mobility Edge Unified SOM',
       connectivity: 'WLAN 802.11ac, Bluetooth 4.2, 4G LTE Worldwide, GPS',
-      protocols: 'Android 11 upgradable to 14, Honeywell Unified Client Pack',
+      protocols: 'Android 11 upgradable to 14, Brady Unified Client Pack',
       roiMetric: 'Sleek consumer ergonomics with enterprise lifecycle longevity'
     }
   },
   {
     id: 'vid-hw-mobility-cold-storage',
-    title: 'Honeywell Cold Storage Device',
+    title: 'Brady Cold Storage Device',
     subtitle: 'Support barcode-based workflows in temperature-controlled storage and cold-chain environments with mobile hardware.',
     category: 'mobility',
     categoryName: 'Mobile Computers',
@@ -445,7 +445,7 @@ const ALL_HARDWARE_VIDEO_PRODUCTS = [
   // 6. TOUCH & AUTOMATION
   {
     id: 'vid-hw-touch-industrial',
-    title: 'Honeywell Industrial Touch System',
+    title: 'Brady Industrial Touch System',
     subtitle: 'Provide operators with a touch-enabled interface for accessing production information, machine workflows and shopfloor applications.',
     category: 'touch',
     categoryName: 'Touch Systems',
@@ -497,11 +497,11 @@ const ALL_HARDWARE_VIDEO_PRODUCTS = [
   // 7. WEARABLE VOICE
   {
     id: 'vid-hw-voice-headset',
-    title: 'Honeywell Vocollect SRX3',
+    title: 'Brady Vocollect SRX3',
     subtitle: 'Support hands-free communication and voice-directed warehouse workflows with a wearable enterprise headset.',
     category: 'voice',
     categoryName: 'Wearable Voice',
-    oem: 'Honeywell Vocollect / ATPL',
+    oem: 'Brady / ATPL',
     accentColor: '#818cf8',
     badgeText: 'Speech Recognition 99.9%',
     videoUrl: '/assets/videos/voice_headset_360.mp4',

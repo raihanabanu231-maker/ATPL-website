@@ -49,7 +49,7 @@ export const SearchModal = ({ isOpen, onClose }) => {
     {
       category: 'Software Products',
       items: [
-        { id: 'wms', title: 'PERFECT WAREHOUSE™ (WMS)', desc: 'Autonomous dock-to-stock & 3D bin slotting optimization', icon: Boxes, view: 'software', badge: 'Software' },
+        { id: 'wms', title: 'PERFECT STOCKS WMS', desc: 'Autonomous dock-to-stock & 3D bin slotting optimization', icon: Boxes, view: 'software', badge: 'Software' },
         { id: 'trace', title: 'PERFECT TRACE™ Serialization', desc: 'GS1 Item -> Bundle -> Case -> Pallet aggregation & DGFT compliance', icon: FileCheck, view: 'software', badge: 'Software' },
         { id: 'vision', title: 'ATPL Vision AI™', desc: 'Sub-8ms Edge optical micro-defect detection & OCR grading', icon: Eye, view: 'software', badge: 'AI Vision' },
         { id: 'pms', title: 'PERFECT PMS™ (Production OEE)', desc: 'Shopfloor SCADA, machine telemetry & downtime analytics', icon: Cpu, view: 'software', badge: 'Software' },

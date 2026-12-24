@@ -520,11 +520,12 @@ export const StartupIndiaBadge = ({ height = 30 }) => (
   </span>
 );
 
-export const HoneywellPartnerBadge = ({ height = 30 }) => (
-  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', background: '#d97706', color: '#ffffff', padding: '0.35rem 0.75rem', borderRadius: '6px', fontWeight: 800, fontSize: '0.8rem' }}>
-    HONEYWELL GOLD PARTNER
+export const BradyPartnerBadge = ({ height = 30 }) => (
+  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', background: '#003B71', color: '#ffffff', padding: '0.35rem 0.75rem', borderRadius: '6px', fontWeight: 800, fontSize: '0.8rem' }}>
+    BRADY AUTHORIZED PARTNER
   </span>
 );
+export const HoneywellPartnerBadge = BradyPartnerBadge;
 
 export const TscRisingStarBadge = ({ height = 30 }) => (
   <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', background: '#0284c7', color: '#ffffff', padding: '0.35rem 0.75rem', borderRadius: '6px', fontWeight: 800, fontSize: '0.8rem' }}>
@@ -547,7 +548,7 @@ export const CLIENT_LOGOS_LIST = REAL_CLIENTS_DATA.slice(0, 32).map(c => ({
 export const CERTIFICATION_BADGES_LIST = [
   { id: 'iso', name: 'ISO 9001:2015', component: IsoBadge },
   { id: 'startup', name: '#startupindia', component: StartupIndiaBadge },
-  { id: 'honeywell', name: 'Honeywell Gold Partner', component: HoneywellPartnerBadge },
+  { id: 'brady', name: 'Brady Authorized Partner', component: BradyPartnerBadge },
   { id: 'tsc', name: 'TSC Rising Star', component: TscRisingStarBadge },
   { id: 'gs1', name: 'GS1 GLOBAL', component: Gs1GlobalBadge }
 ];

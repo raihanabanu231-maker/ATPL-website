@@ -6,26 +6,26 @@ import { X, CheckCircle2, Send, Cpu, Layers, ChevronRight, ChevronDown, Check } 
 
 export const HARDWARE_PRODUCTS = [
   'Fixed UHF RFID Dock Portals',
-  'Honeywell Mobile Computer',
-  'Honeywell Wireless Scanner 1D / 2D',
-  'Honeywell DPM Scanner',
-  'Honeywell Fixed Conveyor Vision Scanner',
-  'Honeywell PD45',
+  'Brady Mobile Computer',
+  'Brady Wireless Scanner 1D / 2D',
+  'Brady DPM Scanner',
+  'Brady Fixed Conveyor Vision Scanner',
+  'Brady PD45',
   'Printronix RFID Printer',
-  'Honeywell Mobile Printer',
+  'Brady Mobile Printer',
   'TSC Desktop Printer',
   'HID Fargo HDP6600',
-  'Honeywell Rugged Device',
-  'Honeywell Field Mobility Device',
-  'Honeywell Cold Storage Device',
+  'Brady Rugged Device',
+  'Brady Field Mobility Device',
+  'Brady Cold Storage Device',
   'ATPL Rugged Industrial Tablet',
   'Zebra RFID Antenna & Omni-ID Max Tags',
   'Fiber Laser Marking',
   'UV Laser Marking',
   'Pin Marking',
-  'Honeywell Industrial Touch System',
+  'Brady Industrial Touch System',
   'Kiosk System',
-  'Honeywell Vocollect SRX3'
+  'Brady Vocollect SRX3'
 ];
 
 export const SOFTWARE_PRODUCTS = [
@@ -33,7 +33,7 @@ export const SOFTWARE_PRODUCTS = [
   'Perfect Labeler',
   'Perfect Flow 360',
   'Perfect Audit',
-  'Perfect Warehouse (WMS)',
+  'Perfect Stocks WMS',
   'Perfect Trace',
   'Perfect PMS',
   'Perfect Verifier',

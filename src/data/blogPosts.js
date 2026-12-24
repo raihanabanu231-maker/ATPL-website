@@ -132,9 +132,9 @@ export const BLOG_POSTS = [
     ctaHeading: 'Looking to improve your warehouse operations?',
     ctaDescription:
       'Explore Archery Technocrats’ warehouse management software and industrial AIDC solutions.',
-    ctaProduct: 'Perfect Warehouse',
+    ctaProduct: 'Perfect Stocks WMS',
     relatedLinks: [
-      { label: 'Explore Perfect Warehouse (WMS)', href: '/software/perfect-warehouse' },
+      { label: 'Explore Perfect Stocks WMS', href: '/software/perfect-warehouse' },
       { label: 'Explore Perfect Labeler Printing', href: '/software/perfect-labeler' },
       { label: 'Browse Scanners, Printers & RFID Hardware', href: '/hardware' }
     ],
@@ -190,7 +190,7 @@ export const BLOG_POSTS = [
       <p>A connected WMS can help maintain structured records across procurement, manufacturing, distribution and customer fulfilment. A typical workflow includes receiving materials, verifying quantities, recording goods receipt, assigning storage locations, recording stock movements, picking items against orders, packing and verifying products, and recording dispatch transactions.</p>
 
       <h2>Archery Technocrats: warehouse software and AIDC solutions</h2>
-      <p>Archery Technocrats provides <a href="/hardware">industrial hardware</a> and <a href="/software">software solutions</a> supporting warehouse management, barcode identification, RFID integration and industrial automation. Its software portfolio includes <a href="/software/perfect-warehouse">Perfect Warehouse (WMS)</a>, designed to support warehouse activities and inventory workflows.</p>
+      <p>Archery Technocrats provides <a href="/hardware">industrial hardware</a> and <a href="/software">software solutions</a> supporting warehouse management, barcode identification, RFID integration and industrial automation. Its software portfolio includes <a href="/software/perfect-warehouse">Perfect Stocks WMS</a>, designed to support warehouse activities and inventory workflows.</p>
       <p>The company also provides barcode scanners, RFID hardware, industrial mobile computers and industrial printing solutions to support connected warehouse environments.</p>
 
       <h2>Conclusion</h2>

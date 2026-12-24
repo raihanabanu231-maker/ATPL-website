@@ -63,7 +63,7 @@ const VISION_BULLETS = [
 
 const MISSION_BULLETS = [
   'Discover and engineer cost-effective AIDC & IoT solutions',
-  'Partner globally with Honeywell, Zebra, TSC, and CSL',
+  'Partner globally with Brady, Zebra, TSC, and CSL',
   'Improve plant productivity, traceability, and security',
   'Deliver fast deployment with minimal floor disruption',
   'Build enduring long-term client relationships'

@@ -39,7 +39,7 @@ export const INITIAL_SEO_DATA = {
         'Factory Automation',
         'RFID Systems',
         'Warehouse Management System WMS',
-        'Barcode Scanners Honeywell Zebra',
+        'Barcode Scanners Brady Zebra',
         'GS1 Serialization',
         'Machine Vision AI',
         'Tamil Nadu',
@@ -57,7 +57,7 @@ export const INITIAL_SEO_DATA = {
       name: 'Software Suite',
       route: '/software',
       title: 'Enterprise & Shopfloor Software | Archery Technocrats',
-      description: 'Explore ATPL software: PerfectEdge MDM, Perfect Labeler, PerfectFlow360, Perfect Warehouse, Perfect Trace, Perfect PMS, Audit, Verifier and Vision.',
+      description: 'Explore ATPL software: PerfectEdge MDM, Perfect Labeler, PerfectFlow360, Perfect Stocks WMS, Perfect Trace, Perfect PMS, Audit, Verifier and Vision.',
       keywords: [
         'PerfectEdge MDM',
         'Perfect Labeler',
@@ -87,7 +87,7 @@ export const INITIAL_SEO_DATA = {
       description: 'Barcode scanners, industrial and RFID printers, mobile computers, rugged tablets, laser marking and machine vision hardware from ATPL.',
       keywords: [
         'Zebra Barcode Printers',
-        'Honeywell Industrial Scanners',
+        'Brady Industrial Scanners',
         'Fixed RFID Readers',
         'Mobile Handheld Computers',
         'Print and Apply Labelers',
@@ -131,7 +131,7 @@ export const INITIAL_SEO_DATA = {
       description: 'Global OEM and technology partnerships for AIDC, barcode scanning, RFID, industrial printing and automation solutions.',
       keywords: [
         'Zebra Premier Solution Partner',
-        'Honeywell Authorized Partner',
+        'Brady Authorized Partner',
         'Cognex Machine Vision Partner',
         'Datalogic Distributor',
         'Impinj RFID Systems',

@@ -169,7 +169,7 @@ export const FACTORY_PROJECT_STATIONS = [
     num: '10',
     name: 'Industrial Printers (Perfect Labeler™)',
     category: 'AI Cloud Label Design & Operations',
-    challenge: 'Disjointed label templates across Zebra, TSC, and Honeywell printers caused costly regulatory compliance fines.',
+    challenge: 'Disjointed label templates across Zebra, TSC, and Brady printers caused costly regulatory compliance fines.',
     solution: 'Centralized SaaS label management with 21 CFR Part 11 audit trails, AI template generation, and direct cloud ZPL print drivers.',
     kpi: '-90% Template Authoring Time · Zero Extra Printer Fees',
     telemetry: '100% GS1 & US FDA Compliance',

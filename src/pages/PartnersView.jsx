@@ -22,17 +22,17 @@ import {
 // ============================================================================
 export const PARTNERS_DATA = [
   {
-    id: "honeywell",
-    n: "Honeywell",
-    full: "Honeywell Scanning & Mobility",
-    col: "#ED1C24",
-    ac: "#ef4444",
-    img: "/logos/honeywell.png",
-    s: "Gold Partner (2021 Go-Getter Award)",
+    id: "brady",
+    n: "Brady",
+    full: "Brady Corporation",
+    col: "#003B71",
+    ac: "#3b82f6",
+    img: "/logos/brady.svg",
+    s: "Authorized Solution Partner",
     r: "Distributor & Solution Partner",
-    d: "Industrial 2D DPM Barcode Imagers, Fixed Scanners, Rugged Vehicle Mounts, and Voice Picking Headsets.",
-    p: ["Xenon XP 1950g/1952g Scanners", "Granit XP Rugged Imagers", "CT60 & CK65 Mobile Computers", "SRX3 Voice Headsets", "PM45C Industrial Printers"],
-    c: ["Scanning", "Mobility", "Printing", "Voice"]
+    d: "Industrial 2D DPM Barcode Imagers, Fixed Scanners, Industrial Label Printers, and RFID Identification Systems.",
+    p: ["Brady Industrial Barcode & RFID Printers", "High-Performance Industrial Labels & Tags", "2D & DPM Barcode Scanners", "Portable & Wire-Marking Printers", "Safety & Compliance Identification"],
+    c: ["Scanning", "Mobility", "Printing", "RFID"]
   },
   {
     id: "zebra",

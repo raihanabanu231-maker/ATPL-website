@@ -50,7 +50,7 @@ export const TermsView = () => {
       title: 'Partners and trademarks',
       body: (
         <p>
-          Honeywell, Zebra, TSC Printronix, HID, Posiflex, Nilfisk and other
+          Brady, Zebra, TSC Printronix, HID, Posiflex, Nilfisk and other
           product and company names shown on the site belong to their owners. We
           use them only to identify the products we supply and the partnerships we
           hold. Their appearance here does not mean that the owner endorses this

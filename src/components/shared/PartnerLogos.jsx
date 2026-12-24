@@ -59,18 +59,19 @@ export const PartnerLogoImg = ({
   );
 };
 
-// 1. Honeywell Scanning & Mobility
-export const HoneywellLogo = ({ height = 36, className = '', style = {} }) => (
+// 1. Brady Corporation
+export const BradyLogo = ({ height = 36, className = '', style = {} }) => (
   <PartnerLogoImg
-    src="/logos/honeywell.png"
-    alt="Honeywell Scanning & Mobility"
-    title="Honeywell"
+    src="/logos/brady.svg"
+    alt="Brady Corporation"
+    title="Brady"
     height={height}
     className={className}
     style={style}
-    fallbackText="Honeywell"
+    fallbackText="Brady"
   />
 );
+export const HoneywellLogo = BradyLogo;
 
 // 2. Zebra Technologies
 export const ZebraLogo = ({ height = 36, className = '', style = {} }) => (
@@ -323,7 +324,8 @@ export const StartupIndiaLogo = ({ height = 34, className = '', style = {} }) =>
  * Map of partner identifiers to components
  */
 export const PARTNER_LOGOS_MAP = {
-  honeywell: HoneywellLogo,
+  brady: BradyLogo,
+  honeywell: BradyLogo,
   zebra: ZebraLogo,
   nilfisk: NilfiskLogo,
   soti: SotiLogo,
@@ -349,7 +351,7 @@ export const PARTNER_LOGOS_MAP = {
 
 export const ALL_PARTNER_LOGOS = [
   // AIDC & RFID OEMs
-  { id: 'honeywell', name: 'Honeywell Scanning', full: 'Honeywell Scanning & Mobility', component: HoneywellLogo, img: '/logos/honeywell.png', height: 32, category: 'aidc', categoryName: 'AIDC & RFID OEMs' },
+  { id: 'brady', name: 'Brady Corporation', full: 'Brady Corporation', component: BradyLogo, img: '/logos/brady.svg', height: 32, category: 'aidc', categoryName: 'AIDC & RFID OEMs' },
   { id: 'zebra', name: 'Zebra Technologies', full: 'Zebra Technologies Corporation', component: ZebraLogo, img: '/logos/zebra.svg', height: 30, category: 'aidc', categoryName: 'AIDC & RFID OEMs' },
   { id: 'tscprintronix', name: 'TSC Printronix Auto ID', full: 'TSC Printronix Auto ID', component: TscPrintronixLogo, img: '/logos/tscprintronix.png', height: 30, category: 'aidc', categoryName: 'AIDC & RFID OEMs' },
   { id: 'datalogic', name: 'Datalogic Scanning', full: 'Datalogic S.p.A.', component: DatalogicLogo, img: '/logos/datalogic.svg', height: 30, category: 'aidc', categoryName: 'AIDC & RFID OEMs' },
