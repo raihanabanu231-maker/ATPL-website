@@ -36,8 +36,8 @@ export const SOFTWARE_COMPARISONS = {
   },
   wms: {
     id: 'wms',
-    name: 'WMS',
-    subtitle: 'Perfect Store™ warehouse optimization with native SAP/Oracle integration and AI bin workflows.',
+    name: 'Perfect Stock WMS',
+    subtitle: 'Perfect Stock WMS warehouse optimization with native SAP/Oracle integration and AI bin workflows.',
     rows: [
       { id: 0, atpl: '20–30% Less Manual Work', problem: 'Repetitive Manual Entries' },
       { id: 1, atpl: 'Native SAP & Oracle Sync', problem: 'Fragile CSV Batch Middleware' },
@@ -54,7 +54,7 @@ export const SOFTWARE_COMPARISONS = {
 export const PRODUCT_TABS = [
   { id: 'labeler', label: 'Perfect Labeler' },
   { id: 'mdm', label: 'Perfect Edge MDM' },
-  { id: 'wms', label: 'WMS' }
+  { id: 'wms', label: 'Perfect Stock WMS' }
 ];
 
 // =========================================================================
