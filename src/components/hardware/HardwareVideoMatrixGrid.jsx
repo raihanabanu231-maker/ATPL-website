@@ -67,7 +67,7 @@ const ALL_HARDWARE_VIDEO_PRODUCTS = [
     oem: 'Datalogic / Zebra',
     accentColor: '#00f0ff',
     badgeText: 'Ultra-Rugged IP67',
-    videoUrl: '/assets/videos/scanner_360.mp4',
+    videoUrl: '/assets/videos/scanner_highperf_360.mp4',
     fpsTarget: 60,
     tags: ['Industrial high-performance scanning', 'Long-range 2D capture', 'Damaged barcode decode', 'Shopfloor scanning'],
     specs: [
@@ -92,7 +92,7 @@ const ALL_HARDWARE_VIDEO_PRODUCTS = [
     oem: 'Newland / Zebra',
     accentColor: '#00f0ff',
     badgeText: 'Omnidirectional Handsfree',
-    videoUrl: '/assets/videos/scanner_cordless_360.mp4',
+    videoUrl: '/assets/videos/scanner_handsfree_360.mp4',
     fpsTarget: 60,
     tags: ['Handsfree presentation scanning', '1D/2D screen & label decode', 'Dispatch counter', 'High-throughput'],
     specs: [
@@ -117,7 +117,7 @@ const ALL_HARDWARE_VIDEO_PRODUCTS = [
     oem: 'CipherLab / Zebra',
     accentColor: '#00f0ff',
     badgeText: 'Hands-Free Ring',
-    videoUrl: '/assets/videos/scanner_cordless_360.mp4',
+    videoUrl: '/assets/videos/scanner_wearable_360.mp4',
     fpsTarget: 60,
     tags: ['Wearable ring scanner', 'Hands-free picking', 'Bluetooth BLE', 'Warehouse ergonomics'],
     specs: [
@@ -194,7 +194,7 @@ const ALL_HARDWARE_VIDEO_PRODUCTS = [
     oem: 'Brady / Zebra / TSC',
     accentColor: '#10b981',
     badgeText: '24/7 Cast Aluminum',
-    videoUrl: '/assets/videos/printer_360.mp4',
+    videoUrl: '/assets/videos/printer_midrange_360.mp4',
     fpsTarget: 60,
     tags: ['Industrial label printing', 'Barcode label printing', 'Production identification', 'Warehouse labeling'],
     specs: [
@@ -219,7 +219,7 @@ const ALL_HARDWARE_VIDEO_PRODUCTS = [
     oem: 'TSC Printronix / Zebra',
     accentColor: '#10b981',
     badgeText: 'High-Volume 24/7',
-    videoUrl: '/assets/videos/printer_360.mp4',
+    videoUrl: '/assets/videos/printer_highperf_360.mp4',
     fpsTarget: 60,
     tags: ['High-performance industrial printing', 'Inline barcode verification', 'Print & apply ready', 'Continuous duty'],
     specs: [
@@ -346,7 +346,7 @@ const ALL_HARDWARE_VIDEO_PRODUCTS = [
     oem: 'Zebra / CipherLab / ATPL',
     accentColor: '#00f0ff',
     badgeText: 'Android Enterprise',
-    videoUrl: '/assets/videos/rotating_optimized.mp4',
+    videoUrl: '/assets/videos/mobility_enterprise_360.mp4',
     fpsTarget: 60,
     tags: ['Enterprise mobile computing', 'Android handheld PDA', 'Warehouse workflows', 'PerfectEdge MDM ready'],
     specs: [
