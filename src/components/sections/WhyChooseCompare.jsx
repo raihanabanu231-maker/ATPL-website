@@ -63,11 +63,11 @@ const COMPARISON_TABS = {
   },
   wms: {
     id: 'wms',
-    tabLabel: 'Perfect Stock WMS',
-    pillLabel: 'Perfect Stock WMS',
+    tabLabel: 'Perfect Stocks WMS',
+    pillLabel: 'Perfect Stocks WMS',
     subtitle: 'Real-time warehouse traceability, FIFO dispatch control, and direct ERP synchronization.',
     art: wmsArt,
-    artAlt: 'ATPL Perfect Store WMS smart warehouse automation',
+    artAlt: 'ATPL Perfect Stocks WMS smart warehouse automation',
     atplPoints: [
       'Real-Time Bin & Rack Visibility',
       'Native SAP & Oracle ERP Sync',
