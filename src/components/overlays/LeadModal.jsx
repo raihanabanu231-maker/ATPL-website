@@ -13,7 +13,7 @@ export const HARDWARE_PRODUCTS = [
   'Brady PD45',
   'Printronix RFID Printer',
   'Brady Mobile Printer',
-  'TSC Desktop Printer',
+  'Brady Desktop Printer',
   'HID Fargo HDP6600',
   'Brady Rugged Device',
   'Brady Field Mobility Device',

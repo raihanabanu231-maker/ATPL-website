@@ -187,11 +187,11 @@ const ALL_HARDWARE_VIDEO_PRODUCTS = [
   },
   {
     id: 'vid-hw-printer-desktop',
-    title: 'TSC Desktop Printer',
+    title: 'Brady Desktop Printer',
     subtitle: 'Create barcode and product labels for office, retail, dispatch, laboratory and light industrial labeling requirements.',
     category: 'printers',
     categoryName: 'Printers',
-    oem: 'ATPL Industrial',
+    oem: 'Brady / ATPL',
     accentColor: '#10b981',
     badgeText: 'Compact Clamshell',
     videoUrl: '/assets/videos/printer_desktop_360.mp4',
