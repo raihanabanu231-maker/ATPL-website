@@ -1,4 +1,4 @@
-import React, { useState, useEffect, lazy, Suspense } from 'react';
+import React, { useState, useEffect, useRef, lazy, Suspense } from 'react';
 import { AppProvider, useApp } from './context/AppContext';
 import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
@@ -47,9 +47,14 @@ const MainAppContent = () => {
   const { currentView, setCurrentView, authSession, currentInsightSlug, currentSoftwareSlug } = useApp();
   const [searchOpen, setSearchOpen] = useState(false);
   const [sectionLoading, setSectionLoading] = useState(false);
+  const isInitialMountRef = useRef(true);
 
   useEffect(() => {
     if (typeof window === 'undefined') return undefined;
+    if (isInitialMountRef.current) {
+      isInitialMountRef.current = false;
+      return undefined;
+    }
     if (currentView === 'admin' || currentView === 'login') {
       setSectionLoading(false);
       return undefined;

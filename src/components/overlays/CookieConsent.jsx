@@ -22,19 +22,7 @@ export const CookieConsent = () => {
     return () => window.removeEventListener('atpl:open-cookie-settings', onOpenSettings);
   }, []);
 
-  // Add / remove bottom padding on body so content is never covered
-  useEffect(() => {
-    if (isVisible) {
-      document.body.style.paddingBottom = '110px';
-    } else {
-      document.body.style.paddingBottom = '';
-    }
-
-    // Cleanup when component unmounts
-    return () => {
-      document.body.style.paddingBottom = '';
-    };
-  }, [isVisible]);
+  // Keep banner fixed-position without mutating body padding (avoids CLS)
 
   const applyConsentUpdate = (granted) => {
     const state = granted ? 'granted' : 'denied';

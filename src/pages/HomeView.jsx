@@ -35,6 +35,7 @@ export const HomeView = () => {
           paddingBottom: 'clamp(1.25rem, 2.5vh, 2.25rem)',
           borderBottom: '1px solid rgba(0, 113, 186, 0.16)',
           overflow: 'hidden',
+          contain: 'layout style',
           boxSizing: 'border-box'
         }}
       >
@@ -48,6 +49,7 @@ export const HomeView = () => {
           background: 'radial-gradient(ellipse at center, rgba(0, 113, 186, 0.16) 0%, rgba(2, 132, 199, 0.08) 50%, transparent 72%)',
           filter: 'blur(55px)',
           pointerEvents: 'none',
+          contain: 'strict',
           zIndex: 0
         }} />
         <div style={{
@@ -59,6 +61,7 @@ export const HomeView = () => {
           background: 'radial-gradient(ellipse at center, rgba(14, 165, 233, 0.14) 0%, rgba(232, 88, 116, 0.07) 52%, transparent 74%)',
           filter: 'blur(60px)',
           pointerEvents: 'none',
+          contain: 'strict',
           zIndex: 0
         }} />
 
