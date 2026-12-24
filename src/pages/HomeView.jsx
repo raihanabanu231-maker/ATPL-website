@@ -161,12 +161,7 @@ export const HomeView = () => {
 
           <div className="hero-master-split-grid">
             {/* Left Column: Hero Headline, Subhead, CTAs & Proof Points */}
-            <motion.div
-              className="hero-split-left-panel"
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-            >
+            <div className="hero-split-left-panel">
               {/* Operational Accreditation Header Badge */}
               <div style={{ marginBottom: 'clamp(0.65rem, 1.4vh, 1rem)' }}>
                 <span style={{
@@ -189,10 +184,7 @@ export const HomeView = () => {
               </div>
 
               {/* Main Headline (Optimized H1 for SEO with target keywords) */}
-              <motion.h1
-                initial={{ opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, delay: 0.1 }}
+              <h1
                 style={{
                   fontSize: 'clamp(1.95rem, min(3.4vw, 5.4vh), 3.45rem)',
                   fontWeight: 900,
@@ -204,13 +196,10 @@ export const HomeView = () => {
                 }}
               >
                 <Editable id="home.hero.title">Connecting Hardware, Software &amp; Industrial Automation</Editable>{' '}<Editable id="home.hero.title2" style={{ color: '#0071ba', background: 'linear-gradient(135deg, #0071ba 0%, #0284c7 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>for Smarter Operations.</Editable>
-              </motion.h1>
+              </h1>
 
               {/* Sub-headline */}
-              <motion.p
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, delay: 0.18 }}
+              <p
                 style={{
                   fontSize: 'clamp(0.96rem, 1.15vw, 1.1rem)',
                   color: '#475569',
@@ -220,13 +209,10 @@ export const HomeView = () => {
                 }}
               >
                 <Editable id="home.hero.sub" multiline>Archery Technocrats delivers integrated AIDC hardware, RFID systems, barcode solutions and enterprise software to streamline manufacturing, warehousing and business operations.</Editable>
-              </motion.p>
+              </p>
 
               {/* Action CTA */}
-              <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, delay: 0.25 }}
+              <div
                 style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '1rem', marginBottom: '0.5rem' }}
               >
                 <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.75rem' }}>
@@ -252,8 +238,8 @@ export const HomeView = () => {
                     <span>Enquiry Now</span>
                   </a>
                 </div>
-              </motion.div>
-            </motion.div>
+              </div>
+            </div>
 
             {/* Right Column: Interactive Factory Blueprint Tour */}
             <div className="hero-split-right-panel" style={{ width: '100%', minWidth: 0 }}>
