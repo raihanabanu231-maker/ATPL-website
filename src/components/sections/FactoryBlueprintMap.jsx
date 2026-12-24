@@ -467,6 +467,8 @@ export const FactoryBlueprintMap = ({ embedded = false }) => {
                 width="1920"
                 height="1080"
                 loading="eager"
+                fetchpriority="high"
+                decoding="sync"
                 style={{
                   width: '100%',
                   height: '100%',

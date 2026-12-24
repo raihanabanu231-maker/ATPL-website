@@ -589,7 +589,7 @@
 
   var launcher = document.createElement('button');
   launcher.id = 'pf-chat-launcher';
-  launcher.innerHTML = '<div id="pf-launcher-icon" style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;"><img src="/archie-avatar.png" alt="Archie AI" style="width:46px;height:46px;object-fit:contain;display:block;" /></div>' +
+  launcher.innerHTML = '<div id="pf-launcher-icon" style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;"><img src="/archie-avatar.webp" width="46" height="46" alt="Archie AI" style="width:46px;height:46px;object-fit:contain;display:block;" /></div>' +
     '<div id="pf-launcher-close" style="display:none; font-size:22px; font-weight:700; line-height:1; color:#ffffff;">✕</div>' +
     '<div class="pf-launcher-badge" id="pf-launcher-badge" style="display:none;">0</div>';
 
