@@ -10,16 +10,16 @@ const ALL_HARDWARE_VIDEO_PRODUCTS = [
   // 1. SCANNERS
   {
     id: 'vid-hw-scanner-wired',
-    title: 'Brady Mobile Computer',
-    subtitle: 'Support mobile workflows across warehouses, manufacturing facilities and field operations with an enterprise handheld computer.',
+    title: 'Brady Wired Scanner 1D / 2D',
+    subtitle: 'Capture 1D and 2D barcodes reliably at assembly lines, packing benches, and dispatch counters with a rugged wired handheld scanner.',
     category: 'scanners',
     categoryName: 'Scanning',
-    oem: 'Brady / ATPL',
+    oem: 'Brady / Zebra / Datalogic',
     accentColor: '#00f0ff',
     badgeText: '1D / 2D High Speed',
-    videoUrl: '/assets/videos/rotating_optimized.mp4',
+    videoUrl: '/assets/videos/scanner_360.mp4',
     fpsTarget: 60,
-    tags: ['Enterprise mobile computing', 'Barcode data capture', 'Wireless connectivity', 'Rugged business use'],
+    tags: ['Wired 1D/2D scanning', 'Barcode data capture', 'Packing station scanner', 'Rugged business use'],
     specs: [
       { label: 'Scan Rate', val: 1200, suffix: ' scans/s' },
       { label: 'Drop Spec', val: 2.0, suffix: 'm to concrete' },
@@ -35,11 +35,11 @@ const ALL_HARDWARE_VIDEO_PRODUCTS = [
   },
   {
     id: 'vid-hw-scanner-cordless',
-    title: 'Brady Wireless Scanner 1D / 2D',
+    title: 'Zebra Wireless Scanner 1D / 2D',
     subtitle: 'Capture 1D and 2D barcodes with a wireless scanner designed for point-of-work mobility across retail, warehouse and logistics.',
     category: 'scanners',
     categoryName: 'Scanning',
-    oem: 'ATPL Industrial',
+    oem: 'Zebra / Newland / Datalogic',
     accentColor: '#00f0ff',
     badgeText: '100m Bluetooth 5.2',
     videoUrl: '/assets/videos/scanner_cordless_360.mp4',
@@ -59,12 +59,87 @@ const ALL_HARDWARE_VIDEO_PRODUCTS = [
     }
   },
   {
+    id: 'vid-hw-scanner-highperf',
+    title: 'Datalogic Industrial High-Performance Scanner',
+    subtitle: 'Decode damaged, poorly printed, and long-range industrial barcodes in harsh manufacturing and warehouse environments.',
+    category: 'scanners',
+    categoryName: 'Scanning',
+    oem: 'Datalogic / Zebra',
+    accentColor: '#00f0ff',
+    badgeText: 'Ultra-Rugged IP67',
+    videoUrl: '/assets/videos/scanner_360.mp4',
+    fpsTarget: 60,
+    tags: ['Industrial high-performance scanning', 'Long-range 2D capture', 'Damaged barcode decode', 'Shopfloor scanning'],
+    specs: [
+      { label: 'Read Range', val: 15, suffix: ' m' },
+      { label: 'Drop Spec', val: 2.4, suffix: 'm to concrete' },
+      { label: 'Ingress Protect', val: 67, prefix: 'IP', suffix: '' },
+      { label: 'Operating Temp', val: -30, prefix: '', suffix: '°C' }
+    ],
+    blueprint: {
+      controller: 'Industrial High-Density & Extended-Range 2D Imager',
+      connectivity: 'Industrial RS-232, USB, Ethernet Cradle & Bluetooth',
+      protocols: 'Code 128, GS1-128, Data Matrix, QR, MaxiCode',
+      roiMetric: 'Reads damaged pallet and rack labels from forklift seats'
+    }
+  },
+  {
+    id: 'vid-hw-scanner-handsfree',
+    title: 'Newland Handsfree Presentation Scanner',
+    subtitle: 'High-speed omnidirectional handsfree scanning for counter dispatch, pharma verification, and kitting stations.',
+    category: 'scanners',
+    categoryName: 'Scanning',
+    oem: 'Newland / Zebra',
+    accentColor: '#00f0ff',
+    badgeText: 'Omnidirectional Handsfree',
+    videoUrl: '/assets/videos/scanner_cordless_360.mp4',
+    fpsTarget: 60,
+    tags: ['Handsfree presentation scanning', '1D/2D screen & label decode', 'Dispatch counter', 'High-throughput'],
+    specs: [
+      { label: 'Motion Tol', val: 2.5, suffix: ' m/s' },
+      { label: 'Frame Rate', val: 60, suffix: ' FPS' },
+      { label: 'Illumination', val: 360, suffix: '° LED' },
+      { label: 'Drop Rating', val: 1.5, suffix: 'm' }
+    ],
+    blueprint: {
+      controller: 'Wide-Angle Mega-Pixel CMOS Presentation Engine',
+      connectivity: 'Plug-and-Play USB HID / Virtual COM / RS-232',
+      protocols: 'GS1 DataBar, PDF417, QR, Data Matrix, EAN-13',
+      roiMetric: 'Enables continuous two-handed packing and verification'
+    }
+  },
+  {
+    id: 'vid-hw-scanner-wearable',
+    title: 'CipherLab Wearable Ring Scanner',
+    subtitle: 'Lightweight Bluetooth ring and wrist-mounted barcode scanner for hands-free order picking, sorting, and kitting.',
+    category: 'scanners',
+    categoryName: 'Scanning',
+    oem: 'CipherLab / Zebra',
+    accentColor: '#00f0ff',
+    badgeText: 'Hands-Free Ring',
+    videoUrl: '/assets/videos/scanner_cordless_360.mp4',
+    fpsTarget: 60,
+    tags: ['Wearable ring scanner', 'Hands-free picking', 'Bluetooth BLE', 'Warehouse ergonomics'],
+    specs: [
+      { label: 'Unit Weight', val: 48, suffix: ' g' },
+      { label: 'Battery Shift', val: 12, suffix: ' hrs' },
+      { label: 'BT Range', val: 30, suffix: ' m' },
+      { label: 'Drop Spec', val: 1.8, suffix: 'm' }
+    ],
+    blueprint: {
+      controller: 'Ultra-Compact 2D Wearable Imager with NFC Tap-to-Pair',
+      connectivity: 'Bluetooth 5.0 BLE / Class 1 to Android & Windows Hosts',
+      protocols: 'HID, SPP, BLE GATT Direct WMS Integration',
+      roiMetric: 'Boosts pick-and-pack speed by freeing both operator hands'
+    }
+  },
+  {
     id: 'vid-hw-scanner-dpm',
-    title: 'Brady DPM Scanner',
+    title: 'Datalogic DPM Scanner',
     subtitle: 'Read directly marked codes on components and products where conventional labels may not be suitable.',
     category: 'scanners',
     categoryName: 'Scanning',
-    oem: 'ATPL Solutions',
+    oem: 'Datalogic / Brady / Zebra',
     accentColor: '#a855f7',
     badgeText: 'DPM Glare Suppression',
     videoUrl: '/assets/videos/scanner_dpm_360.mp4',
@@ -85,11 +160,11 @@ const ALL_HARDWARE_VIDEO_PRODUCTS = [
   },
   {
     id: 'vid-hw-scanner-conveyor',
-    title: 'Brady Fixed Conveyor Vision Scanner',
-    subtitle: 'Automate barcode capture on conveyor and production lines with fixed scanning equipment for high-throughput identification.',
+    title: 'Fixed Conveyor & Vision Scanner',
+    subtitle: 'Automate barcode capture on conveyor and production lines with fixed scanning and vision equipment for high-throughput identification.',
     category: 'plc',
     categoryName: 'Machine Vision',
-    oem: 'Keyence / Cognex Partner',
+    oem: 'Datalogic / Cognex / Keyence',
     accentColor: '#3b82f6',
     badgeText: '5.0 m/s Line Speed',
     videoUrl: '/assets/videos/scanner_conveyor_360.mp4',
@@ -112,11 +187,11 @@ const ALL_HARDWARE_VIDEO_PRODUCTS = [
   // 2. PRINTERS
   {
     id: 'vid-hw-printer-industrial',
-    title: 'Brady PD45',
+    title: 'Brady Industrial Mid-Range Printer',
     subtitle: 'Print durable, high-quality barcode labels for production, inventory, shipping and product identification.',
     category: 'printers',
     categoryName: 'Printers',
-    oem: 'ATPL Industrial',
+    oem: 'Brady / Zebra / TSC',
     accentColor: '#10b981',
     badgeText: '24/7 Cast Aluminum',
     videoUrl: '/assets/videos/printer_360.mp4',
@@ -136,12 +211,37 @@ const ALL_HARDWARE_VIDEO_PRODUCTS = [
     }
   },
   {
+    id: 'vid-hw-printer-highperf',
+    title: 'TSC Printronix High-Performance Industrial Printer',
+    subtitle: '24/7 mission-critical thermal transfer printing with inline barcode verification for high-volume manufacturing and distribution.',
+    category: 'printers',
+    categoryName: 'Printers',
+    oem: 'TSC Printronix / Zebra',
+    accentColor: '#10b981',
+    badgeText: 'High-Volume 24/7',
+    videoUrl: '/assets/videos/printer_360.mp4',
+    fpsTarget: 60,
+    tags: ['High-performance industrial printing', 'Inline barcode verification', 'Print & apply ready', 'Continuous duty'],
+    specs: [
+      { label: 'Print Speed', val: 14, suffix: ' ips' },
+      { label: 'Resolution', val: 600, suffix: ' DPI' },
+      { label: 'Ribbon Length', val: 600, suffix: ' m' },
+      { label: 'Duty Cycle', val: 24, suffix: '/7 Cont' }
+    ],
+    blueprint: {
+      controller: 'Die-Cast Aluminum Industrial Print Engine with ODV Verifier',
+      connectivity: 'Gigabit Ethernet, USB Host, Serial RS-232, GPIO Applicator',
+      protocols: 'ZPL, TSPL, PGL, XML, SAP SmartForms Native',
+      roiMetric: 'Eliminates bad-barcode compliance chargebacks automatically'
+    }
+  },
+  {
     id: 'vid-hw-printer-rfid',
     title: 'Printronix RFID Printer',
     subtitle: 'Encode and print RFID labels for applications that require item identification, inventory visibility and traceability.',
     category: 'printers',
     categoryName: 'Printers',
-    oem: 'ATPL Industrial',
+    oem: 'TSC Printronix / Zebra',
     accentColor: '#fbbf24',
     badgeText: 'RFID Encoded',
     videoUrl: '/assets/videos/printer_rfid_360.mp4',
@@ -166,7 +266,7 @@ const ALL_HARDWARE_VIDEO_PRODUCTS = [
     subtitle: 'Print labels and receipts at the point of activity with a portable printer for receiving, picking, dispatch or field service.',
     category: 'printers',
     categoryName: 'Printers',
-    oem: 'ATPL Mobility',
+    oem: 'Brady / Zebra',
     accentColor: '#10b981',
     badgeText: 'Drop-Proof IP54',
     videoUrl: '/assets/videos/printer_mobile_360.mp4',
@@ -191,7 +291,7 @@ const ALL_HARDWARE_VIDEO_PRODUCTS = [
     subtitle: 'Create barcode and product labels for office, retail, dispatch, laboratory and light industrial labeling requirements.',
     category: 'printers',
     categoryName: 'Printers',
-    oem: 'Brady / ATPL',
+    oem: 'Brady / TSC',
     accentColor: '#10b981',
     badgeText: 'Compact Clamshell',
     videoUrl: '/assets/videos/printer_desktop_360.mp4',
@@ -238,12 +338,37 @@ const ALL_HARDWARE_VIDEO_PRODUCTS = [
 
   // 3. MOBILITY
   {
+    id: 'vid-hw-mobility-enterprise',
+    title: 'Enterprise Mobile Computer',
+    subtitle: 'Support mobile workflows across warehouses, manufacturing facilities and field operations with an enterprise Android handheld computer.',
+    category: 'mobility',
+    categoryName: 'Mobile Computers',
+    oem: 'Zebra / CipherLab / ATPL',
+    accentColor: '#00f0ff',
+    badgeText: 'Android Enterprise',
+    videoUrl: '/assets/videos/rotating_optimized.mp4',
+    fpsTarget: 60,
+    tags: ['Enterprise mobile computing', 'Android handheld PDA', 'Warehouse workflows', 'PerfectEdge MDM ready'],
+    specs: [
+      { label: 'Scan Rate', val: 1200, suffix: ' scans/s' },
+      { label: 'Drop Spec', val: 2.0, suffix: 'm' },
+      { label: 'Battery Run', val: 16, suffix: ' hrs' },
+      { label: 'IP Sealing', val: 67, prefix: 'IP', suffix: '' }
+    ],
+    blueprint: {
+      controller: 'Qualcomm Octa-Core Enterprise Mobile Processor',
+      connectivity: 'Wi-Fi 6, Bluetooth 5.2, 4G LTE, NFC',
+      protocols: 'Android Enterprise Recommended, PerfectEdge MDM, SAP/WMS',
+      roiMetric: 'Standardizes mobile picking, receiving, and dispatch workflows'
+    }
+  },
+  {
     id: 'vid-hw-mobility-rugged',
-    title: 'Brady Rugged Device',
+    title: 'Zebra Rugged Device',
     subtitle: 'Equip frontline teams with rugged mobile devices for data capture and business applications in warehouses, manufacturing and field sites.',
     category: 'mobility',
     categoryName: 'Mobile Computers',
-    oem: 'Brady / Zebra Partner',
+    oem: 'Zebra / CipherLab',
     accentColor: '#00f0ff',
     badgeText: '15.2m Extreme Range',
     videoUrl: '/assets/videos/mobility_360.mp4',
@@ -264,11 +389,11 @@ const ALL_HARDWARE_VIDEO_PRODUCTS = [
   },
   {
     id: 'vid-hw-mobility-field',
-    title: 'Brady Field Mobility Device',
+    title: 'CipherLab Field Mobility Device',
     subtitle: 'Help field teams access business applications and capture operational data for service, inspection, delivery and field inventory workflows.',
     category: 'mobility',
     categoryName: 'Mobile Computers',
-    oem: 'Brady Industrial Mobility',
+    oem: 'CipherLab / Newland',
     accentColor: '#00f0ff',
     badgeText: 'Qualcomm Octa-Core',
     videoUrl: '/assets/videos/mobility_field_360.mp4',
@@ -281,19 +406,44 @@ const ALL_HARDWARE_VIDEO_PRODUCTS = [
       { label: 'OS Upgradeable', val: 4, suffix: ' generations' }
     ],
     blueprint: {
-      controller: 'Qualcomm SDM450 Octa-Core with Mobility Edge Unified SOM',
-      connectivity: 'WLAN 802.11ac, Bluetooth 4.2, 4G LTE Worldwide, GPS',
-      protocols: 'Android 11 upgradable to 14, Brady Unified Client Pack',
+      controller: 'Qualcomm Octa-Core with Enterprise Mobility Engine',
+      connectivity: 'WLAN 802.11ac/ax, Bluetooth 5.0, 4G LTE Worldwide, GPS',
+      protocols: 'Android 11 upgradable to 14, PerfectEdge MDM Ready',
       roiMetric: 'Sleek consumer ergonomics with enterprise lifecycle longevity'
     }
   },
   {
+    id: 'vid-hw-mobility-zone',
+    title: 'ATEX Zone Hazardous-Area Device',
+    subtitle: 'Intrinsically safe mobile computers engineered for Zone 1 / Zone 2 chemical, pharma, oil & gas, and hazardous manufacturing zones.',
+    category: 'mobility',
+    categoryName: 'Mobile Computers',
+    oem: 'Zebra / Bartec / ATPL',
+    accentColor: '#f59e0b',
+    badgeText: 'ATEX Zone 1 / 2',
+    videoUrl: '/assets/videos/mobility_360.mp4',
+    fpsTarget: 60,
+    tags: ['Zone devices', 'ATEX / IECEx certified', 'Hazardous area mobility', 'Pharma & chemical'],
+    specs: [
+      { label: 'Certification', val: 2, prefix: 'Zone ', suffix: ' ATEX' },
+      { label: 'Ingress Protect', val: 68, prefix: 'IP', suffix: '' },
+      { label: 'Drop Spec', val: 1.8, suffix: 'm' },
+      { label: 'Battery Shift', val: 14, suffix: ' hrs' }
+    ],
+    blueprint: {
+      controller: 'Non-Incendive Intrinsically Safe Enterprise Mobile Platform',
+      connectivity: 'Wi-Fi 6, Bluetooth 5.1, Private LTE / 4G',
+      protocols: 'ATEX Zone 1/2, IECEx, Class I Div 2 Compliant',
+      roiMetric: 'Enables digital batch & asset tracking inside explosive zones'
+    }
+  },
+  {
     id: 'vid-hw-mobility-cold-storage',
-    title: 'Brady Cold Storage Device',
+    title: 'Zebra Cold Storage Device',
     subtitle: 'Support barcode-based workflows in temperature-controlled storage and cold-chain environments with mobile hardware.',
     category: 'mobility',
     categoryName: 'Mobile Computers',
-    oem: 'ATPL Specialized',
+    oem: 'Zebra / ATPL Specialized',
     accentColor: '#06b6d4',
     badgeText: '-30°C Freezer Ready',
     videoUrl: '/assets/videos/mobility_cold_storage_360.mp4',
@@ -340,12 +490,62 @@ const ALL_HARDWARE_VIDEO_PRODUCTS = [
 
   // 4. RFID
   {
+    id: 'vid-hw-rfid-mobile',
+    title: 'CSL / Zebra Mobile RFID Reader',
+    subtitle: 'Handheld UHF RFID reader and sled for rapid cycle counting, item finding, and mobile asset audits across aisles and yards.',
+    category: 'rfid',
+    categoryName: 'RFID Portals',
+    oem: 'CSL / Zebra / Chainway',
+    accentColor: '#f59e0b',
+    badgeText: '1,300+ Tags/sec',
+    videoUrl: '/assets/videos/rfid_antenna_360.mp4',
+    fpsTarget: 60,
+    tags: ['Mobile RFID reader', 'UHF RFID handheld', 'Rapid cycle count', 'Asset auditing'],
+    specs: [
+      { label: 'Read Rate', val: 1300, suffix: ' tags/s' },
+      { label: 'Read Range', val: 15, suffix: ' m' },
+      { label: 'Drop Spec', val: 1.8, suffix: 'm' },
+      { label: 'Battery Run', val: 12, suffix: ' hrs' }
+    ],
+    blueprint: {
+      controller: 'High-Sensitivity Impinj E710 / R2000 UHF RFID Engine',
+      connectivity: 'Bluetooth 5.0 / eConnex Direct Mount to Android Terminal',
+      protocols: 'EPCglobal Gen2v2, ISO 18000-63, Perfect Stocks WMS Ready',
+      roiMetric: 'Reduces warehouse stock-take time from days to minutes'
+    }
+  },
+  {
+    id: 'vid-hw-rfid-fixed',
+    title: 'Impinj / Zebra Fixed RFID Reader & Dock Portal',
+    subtitle: 'Industrial 4-port and 8-port fixed UHF RFID readers for automated dock doors, conveyors, and real-time WIP gate tracking.',
+    category: 'rfid',
+    categoryName: 'RFID Portals',
+    oem: 'Impinj / Zebra / CSL',
+    accentColor: '#f59e0b',
+    badgeText: '4/8-Port Dock Gate',
+    videoUrl: '/assets/videos/rfid_antenna_360.mp4',
+    fpsTarget: 60,
+    tags: ['Fixed RFID reader', 'Dock door portal', 'Automated WIP tracking', 'Gen2 UHF'],
+    specs: [
+      { label: 'Antenna Ports', val: 8, suffix: ' ports' },
+      { label: 'Read Rate', val: 1500, suffix: ' tags/s' },
+      { label: 'Ingress Protect', val: 67, prefix: 'IP', suffix: '' },
+      { label: 'Power Over Eth', val: 802, prefix: 'PoE ', suffix: '.3at' }
+    ],
+    blueprint: {
+      controller: 'Enterprise Multi-Port Fixed RAIN/UHF RFID Reader',
+      connectivity: 'PoE+ Gigabit Ethernet, Industrial GPIO Stack Light Control',
+      protocols: 'LLRP, MQTT, REST API, SAP/Oracle ERP Middleware',
+      roiMetric: 'Zero-touch automated goods receipt & dispatch verification'
+    }
+  },
+  {
     id: 'vid-hw-rfid-antenna',
     title: 'Zebra RFID Antenna & Omni-ID Max Tags',
     subtitle: 'Build RFID identification and tracking applications with compatible RFID antennas and on-metal tags.',
     category: 'rfid',
     categoryName: 'RFID Portals',
-    oem: 'ATPL RFID',
+    oem: 'Zebra / Omni-ID / Brady',
     accentColor: '#f59e0b',
     badgeText: '9 dBi Circular Gain',
     videoUrl: '/assets/videos/rfid_antenna_360.mp4',
@@ -368,11 +568,11 @@ const ALL_HARDWARE_VIDEO_PRODUCTS = [
   // 5. MARKING / DPM
   {
     id: 'vid-hw-marking-fiber',
-    title: 'Fiber Laser Marking',
+    title: 'Forbes Macsa Fiber Laser Marking',
     subtitle: 'Mark serial numbers, codes, logos and product information directly onto suitable materials using fiber laser marking equipment.',
     category: 'marking',
     categoryName: 'DPM Marking',
-    oem: 'ATPL Industrial Marking',
+    oem: 'Forbes Macsa / Telesis',
     accentColor: '#c084fc',
     badgeText: '100,000h Diode Life',
     videoUrl: '/assets/videos/laser_marker_360.mp4',
@@ -392,12 +592,37 @@ const ALL_HARDWARE_VIDEO_PRODUCTS = [
     }
   },
   {
+    id: 'vid-hw-marking-co2',
+    title: 'Forbes Macsa CO2 Laser Marking',
+    subtitle: 'High-speed non-contact CO2 laser coding for cartons, labels, plastics, wood, glass, and high-speed packaging lines.',
+    category: 'marking',
+    categoryName: 'DPM Marking',
+    oem: 'Forbes Macsa / Telesis',
+    accentColor: '#c084fc',
+    badgeText: '10.6µm Packaging Laser',
+    videoUrl: '/assets/videos/laser_marker_360.mp4',
+    fpsTarget: 60,
+    tags: ['CO2 laser marking', 'Packaging serialization', 'Zero-consumable coding', 'High-speed line'],
+    specs: [
+      { label: 'Laser Power', val: 30, suffix: ' W' },
+      { label: 'Line Speed', val: 120, suffix: ' m/min' },
+      { label: 'Wavelength', val: 10.6, suffix: ' µm' },
+      { label: 'Duty Cycle', val: 24, suffix: '/7 Cont' }
+    ],
+    blueprint: {
+      controller: 'Sealed RF-Excited CO2 Galvo Coding Engine',
+      connectivity: 'Ethernet TCP/IP, Encoder Sync, Photocell Trigger',
+      protocols: 'GS1 Serialization, Expiry/Batch Coding, Vector Graphics',
+      roiMetric: 'Eliminates ink & ribbon consumables on high-speed packaging lines'
+    }
+  },
+  {
     id: 'vid-hw-marking-uv',
-    title: 'UV Laser Marking',
+    title: 'Telesis UV Laser Marking',
     subtitle: 'Create fine, high-contrast marks on suitable materials and components with UV laser marking technology.',
     category: 'marking',
     categoryName: 'DPM Marking',
-    oem: 'ATPL Ultra Precision',
+    oem: 'Telesis / Forbes Macsa',
     accentColor: '#c084fc',
     badgeText: '355nm Zero Heat',
     videoUrl: '/assets/videos/uv_laser_360.mp4',
@@ -445,11 +670,11 @@ const ALL_HARDWARE_VIDEO_PRODUCTS = [
   // 6. TOUCH & AUTOMATION
   {
     id: 'vid-hw-touch-industrial',
-    title: 'Brady Industrial Touch System',
+    title: 'Advantech Industrial Touch System',
     subtitle: 'Provide operators with a touch-enabled interface for accessing production information, machine workflows and shopfloor applications.',
     category: 'touch',
     categoryName: 'Touch Systems',
-    oem: 'ATPL Industrial Systems',
+    oem: 'Advantech / Posiflex / ATPL',
     accentColor: '#fb7185',
     badgeText: 'Fanless IP66 Bezel',
     videoUrl: '/assets/videos/touch_computer_360.mp4',
@@ -494,14 +719,40 @@ const ALL_HARDWARE_VIDEO_PRODUCTS = [
     }
   },
 
+  {
+    id: 'vid-hw-plc-automation',
+    title: 'Industrial PLC & Conveyor Automation',
+    subtitle: 'Integrate PLCs, stack lights, sensors, pneumatic diverters, and MES/WMS controllers for automated sorting and line interlocks.',
+    category: 'plc',
+    categoryName: 'Machine Vision',
+    oem: 'Advantech / Siemens / ATPL',
+    accentColor: '#3b82f6',
+    badgeText: 'PLC & Conveyor I/O',
+    videoUrl: '/assets/videos/scanner_conveyor_360.mp4',
+    fpsTarget: 60,
+    tags: ['PLC automation', 'Conveyor sorting gates', 'MES / WMS interlocks', 'Industrial IoT'],
+    specs: [
+      { label: 'Scan Cycle', val: 2, suffix: ' ms' },
+      { label: 'Digital I/O', val: 32, suffix: ' ch' },
+      { label: 'Uptime SLA', val: 99.9, suffix: '%' },
+      { label: 'Protocol', val: 100, suffix: '% OPC-UA' }
+    ],
+    blueprint: {
+      controller: 'Industrial PLC & Edge I/O Controller with Pneumatic Diverter',
+      connectivity: 'PROFINET, Modbus TCP, EtherNet/IP, Isolated 24V DI/DO',
+      protocols: 'OPC-UA, MQTT, Perfect PMS & Perfect Verifier Interlock',
+      roiMetric: 'Automates defect rejection and multi-lane carton diversion'
+    }
+  },
+
   // 7. WEARABLE VOICE
   {
     id: 'vid-hw-voice-headset',
-    title: 'Brady Vocollect SRX3',
+    title: 'Vocollect SRX3 Wearable Voice Headset',
     subtitle: 'Support hands-free communication and voice-directed warehouse workflows with a wearable enterprise headset.',
     category: 'voice',
     categoryName: 'Wearable Voice',
-    oem: 'Brady / ATPL',
+    oem: 'Vocollect / Zebra / ATPL',
     accentColor: '#818cf8',
     badgeText: 'Speech Recognition 99.9%',
     videoUrl: '/assets/videos/voice_headset_360.mp4',
