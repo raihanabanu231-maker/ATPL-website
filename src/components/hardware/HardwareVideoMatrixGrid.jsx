@@ -413,31 +413,6 @@ const ALL_HARDWARE_VIDEO_PRODUCTS = [
     }
   },
   {
-    id: 'vid-hw-mobility-zone',
-    title: 'ATEX Zone Hazardous-Area Device',
-    subtitle: 'Intrinsically safe mobile computers engineered for Zone 1 / Zone 2 chemical, pharma, oil & gas, and hazardous manufacturing zones.',
-    category: 'mobility',
-    categoryName: 'Mobile Computers',
-    oem: 'Zebra / Bartec / ATPL',
-    accentColor: '#f59e0b',
-    badgeText: 'ATEX Zone 1 / 2',
-    videoUrl: '/assets/videos/mobility_360.mp4',
-    fpsTarget: 60,
-    tags: ['Zone devices', 'ATEX / IECEx certified', 'Hazardous area mobility', 'Pharma & chemical'],
-    specs: [
-      { label: 'Certification', val: 2, prefix: 'Zone ', suffix: ' ATEX' },
-      { label: 'Ingress Protect', val: 68, prefix: 'IP', suffix: '' },
-      { label: 'Drop Spec', val: 1.8, suffix: 'm' },
-      { label: 'Battery Shift', val: 14, suffix: ' hrs' }
-    ],
-    blueprint: {
-      controller: 'Non-Incendive Intrinsically Safe Enterprise Mobile Platform',
-      connectivity: 'Wi-Fi 6, Bluetooth 5.1, Private LTE / 4G',
-      protocols: 'ATEX Zone 1/2, IECEx, Class I Div 2 Compliant',
-      roiMetric: 'Enables digital batch & asset tracking inside explosive zones'
-    }
-  },
-  {
     id: 'vid-hw-mobility-cold-storage',
     title: 'Zebra Cold Storage Device',
     subtitle: 'Support barcode-based workflows in temperature-controlled storage and cold-chain environments with mobile hardware.',
@@ -490,56 +465,6 @@ const ALL_HARDWARE_VIDEO_PRODUCTS = [
 
   // 4. RFID
   {
-    id: 'vid-hw-rfid-mobile',
-    title: 'CSL / Zebra Mobile RFID Reader',
-    subtitle: 'Handheld UHF RFID reader and sled for rapid cycle counting, item finding, and mobile asset audits across aisles and yards.',
-    category: 'rfid',
-    categoryName: 'RFID Portals',
-    oem: 'CSL / Zebra / Chainway',
-    accentColor: '#f59e0b',
-    badgeText: '1,300+ Tags/sec',
-    videoUrl: '/assets/videos/rfid_antenna_360.mp4',
-    fpsTarget: 60,
-    tags: ['Mobile RFID reader', 'UHF RFID handheld', 'Rapid cycle count', 'Asset auditing'],
-    specs: [
-      { label: 'Read Rate', val: 1300, suffix: ' tags/s' },
-      { label: 'Read Range', val: 15, suffix: ' m' },
-      { label: 'Drop Spec', val: 1.8, suffix: 'm' },
-      { label: 'Battery Run', val: 12, suffix: ' hrs' }
-    ],
-    blueprint: {
-      controller: 'High-Sensitivity Impinj E710 / R2000 UHF RFID Engine',
-      connectivity: 'Bluetooth 5.0 / eConnex Direct Mount to Android Terminal',
-      protocols: 'EPCglobal Gen2v2, ISO 18000-63, Perfect Stocks WMS Ready',
-      roiMetric: 'Reduces warehouse stock-take time from days to minutes'
-    }
-  },
-  {
-    id: 'vid-hw-rfid-fixed',
-    title: 'Impinj / Zebra Fixed RFID Reader & Dock Portal',
-    subtitle: 'Industrial 4-port and 8-port fixed UHF RFID readers for automated dock doors, conveyors, and real-time WIP gate tracking.',
-    category: 'rfid',
-    categoryName: 'RFID Portals',
-    oem: 'Impinj / Zebra / CSL',
-    accentColor: '#f59e0b',
-    badgeText: '4/8-Port Dock Gate',
-    videoUrl: '/assets/videos/rfid_antenna_360.mp4',
-    fpsTarget: 60,
-    tags: ['Fixed RFID reader', 'Dock door portal', 'Automated WIP tracking', 'Gen2 UHF'],
-    specs: [
-      { label: 'Antenna Ports', val: 8, suffix: ' ports' },
-      { label: 'Read Rate', val: 1500, suffix: ' tags/s' },
-      { label: 'Ingress Protect', val: 67, prefix: 'IP', suffix: '' },
-      { label: 'Power Over Eth', val: 802, prefix: 'PoE ', suffix: '.3at' }
-    ],
-    blueprint: {
-      controller: 'Enterprise Multi-Port Fixed RAIN/UHF RFID Reader',
-      connectivity: 'PoE+ Gigabit Ethernet, Industrial GPIO Stack Light Control',
-      protocols: 'LLRP, MQTT, REST API, SAP/Oracle ERP Middleware',
-      roiMetric: 'Zero-touch automated goods receipt & dispatch verification'
-    }
-  },
-  {
     id: 'vid-hw-rfid-antenna',
     title: 'Zebra RFID Antenna & Omni-ID Max Tags',
     subtitle: 'Build RFID identification and tracking applications with compatible RFID antennas and on-metal tags.',
@@ -589,31 +514,6 @@ const ALL_HARDWARE_VIDEO_PRODUCTS = [
       connectivity: 'Isolated Industrial I/O, Ethernet TCP/IP, PLC Handshake',
       protocols: 'Direct DataMatrix GS1 Serialization, Vector Engraving, DXF',
       roiMetric: 'Permanent lifetime traceability surviving shot-blasting and heat treat'
-    }
-  },
-  {
-    id: 'vid-hw-marking-co2',
-    title: 'Forbes Macsa CO2 Laser Marking',
-    subtitle: 'High-speed non-contact CO2 laser coding for cartons, labels, plastics, wood, glass, and high-speed packaging lines.',
-    category: 'marking',
-    categoryName: 'DPM Marking',
-    oem: 'Forbes Macsa / Telesis',
-    accentColor: '#c084fc',
-    badgeText: '10.6µm Packaging Laser',
-    videoUrl: '/assets/videos/laser_marker_360.mp4',
-    fpsTarget: 60,
-    tags: ['CO2 laser marking', 'Packaging serialization', 'Zero-consumable coding', 'High-speed line'],
-    specs: [
-      { label: 'Laser Power', val: 30, suffix: ' W' },
-      { label: 'Line Speed', val: 120, suffix: ' m/min' },
-      { label: 'Wavelength', val: 10.6, suffix: ' µm' },
-      { label: 'Duty Cycle', val: 24, suffix: '/7 Cont' }
-    ],
-    blueprint: {
-      controller: 'Sealed RF-Excited CO2 Galvo Coding Engine',
-      connectivity: 'Ethernet TCP/IP, Encoder Sync, Photocell Trigger',
-      protocols: 'GS1 Serialization, Expiry/Batch Coding, Vector Graphics',
-      roiMetric: 'Eliminates ink & ribbon consumables on high-speed packaging lines'
     }
   },
   {
@@ -716,32 +616,6 @@ const ALL_HARDWARE_VIDEO_PRODUCTS = [
       connectivity: 'Optical Fiber Uplink, Industrial Wi-Fi 6, 4G Router Failover',
       protocols: 'PerfectEdge MDM Lockdown, SAP Gate Pass Web Interface',
       roiMetric: 'Cuts driver weighbridge and gate turnaround time by 75%'
-    }
-  },
-
-  {
-    id: 'vid-hw-plc-automation',
-    title: 'Industrial PLC & Conveyor Automation',
-    subtitle: 'Integrate PLCs, stack lights, sensors, pneumatic diverters, and MES/WMS controllers for automated sorting and line interlocks.',
-    category: 'plc',
-    categoryName: 'Machine Vision',
-    oem: 'Advantech / Siemens / ATPL',
-    accentColor: '#3b82f6',
-    badgeText: 'PLC & Conveyor I/O',
-    videoUrl: '/assets/videos/scanner_conveyor_360.mp4',
-    fpsTarget: 60,
-    tags: ['PLC automation', 'Conveyor sorting gates', 'MES / WMS interlocks', 'Industrial IoT'],
-    specs: [
-      { label: 'Scan Cycle', val: 2, suffix: ' ms' },
-      { label: 'Digital I/O', val: 32, suffix: ' ch' },
-      { label: 'Uptime SLA', val: 99.9, suffix: '%' },
-      { label: 'Protocol', val: 100, suffix: '% OPC-UA' }
-    ],
-    blueprint: {
-      controller: 'Industrial PLC & Edge I/O Controller with Pneumatic Diverter',
-      connectivity: 'PROFINET, Modbus TCP, EtherNet/IP, Isolated 24V DI/DO',
-      protocols: 'OPC-UA, MQTT, Perfect PMS & Perfect Verifier Interlock',
-      roiMetric: 'Automates defect rejection and multi-lane carton diversion'
     }
   },
 
