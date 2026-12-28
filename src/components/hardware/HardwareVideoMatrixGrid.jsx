@@ -653,7 +653,7 @@ const ALL_HARDWARE_VIDEO_PRODUCTS = [
  * This manager caps concurrent mounted <video> elements to 6.
  * Off-screen or waiting cards display the static first-frame .jpg poster.
  */
-const MAX_ACTIVE_DECODERS = 6;
+const MAX_ACTIVE_DECODERS = 9;
 const activeDecoderIds = new Set();
 const decoderChangeListeners = new Set();
 
@@ -706,6 +706,7 @@ const TurntableVideoPlayer = ({
 
   const [inView, setInView] = useState(inModal);
   const [hasSlot, setHasSlot] = useState(inModal);
+  const [posterError, setPosterError] = useState(false);
 
   const posterUrl = useMemo(() => {
     if (poster) return poster;
@@ -800,7 +801,7 @@ const TurntableVideoPlayer = ({
     };
   }, [inView, inModal, instanceId]);
 
-  const shouldMountVideo = inView && hasSlot && Boolean(src);
+  const shouldMountVideo = ((inView && hasSlot) || posterError) && Boolean(src);
 
   // Video playback lifecycle
   useEffect(() => {
@@ -866,12 +867,12 @@ const TurntableVideoPlayer = ({
           ref={videoRef}
           key={src}
           src={src}
-          poster={posterUrl}
+          poster={posterError ? undefined : posterUrl}
           autoPlay={inModal || inView}
           loop
           muted
           playsInline
-          preload={inModal ? 'metadata' : 'none'}
+          preload={inModal || posterError ? 'metadata' : 'auto'}
           onLoadedMetadata={() => {
             if (videoRef.current) {
               videoRef.current.playbackRate = speedRef.current;
@@ -895,6 +896,7 @@ const TurntableVideoPlayer = ({
           src={posterUrl}
           alt={title || 'Product 360 preview'}
           loading="lazy"
+          onError={() => setPosterError(true)}
           style={{
             width: '100%',
             height: '100%',
