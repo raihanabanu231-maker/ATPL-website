@@ -55,7 +55,7 @@ export const HardwareView = () => {
             margin: '0 auto 1.35rem auto',
             maxWidth: '840px'
           }}>
-            Archery Technocrats supplies enterprise AIDC hardware and industrial identification solutions for manufacturing, warehousing, logistics and field operations. Our portfolio includes barcode scanners, industrial printers, mobile computers, RFID readers and tags, machine vision systems, direct part marking equipment and connected shopfloor devices. We help businesses identify the right hardware for their applications, operational environment and integration requirements.
+            Archery Technocrats (ATPL) supplies enterprise AIDC hardware and industrial identification solutions for manufacturing, warehousing, logistics and field operations. Our portfolio spans barcode scanners, industrial printers, rugged mobile computers, RFID readers and tags, machine vision systems, direct part marking equipment and connected shop-floor devices — backed by OEM partnerships with Zebra, Brady (formerly Honeywell), Datalogic, TSC Printronix and other global leaders. Whether you're deploying handheld scanners on a shop floor or Zone-rated mobile computers in a hazardous area, our team helps you identify the right hardware for your application, operating environment and integration requirements.
           </p>
 
           <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '0.75rem' }}>

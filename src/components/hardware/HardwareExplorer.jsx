@@ -113,6 +113,20 @@ export const HardwareExplorer = () => {
     [selectedCategoryId]
   );
 
+  // Dynamic page-level SEO title & meta description for All Hardware, Barcode Scanners, Mobile Computers, etc.
+  useEffect(() => {
+    if (typeof document === 'undefined') return;
+    const title = isAllCategoriesView
+      ? 'Enterprise AIDC, Barcode & RFID Hardware Solutions | ATPL'
+      : (activeCategory.seoTitle || `${activeCategory.label} — Industrial Hardware | ATPL`);
+    const desc = isAllCategoriesView
+      ? 'Industrial barcode scanners, mobile computers, RFID readers, printers & machine vision hardware for manufacturing, warehousing & logistics. Request a quote.'
+      : (activeCategory.seoDescription || activeCategory.seoBody || activeCategory.description);
+    document.title = title;
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc && desc) metaDesc.setAttribute('content', desc);
+  }, [isAllCategoriesView, activeCategory]);
+
   const activeSubType = useMemo(
     () => activeCategory.subTypes.find((s) => s.id === selectedSubTypeId) || null,
     [activeCategory, selectedSubTypeId]
@@ -439,6 +453,8 @@ export const HardwareExplorer = () => {
               <div className="hw-subtypes-grid">
                 {HARDWARE_CATEGORIES.map((cat) => {
                   const hero = cat.subTypes[0] || {};
+                  const heroImage = cat.categoryImage || hero.previewImage;
+                  const heroVideo = !heroImage ? hero.previewVideo : null;
                   return (
                     <div
                       key={cat.id}
@@ -452,7 +468,7 @@ export const HardwareExplorer = () => {
                         width: '100%',
                         height: '265px',
                         borderRadius: '12px',
-                        background: hero.previewVideo ? '#0f172a' : '#ffffff',
+                        background: heroVideo ? '#0f172a' : '#ffffff',
                         overflow: 'hidden',
                         display: 'flex',
                         alignItems: 'center',
@@ -460,9 +476,9 @@ export const HardwareExplorer = () => {
                         marginBottom: '1.15rem',
                         position: 'relative'
                       }}>
-                        {hero.previewImage ? (
+                        {heroImage ? (
                           <img
-                            src={hero.previewImage}
+                            src={heroImage}
                             alt={cat.label}
                             loading="lazy"
                             style={{
@@ -475,7 +491,7 @@ export const HardwareExplorer = () => {
                           />
                         ) : (
                           <video
-                            src={hero.previewVideo}
+                            src={heroVideo}
                             autoPlay
                             loop
                             muted
@@ -525,9 +541,14 @@ export const HardwareExplorer = () => {
                 <h2 style={{ fontSize: 'clamp(1.35rem, 2.4vw, 1.8rem)', fontWeight: 900, color: '#0f172a', margin: '0 0 0.35rem 0', letterSpacing: '-0.02em' }}>
                   {activeCategory.label}
                 </h2>
-                <p style={{ fontSize: '0.92rem', color: '#475569', margin: 0, lineHeight: 1.55 }}>
+                <p style={{ fontSize: '0.92rem', color: '#475569', margin: '0 0 0.5rem 0', lineHeight: 1.55 }}>
                   {activeCategory.description} Click any type below to view details and send an enquiry.
                 </p>
+                {activeCategory.seoBody && (
+                  <p style={{ fontSize: '0.88rem', color: '#334155', margin: 0, lineHeight: 1.6, background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '10px', padding: '0.75rem 1rem' }}>
+                    {activeCategory.seoBody}
+                  </p>
+                )}
               </div>
 
               <div className="hw-subtypes-grid">
@@ -1226,9 +1247,15 @@ export const HardwareExplorer = () => {
                     {activeSubTypeModal.label}
                   </h3>
 
-                  <p style={{ fontSize: '0.95rem', color: '#475569', lineHeight: 1.65, margin: 0 }}>
+                  <p style={{ fontSize: '0.95rem', color: '#0f172a', fontWeight: 600, lineHeight: 1.6, margin: 0 }}>
                     {activeSubTypeModal.tagline}
                   </p>
+
+                  {activeSubTypeModal.seoBody && (
+                    <p style={{ fontSize: '0.88rem', color: '#475569', lineHeight: 1.65, margin: 0 }}>
+                      {activeSubTypeModal.seoBody}
+                    </p>
+                  )}
 
                   <div style={{
                     borderRadius: '12px',
