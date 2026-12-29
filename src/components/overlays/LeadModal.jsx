@@ -7,12 +7,14 @@ import { DOWNLOADED_HARDWARE_PRODUCTS } from '../../data/downloadedHardwareProdu
 import { OTHER_BRAND_HARDWARE_PRODUCTS } from '../../data/otherHardwareProducts';
 import {
   HARDWARE_CATEGORIES,
+  TOP_OEM_ENQUIRY_MODELS,
   getOrderedBrandsForCategory,
   resolveProductBrand,
   resolveProductCategory
 } from '../../data/hardwareTaxonomy';
 
 const ALL_ENQUIRY_HARDWARE_MODELS = [
+  ...TOP_OEM_ENQUIRY_MODELS,
   ...DOWNLOADED_HARDWARE_PRODUCTS,
   ...OTHER_BRAND_HARDWARE_PRODUCTS
 ].map((item) => ({
@@ -26,7 +28,6 @@ export const HARDWARE_PRODUCTS = [
   'Zebra Wireless Scanner 1D / 2D',
   'Datalogic Industrial High-Performance Scanner',
   'Newland Handsfree Presentation Scanner',
-  'CipherLab Wearable Ring Scanner',
   'Datalogic DPM Scanner',
   'Fixed Conveyor & Vision Scanner',
   'Brady Industrial Mid-Range Printer',
@@ -37,7 +38,6 @@ export const HARDWARE_PRODUCTS = [
   'HID Fargo HDP6600',
   'Enterprise Mobile Computer',
   'Zebra Rugged Device',
-  'CipherLab Field Mobility Device',
   'ATEX Zone Hazardous-Area Device',
   'Zebra Cold Storage Device',
   'ATPL Rugged Industrial Tablet',

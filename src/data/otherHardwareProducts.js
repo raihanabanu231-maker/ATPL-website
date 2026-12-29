@@ -80,32 +80,6 @@ export const OTHER_BRAND_HARDWARE_PRODUCTS = [
     }
   },
   {
-    id: 'vid-hw-scanner-wearable',
-    title: 'CipherLab Wearable Ring Scanner',
-    subtitle: 'Lightweight Bluetooth ring and wrist-mounted barcode scanner for hands-free order picking, sorting, and kitting.',
-    category: 'scanners',
-    subTypes: ['wearable-scanners'],
-    categoryName: 'Scanning',
-    oem: 'CipherLab',
-    brand: 'cipherlab',
-    accentColor: '#2563eb',
-    badgeText: 'Hands-Free Ring',
-    videoUrl: '/assets/videos/scanner_wearable_360.mp4',
-    tags: ['Wearable ring scanner', 'Hands-free order picking', 'Bluetooth BLE'],
-    specs: [
-      { label: 'Weight', val: 65, suffix: ' g' },
-      { label: 'Battery Shift', val: 12, suffix: ' hrs' },
-      { label: 'Ingress Protect', val: 65, prefix: 'IP', suffix: '' },
-      { label: 'Drop Spec', val: 1.8, suffix: ' m' }
-    ],
-    blueprint: {
-      controller: 'Ergonomic Bluetooth 5.0 Wearable 2D Imager',
-      connectivity: 'Bluetooth HID / SPP + NFC Instant Tap-to-Pair',
-      protocols: '1D, 2D, GS1-128, QR, Data Matrix Warehouse Picking',
-      roiMetric: 'Speeds up warehouse picking with zero handheld fatigue'
-    }
-  },
-  {
     id: 'vid-hw-scanner-dpm',
     title: 'Datalogic DPM Scanner',
     subtitle: 'Read directly marked codes on metal, PCB, and automotive components where conventional labels are not suitable.',
@@ -343,32 +317,6 @@ export const OTHER_BRAND_HARDWARE_PRODUCTS = [
       connectivity: 'Wi-Fi 6, 4G/5G LTE, Bluetooth 5.1 & NFC',
       protocols: 'Integrated 2D Imager, SAP / WMS / ERP Mobile Applications',
       roiMetric: 'Streamlines inventory, picking, and dispatch across enterprise floors'
-    }
-  },
-  {
-    id: 'vid-hw-mobility-field',
-    title: 'CipherLab Field Mobility Device',
-    subtitle: 'Help field teams access business applications and capture operational data for service, inspection, delivery and field inventory workflows.',
-    category: 'mobility',
-    subTypes: ['ultra-rugged-mobile'],
-    categoryName: 'Mobile Computers',
-    oem: 'CipherLab',
-    brand: 'cipherlab',
-    accentColor: '#2563eb',
-    badgeText: 'Field Mobility',
-    videoUrl: '/assets/videos/mobility_field_360.mp4',
-    tags: ['CipherLab field mobility', 'Rugged handheld', 'Delivery & inspection'],
-    specs: [
-      { label: 'Screen Size', val: 5.0, suffix: ' inch' },
-      { label: 'Battery Life', val: 14, suffix: ' hrs' },
-      { label: 'Drop Rating', val: 1.5, suffix: ' m' },
-      { label: 'Ingress Protect', val: 65, prefix: 'IP', suffix: '' }
-    ],
-    blueprint: {
-      controller: 'CipherLab Rugged Enterprise Android Processor with 2D Imager',
-      connectivity: '4G LTE, Dual-Band Wi-Fi, Bluetooth 5.0 & GPS',
-      protocols: '1D/2D Barcode Capture, Field Service, POD & Asset Inspection Apps',
-      roiMetric: 'Keeps mobile service and logistics teams connected on the road'
     }
   },
   {
