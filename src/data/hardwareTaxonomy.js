@@ -100,10 +100,10 @@ export const HARDWARE_CATEGORIES = [
     seoBody: 'Automate identification on high-speed conveyor lines and packaging stations with fixed-mount 2D scanners engineered for continuous operation, DPM (direct part mark) reading and seamless line integration.',
     description: 'Fixed-mount barcode scanners, industrial readers, high-speed conveyor scanners, and track-and-trace systems.',
     subTypes: [
-      { id: 'fixed-mount-barcode-scanners', label: 'Fixed-Mount Barcode Scanners', tagline: 'Compact IP65 fixed-mount 2D and DPM readers built for PCB lines and automated assembly cells.', previewImage: '/assets/images/hardware/last5-combined/fixed-mount-barcode-scanners.jpg' },
-      { id: 'industrial-barcode-readers', label: 'Industrial Barcode Readers', tagline: 'Autofocus industrial readers with PROFINET, EtherNet/IP, and Modbus TCP PLC connectivity.', previewImage: '/assets/images/hardware/last5-combined/industrial-barcode-readers.jpg' },
-      { id: 'high-speed-scanners', label: 'High-Speed Scanners', tagline: 'Ultra-fast conveyor scanners reading multi-code cartons and moving parcels at up to 3.5 m/s.', previewImage: '/assets/images/hardware/last5-combined/high-speed-scanners.jpg' },
-      { id: 'track-and-trace-scanners', label: 'Track-and-Trace Scanners', tagline: 'Automated serialization and aggregation readers ensuring 100% end-to-end line traceability.', previewImage: '/assets/images/hardware/last5-combined/track-and-trace-scanners.jpg' }
+      { id: 'fixed-mount-barcode-scanners', label: 'Fixed-Mount Barcode Scanners', tagline: 'Compact IP65 fixed-mount 2D and DPM readers built for PCB lines and automated assembly cells.', previewImage: '/assets/images/hardware/categories/fixed-industrial-scanners.jpg' },
+      { id: 'industrial-barcode-readers', label: 'Industrial Barcode Readers', tagline: 'Autofocus industrial readers with PROFINET, EtherNet/IP, and Modbus TCP PLC connectivity.', previewImage: '/assets/images/hardware/oem-extra/zebra-fs40.jpg' },
+      { id: 'high-speed-scanners', label: 'High-Speed Scanners', tagline: 'Ultra-fast conveyor scanners reading multi-code cartons and moving parcels at up to 3.5 m/s.', previewImage: '/assets/images/hardware/hf800/hf800-1.webp' },
+      { id: 'track-and-trace-scanners', label: 'Track-and-Trace Scanners', tagline: 'Automated serialization and aggregation readers ensuring 100% end-to-end line traceability.', previewImage: '/assets/images/hardware/vuquest-3320g/vuquest-3320g-1.webp' }
     ]
   },
   {
@@ -113,11 +113,11 @@ export const HARDWARE_CATEGORIES = [
     seoBody: 'Improve quality control and traceability with smart cameras and vision inspection systems that combine high-resolution imaging with AI-assisted defect detection and OCR for automated production-line decisions.',
     description: 'Smart cameras, vision sensors, industrial cameras, automated vision inspection systems, and accessories.',
     subTypes: [
-      { id: 'smart-cameras', label: 'Smart Cameras', tagline: 'All-in-one industrial smart cameras for automated barcode decoding, OCR, and defect inspection.', previewImage: '/assets/images/hardware/last5-combined/smart-cameras.jpg' },
-      { id: 'vision-sensors', label: 'Vision Sensors', tagline: 'Compact presence/absence, label alignment, and part orientation sensors for high-speed lines.', previewImage: '/assets/images/hardware/last5-combined/vision-sensors.jpg' },
-      { id: 'industrial-cameras', label: 'Industrial Cameras', tagline: 'High-resolution GigE and USB3 industrial cameras engineered for precision quality control.', previewImage: '/assets/images/hardware/last5-combined/industrial-cameras.jpg' },
-      { id: 'vision-inspection-systems', label: 'Vision Inspection Systems', tagline: 'Turnkey inline AI vision and laser verification rigs for zero-defect manufacturing compliance.', previewImage: '/assets/images/hardware/last5-combined/vision-inspection-systems.jpg' },
-      { id: 'machine-vision-accessories', label: 'Machine Vision Accessories', tagline: 'C-mount lenses, ring/bar LED illuminators, optical filters, and industrial mounting brackets.', previewImage: '/assets/images/hardware/last5-combined/machine-vision-accessories.jpg' }
+      { id: 'smart-cameras', label: 'Smart Cameras', tagline: 'All-in-one industrial smart cameras for automated barcode decoding, OCR, and defect inspection.', previewImage: '/assets/images/hardware/categories/machine-vision.jpg' },
+      { id: 'vision-sensors', label: 'Vision Sensors', tagline: 'Compact presence/absence, label alignment, and part orientation sensors for high-speed lines.', previewImage: '/assets/images/hardware/categories/fixed-industrial-scanners.jpg' },
+      { id: 'industrial-cameras', label: 'Industrial Cameras', tagline: 'High-resolution GigE and USB3 industrial cameras engineered for precision quality control.', previewImage: '/assets/images/hardware/oem-extra/zebra-fs40.jpg' },
+      { id: 'vision-inspection-systems', label: 'Vision Inspection Systems', tagline: 'Turnkey inline AI vision and laser verification rigs for zero-defect manufacturing compliance.', previewImage: '/assets/images/hardware/hf810/hf810-3.webp' },
+      { id: 'machine-vision-accessories', label: 'Machine Vision Accessories', tagline: 'C-mount lenses, ring/bar LED illuminators, optical filters, and industrial mounting brackets.', previewImage: '/assets/images/hardware/hf810/hf810-1.webp' }
     ]
   },
   {
@@ -127,12 +127,12 @@ export const HARDWARE_CATEGORIES = [
     seoBody: 'Modernize customer-facing touchpoints with self-checkout kiosks, digital signage and interactive information terminals designed for retail, hospitality and public-sector deployments.',
     description: 'Self-service, self-checkout, customer service, information, digital signage, and touchscreen kiosk systems.',
     subTypes: [
-      { id: 'self-service-kiosks', label: 'Self-Service Kiosks', tagline: 'Modular self-service kiosks with integrated 2D scanners and thermal printers for fast check-ins.', previewImage: '/assets/images/hardware/last5-combined/self-service-kiosks.jpg' },
-      { id: 'self-checkout-kiosks', label: 'Self-Checkout Kiosks', tagline: 'Streamlined retail and canteen self-checkout terminals engineered to eliminate queue times.', previewImage: '/assets/images/hardware/last5-combined/self-checkout-kiosks.jpg' },
-      { id: 'customer-service-kiosks', label: 'Customer Service Kiosks', tagline: 'Interactive reception, driver gate-entry, and visitor badge issuance kiosks for enterprise sites.', previewImage: '/assets/images/hardware/last5-combined/customer-service-kiosks.jpg' },
-      { id: 'information-kiosks', label: 'Information Kiosks', tagline: 'Interactive wayfinding, HR self-service, and plant floor SOP lookup touchscreen terminals.', previewImage: '/assets/images/hardware/last5-combined/information-kiosks.jpg' },
+      { id: 'self-service-kiosks', label: 'Self-Service Kiosks', tagline: 'Modular self-service kiosks with integrated 2D scanners and thermal printers for fast check-ins.', previewImage: '/assets/images/hardware/categories/interactive-kiosks.jpg' },
+      { id: 'self-checkout-kiosks', label: 'Self-Checkout Kiosks', tagline: 'Streamlined retail and canteen self-checkout terminals engineered to eliminate queue times.', previewImage: '/assets/images/hardware/subtypes/utk-3000.jpg' },
+      { id: 'customer-service-kiosks', label: 'Customer Service Kiosks', tagline: 'Interactive reception, driver gate-entry, and visitor badge issuance kiosks for enterprise sites.', previewImage: '/assets/images/hardware/subtypes/cc6000.jpg' },
+      { id: 'information-kiosks', label: 'Information Kiosks', tagline: 'Interactive wayfinding, HR self-service, and plant floor SOP lookup touchscreen terminals.', previewImage: '/assets/images/hardware/subtypes/kc50.jpg' },
       { id: 'digital-signage-kiosks', label: 'Digital Signage Kiosks', tagline: 'High-brightness commercial display kiosks for live factory KPIs, safety alerts, and promotions.', previewImage: '/assets/images/hardware/last5-combined/digital-signage-kiosks.jpg' },
-      { id: 'touchscreen-kiosks', label: 'Touchscreen Kiosks', tagline: 'Rugged 10-point capacitive touchscreen kiosks built for 24/7 commercial and industrial operation.', previewImage: '/assets/images/hardware/last5-combined/touchscreen-kiosks.jpg' }
+      { id: 'touchscreen-kiosks', label: 'Touchscreen Kiosks', tagline: 'Rugged 10-point capacitive touchscreen kiosks built for 24/7 commercial and industrial operation.', previewImage: '/assets/images/hardware/last5-combined/self-checkout-kiosks.jpg' }
     ]
   },
   {
@@ -142,11 +142,11 @@ export const HARDWARE_CATEGORIES = [
     seoBody: 'Run checkout operations smoothly with all-in-one touchscreen POS terminals, customer-facing displays and compatible retail peripherals built for high-transaction-volume environments.',
     description: 'Enterprise POS terminals, all-in-one touchscreen POS systems, customer displays, and retail peripherals.',
     subTypes: [
-      { id: 'pos-terminals', label: 'POS Terminals', tagline: 'Reliable retail and warehouse counter billing terminals built for continuous daily transactions.', previewImage: '/assets/images/hardware/last5-combined/pos-terminals.jpg' },
-      { id: 'all-in-one-pos', label: 'All-in-One POS Systems', tagline: 'Fanless all-in-one POS workstations combining compute, touchscreen, and peripheral ports.', previewImage: '/assets/images/hardware/last5-combined/all-in-one-pos.jpg' },
-      { id: 'touchscreen-pos', label: 'Touchscreen POS Systems', tagline: 'Responsive industrial-grade multi-touch POS monitors sealed against dust and counter spills.', previewImage: '/assets/images/hardware/last5-combined/touchscreen-pos.jpg' },
-      { id: 'customer-displays', label: 'Customer Displays', tagline: 'Crisp secondary customer-facing pole and rear displays for order verification and QR payments.', previewImage: '/assets/images/hardware/last5-combined/customer-displays.jpg' },
-      { id: 'pos-peripherals', label: 'POS Peripherals', tagline: 'Cash drawers, receipt printers, hands-free barcode scanners, and magnetic/RFID card readers.', previewImage: '/assets/images/hardware/last5-combined/pos-peripherals.jpg' }
+      { id: 'pos-terminals', label: 'POS Terminals', tagline: 'Reliable retail and warehouse counter billing terminals built for continuous daily transactions.', previewImage: '/assets/images/hardware/categories/point-of-sale.jpg?v=2' },
+      { id: 'all-in-one-pos', label: 'All-in-One POS Systems', tagline: 'Fanless all-in-one POS workstations combining compute, touchscreen, and peripheral ports.', previewImage: '/assets/images/hardware/subtypes/usc-250.jpg' },
+      { id: 'touchscreen-pos', label: 'Touchscreen POS Systems', tagline: 'Responsive industrial-grade multi-touch POS monitors sealed against dust and counter spills.', previewImage: '/assets/images/hardware/subtypes/kc50.jpg' },
+      { id: 'customer-displays', label: 'Customer Displays', tagline: 'Crisp secondary customer-facing pole and rear displays for order verification and QR payments.', previewImage: '/assets/images/hardware/subtypes/cc6000.jpg' },
+      { id: 'pos-peripherals', label: 'POS Peripherals', tagline: 'Cash drawers, receipt printers, hands-free barcode scanners, and magnetic/RFID card readers.', previewImage: '/assets/images/hardware/genesis-xp-7680g/genesis-xp-7680g-1.webp' }
     ]
   },
   {
