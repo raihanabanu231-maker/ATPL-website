@@ -128,11 +128,11 @@ export const HARDWARE_CATEGORIES = [
     description: 'Self-service, self-checkout, customer service, information, digital signage, and touchscreen kiosk systems.',
     subTypes: [
       { id: 'self-service-kiosks', label: 'Self-Service Kiosks', tagline: 'Modular self-service kiosks with integrated 2D scanners and thermal printers for fast check-ins.', previewImage: '/assets/images/hardware/categories/interactive-kiosks.jpg' },
-      { id: 'self-checkout-kiosks', label: 'Self-Checkout Kiosks', tagline: 'Streamlined retail and canteen self-checkout terminals engineered to eliminate queue times.', previewImage: '/assets/images/hardware/subtypes/utk-3000.jpg' },
-      { id: 'customer-service-kiosks', label: 'Customer Service Kiosks', tagline: 'Interactive reception, driver gate-entry, and visitor badge issuance kiosks for enterprise sites.', previewImage: '/assets/images/hardware/categories/interactive-kiosks.jpg' },
+      { id: 'self-checkout-kiosks', label: 'Self-Checkout Kiosks', tagline: 'Streamlined retail and canteen self-checkout terminals engineered to eliminate queue times.', previewImage: '/assets/images/hardware/subtypes/kc50.jpg' },
+      { id: 'customer-service-kiosks', label: 'Customer Service Kiosks', tagline: 'Interactive reception, driver gate-entry, and visitor badge issuance kiosks for enterprise sites.', previewImage: '/assets/images/hardware/subtypes/cc6000.jpg' },
       { id: 'information-kiosks', label: 'Information Kiosks', tagline: 'Interactive wayfinding, HR self-service, and plant floor SOP lookup touchscreen terminals.', previewImage: '/assets/images/hardware/subtypes/utk-3000.jpg' },
       { id: 'digital-signage-kiosks', label: 'Digital Signage Kiosks', tagline: 'High-brightness commercial display kiosks for live factory KPIs, safety alerts, and promotions.', previewImage: '/assets/images/hardware/categories/interactive-kiosks.jpg' },
-      { id: 'touchscreen-kiosks', label: 'Touchscreen Kiosks', tagline: 'Rugged 10-point capacitive touchscreen kiosks built for 24/7 commercial and industrial operation.', previewImage: '/assets/images/hardware/subtypes/utk-3000.jpg' }
+      { id: 'touchscreen-kiosks', label: 'Touchscreen Kiosks', tagline: 'Rugged 10-point capacitive touchscreen kiosks built for 24/7 commercial and industrial operation.', previewImage: '/assets/images/hardware/subtypes/kc50.jpg' }
     ]
   },
   {
@@ -144,8 +144,8 @@ export const HARDWARE_CATEGORIES = [
     subTypes: [
       { id: 'pos-terminals', label: 'POS Terminals', tagline: 'Reliable retail and warehouse counter billing terminals built for continuous daily transactions.', previewImage: '/assets/images/hardware/categories/point-of-sale.jpg?v=2' },
       { id: 'all-in-one-pos', label: 'All-in-One POS Systems', tagline: 'Fanless all-in-one POS workstations combining compute, touchscreen, and peripheral ports.', previewImage: '/assets/images/hardware/subtypes/usc-250.jpg' },
-      { id: 'touchscreen-pos', label: 'Touchscreen POS Systems', tagline: 'Responsive industrial-grade multi-touch POS monitors sealed against dust and counter spills.', previewImage: '/assets/images/hardware/categories/point-of-sale.jpg?v=2' },
-      { id: 'customer-displays', label: 'Customer Displays', tagline: 'Crisp secondary customer-facing pole and rear displays for order verification and QR payments.', previewImage: '/assets/images/hardware/subtypes/usc-250.jpg' },
+      { id: 'touchscreen-pos', label: 'Touchscreen POS Systems', tagline: 'Responsive industrial-grade multi-touch POS monitors sealed against dust and counter spills.', previewImage: '/assets/images/hardware/subtypes/kc50.jpg' },
+      { id: 'customer-displays', label: 'Customer Displays', tagline: 'Crisp secondary customer-facing pole and rear displays for order verification and QR payments.', previewImage: '/assets/images/hardware/subtypes/cc6000.jpg' },
       { id: 'pos-peripherals', label: 'POS Peripherals', tagline: 'Cash drawers, receipt printers, hands-free barcode scanners, and magnetic/RFID card readers.', previewImage: '/assets/images/hardware/genesis-xp-7680g/genesis-xp-7680g-1.webp' }
     ]
   },
