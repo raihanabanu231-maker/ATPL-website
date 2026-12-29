@@ -50,7 +50,7 @@ export const HARDWARE_CATEGORIES = [
   {
     id: 'printers',
     label: 'Printers',
-    categoryImage: '/assets/images/hardware/collages/printers.jpg?v=3',
+    categoryImage: '/assets/images/hardware/collages/printers.jpg?v=4',
     seoBody: 'Our printer range spans compact desktop label printers to enterprise-grade 24/7 industrial printers with inline barcode verification and RFID encoding — supporting compliance labeling, asset tagging and high-volume print runs.',
     description: 'Desktop, industrial, mobile, RFID, card printers, and high-speed OEM print engines.',
     subTypes: [
@@ -182,7 +182,7 @@ export const CATEGORY_BRAND_PRIORITY = {
   'barcode-scanners': ['zebra', 'honeywell', 'datalogic', 'brady', 'newland', 'other'],
   'mobile-computers': ['zebra', 'honeywell', 'other'],
   'tablets': ['zebra', 'honeywell', 'other'],
-  'printers': ['printronix', 'honeywell', 'brady', 'zebra', 'other'],
+  'printers': ['printronix', 'zebra', 'brady', 'other', 'honeywell'],
   'printing-supplies': ['brady', 'zebra', 'honeywell', 'printronix', 'other'],
   'rfid-solutions': ['other', 'zebra', 'printronix', 'honeywell'],
   'fixed-industrial-scanners': ['datalogic', 'honeywell', 'zebra', 'other'],
