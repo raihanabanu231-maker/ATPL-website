@@ -96,12 +96,17 @@ const NAV_DROPDOWN_KEYS = ['hardware', 'software', 'partners'];
 
 const NAV_DROPDOWN_ITEMS = {
   hardware: [
-    { label: 'Barcode Scanners & Imagers', target: 'scanners' },
-    { label: 'Barcode & RFID Printers', target: 'printers' },
-    { label: 'Mobile Computers & PDAs', target: 'mobility' },
-    { label: 'UHF RFID Portals & Antennas', target: 'rfid' },
-    { label: 'DPM & Laser Marking', target: 'marking' },
-    { label: 'Machine Vision & Kiosks', target: 'plc' }
+    { label: 'Barcode Scanners', target: 'barcode-scanners' },
+    { label: 'Mobile Computers', target: 'mobile-computers' },
+    { label: 'Tablets', target: 'tablets' },
+    { label: 'Printers', target: 'printers' },
+    { label: 'Printing Supplies', target: 'printing-supplies' },
+    { label: 'RFID Solutions', target: 'rfid-solutions' },
+    { label: 'Fixed Industrial Scanners', target: 'fixed-industrial-scanners' },
+    { label: 'Machine Vision Systems', target: 'machine-vision-systems' },
+    { label: 'Interactive Kiosks', target: 'interactive-kiosks' },
+    { label: 'Point of Sale (POS)', target: 'point-of-sale' },
+    { label: 'Accessories', target: 'accessories' }
   ],
   software: [
     { label: 'PerfectEdge MDM', target: 'mdm' },
@@ -537,6 +542,14 @@ export const Navbar = ({ onOpenSearch }) => {
                     onFocus={() => preloadRoute(item.id)}
                     onClick={(e) => {
                       e.preventDefault();
+                      if (item.id === 'hardware') {
+                        try {
+                          sessionStorage.setItem('atpl_nav_target', JSON.stringify({ view: 'hardware', target: 'all' }));
+                        } catch {}
+                        window.dispatchEvent(new CustomEvent('atpl:select-filter', { detail: { view: 'hardware', target: 'all' } }));
+                        handleNavClick('hardware');
+                        return;
+                      }
                       if (activeDropdown === item.id) {
                         handleNavClick(item.id);
                       } else {

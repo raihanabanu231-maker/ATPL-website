@@ -74,16 +74,16 @@ const ATPL_OFFICES = [
     title: 'Registered Office – Kovilambakkam, Chennai',
     badge: 'Headquarters & Corporate Desk',
     address: 'Flat AF-3, A-Block, Sripathy Towers, Plot No 1-4, Syndicate Bank Colony, Pallavaram-Thoraipakkam Radial Rd, Kovilambakkam, Chennai, Tamil Nadu 600117, India',
-    phone: '044 3553 7618',
+    phone: '+91 75502 59244',
     mapUrl: 'https://maps.google.com/?q=Sripathy+Towers+Kovilambakkam+Chennai+600117',
     icon: MapPin
   },
   {
     title: 'Hosur Branch',
     badge: 'Automotive & Industrial Field Hub',
-    address: 'Plot No-51, 2/749-6 MM Nagar, Mookandapalli, Hosur, Tamil Nadu – 635126',
-    phone: '+91 63808 59963',
-    mapUrl: 'https://maps.google.com/?q=Mookandapalli+Hosur+Tamil+Nadu+635126',
+    address: 'Archery Technocrats Private Limited, Plot No: 14, 6th Cross, 4th Main Street, Nehru Nagar, Hosur, Tamil Nadu – 635109',
+    phone: '+91 82204 30990',
+    mapUrl: 'https://maps.google.com/?q=Plot+No+14+6th+Cross+4th+Main+Street+Nehru+Nagar+Hosur+635109',
     icon: Building2
   },
   {

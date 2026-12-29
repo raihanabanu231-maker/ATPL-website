@@ -234,7 +234,7 @@ export const PrivacyView = () => {
             <a href="mailto:support@atplgroup.com">support@atplgroup.com</a>
           </span>
           <span>
-            Phone: <a href="tel:04435537618">044 3553 7618</a>
+            Phone: <a href="tel:+917550259244">+91 75502 59244</a>
             {' | '}
             Toll free: <a href="tel:1800120774777">1800-120-774777</a>
           </span>

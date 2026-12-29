@@ -1,5 +1,6 @@
 import React, { useState, useRef, useMemo, useEffect } from 'react';
 import { fetchPublicHardware, normalizeCustomProduct } from '../../services/hardwareService';
+import { DOWNLOADED_HARDWARE_PRODUCTS } from '../../data/downloadedHardwareProducts';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useApp } from '../../context/AppContext';
 import { ArrowRight, Maximize2, X, Search } from 'lucide-react';
@@ -922,6 +923,7 @@ export const HardwareVideoMatrixGrid = ({
 }) => {
   const { openDemoModal } = useApp();
   const [internalCategory, setInternalCategory] = useState('all');
+  const [selectedBrand, setSelectedBrand] = useState('all');
   const selectedCategory = externalCategory !== undefined ? externalCategory : internalCategory;
   const handleCategorySelect = (catId) => {
     setInternalCategory(catId);
@@ -930,7 +932,9 @@ export const HardwareVideoMatrixGrid = ({
   const [searchQuery, setSearchQuery] = useState('');
   const [playbackSpeed] = useState(1);
   const [activeModalProduct, setActiveModalProduct] = useState(null);
+  const [modalImageIdx, setModalImageIdx] = useState(0);
   const [customProducts, setCustomProducts] = useState([]);
+  useEffect(() => { setModalImageIdx(0); }, [activeModalProduct?.id]);
   useEffect(() => {
     let live = true;
     fetchPublicHardware().then((list) => { if (live) setCustomProducts(list.map(normalizeCustomProduct)); });
@@ -940,7 +944,14 @@ export const HardwareVideoMatrixGrid = ({
   useEffect(() => {
     const applyTarget = (target) => {
       if (!target) return;
-      handleCategorySelect(target);
+      if (typeof target === 'string' && target.startsWith('brand:')) {
+        const brandId = target.slice(6) || 'all';
+        setSelectedBrand(brandId);
+        handleCategorySelect('all');
+      } else {
+        setSelectedBrand('all');
+        handleCategorySelect(target);
+      }
       setTimeout(() => {
         const el = document.getElementById('hardware-video-matrix');
         if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -981,19 +992,48 @@ export const HardwareVideoMatrixGrid = ({
     { id: 'voice', label: 'Wearable Voice' }
   ];
 
+  const brands = [
+    { id: 'all', label: 'All Brands' },
+    { id: 'honeywell', label: 'Honeywell' },
+    { id: 'zebra', label: 'Zebra' },
+    { id: 'brady', label: 'Brady' },
+    { id: 'datalogic', label: 'Datalogic' },
+    { id: 'printronix', label: 'TSC / Printronix' },
+    { id: 'newland', label: 'Newland' },
+    { id: 'cipherlab', label: 'CipherLab' },
+    { id: 'other', label: 'Other Brands' }
+  ];
+
+  const matchesBrandFilter = (item, brandId) => {
+    if (!brandId || brandId === 'all') return true;
+    const hay = `${item.oem || ''} ${item.title || ''}`.toLowerCase();
+    if (brandId === 'honeywell') return hay.includes('honeywell');
+    if (brandId === 'zebra') return hay.includes('zebra');
+    if (brandId === 'brady') return hay.includes('brady');
+    if (brandId === 'datalogic') return hay.includes('datalogic');
+    if (brandId === 'printronix') return hay.includes('printronix') || hay.includes('tsc');
+    if (brandId === 'newland') return hay.includes('newland');
+    if (brandId === 'cipherlab') return hay.includes('cipherlab');
+    if (brandId === 'other') {
+      return !['honeywell', 'zebra', 'brady', 'datalogic', 'printronix', 'tsc', 'newland', 'cipherlab'].some((b) => hay.includes(b));
+    }
+    return true;
+  };
+
   const filteredProducts = useMemo(() => {
     const q = searchQuery.toLowerCase();
-    return [...ALL_HARDWARE_VIDEO_PRODUCTS, ...customProducts].filter((item) => {
+    return [...DOWNLOADED_HARDWARE_PRODUCTS, ...ALL_HARDWARE_VIDEO_PRODUCTS, ...customProducts].filter((item) => {
       const matchesCat = selectedCategory === 'all' || item.category === selectedCategory;
+      const matchesBrand = matchesBrandFilter(item, selectedBrand);
       const matchesSearch =
         !q ||
         item.title.toLowerCase().includes(q) ||
         item.subtitle.toLowerCase().includes(q) ||
         item.oem.toLowerCase().includes(q) ||
         item.tags.some((t) => t.toLowerCase().includes(q));
-      return matchesCat && matchesSearch;
+      return matchesCat && matchesBrand && matchesSearch;
     });
-  }, [selectedCategory, searchQuery, customProducts]);
+  }, [selectedCategory, selectedBrand, searchQuery, customProducts]);
 
   return (
     <div id="hardware-360-matrix" style={{ marginTop: '0.5rem', marginBottom: '4rem', position: 'relative' }}>
@@ -1105,15 +1145,72 @@ export const HardwareVideoMatrixGrid = ({
       <div className="hw-filter-bar" style={{
         display: 'flex',
         flexDirection: 'column',
-        gap: '1rem',
+        gap: '0.85rem',
         marginBottom: '2.5rem',
-        padding: '1.25rem 1.5rem',
+        padding: '1.15rem 1.4rem',
         borderRadius: '20px',
         background: '#ffffff',
         border: '1.5px solid #e2e8f0',
         boxShadow: '0 4px 20px rgba(0, 50, 100, 0.05)'
       }}>
+        {/* Brand Filter Row */}
         <div className="hw-filter-scroll" style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem', alignItems: 'center' }}>
+          <span style={{
+            fontSize: '0.72rem',
+            fontWeight: 800,
+            textTransform: 'uppercase',
+            letterSpacing: '0.06em',
+            color: '#64748b',
+            marginRight: '0.25rem',
+            flexShrink: 0
+          }}>
+            Brand:
+          </span>
+          {brands.map((brand) => {
+            const isSelected = selectedBrand === brand.id;
+            return (
+              <button
+                key={brand.id}
+                type="button"
+                className="hw-filter-pill"
+                onClick={() => setSelectedBrand(brand.id)}
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '0.35rem',
+                  padding: '0.4rem 0.95rem',
+                  borderRadius: '9999px',
+                  fontSize: '0.80rem',
+                  fontWeight: 700,
+                  cursor: 'pointer',
+                  transition: 'all 0.2s cubic-bezier(0.16, 1, 0.3, 1)',
+                  border: isSelected ? '1.5px solid #0f172a' : '1px solid #e2e8f0',
+                  background: isSelected ? '#0f172a' : '#f8fafc',
+                  color: isSelected ? '#ffffff' : '#0f172a',
+                  boxShadow: isSelected ? '0 3px 10px rgba(15, 23, 42, 0.2)' : 'none'
+                }}
+              >
+                <span>{brand.label}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        <div style={{ height: '1px', background: '#f1f5f9', width: '100%' }} />
+
+        {/* Category Filter Row */}
+        <div className="hw-filter-scroll" style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem', alignItems: 'center' }}>
+          <span style={{
+            fontSize: '0.72rem',
+            fontWeight: 800,
+            textTransform: 'uppercase',
+            letterSpacing: '0.06em',
+            color: '#64748b',
+            marginRight: '0.25rem',
+            flexShrink: 0
+          }}>
+            Category:
+          </span>
           {categories.map((cat) => {
             const isSelected = selectedCategory === cat.id;
 
@@ -1225,7 +1322,7 @@ export const HardwareVideoMatrixGrid = ({
                   </span>
                 </div>
 
-                {/* 360° VIDEO BOX */}
+                {/* 360° VIDEO / PRODUCT IMAGE BOX */}
                 <div
                   className="hw-media-box"
                   onClick={() => setActiveModalProduct(product)}
@@ -1245,19 +1342,21 @@ export const HardwareVideoMatrixGrid = ({
                     cursor: 'pointer',
                     marginBottom: '1rem'
                   }}
-                  title="Click to inspect full-screen 360° model"
+                  title={product.videoUrl ? 'Click to inspect full-screen 360° model' : 'Click to inspect product gallery & specs'}
                 >
                   <div style={{
                     width: '100%',
                     height: '100%',
                     borderRadius: '10px',
-                    background: 'linear-gradient(180deg, #1e293b 0%, #111827 100%)',
+                    background: product.videoUrl
+                      ? 'linear-gradient(180deg, #1e293b 0%, #111827 100%)'
+                      : 'linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%)',
                     overflow: 'hidden',
                     position: 'relative',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    filter: 'brightness(1.12) contrast(1.03)'
+                    filter: product.videoUrl ? 'brightness(1.12) contrast(1.03)' : 'none'
                   }}>
                     <div style={{
                       position: 'absolute',
@@ -1277,12 +1376,47 @@ export const HardwareVideoMatrixGrid = ({
                       <Maximize2 size={12} />
                     </div>
 
-                    <TurntableVideoPlayer
-                      src={product.videoUrl}
-                      poster={product.imageUrl || undefined}
-                      playbackSpeed={playbackSpeed}
-                      title={product.subtitle ? `${product.title} - ${product.subtitle}` : product.title}
-                    />
+                    {!product.videoUrl && product.gallery?.length > 1 && (
+                      <div style={{
+                        position: 'absolute',
+                        bottom: '8px',
+                        left: '8px',
+                        zIndex: 5,
+                        background: 'rgba(15, 23, 42, 0.78)',
+                        color: '#ffffff',
+                        fontSize: '0.68rem',
+                        fontWeight: 700,
+                        padding: '3px 8px',
+                        borderRadius: '999px',
+                        letterSpacing: '0.02em'
+                      }}>
+                        {product.gallery.length} Views
+                      </div>
+                    )}
+
+                    {product.videoUrl ? (
+                      <TurntableVideoPlayer
+                        src={product.videoUrl}
+                        poster={product.imageUrl || undefined}
+                        playbackSpeed={playbackSpeed}
+                        title={product.subtitle ? `${product.title} - ${product.subtitle}` : product.title}
+                      />
+                    ) : (
+                      <img
+                        src={product.imageUrl}
+                        alt={product.title}
+                        loading="lazy"
+                        style={{
+                          width: '100%',
+                          height: '100%',
+                          objectFit: 'contain',
+                          padding: '12px',
+                          boxSizing: 'border-box',
+                          userSelect: 'none',
+                          pointerEvents: 'none'
+                        }}
+                      />
+                    )}
                   </div>
                 </div>
 
@@ -1498,13 +1632,15 @@ export const HardwareVideoMatrixGrid = ({
 
               <div className="hw-modal-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '2rem', alignItems: 'center' }}>
 
-                {/* Left: Big Turntable Video */}
+                {/* Left: Big Turntable Video or Multi-Angle Image Gallery */}
                 <div>
                   <div className="hw-modal-media" style={{
                     width: '100%',
                     height: '380px',
                     borderRadius: '16px',
-                    background: 'linear-gradient(180deg, #1e293b 0%, #0f172a 100%)',
+                    background: activeModalProduct.videoUrl
+                      ? 'linear-gradient(180deg, #1e293b 0%, #0f172a 100%)'
+                      : 'linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%)',
                     border: '1px solid #cbd5e1',
                     display: 'flex',
                     alignItems: 'center',
@@ -1512,14 +1648,61 @@ export const HardwareVideoMatrixGrid = ({
                     position: 'relative',
                     overflow: 'hidden'
                   }}>
-                    <TurntableVideoPlayer
-                      src={activeModalProduct.videoUrl}
-                      poster={activeModalProduct.imageUrl || undefined}
-                      playbackSpeed={playbackSpeed}
-                      inModal={true}
-                      title={activeModalProduct.title}
-                    />
+                    {activeModalProduct.videoUrl ? (
+                      <TurntableVideoPlayer
+                        src={activeModalProduct.videoUrl}
+                        poster={activeModalProduct.imageUrl || undefined}
+                        playbackSpeed={playbackSpeed}
+                        inModal={true}
+                        title={activeModalProduct.title}
+                      />
+                    ) : (
+                      <img
+                        src={(activeModalProduct.gallery && activeModalProduct.gallery[modalImageIdx]) || activeModalProduct.imageUrl}
+                        alt={activeModalProduct.title}
+                        style={{
+                          width: '100%',
+                          height: '100%',
+                          objectFit: 'contain',
+                          padding: '18px',
+                          boxSizing: 'border-box'
+                        }}
+                      />
+                    )}
                   </div>
+
+                  {!activeModalProduct.videoUrl && activeModalProduct.gallery?.length > 1 && (
+                    <div style={{ display: 'flex', gap: '0.5rem', marginTop: '0.75rem', justifyContent: 'center', flexWrap: 'wrap' }}>
+                      {activeModalProduct.gallery.map((imgSrc, idx) => (
+                        <button
+                          key={imgSrc}
+                          type="button"
+                          onClick={() => setModalImageIdx(idx)}
+                          style={{
+                            width: '60px',
+                            height: '60px',
+                            padding: '4px',
+                            borderRadius: '10px',
+                            background: '#ffffff',
+                            border: modalImageIdx === idx ? '2px solid #0071ba' : '1px solid #cbd5e1',
+                            cursor: 'pointer',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            overflow: 'hidden',
+                            boxShadow: modalImageIdx === idx ? '0 0 0 2px rgba(0, 113, 186, 0.16)' : 'none'
+                          }}
+                          title={`View angle ${idx + 1}`}
+                        >
+                          <img
+                            src={imgSrc}
+                            alt={`${activeModalProduct.title} view ${idx + 1}`}
+                            style={{ width: '100%', height: '100%', objectFit: 'contain' }}
+                          />
+                        </button>
+                      ))}
+                    </div>
+                  )}
                 </div>
 
                 {/* Right: Specs */}

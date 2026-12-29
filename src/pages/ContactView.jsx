@@ -46,7 +46,7 @@ const ATPL_PALETTE = {
 
 export const ContactView = () => {
   const { addLead, addToast, siteSettings } = useApp();
-  const phoneDesk = useSetting('settings.phone', '044 3553 7618');
+  const phoneDesk = useSetting('settings.phone', '+91 75502 59244');
   const phoneToll = useSetting('settings.tollfree', '1800 120 774777');
   const emailMain = useSetting('settings.email', 'info@atplgroup.com');
   const rootRef = useRef(null);
@@ -441,9 +441,9 @@ export const ContactView = () => {
       shortName: 'Hosur Branch',
       title: 'Hosur Branch',
       tag: 'Automotive & Industrial Hub',
-      address: 'Plot No-51, 2/749-6 MM Nagar, Mookandapalli, Hosur, Tamil Nadu – 635126',
-      mapUrl: 'https://maps.google.com/?q=Mookandapalli+Hosur+Tamil+Nadu+635126',
-      embedUrl: 'https://maps.google.com/maps?q=Mookandapalli%20Hosur%20Tamil%20Nadu%20635126&t=&z=14&ie=UTF8&iwloc=&output=embed',
+      address: 'Archery Technocrats Private Limited, Plot No: 14, 6th Cross, 4th Main Street, Nehru Nagar, Hosur, Tamil Nadu – 635109',
+      mapUrl: 'https://maps.google.com/?q=Plot+No+14+6th+Cross+4th+Main+Street+Nehru+Nagar+Hosur+635109',
+      embedUrl: 'https://maps.google.com/maps?q=Nehru%20Nagar%20Hosur%20Tamil%20Nadu%20635109&t=&z=14&ie=UTF8&iwloc=&output=embed',
       icon: Building2,
       accent: ATPL_PALETTE.teal
     },
@@ -1006,9 +1006,9 @@ export const ContactView = () => {
                     </strong>
                     <div style={{ fontSize: '0.86rem', color: '#475569', lineHeight: 1.85 }}>
                       <div><strong>Toll Free:</strong> <a href={`tel:${phoneToll.replace(/[^\d+]/g, '')}`} style={{ color: ATPL_PALETTE.blue, fontWeight: 700 }}>{phoneToll}</a></div>
-                      <div><strong>Chennai Desk:</strong> <a href={`tel:${phoneDesk.replace(/[^\d+]/g, '')}`} style={{ color: ATPL_PALETTE.blue, fontWeight: 700 }}>{phoneDesk}</a></div>
-                      <div><strong>Sales / WhatsApp:</strong> <a href="tel:+916380859963" style={{ color: ATPL_PALETTE.teal, fontWeight: 700 }}>+91 63808 59963</a></div>
-                      <div><strong>Direct Lines:</strong> +91 73055 35993 / +91 73056 35993</div>
+                      <div><strong>Chennai:</strong> <a href={`tel:${phoneDesk.replace(/[^\d+]/g, '')}`} style={{ color: ATPL_PALETTE.blue, fontWeight: 700 }}>{phoneDesk}</a></div>
+                      <div><strong>Hosur:</strong> <a href="tel:+918220430990" style={{ color: ATPL_PALETTE.teal, fontWeight: 700 }}>+91 82204 30990</a></div>
+                      <div><strong>Madurai:</strong> <a href="tel:+916380859963" style={{ color: ATPL_PALETTE.teal, fontWeight: 700 }}>+91 63808 59963</a></div>
                     </div>
                   </div>
 

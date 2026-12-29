@@ -1,7 +1,7 @@
 import React from 'react';
 import { useApp } from '../context/AppContext';
 import { ArrowRight, Cpu } from 'lucide-react';
-import { HardwareVideoMatrixGrid } from '../components/hardware/HardwareVideoMatrixGrid';
+import { HardwareExplorer } from '../components/hardware/HardwareExplorer';
 import { BentoCard } from '../components/ui/bento-card';
 import { HowBuyingWorksSection } from '../components/sections/EnterpriseTrustSections';
 
@@ -103,10 +103,10 @@ export const HardwareView = () => {
         </div>
 
         {/* =========================================================================
-            2. AUTHENTIC 360° HARDWARE VIDEO MATRIX & INTERACTIVE FILTERABLE GRID
+            2. INTERACTIVE CATEGORY -> SUB-TYPE -> BRAND -> MODEL EXPLORER
            ========================================================================= */}
         <div id="hardware-video-matrix">
-          <HardwareVideoMatrixGrid hideHeader={true} />
+          <HardwareExplorer />
         </div>
 
 

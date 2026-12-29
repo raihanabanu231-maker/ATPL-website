@@ -1,8 +1,25 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { createPortal } from 'react-dom';
 import { useApp } from '../../context/AppContext';
 import { saveLeadToDatabase, submitWebsiteEnquiry } from '../../services/dbService';
 import { X, CheckCircle2, Send, Cpu, Layers, ChevronRight, ChevronDown, Check } from 'lucide-react';
+import { DOWNLOADED_HARDWARE_PRODUCTS } from '../../data/downloadedHardwareProducts';
+import { OTHER_BRAND_HARDWARE_PRODUCTS } from '../../data/otherHardwareProducts';
+import {
+  HARDWARE_CATEGORIES,
+  getOrderedBrandsForCategory,
+  resolveProductBrand,
+  resolveProductCategory
+} from '../../data/hardwareTaxonomy';
+
+const ALL_ENQUIRY_HARDWARE_MODELS = [
+  ...DOWNLOADED_HARDWARE_PRODUCTS,
+  ...OTHER_BRAND_HARDWARE_PRODUCTS
+].map((item) => ({
+  ...item,
+  _category: resolveProductCategory(item),
+  _brand: resolveProductBrand(item)
+}));
 
 export const HARDWARE_PRODUCTS = [
   'Brady Wired Scanner 1D / 2D',
@@ -260,6 +277,8 @@ export const LeadModal = () => {
       : '';
 
   const [productGroup, setProductGroup] = useState('hardware');
+  const [hwCategoryId, setHwCategoryId] = useState('barcode-scanners');
+  const [hwBrandId, setHwBrandId] = useState('honeywell');
   const [formData, setFormData] = useState({
     name: '',
     company: '',
@@ -276,6 +295,25 @@ export const LeadModal = () => {
   const [isSuccess, setIsSuccess] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
 
+  // Ordered top brands for the currently selected Hardware Category in the Enquiry modal
+  const orderedHwBrands = useMemo(() => {
+    const ordered = getOrderedBrandsForCategory(hwCategoryId);
+    const catModels = ALL_ENQUIRY_HARDWARE_MODELS.filter((m) => m._category === hwCategoryId);
+    const withCounts = ordered.map((b) => ({
+      ...b,
+      count: catModels.filter((m) => m._brand === b.id).length
+    }));
+    const active = withCounts.filter((b) => b.count > 0);
+    return active.length > 0 ? active : withCounts;
+  }, [hwCategoryId]);
+
+  // All models for the selected Brand + Category in the Enquiry modal
+  const hwModelsForBrand = useMemo(() => {
+    return ALL_ENQUIRY_HARDWARE_MODELS.filter(
+      (m) => m._category === hwCategoryId && m._brand === hwBrandId
+    );
+  }, [hwCategoryId, hwBrandId]);
+
   useEffect(() => {
     if (!demoModalOpen) return;
     setIsSuccess(false);
@@ -283,11 +321,37 @@ export const LeadModal = () => {
     setIsSubmitting(false);
 
     if (isHardwareOnly) {
-      const explicitMode = typeof demoModalPrefill === 'object' && demoModalPrefill?.mode === 'hardware';
       setProductGroup('hardware');
+      const prefillCatId =
+        typeof demoModalPrefill === 'object' && demoModalPrefill?.categoryId
+          ? demoModalPrefill.categoryId
+          : 'barcode-scanners';
+      const validCat = HARDWARE_CATEGORIES.find((c) => c.id === prefillCatId)
+        ? prefillCatId
+        : 'barcode-scanners';
+      setHwCategoryId(validCat);
+
+      const ordered = getOrderedBrandsForCategory(validCat);
+      const catModels = ALL_ENQUIRY_HARDWARE_MODELS.filter((m) => m._category === validCat);
+      const prefillBrandId =
+        typeof demoModalPrefill === 'object' && demoModalPrefill?.brandId && demoModalPrefill.brandId !== 'all'
+          ? demoModalPrefill.brandId
+          : (ordered.find((b) => catModels.some((m) => m._brand === b.id))?.id || ordered[0]?.id || 'honeywell');
+      setHwBrandId(prefillBrandId);
+
+      const brandModels = catModels.filter((m) => m._brand === prefillBrandId);
+      const explicitProduct =
+        typeof demoModalPrefill === 'object' && demoModalPrefill?.product
+          ? demoModalPrefill.product
+          : '';
+      const matchedModel =
+        brandModels.find((m) => m.title.toLowerCase() === explicitProduct.toLowerCase())?.title ||
+        brandModels[0]?.title ||
+        `${ordered.find((b) => b.id === prefillBrandId)?.name || 'OEM'} — ${HARDWARE_CATEGORIES.find((c) => c.id === validCat)?.label || 'Hardware'}`;
+
       setFormData((prev) => ({
         ...prev,
-        product: explicitMode ? findMatchingProduct(HARDWARE_PRODUCTS, sourceContext) : ''
+        product: matchedModel
       }));
     } else if (isSoftwareOnly) {
       const explicitMode = typeof demoModalPrefill === 'object' && demoModalPrefill?.mode === 'software';
@@ -303,7 +367,7 @@ export const LeadModal = () => {
         product: ''
       }));
     }
-  }, [demoModalOpen, isHardwareOnly, isSoftwareOnly, sourceContext]);
+  }, [demoModalOpen, isHardwareOnly, isSoftwareOnly, sourceContext, demoModalPrefill]);
 
   useEffect(() => {
     if (!demoModalOpen) return undefined;
@@ -784,15 +848,125 @@ export const LeadModal = () => {
                 </div>
               )}
 
-              <div style={{ display: 'grid', gridTemplateColumns: isHardwareOnly || isSoftwareOnly ? 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))' : '1fr', gap: '0.9rem' }}>
-                {(isHardwareOnly || isSoftwareOnly) && (
+              {isHardwareOnly && (
+                <>
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '0.7rem' }}>
+                    <div>
+                      <label htmlFor="enquiry-hw-category" style={labelStyle}>
+                        Hardware Category
+                      </label>
+                      <select
+                        id="enquiry-hw-category"
+                        value={hwCategoryId}
+                        onChange={(e) => {
+                          const nextCat = e.target.value;
+                          setHwCategoryId(nextCat);
+                          const nextOrdered = getOrderedBrandsForCategory(nextCat);
+                          const catModels = ALL_ENQUIRY_HARDWARE_MODELS.filter((m) => m._category === nextCat);
+                          const topBrand = nextOrdered.find((b) => catModels.some((m) => m._brand === b.id)) || nextOrdered[0];
+                          const nextBrandId = topBrand?.id || 'honeywell';
+                          setHwBrandId(nextBrandId);
+                          const brandModels = catModels.filter((m) => m._brand === nextBrandId);
+                          setFormData((prev) => ({
+                            ...prev,
+                            product: brandModels[0]?.title || `${topBrand?.name || 'OEM'} — ${HARDWARE_CATEGORIES.find((c) => c.id === nextCat)?.label || ''}`
+                          }));
+                        }}
+                        onFocus={onFocus}
+                        onBlur={onBlur}
+                        style={{ ...fieldStyle, cursor: 'pointer', color: '#0f172a' }}
+                      >
+                        {HARDWARE_CATEGORIES.map((cat) => (
+                          <option key={cat.id} value={cat.id}>{cat.label}</option>
+                        ))}
+                      </select>
+                    </div>
+
+                    <div>
+                      <label htmlFor="enquiry-hw-brand" style={labelStyle}>
+                        Brand (Top Brands in Order)
+                      </label>
+                      <select
+                        id="enquiry-hw-brand"
+                        value={hwBrandId}
+                        onChange={(e) => {
+                          const nextBrand = e.target.value;
+                          setHwBrandId(nextBrand);
+                          const brandModels = ALL_ENQUIRY_HARDWARE_MODELS.filter(
+                            (m) => m._category === hwCategoryId && m._brand === nextBrand
+                          );
+                          const brandName = orderedHwBrands.find((b) => b.id === nextBrand)?.name || nextBrand;
+                          setFormData((prev) => ({
+                            ...prev,
+                            product: brandModels[0]?.title || `${brandName} — ${HARDWARE_CATEGORIES.find((c) => c.id === hwCategoryId)?.label || ''}`
+                          }));
+                        }}
+                        onFocus={onFocus}
+                        onBlur={onBlur}
+                        style={{ ...fieldStyle, cursor: 'pointer', color: '#0f172a' }}
+                      >
+                        {orderedHwBrands.map((b, idx) => (
+                          <option key={b.id} value={b.id}>
+                            {`#${idx + 1} ${b.name}${b.count > 0 ? ` (${b.count} ${b.count === 1 ? 'Model' : 'Models'})` : ''}`}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  </div>
+
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '0.7rem' }}>
+                    <div>
+                      <label htmlFor="enquiry-hw-model" style={labelStyle}>
+                        Model
+                      </label>
+                      <select
+                        id="enquiry-hw-model"
+                        value={formData.product}
+                        onChange={(e) => setFormData((prev) => ({ ...prev, product: e.target.value }))}
+                        onFocus={onFocus}
+                        onBlur={onBlur}
+                        style={{ ...fieldStyle, cursor: 'pointer', color: '#0f172a' }}
+                      >
+                        {hwModelsForBrand.length > 0 ? (
+                          hwModelsForBrand.map((m) => (
+                            <option key={m.id} value={m.title}>{m.title}</option>
+                          ))
+                        ) : (
+                          <option value={`${orderedHwBrands.find((b) => b.id === hwBrandId)?.name || 'OEM'} — ${HARDWARE_CATEGORIES.find((c) => c.id === hwCategoryId)?.label || ''}`}>
+                            All {orderedHwBrands.find((b) => b.id === hwBrandId)?.name || ''} Models ({HARDWARE_CATEGORIES.find((c) => c.id === hwCategoryId)?.label})
+                          </option>
+                        )}
+                        <option value={OTHER_PRODUCT_OPTION}>{OTHER_PRODUCT_OPTION}</option>
+                      </select>
+                    </div>
+
+                    <div>
+                      <label htmlFor="enquiry-location" style={labelStyle}>City / Location</label>
+                      <input
+                        id="enquiry-location"
+                        type="text"
+                        placeholder="e.g. Chennai, Tamil Nadu"
+                        value={formData.location}
+                        onChange={(e) => setFormData({ ...formData, location: e.target.value })}
+                        onFocus={onFocus}
+                        onBlur={onBlur}
+                        style={fieldStyle}
+                      />
+                    </div>
+                  </div>
+                </>
+              )}
+
+              {!isHardwareOnly && (
+              <div style={{ display: 'grid', gridTemplateColumns: isSoftwareOnly ? 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))' : '1fr', gap: '0.9rem' }}>
+                {isSoftwareOnly && (
                   <div>
                     <label htmlFor="enquiry-product" style={labelStyle}>
-                      {isHardwareOnly ? 'Hardware Product' : 'Software Product'}
+                      Software Product
                     </label>
                     <ProductMultiDropdown
-                      isHardwareOnly={isHardwareOnly}
-                      isSoftwareOnly={isSoftwareOnly}
+                      isHardwareOnly={false}
+                      isSoftwareOnly={true}
                       productGroup={productGroup}
                       selectedProduct={formData.product}
                       fieldStyle={fieldStyle}
@@ -817,6 +991,7 @@ export const LeadModal = () => {
                   />
                 </div>
               </div>
+              )}
 
               <div>
                 <label htmlFor="enquiry-requirements" style={labelStyle}>Message</label>

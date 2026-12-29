@@ -38,7 +38,7 @@ const SocialIcons = {
 
 export const Footer = () => {
   const { setCurrentView } = useApp();
-  const phoneDesk = useSetting('settings.phone', '044 3553 7618');
+  const phoneDesk = useSetting('settings.phone', '+91 75502 59244');
   const phoneToll = useSetting('settings.tollfree', '1800-120-774777');
   const emailMain = useSetting('settings.email', 'info@atplgroup.com');
   const [newsletterEmail, setNewsletterEmail] = useState('');
@@ -302,7 +302,7 @@ export const Footer = () => {
                     Hosur Branch
                   </div>
                   <div style={{ fontSize: '0.82rem', color: '#cbd5e1', lineHeight: 1.55 }}>
-                    Plot No-51, 2/749-6 MM Nagar, Mookandapalli, Hosur, Tamil Nadu 635126, India
+                    Archery Technocrats Private Limited, Plot No: 14, 6th Cross, 4th Main Street, Nehru Nagar, Hosur, Tamil Nadu 635109, India
                   </div>
                 </div>
               </div>
@@ -327,7 +327,15 @@ export const Footer = () => {
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.72rem' }}>
               <a href={`tel:${phoneDesk.replace(/[^\d+]/g, '')}`} className="atpl-corp-link">
                 <Phone size={14} color="#38bdf8" style={{ flexShrink: 0 }} />
-                <span>{phoneDesk} (Chennai Desk)</span>
+                <span>{phoneDesk} (Chennai)</span>
+              </a>
+              <a href="tel:+918220430990" className="atpl-corp-link">
+                <Phone size={14} color="#38bdf8" style={{ flexShrink: 0 }} />
+                <span>+91 82204 30990 (Hosur)</span>
+              </a>
+              <a href="tel:+916380859963" className="atpl-corp-link">
+                <Phone size={14} color="#38bdf8" style={{ flexShrink: 0 }} />
+                <span>+91 63808 59963 (Madurai)</span>
               </a>
               <a href={`tel:${phoneToll.replace(/[^\d+]/g, '')}`} className="atpl-corp-link">
                 <Phone size={14} color="#38bdf8" style={{ flexShrink: 0 }} />
