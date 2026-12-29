@@ -3,7 +3,7 @@ export const HARDWARE_CATEGORIES = [
   {
     id: 'barcode-scanners',
     label: 'Barcode Scanners',
-    categoryImage: '/assets/images/hardware/scanners-combined/barcode-scanners-hero.jpg',
+    categoryImage: '/assets/images/hardware/collages/barcode-scanners.jpg',
     seoTitle: 'Barcode Scanners — General, Rugged & Fixed-Mount | ATPL',
     seoDescription: 'Shop general-purpose, rugged, ultra-rugged, multi-plane, healthcare and fixed-mount 1D/2D barcode scanners for retail, warehouse and industrial use. Enquire now.',
     seoBody: 'From entry-level 1D laser scanners to ultra-rugged 2D imagers built for drop-heavy warehouse use, our barcode scanner range covers retail checkout, light industrial and heavy-duty manufacturing environments — including Bluetooth cordless and traditional corded models.',
@@ -20,7 +20,7 @@ export const HARDWARE_CATEGORIES = [
   {
     id: 'mobile-computers',
     label: 'Mobile Computers',
-    categoryImage: '/assets/images/hardware/categories/mobile-computers.jpg',
+    categoryImage: '/assets/images/hardware/collages/mobile-computers.jpg',
     seoTitle: 'Rugged Mobile Computers (HHD) — Handheld & RFID | ATPL',
     seoDescription: 'Enterprise mobile computers (HHDs): handheld, rugged keypad, healthcare, vehicle-mounted, wearable, and RFID-enabled devices for warehousing, retail and field ops.',
     seoBody: 'Equip field and warehouse teams with Android rugged handhelds, vehicle-mounted forklift terminals and wearable computers engineered for continuous scanning, real-time data capture and all-shift battery life in demanding industrial conditions.',
@@ -37,7 +37,7 @@ export const HARDWARE_CATEGORIES = [
   {
     id: 'tablets',
     label: 'Tablets',
-    categoryImage: '/assets/images/hardware/categories/tablets.jpg',
+    categoryImage: '/assets/images/hardware/collages/tablets.jpg',
     seoBody: 'Deploy IP65-rated Android and Windows tablets for shop-floor data entry, field service documentation and clinical workflows — built to survive drops, dust and disinfectant cleaning cycles.',
     description: 'Rugged, industrial, enterprise, and healthcare tablets built for demanding shop-floor and field workflows.',
     subTypes: [
@@ -50,7 +50,7 @@ export const HARDWARE_CATEGORIES = [
   {
     id: 'printers',
     label: 'Printers',
-    categoryImage: '/assets/images/hardware/categories/printers.jpg',
+    categoryImage: '/assets/images/hardware/collages/printers.jpg',
     seoBody: 'Our printer range spans compact desktop label printers to enterprise-grade 24/7 industrial printers with inline barcode verification and RFID encoding — supporting compliance labeling, asset tagging and high-volume print runs.',
     description: 'Desktop, industrial, mobile, RFID, card printers, and high-speed OEM print engines.',
     subTypes: [
@@ -65,7 +65,7 @@ export const HARDWARE_CATEGORIES = [
   {
     id: 'printing-supplies',
     label: 'Printing Supplies',
-    categoryImage: '/assets/images/hardware/categories/printing-supplies.jpg',
+    categoryImage: '/assets/images/hardware/collages/printing-supplies.jpg',
     seoBody: 'Keep your print operations running with genuine thermal transfer ribbons, direct thermal and synthetic label stock, wristbands and OEM printheads sized to match your printer model and application environment.',
     description: 'Industrial barcode labels, thermal transfer ribbons, wristbands, tags, OEM printheads, and printer accessories.',
     subTypes: [
@@ -80,7 +80,7 @@ export const HARDWARE_CATEGORIES = [
   {
     id: 'rfid-solutions',
     label: 'RFID Solutions',
-    categoryImage: '/assets/images/hardware/categories/rfid-solutions.jpg?v=2',
+    categoryImage: '/assets/images/hardware/collages/rfid-solutions.jpg',
     seoBody: 'Enable real-time inventory visibility and automated track-and-trace with UHF RFID handheld readers, fixed portal antennas, on-metal and smart label tags, and RFID-enabled printers/encoders for retail, logistics and manufacturing.',
     description: 'Handheld and fixed UHF RFID readers, antennas, on-metal tags, smart labels, encoders, and portal infrastructure.',
     subTypes: [
@@ -96,7 +96,7 @@ export const HARDWARE_CATEGORIES = [
   {
     id: 'fixed-industrial-scanners',
     label: 'Fixed Industrial Scanners',
-    categoryImage: '/assets/images/hardware/categories/fixed-industrial-scanners.jpg',
+    categoryImage: '/assets/images/hardware/collages/fixed-industrial-scanners.jpg',
     seoBody: 'Automate identification on high-speed conveyor lines and packaging stations with fixed-mount 2D scanners engineered for continuous operation, DPM (direct part mark) reading and seamless line integration.',
     description: 'Fixed-mount barcode scanners, industrial readers, high-speed conveyor scanners, and track-and-trace systems.',
     subTypes: [
@@ -109,7 +109,7 @@ export const HARDWARE_CATEGORIES = [
   {
     id: 'machine-vision-systems',
     label: 'Machine Vision Systems',
-    categoryImage: '/assets/images/hardware/categories/machine-vision.jpg',
+    categoryImage: '/assets/images/hardware/collages/machine-vision.jpg',
     seoBody: 'Improve quality control and traceability with smart cameras and vision inspection systems that combine high-resolution imaging with AI-assisted defect detection and OCR for automated production-line decisions.',
     description: 'Smart cameras, vision sensors, industrial cameras, automated vision inspection systems, and accessories.',
     subTypes: [
@@ -123,7 +123,7 @@ export const HARDWARE_CATEGORIES = [
   {
     id: 'interactive-kiosks',
     label: 'Interactive Kiosks',
-    categoryImage: '/assets/images/hardware/categories/interactive-kiosks.jpg',
+    categoryImage: '/assets/images/hardware/collages/interactive-kiosks.jpg',
     seoBody: 'Modernize customer-facing touchpoints with self-checkout kiosks, digital signage and interactive information terminals designed for retail, hospitality and public-sector deployments.',
     description: 'Self-service, self-checkout, customer service, information, digital signage, and touchscreen kiosk systems.',
     subTypes: [
@@ -138,7 +138,7 @@ export const HARDWARE_CATEGORIES = [
   {
     id: 'point-of-sale',
     label: 'Point of Sale (POS)',
-    categoryImage: '/assets/images/hardware/categories/point-of-sale.jpg?v=2',
+    categoryImage: '/assets/images/hardware/collages/point-of-sale.jpg',
     seoBody: 'Run checkout operations smoothly with all-in-one touchscreen POS terminals, customer-facing displays and compatible retail peripherals built for high-transaction-volume environments.',
     description: 'Enterprise POS terminals, all-in-one touchscreen POS systems, customer displays, and retail peripherals.',
     subTypes: [
@@ -152,7 +152,7 @@ export const HARDWARE_CATEGORIES = [
   {
     id: 'accessories',
     label: 'Accessories',
-    categoryImage: '/assets/images/hardware/categories/accessories.jpg',
+    categoryImage: '/assets/images/hardware/collages/accessories.jpg',
     seoBody: 'Extend device uptime and simplify fleet management with OEM-matched charging cradles, docking stations, spare batteries, mounting hardware and cabling for your scanners, printers and mobile computers.',
     description: 'OEM cradles, docks, batteries, power supplies, mounting solutions, and cables for scanners, printers, and mobile computers.',
     subTypes: [
