@@ -73,8 +73,8 @@ export const HARDWARE_CATEGORIES = [
       { id: 'thermal-ribbons', label: 'Thermal Ribbons', tagline: 'Wax, wax-resin, and full-resin thermal transfer ribbons for smudge- and chemical-resistant prints.', previewImage: '/assets/images/hardware/categories/printers.jpg' },
       { id: 'wristbands', label: 'Wristbands', tagline: 'Durable direct-thermal patient, visitor, and event wristbands for accurate on-person identification.', previewImage: '/assets/images/hardware/subtypes/wristbands.jpg' },
       { id: 'tags', label: 'Tags', tagline: 'Heavy-duty hang tags, pallet tags, and industrial asset tags for manufacturing and logistics.', previewImage: '/assets/images/hardware/categories/printing-supplies.jpg' },
-      { id: 'printer-printheads', label: 'Printer Printheads', tagline: 'Genuine OEM replacement thermal printheads (203/300/600 DPI) for crisp, zero-void barcodes.', previewImage: '/assets/images/hardware/subtypes/ze511.jpg' },
-      { id: 'supplies-printer-accessories', label: 'Printer Accessories', tagline: 'External rewinders, peelers, cutters, platen rollers, and cleaning kits for peak printer uptime.', previewImage: '/assets/images/hardware/zebra/zt411.webp' }
+      { id: 'printer-printheads', label: 'Printer Printheads', tagline: 'Genuine OEM replacement thermal printheads (203/300/600 DPI) for crisp, zero-void barcodes.', previewImage: '/assets/images/hardware/accessories/printer-acc.jpg' },
+      { id: 'supplies-printer-accessories', label: 'Printer Accessories', tagline: 'External rewinders, peelers, cutters, platen rollers, and cleaning kits for peak printer uptime.', previewImage: '/assets/images/hardware/accessories/printer-acc.jpg' }
     ]
   },
   {
@@ -156,13 +156,13 @@ export const HARDWARE_CATEGORIES = [
     seoBody: 'Extend device uptime and simplify fleet management with OEM-matched charging cradles, docking stations, spare batteries, mounting hardware and cabling for your scanners, printers and mobile computers.',
     description: 'OEM cradles, docks, batteries, power supplies, mounting solutions, and cables for scanners, printers, and mobile computers.',
     subTypes: [
-      { id: 'scanner-accessories', label: 'Scanner Accessories', tagline: 'Presentation stands, holsters, protective rubber boots, and replacement scanner bases.', previewImage: '/assets/images/hardware/voyager-1472g/voyager-1472g-3.webp' },
-      { id: 'printer-accessories', label: 'Printer Accessories', tagline: 'Media spindles, peel-and-present modules, rotary cutters, and Ethernet/Wi-Fi upgrade cards.', previewImage: '/assets/images/hardware/categories/printers.jpg' },
-      { id: 'mobile-computer-accessories', label: 'Mobile Computer Accessories', tagline: 'Snap-on trigger handles, hand straps, rugged cases, and screen protectors for handhelds.', previewImage: '/assets/images/hardware/ck62/ck62-2.webp' },
+      { id: 'scanner-accessories', label: 'Scanner Accessories', tagline: 'Presentation stands, holsters, protective rubber boots, and replacement scanner bases.', previewImage: '/assets/images/hardware/accessories/scanner-stand.jpg' },
+      { id: 'printer-accessories', label: 'Printer Accessories', tagline: 'Media spindles, peel-and-present modules, rotary cutters, and Ethernet/Wi-Fi upgrade cards.', previewImage: '/assets/images/hardware/accessories/printer-acc.jpg' },
+      { id: 'mobile-computer-accessories', label: 'Mobile Computer Accessories', tagline: 'Snap-on trigger handles, hand straps, rugged cases, and screen protectors for handhelds.', previewImage: '/assets/images/hardware/accessories/trigger-handle.jpg' },
       { id: 'charging-cradles-docks', label: 'Charging Cradles & Docks', tagline: 'Single-slot and 4/5-bay multi-device charging cradles and Ethernet communication docks.', previewImage: '/assets/images/hardware/categories/accessories.jpg' },
-      { id: 'batteries-power-supplies', label: 'Batteries & Power Supplies', tagline: 'Genuine OEM extended-life hot-swap batteries, quad battery chargers, and power adapters.', previewImage: '/assets/images/hardware/ct45/ct45-2.webp' },
-      { id: 'mounting-solutions', label: 'Mounting Solutions', tagline: 'Heavy-duty RAM forklift mounts, conveyor brackets, wall mounts, and VESA arms.', previewImage: '/assets/images/hardware/hf810/hf810-4.webp' },
-      { id: 'cables-connectivity', label: 'Cables & Connectivity Accessories', tagline: 'Shielded USB, RS-232 serial, M12 industrial Ethernet, and coiled power/data cables.', previewImage: '/assets/images/hardware/hf810/hf810-1.webp' }
+      { id: 'batteries-power-supplies', label: 'Batteries & Power Supplies', tagline: 'Genuine OEM extended-life hot-swap batteries, quad battery chargers, and power adapters.', previewImage: '/assets/images/hardware/accessories/battery-pack.jpg' },
+      { id: 'mounting-solutions', label: 'Mounting Solutions', tagline: 'Heavy-duty RAM forklift mounts, conveyor brackets, wall mounts, and VESA arms.', previewImage: '/assets/images/hardware/accessories/vehicle-mount.jpg' },
+      { id: 'cables-connectivity', label: 'Cables & Connectivity Accessories', tagline: 'Shielded USB, RS-232 serial, M12 industrial Ethernet, and coiled power/data cables.', previewImage: '/assets/images/hardware/accessories/cables-kit.jpg' }
     ]
   }
 ];
