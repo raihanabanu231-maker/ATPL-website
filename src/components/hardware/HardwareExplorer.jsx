@@ -9,6 +9,7 @@ import { OTHER_BRAND_HARDWARE_PRODUCTS } from '../../data/otherHardwareProducts'
 import {
   HARDWARE_CATEGORIES,
   HARDWARE_BRANDS,
+  TOP_OEM_ENQUIRY_MODELS,
   getOrderedBrandsForCategory,
   resolveProductBrand,
   resolveProductCategory,
@@ -1257,18 +1258,77 @@ export const HardwareExplorer = () => {
                     </p>
                   )}
 
+                  {(() => {
+                    const orderedOems = getOrderedBrandsForCategory(activeCategory.id);
+                    const catTopModels = TOP_OEM_ENQUIRY_MODELS.filter((m) => m.category === activeCategory.id);
+                    const grouped = orderedOems
+                      .map((b) => ({
+                        brand: b,
+                        models: catTopModels.filter((m) => m.brand === b.id)
+                      }))
+                      .filter((g) => g.models.length > 0);
+                    if (!grouped.length) return null;
+                    return (
+                      <div style={{
+                        borderRadius: '12px',
+                        background: '#f8fafc',
+                        border: '1px solid #e2e8f0',
+                        padding: '0.9rem 1rem',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        gap: '0.55rem'
+                      }}>
+                        <div style={{ fontSize: '0.73rem', fontWeight: 800, color: '#0071ba', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+                          Top-Selling OEMs &amp; Flagship Models
+                        </div>
+                        {grouped.map(({ brand, models }) => (
+                          <div key={brand.id} style={{ display: 'flex', flexDirection: 'column', gap: '0.3rem' }}>
+                            <span style={{ fontSize: '0.78rem', fontWeight: 800, color: '#063a58' }}>
+                              {brand.name}
+                            </span>
+                            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem' }}>
+                              {models.map((m) => (
+                                <button
+                                  key={m.id}
+                                  type="button"
+                                  onClick={() => {
+                                    const chosen = activeSubTypeModal;
+                                    setActiveSubTypeModal(null);
+                                    openCategoryEnquiry(chosen.label, brand.name, { ...m, _brand: brand.id });
+                                  }}
+                                  style={{
+                                    padding: '4px 9px',
+                                    borderRadius: '999px',
+                                    border: '1px solid #cbd5e1',
+                                    background: '#ffffff',
+                                    color: '#0f172a',
+                                    fontSize: '0.74rem',
+                                    fontWeight: 600,
+                                    cursor: 'pointer',
+                                    transition: 'all 0.15s ease'
+                                  }}
+                                >
+                                  {m.title}
+                                </button>
+                              ))}
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    );
+                  })()}
+
                   <div style={{
                     borderRadius: '12px',
                     background: '#f8fafc',
                     border: '1px solid #e2e8f0',
-                    padding: '1rem',
+                    padding: '0.85rem 1rem',
                     display: 'flex',
                     flexDirection: 'column',
-                    gap: '0.5rem',
-                    fontSize: '0.84rem',
+                    gap: '0.4rem',
+                    fontSize: '0.82rem',
                     color: '#334155'
                   }}>
-                    <div><strong style={{ color: '#063a58' }}>Category:</strong> {activeCategory.label}</div>
                     <div><strong style={{ color: '#063a58' }}>Deployment:</strong> Manufacturing, Warehousing, Logistics, Healthcare &amp; Enterprise Operations</div>
                     <div><strong style={{ color: '#063a58' }}>Support:</strong> Authorized OEM Supply, ERP/WMS Integration, On-Site Installation &amp; AMC</div>
                   </div>
