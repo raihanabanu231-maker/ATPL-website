@@ -152,17 +152,17 @@ export const HARDWARE_CATEGORIES = [
   {
     id: 'accessories',
     label: 'Accessories',
-    categoryImage: '/assets/images/hardware/collages/accessories.jpg?v=4',
+    categoryImage: '/assets/images/hardware/collages/accessories.jpg?v=5',
     seoBody: 'Extend device uptime and simplify fleet management with OEM-matched charging cradles, docking stations, spare batteries, mounting hardware and cabling for your scanners, printers and mobile computers.',
     description: 'OEM cradles, docks, batteries, power supplies, mounting solutions, and cables for scanners, printers, and mobile computers.',
     subTypes: [
-      { id: 'scanner-accessories', label: 'Scanner Accessories', tagline: 'Presentation stands, holsters, protective rubber boots, and replacement scanner bases.', previewImage: '/assets/images/hardware/accessories/scanner-stand.jpg' },
-      { id: 'printer-accessories', label: 'Printer Accessories', tagline: 'Media spindles, peel-and-present modules, rotary cutters, and Ethernet/Wi-Fi upgrade cards.', previewImage: '/assets/images/hardware/accessories/printer-acc.jpg' },
-      { id: 'mobile-computer-accessories', label: 'Mobile Computer Accessories', tagline: 'Snap-on trigger handles, hand straps, rugged cases, and screen protectors for handhelds.', previewImage: '/assets/images/hardware/accessories/trigger-handle.jpg' },
-      { id: 'charging-cradles-docks', label: 'Charging Cradles & Docks', tagline: 'Single-slot and 4/5-bay multi-device charging cradles and Ethernet communication docks.', previewImage: '/assets/images/hardware/categories/accessories.jpg' },
-      { id: 'batteries-power-supplies', label: 'Batteries & Power Supplies', tagline: 'Genuine OEM extended-life hot-swap batteries, quad battery chargers, and power adapters.', previewImage: '/assets/images/hardware/accessories/battery-pack.jpg?v=2' },
-      { id: 'mounting-solutions', label: 'Mounting Solutions', tagline: 'Heavy-duty RAM forklift mounts, conveyor brackets, wall mounts, and VESA arms.', previewImage: '/assets/images/hardware/accessories/vehicle-mount.jpg' },
-      { id: 'cables-connectivity', label: 'Cables & Connectivity Accessories', tagline: 'Shielded USB, RS-232 serial, M12 industrial Ethernet, and coiled power/data cables.', previewImage: '/assets/images/hardware/accessories/cables-kit.jpg' }
+      { id: 'scanner-accessories', label: 'Scanner Accessories', tagline: 'Presentation stands, holsters, protective rubber boots, and replacement scanner bases.', previewImage: '/assets/images/hardware/last5-combined/acc-scanner-accessories.jpg' },
+      { id: 'printer-accessories', label: 'Printer Accessories', tagline: 'Media spindles, peel-and-present modules, rotary cutters, and Ethernet/Wi-Fi upgrade cards.', previewImage: '/assets/images/hardware/last5-combined/acc-printer-accessories.jpg' },
+      { id: 'mobile-computer-accessories', label: 'Mobile Computer Accessories', tagline: 'Snap-on trigger handles, hand straps, rugged cases, and screen protectors for handhelds.', previewImage: '/assets/images/hardware/last5-combined/acc-mobile-computer-accessories.jpg' },
+      { id: 'charging-cradles-docks', label: 'Charging Cradles & Docks', tagline: 'Single-slot and 4/5-bay multi-device charging cradles and Ethernet communication docks.', previewImage: '/assets/images/hardware/last5-combined/acc-charging-cradles-docks.jpg' },
+      { id: 'batteries-power-supplies', label: 'Batteries & Power Supplies', tagline: 'Genuine OEM extended-life hot-swap batteries, quad battery chargers, and power adapters.', previewImage: '/assets/images/hardware/last5-combined/acc-batteries-power-supplies.jpg' },
+      { id: 'mounting-solutions', label: 'Mounting Solutions', tagline: 'Heavy-duty RAM forklift mounts, conveyor brackets, wall mounts, and VESA arms.', previewImage: '/assets/images/hardware/last5-combined/acc-mounting-solutions.jpg' },
+      { id: 'cables-connectivity', label: 'Cables & Connectivity Accessories', tagline: 'Shielded USB, RS-232 serial, M12 industrial Ethernet, and coiled power/data cables.', previewImage: '/assets/images/hardware/last5-combined/acc-cables-connectivity.jpg' }
     ]
   }
 ];
