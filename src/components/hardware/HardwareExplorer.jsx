@@ -177,6 +177,13 @@ export const HardwareExplorer = () => {
     setSelectedCategoryId(catId);
     setSelectedSubTypeId(null);
     setSelectedBrandId(null);
+    requestAnimationFrame(() => {
+      const el = document.getElementById('hardware-explorer');
+      if (el) {
+        const y = el.getBoundingClientRect().top + window.scrollY - 96;
+        window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+      }
+    });
   };
 
   const handleSelectSubType = (subType) => {
@@ -286,32 +293,110 @@ export const HardwareExplorer = () => {
           color: #ffffff;
           box-shadow: 0 6px 18px rgba(6, 58, 88, 0.22);
         }
+        .hw-oem-chip {
+          padding: 6px 12px;
+          border-radius: 999px;
+          border: 1.5px solid #cbd5e1;
+          background: #ffffff;
+          color: #0f172a;
+          font-size: 0.78rem;
+          font-weight: 700;
+          cursor: pointer;
+          transition: all 0.16s ease;
+          text-align: left;
+        }
+        .hw-oem-chip:hover {
+          border-color: #0071ba;
+          background: #eff6ff;
+          color: #0071ba;
+          transform: translateY(-1px);
+        }
+        .hw-modal-card {
+          width: 100%;
+          max-width: 920px;
+          border-radius: 22px;
+          background: #ffffff;
+          border: 1px solid #e2e8f0;
+          box-shadow: 0 24px 60px rgba(15, 23, 42, 0.24);
+          padding: 1.85rem;
+          position: relative;
+          max-height: 92vh;
+          overflow-y: auto;
+        }
+        .hw-modal-grid {
+          display: grid;
+          grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+          gap: 1.85rem;
+          align-items: center;
+        }
+        .hw-modal-media {
+          width: 100%;
+          height: 380px;
+          border-radius: 16px;
+          border: 1px solid #e2e8f0;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          overflow: hidden;
+        }
         @media (max-width: 1080px) {
           .hw-exp-layout {
             grid-template-columns: 1fr;
+            gap: 1.15rem;
           }
           .hw-sidebar-desktop {
             order: -1;
             display: flex !important;
             flex-direction: row !important;
             overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
             gap: 0.5rem !important;
-            padding-bottom: 0.25rem;
+            padding: 0.25rem 0 0.45rem 0;
             position: static !important;
+          }
+          .hw-sidebar-desktop::-webkit-scrollbar {
+            display: none;
           }
           .hw-sidebar-item {
             width: auto !important;
+            flex: 0 0 auto;
             white-space: nowrap;
-            padding: 0.65rem 1rem !important;
+            padding: 0.62rem 1rem !important;
             font-size: 0.84rem !important;
+            border-radius: 999px !important;
           }
           .hw-subtypes-grid {
             grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1.05rem;
+          }
+        }
+        @media (max-width: 768px) {
+          .hw-modal-card {
+            padding: 1.2rem;
+            border-radius: 18px;
+            max-height: 90vh;
+          }
+          .hw-modal-grid {
+            grid-template-columns: 1fr;
+            gap: 1.15rem;
+          }
+          .hw-modal-media {
+            height: 240px;
           }
         }
         @media (max-width: 640px) {
           .hw-subtypes-grid {
             grid-template-columns: 1fr;
+            gap: 1rem;
+          }
+          .hw-subtype-card {
+            padding: 10px 10px 18px 10px;
+            border-radius: 14px;
+          }
+          .hw-oem-chip {
+            font-size: 0.74rem;
+            padding: 5px 10px;
           }
         }
       `}</style>
@@ -1154,22 +1239,11 @@ export const HardwareExplorer = () => {
             }}
           >
             <motion.div
+              className="hw-modal-card"
               initial={{ scale: 0.96, y: 12 }}
               animate={{ scale: 1, y: 0 }}
               exit={{ scale: 0.96, y: 12 }}
               onClick={(e) => e.stopPropagation()}
-              style={{
-                width: '100%',
-                maxWidth: '880px',
-                borderRadius: '22px',
-                background: '#ffffff',
-                border: '1px solid #e2e8f0',
-                boxShadow: '0 24px 60px rgba(15, 23, 42, 0.24)',
-                padding: '1.85rem',
-                position: 'relative',
-                maxHeight: '92vh',
-                overflowY: 'auto'
-              }}
             >
               <button
                 type="button"
@@ -1194,21 +1268,16 @@ export const HardwareExplorer = () => {
                 <X size={18} />
               </button>
 
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '1.85rem', alignItems: 'center' }}>
+              <div className="hw-modal-grid">
                 {/* Left: Big Product Image / Video */}
-                <div style={{
-                  width: '100%',
-                  height: '380px',
-                  borderRadius: '16px',
-                  background: activeSubTypeModal.previewVideo
-                    ? 'linear-gradient(180deg, #1e293b 0%, #0f172a 100%)'
-                    : 'linear-gradient(180deg, #ffffff 0%, #f8fafc 100%)',
-                  border: '1px solid #cbd5e1',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  overflow: 'hidden'
-                }}>
+                <div
+                  className="hw-modal-media"
+                  style={{
+                    background: activeSubTypeModal.previewVideo
+                      ? 'linear-gradient(180deg, #1e293b 0%, #0f172a 100%)'
+                      : '#ffffff'
+                  }}
+                >
                   {activeSubTypeModal.previewImage ? (
                     <img
                       src={activeSubTypeModal.previewImage}
@@ -1291,21 +1360,11 @@ export const HardwareExplorer = () => {
                                 <button
                                   key={m.id}
                                   type="button"
+                                  className="hw-oem-chip"
                                   onClick={() => {
                                     const chosen = activeSubTypeModal;
                                     setActiveSubTypeModal(null);
                                     openCategoryEnquiry(chosen.label, brand.name, { ...m, _brand: brand.id });
-                                  }}
-                                  style={{
-                                    padding: '4px 9px',
-                                    borderRadius: '999px',
-                                    border: '1px solid #cbd5e1',
-                                    background: '#ffffff',
-                                    color: '#0f172a',
-                                    fontSize: '0.74rem',
-                                    fontWeight: 600,
-                                    cursor: 'pointer',
-                                    transition: 'all 0.15s ease'
                                   }}
                                 >
                                   {m.title}
@@ -1317,21 +1376,6 @@ export const HardwareExplorer = () => {
                       </div>
                     );
                   })()}
-
-                  <div style={{
-                    borderRadius: '12px',
-                    background: '#f8fafc',
-                    border: '1px solid #e2e8f0',
-                    padding: '0.85rem 1rem',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    gap: '0.4rem',
-                    fontSize: '0.82rem',
-                    color: '#334155'
-                  }}>
-                    <div><strong style={{ color: '#063a58' }}>Deployment:</strong> Manufacturing, Warehousing, Logistics, Healthcare &amp; Enterprise Operations</div>
-                    <div><strong style={{ color: '#063a58' }}>Support:</strong> Authorized OEM Supply, ERP/WMS Integration, On-Site Installation &amp; AMC</div>
-                  </div>
 
                   <button
                     type="button"
