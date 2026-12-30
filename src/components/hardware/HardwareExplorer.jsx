@@ -1235,7 +1235,7 @@ export const HardwareExplorer = () => {
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              padding: '1.25rem'
+              padding: '5.25rem 1.25rem 1.5rem 1.25rem'
             }}
           >
             <motion.div
@@ -1327,56 +1327,6 @@ export const HardwareExplorer = () => {
                     </p>
                   )}
 
-                  {(() => {
-                    const orderedOems = getOrderedBrandsForCategory(activeCategory.id);
-                    const catTopModels = TOP_OEM_ENQUIRY_MODELS.filter((m) => m.category === activeCategory.id);
-                    const grouped = orderedOems
-                      .map((b) => ({
-                        brand: b,
-                        models: catTopModels.filter((m) => m.brand === b.id)
-                      }))
-                      .filter((g) => g.models.length > 0);
-                    if (!grouped.length) return null;
-                    return (
-                      <div style={{
-                        borderRadius: '12px',
-                        background: '#f8fafc',
-                        border: '1px solid #e2e8f0',
-                        padding: '0.9rem 1rem',
-                        display: 'flex',
-                        flexDirection: 'column',
-                        gap: '0.55rem'
-                      }}>
-                        <div style={{ fontSize: '0.73rem', fontWeight: 800, color: '#0071ba', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
-                          Top-Selling OEMs &amp; Flagship Models
-                        </div>
-                        {grouped.map(({ brand, models }) => (
-                          <div key={brand.id} style={{ display: 'flex', flexDirection: 'column', gap: '0.3rem' }}>
-                            <span style={{ fontSize: '0.78rem', fontWeight: 800, color: '#063a58' }}>
-                              {brand.name}
-                            </span>
-                            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem' }}>
-                              {models.map((m) => (
-                                <button
-                                  key={m.id}
-                                  type="button"
-                                  className="hw-oem-chip"
-                                  onClick={() => {
-                                    const chosen = activeSubTypeModal;
-                                    setActiveSubTypeModal(null);
-                                    openCategoryEnquiry(chosen.label, brand.name, { ...m, _brand: brand.id });
-                                  }}
-                                >
-                                  {m.title}
-                                </button>
-                              ))}
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    );
-                  })()}
-
                   <button
                     type="button"
                     onClick={() => {
@@ -1431,7 +1381,7 @@ export const HardwareExplorer = () => {
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              padding: '1.25rem'
+              padding: '5.25rem 1.25rem 1.5rem 1.25rem'
             }}
           >
             <motion.div
