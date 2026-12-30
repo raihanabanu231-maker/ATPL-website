@@ -218,8 +218,8 @@ export const HardwareExplorer = () => {
       <style>{`
         .hw-exp-layout {
           display: grid;
-          grid-template-columns: minmax(0, 1fr) 265px;
-          gap: 1.6rem;
+          grid-template-columns: minmax(0, 1fr) 325px;
+          gap: 1.75rem;
           align-items: start;
         }
         .hw-subtypes-grid {
@@ -294,20 +294,20 @@ export const HardwareExplorer = () => {
         .hw-sidebar-item {
           width: 100%;
           text-align: left;
-          padding: 1rem 1.15rem;
-          border-radius: 10px;
+          padding: 1.15rem 1.35rem;
+          border-radius: 12px;
           background: #ffffff;
           border: 1.5px solid #e2e8f0;
           color: #063a58;
-          font-size: 0.92rem;
-          font-weight: 700;
+          font-size: 1.04rem;
+          font-weight: 800;
           display: flex;
           align-items: center;
           justify-content: space-between;
-          gap: 0.75rem;
+          gap: 0.85rem;
           cursor: pointer;
           transition: all 0.2s ease;
-          box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+          box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
         }
         .hw-sidebar-item:hover {
           border-color: #0071ba;
