@@ -340,7 +340,6 @@ export const PARTNER_LOGOS_MAP = {
   raiser: RaiserLogo,
   kendo: KendoLogo,
   datalogic: DatalogicLogo,
-  cipherlab: CipherLabLogo,
   newland: NewlandLogo,
   gs1: Gs1Logo,
   csl: CslLogo,
@@ -356,7 +355,6 @@ export const ALL_PARTNER_LOGOS = [
   { id: 'tscprintronix', name: 'TSC Printronix Auto ID', full: 'TSC Printronix Auto ID', component: TscPrintronixLogo, img: '/logos/tscprintronix.png', height: 30, category: 'aidc', categoryName: 'AIDC & RFID OEMs' },
   { id: 'datalogic', name: 'Datalogic Scanning', full: 'Datalogic S.p.A.', component: DatalogicLogo, img: '/logos/datalogic.svg', height: 30, category: 'aidc', categoryName: 'AIDC & RFID OEMs' },
   { id: 'newland', name: 'Newland AIDC', full: 'Newland AIDC', component: NewlandLogo, img: '/logos/newland.svg', height: 32, category: 'aidc', categoryName: 'AIDC & RFID OEMs' },
-  { id: 'cipherlab', name: 'CipherLab Mobile', full: 'CipherLab Co., Ltd.', component: CipherLabLogo, img: '/logos/cipherlab.png', height: 28, category: 'aidc', categoryName: 'AIDC & RFID OEMs' },
   { id: 'csl', name: 'CSL RFID', full: 'Convergence Systems Limited', component: CslLogo, img: '/logos/csl.svg', height: 28, category: 'aidc', categoryName: 'AIDC & RFID OEMs' },
   { id: 'fargo', name: 'Fargo ID Printers', full: 'HID Global (Fargo)', component: FargoLogo, img: '/logos/fargo.svg', height: 28, category: 'aidc', categoryName: 'AIDC & RFID OEMs' },
 

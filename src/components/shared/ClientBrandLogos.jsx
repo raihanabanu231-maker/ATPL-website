@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { REAL_CLIENTS_DATA, FEATURED_MARQUEE_CLIENTS } from '../../data/realClientsData';
-import { ExternalLink, X, CheckCircle, ShieldCheck, ArrowRight, Building, Award } from 'lucide-react';
+import { ExternalLink, X, CheckCircle, ShieldCheck, ArrowRight, Award } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 
 /**

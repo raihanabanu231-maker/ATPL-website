@@ -15,8 +15,7 @@ import {
   TrendingUp,
   Cpu,
   BookOpen,
-  Eye,
-  Filter
+  Eye
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 

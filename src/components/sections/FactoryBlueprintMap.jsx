@@ -18,7 +18,6 @@ import {
   RotateCcw, 
   ShieldCheck, 
   Check, 
-  Scan,
   Layers,
   ArrowRight
 } from 'lucide-react';

@@ -87,19 +87,6 @@ export const PARTNERS_DATA = [
     c: ["Scanning", "Mobility"]
   },
   {
-    id: "cipherlab",
-    n: "CipherLab",
-    full: "CipherLab Co., Ltd.",
-    col: "#0072CE",
-    ac: "#0284c7",
-    img: "/logos/cipherlab.png",
-    s: "Authorized Systems Partner",
-    r: "Technology Partner",
-    d: "Rugged Android mobile computers and wireless barcode scanners for warehousing and supply chains.",
-    p: ["Enterprise Android Mobile Computers", "Bluetooth Pocket Scanners", "Wearable Ring Scanners"],
-    c: ["Mobility", "Scanning"]
-  },
-  {
     id: "advantech",
     n: "Advantech",
     full: "Advantech Co., Ltd.",

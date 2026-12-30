@@ -16,7 +16,6 @@ import {
   Check,
   ArrowRight,
   Settings,
-  Flame,
   FileCheck,
   Eye
 } from 'lucide-react';

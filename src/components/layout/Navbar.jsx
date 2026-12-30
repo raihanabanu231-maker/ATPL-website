@@ -21,7 +21,6 @@ import {
   Home,
   Phone,
   ArrowUpRight,
-  MessageCircle,
   Mail
 } from 'lucide-react';
 
