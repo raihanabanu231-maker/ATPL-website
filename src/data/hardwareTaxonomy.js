@@ -41,8 +41,8 @@ export const HARDWARE_CATEGORIES = [
     seoBody: 'Deploy IP65-rated Unitech, Newland, and Honeywell Android and Windows tablets for shop-floor data entry, field service documentation and clinical workflows — built to survive drops, dust and disinfectant cleaning cycles.',
     description: 'Rugged Unitech tablets, lightweight EDA10A-class enterprise tablets, and healthcare tablets for shop-floor and field workflows.',
     subTypes: [
-      { id: 'rugged-tablets', label: 'Rugged Tablets', tagline: 'Drop-tested 8-inch and 10-inch Unitech rugged tablets (RT112 / TB85) with integrated barcode scanning and Wi-Fi 6.', previewImage: '/assets/images/hardware/first5-combined/tab-rugged.jpg?v=2' },
-      { id: 'lightweight-tablets', label: 'Lightweight Tablets', tagline: 'Slim, lightweight 10-inch enterprise tablets like Honeywell ScanPal EDA10A and Newland equivalents for retail, field service, and mobile workflows.', previewImage: '/assets/images/hardware/first5-combined/tab-lightweight.jpg?v=1' },
+      { id: 'rugged-tablets', label: 'Rugged Tablets', tagline: '10.1-inch optically bonded rugged tablets including Honeywell RT10A (FlexRange dual-lens imager) and Unitech RT112 / TB85 built for shop-floor and field workflows.', previewImage: '/assets/images/hardware/first5-combined/tab-rugged.jpg?v=3' },
+      { id: 'lightweight-tablets', label: 'Lightweight Tablets', tagline: 'Rugged yet lightweight 10-inch enterprise tablets including Honeywell ScanPal EDA10A (5G, Wi-Fi 6, high-resolution screen) and Newland SD100 for retail and field service.', previewImage: '/assets/images/hardware/first5-combined/tab-lightweight.jpg?v=1' },
       { id: 'healthcare-tablets', label: 'Healthcare Tablets', tagline: 'Sanitizable clinical tablets designed for bedside documentation, pharmacy rounds, and lab workflows.', previewImage: '/assets/images/hardware/first5-combined/tab-healthcare.jpg?v=2' }
     ]
   },
@@ -298,10 +298,11 @@ export const TOP_OEM_ENQUIRY_MODELS = [
   { id: 'oem-honeywell-cw45', title: 'Honeywell CW45 Wearable Computer', category: 'mobile-computers', brand: 'honeywell', oem: 'Honeywell' },
   { id: 'oem-brady-thor', title: 'Honeywell Thor VM1A / VM3A Vehicle-Mounted Computer', category: 'mobile-computers', brand: 'honeywell', oem: 'Honeywell' },
 
-  // Tablets — Unitech, Newland, Honeywell ScanPal EDA10A
+  // Tablets — Unitech, Newland, Honeywell RT10A & ScanPal EDA10A
   { id: 'oem-unitech-rt112', title: 'Unitech RT112 / TB85 / TB170 Rugged Enterprise Tablet', category: 'tablets', brand: 'other', oem: 'Unitech' },
   { id: 'oem-newland-sd100', title: 'Newland SD100 Orion Plus Enterprise Rugged Tablet', category: 'tablets', brand: 'newland', oem: 'Newland' },
-  { id: 'oem-honeywell-eda10a', title: 'Honeywell ScanPal EDA10A Lightweight Enterprise Tablet', category: 'tablets', brand: 'honeywell', oem: 'Honeywell' },
+  { id: 'oem-honeywell-rt10a', title: 'Honeywell RT10A 10.1" Rugged Tablet (FlexRange Imager)', category: 'tablets', brand: 'honeywell', oem: 'Honeywell' },
+  { id: 'oem-honeywell-eda10a', title: 'Honeywell ScanPal EDA10A 10" Lightweight 5G / Wi-Fi 6 Tablet', category: 'tablets', brand: 'honeywell', oem: 'Honeywell' },
 
   // Printers — TSC OEM, TSC Printronix, Zebra, Honeywell, HID Fargo
   { id: 'oem-tsc-te210', title: 'TSC TE210 / TTP-244 Pro Desktop Barcode Printer', category: 'printers', brand: 'printronix', oem: 'TSC Auto ID' },
