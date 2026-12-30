@@ -127,12 +127,12 @@ export const HARDWARE_CATEGORIES = [
     seoBody: 'Modernize customer-facing touchpoints with self-checkout kiosks, digital signage and interactive information terminals designed for retail, hospitality and public-sector deployments.',
     description: 'Self-service, self-checkout, customer service, information, digital signage, and touchscreen kiosk systems.',
     subTypes: [
-      { id: 'self-service-kiosks', label: 'Self-Service Kiosks', tagline: 'Modular self-service kiosks with integrated 2D scanners and thermal printers for fast check-ins.', previewImage: '/assets/images/hardware/categories/interactive-kiosks.jpg' },
-      { id: 'self-checkout-kiosks', label: 'Self-Checkout Kiosks', tagline: 'Streamlined retail and canteen self-checkout terminals engineered to eliminate queue times.', previewImage: '/assets/images/hardware/subtypes/utk-3000.jpg' },
-      { id: 'customer-service-kiosks', label: 'Customer Service Kiosks', tagline: 'Interactive reception, driver gate-entry, and visitor badge issuance kiosks for enterprise sites.', previewImage: '/assets/images/hardware/subtypes/cc6000.jpg' },
-      { id: 'information-kiosks', label: 'Information Kiosks', tagline: 'Interactive wayfinding, HR self-service, and plant floor SOP lookup touchscreen terminals.', previewImage: '/assets/images/hardware/subtypes/kc50.jpg' },
-      { id: 'digital-signage-kiosks', label: 'Digital Signage Kiosks', tagline: 'High-brightness commercial display kiosks for live factory KPIs, safety alerts, and promotions.', previewImage: '/assets/images/hardware/last5-combined/digital-signage-kiosks.jpg' },
-      { id: 'touchscreen-kiosks', label: 'Touchscreen Kiosks', tagline: 'Rugged 10-point capacitive touchscreen kiosks built for 24/7 commercial and industrial operation.', previewImage: '/assets/images/hardware/last5-combined/self-checkout-kiosks.jpg' }
+      { id: 'self-service-kiosks', label: 'Self-Service Kiosks', tagline: 'Modular self-service kiosks with integrated 2D scanners and thermal printers for fast check-ins.', previewImage: '/assets/images/hardware/last5-combined/self-service-kiosks.jpg?v=2' },
+      { id: 'self-checkout-kiosks', label: 'Self-Checkout Kiosks', tagline: 'Streamlined retail and canteen self-checkout terminals engineered to eliminate queue times.', previewImage: '/assets/images/hardware/last5-combined/self-checkout-kiosks.jpg?v=2' },
+      { id: 'customer-service-kiosks', label: 'Customer Service Kiosks', tagline: 'Interactive reception, driver gate-entry, and visitor badge issuance kiosks for enterprise sites.', previewImage: '/assets/images/hardware/last5-combined/customer-service-kiosks.jpg?v=2' },
+      { id: 'information-kiosks', label: 'Information Kiosks', tagline: 'Interactive wayfinding, HR self-service, and plant floor SOP lookup touchscreen terminals.', previewImage: '/assets/images/hardware/last5-combined/information-kiosks.jpg?v=2' },
+      { id: 'digital-signage-kiosks', label: 'Digital Signage Kiosks', tagline: 'High-brightness commercial display kiosks for live factory KPIs, safety alerts, and promotions.', previewImage: '/assets/images/hardware/last5-combined/digital-signage-kiosks.jpg?v=2' },
+      { id: 'touchscreen-kiosks', label: 'Touchscreen Kiosks', tagline: 'Rugged 10-point capacitive touchscreen kiosks built for 24/7 commercial and industrial operation.', previewImage: '/assets/images/hardware/last5-combined/touchscreen-kiosks.jpg?v=2' }
     ]
   },
   {
