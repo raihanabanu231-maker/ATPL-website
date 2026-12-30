@@ -68,14 +68,14 @@ export const HARDWARE_CATEGORIES = [
   {
     id: 'printing-supplies',
     label: 'Printing Supplies (Consumables)',
-    categoryImage: '/assets/images/hardware/collages/printing-supplies.jpg?v=4',
+    categoryImage: '/assets/images/hardware/collages/printing-supplies.jpg?v=5',
     seoTitle: 'Industrial Barcode Labels, Ribbons & Printing Supplies | ATPL',
-    seoDescription: 'Explore industrial barcode labels, thermal transfer ribbons, custom tags, printer printheads and accessories from Archery Technocrats.',
-    seoBody: 'Explore industrial barcode labels, thermal transfer ribbons, custom tags, printer printheads and printer accessories for reliable product identification and labelling operations. Our printing supplies support manufacturing, warehousing, logistics, healthcare and retail applications.',
-    description: 'Color and transparent barcode labels, thermal transfer ribbons, ATPL custom tags, OEM printheads, and printer accessories.',
+    seoDescription: 'Explore Ricoh and ARMOR-IIMAK thermal transfer ribbons, color and transparent barcode labels, stickers, custom tags, printer printheads and accessories from Archery Technocrats.',
+    seoBody: 'Explore Ricoh and ARMOR-IIMAK thermal transfer ribbons, industrial barcode labels, pre-printed color stickers, custom tags, printer printheads and printer accessories for reliable product identification and labelling operations. Our printing supplies (consumables) support manufacturing, warehousing, logistics, healthcare and retail applications.',
+    description: 'Ricoh & ARMOR-IIMAK thermal transfer ribbons, color and transparent barcode labels & stickers, ATPL custom tags, OEM printheads, and printer accessories.',
     subTypes: [
-      { id: 'labels', label: 'Labels', tagline: 'Pre-printed multi-color barcode stickers and clear transparent BOPP/polyester labels engineered for retail, automotive, logistics, and industrial environments.', seoBody: 'Industrial barcode labels for product identification, inventory tracking, shipping and warehouse management. Available in pre-printed multi-color, plain and clear transparent BOPP/polyester materials to support different operational and environmental requirements.', imageAlt: 'Industrial barcode labels for product identification', previewImage: '/assets/images/hardware/first5-combined/sup-labels.jpg?v=5' },
-      { id: 'thermal-ribbons', label: 'Thermal Ribbons', tagline: 'Wax, wax-resin, and full-resin thermal transfer ribbons for smudge- and chemical-resistant prints.', seoBody: 'Thermal transfer ribbons designed for barcode and product label printing. Choose suitable wax, wax-resin or full-resin ribbon grades based on label material, printing application and durability requirements.', imageAlt: 'Thermal transfer ribbons for industrial barcode printers', previewImage: '/assets/images/hardware/first5-combined/sup-ribbons.jpg?v=2' },
+      { id: 'labels', label: 'Labels', tagline: 'Ricoh & ARMOR-IIMAK compatible pre-printed multi-color barcode stickers and clear transparent BOPP/polyester labels engineered for retail, automotive, logistics, and industrial environments.', seoBody: 'Industrial barcode labels and adhesive stickers for product identification, inventory tracking, shipping and warehouse management. Available in pre-printed multi-color, plain and clear transparent BOPP/polyester materials compatible with Ricoh and ARMOR-IIMAK ribbons.', imageAlt: 'Industrial barcode labels and color stickers for product identification', previewImage: '/assets/images/hardware/first5-combined/sup-labels.jpg?v=5' },
+      { id: 'thermal-ribbons', label: 'Thermal Ribbons', tagline: 'Ricoh (B110A / B110CR) and ARMOR-IIMAK inkanto wax, wax-resin, and full-resin thermal transfer ribbons for smudge- and chemical-resistant prints.', seoBody: 'Genuine Ricoh and ARMOR-IIMAK inkanto thermal transfer ribbons designed for barcode label, sticker and tag printing. Choose suitable wax, wax-resin or full-resin ribbon grades based on label material and durability requirements.', imageAlt: 'Ricoh and ARMOR-IIMAK inkanto thermal transfer ribbons for industrial barcode printers', previewImage: '/assets/images/hardware/first5-combined/sup-ribbons.jpg?v=3' },
       { id: 'tags', label: 'Tags', tagline: 'ATPL custom industrial barcode hang tags, waterproof pallet tags, and heavy-duty asset tags for manufacturing and logistics.', seoBody: 'Barcode and industrial asset tags for equipment identification, inventory management and product tracking. Suitable for applications requiring reliable tear-resistant identification and traceability across operational workflows.', imageAlt: 'ATPL industrial barcode hang tags and asset tags', previewImage: '/assets/images/hardware/first5-combined/sup-tags.jpg?v=4' },
       { id: 'printer-printheads', label: 'Printer Printheads', tagline: 'Genuine OEM replacement thermal printheads (203/300/600 DPI) for crisp, zero-void barcodes.', seoBody: 'Replacement printer printheads for compatible barcode and industrial label printers. Support consistent print quality and help maintain peak performance of printing equipment.', imageAlt: 'Replacement printheads for industrial barcode printers', previewImage: '/assets/images/hardware/first5-combined/sup-printheads.jpg?v=2' },
       { id: 'supplies-printer-accessories', label: 'Printer Accessories', tagline: 'Genuine thermal printheads (headers), 24V power adapters & power supplies, thermal ribbons, and precision stepper motors.', seoBody: 'Essential printer accessories and replacement components — including thermal printheads, 24V power adapters, power supplies, thermal ribbons and stepper motors — to support uninterrupted barcode printing operations.', imageAlt: 'Industrial barcode printer accessories and components', previewImage: '/assets/images/hardware/first5-combined/sup-accessories.jpg?v=3' }
@@ -191,6 +191,8 @@ export const HARDWARE_BRANDS = [
   { id: 'newland', name: 'Newland', tagline: '2D Scanners, Android Mobile Computers, Tablets & Micro-Kiosks', accent: '#0d9488' },
   { id: 'unitech', name: 'Unitech', tagline: 'Rugged Enterprise Android & Windows Tablets and Terminals', accent: '#1d4ed8' },
   { id: 'tvs', name: 'TVS Electronics', tagline: 'Barcode Scanners, Rugged Handhelds, Self-Service Kiosks & POS', accent: '#b91c1c' },
+  { id: 'ricoh', name: 'Ricoh', tagline: 'Thermal Transfer Ribbons (B110A / B110CR), Barcode Labels, Stickers & Tags', accent: '#dc2626' },
+  { id: 'armor', name: 'ARMOR-IIMAK', tagline: 'inkanto Thermal Transfer Ribbons, Industrial Labels, Stickers & Tags', accent: '#0284c7' },
   { id: 'brady', name: 'Brady', tagline: 'Industrial Labeling, Printers & Identification Supplies', accent: '#0071ba' },
   { id: 'csl', name: 'CSL (Convergence Systems)', tagline: 'UHF RFID Handheld Sleds, Fixed Readers & Antennas', accent: '#0369a1' },
   { id: 'advantech', name: 'Advantech', tagline: 'Interactive Self-Service Kiosks & Industrial POS Systems', accent: '#1e40af' },
@@ -208,7 +210,7 @@ export const CATEGORY_BRAND_PRIORITY = {
   'mobile-computers': ['honeywell', 'zebra', 'newland', 'tvs', 'datalogic'],
   'tablets': ['unitech', 'newland', 'honeywell', 'zebra'],
   'printers': ['printronix', 'zebra', 'honeywell', 'brady', 'hid'],
-  'printing-supplies': ['brady', 'raiser', 'printronix', 'zebra', 'honeywell'],
+  'printing-supplies': ['ricoh', 'armor', 'brady', 'raiser', 'printronix', 'honeywell'],
   'rfid-solutions': ['csl', 'zebra', 'printronix', 'honeywell'],
   'fixed-industrial-scanners': ['datalogic', 'zebra', 'honeywell'],
   'machine-vision-systems': ['datalogic', 'zebra', 'axis'],
@@ -241,6 +243,8 @@ export function resolveProductBrand(item) {
   if (hay.includes('advantech')) return 'advantech';
   if (hay.includes('fargo') || hay.includes('hid ')) return 'hid';
   if (hay.includes('axis')) return 'axis';
+  if (hay.includes('ricoh')) return 'ricoh';
+  if (hay.includes('armor') || hay.includes('inkanto')) return 'armor';
   if (hay.includes('brady')) return 'brady';
   if (hay.includes('raiser')) return 'raiser';
   if (hay.includes('cipherlab')) return 'cipherlab';
@@ -442,7 +446,13 @@ export const TOP_OEM_ENQUIRY_MODELS = [
   { id: 'oem-tvs-lp46', title: 'TVS Electronics LP 46 Lite / Plus / Neo 4" Barcode Label Printer', category: 'printers', brand: 'tvs', oem: 'TVS Electronics' },
   { id: 'oem-tvs-rp3200', title: 'TVS Electronics RP 3200 Plus High-Speed Thermal Receipt Printer', category: 'printers', brand: 'tvs', oem: 'TVS Electronics' },
 
-  // ===================== 5. PRINTING SUPPLIES =====================
+  // ===================== 5. PRINTING SUPPLIES (CONSUMABLES) =====================
+  // Ricoh
+  { id: 'oem-ricoh-ribbons', title: 'Ricoh B110A / B110CR / B120E Thermal Transfer Ribbons (Wax-Resin & Resin)', category: 'printing-supplies', brand: 'ricoh', oem: 'Ricoh' },
+  { id: 'oem-ricoh-labels', title: 'Ricoh Thermal Barcode Labels, Color Stickers & Synthetic Tags', category: 'printing-supplies', brand: 'ricoh', oem: 'Ricoh' },
+  // ARMOR-IIMAK
+  { id: 'oem-armor-ribbons', title: 'ARMOR-IIMAK inkanto AWR / APR / AXR Thermal Transfer Ribbons', category: 'printing-supplies', brand: 'armor', oem: 'ARMOR-IIMAK' },
+  { id: 'oem-armor-labels', title: 'ARMOR-IIMAK Industrial Barcode Labels, Adhesive Stickers & Hang Tags', category: 'printing-supplies', brand: 'armor', oem: 'ARMOR-IIMAK' },
   // Brady
   { id: 'oem-br-labels', title: 'Brady Industrial Wire/Cable ID & High-Temp Polyimide Labels', category: 'printing-supplies', brand: 'brady', oem: 'Brady Corporation' },
   { id: 'oem-br-ribbons', title: 'Brady Thermal Transfer Ribbons (Wax / Wax-Resin / Resin)', category: 'printing-supplies', brand: 'brady', oem: 'Brady Corporation' },
@@ -452,8 +462,6 @@ export const TOP_OEM_ENQUIRY_MODELS = [
   // TSC / Printronix
   { id: 'oem-tsc-ph', title: 'TSC Genuine Thermal Printheads (203 / 300 / 600 DPI)', category: 'printing-supplies', brand: 'printronix', oem: 'TSC Auto ID' },
   { id: 'oem-tsc-parts', title: 'TSC 24V Power Adapters, Power Supplies, Ribbons & Stepper Motors', category: 'printing-supplies', brand: 'printronix', oem: 'TSC Auto ID' },
-  // Zebra
-  { id: 'oem-zb-ph', title: 'Zebra Genuine OEM Printheads, 5095/3200 Ribbons & Spare Parts', category: 'printing-supplies', brand: 'zebra', oem: 'Zebra Technologies' },
   // Honeywell
   { id: 'oem-hw-sup', title: 'Honeywell Genuine Printheads, Duratran Labels & Ribbons', category: 'printing-supplies', brand: 'honeywell', oem: 'Honeywell' },
 
