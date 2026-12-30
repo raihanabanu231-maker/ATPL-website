@@ -109,12 +109,12 @@ export const HARDWARE_CATEGORIES = [
   {
     id: 'machine-vision-systems',
     label: 'Machine Vision Systems',
-    categoryImage: '/assets/images/hardware/collages/machine-vision.jpg?v=4',
+    categoryImage: '/assets/images/hardware/collages/machine-vision.jpg?v=5',
     seoBody: 'Improve quality control and traceability with smart cameras and vision inspection systems that combine high-resolution imaging with AI-assisted defect detection and OCR for automated production-line decisions.',
     description: 'Smart cameras, vision sensors, industrial cameras, automated vision inspection systems, and accessories.',
     subTypes: [
       { id: 'smart-cameras', label: 'Smart Cameras', tagline: 'All-in-one industrial smart cameras for automated barcode decoding, OCR, and defect inspection.', previewImage: '/assets/images/hardware/categories/machine-vision.jpg' },
-      { id: 'vision-sensors', label: 'Vision Sensors', tagline: 'Compact presence/absence, label alignment, and part orientation sensors for high-speed lines.', previewImage: '/assets/images/hardware/categories/fixed-industrial-scanners.jpg' },
+      { id: 'vision-sensors', label: 'Vision Sensors', tagline: 'Compact presence/absence, label alignment, and part orientation sensors for high-speed lines.', previewImage: '/assets/images/hardware/oem-extra/datalogic-smart-vs.webp' },
       { id: 'industrial-cameras', label: 'Industrial Cameras', tagline: 'High-resolution GigE and USB3 industrial cameras engineered for precision quality control.', previewImage: '/assets/images/hardware/oem-extra/zebra-fs40.jpg' },
       { id: 'vision-inspection-systems', label: 'Vision Inspection Systems', tagline: 'Turnkey inline AI vision and laser verification rigs for zero-defect manufacturing compliance.', previewImage: '/assets/images/hardware/hf810/hf810-3.webp' },
       { id: 'machine-vision-accessories', label: 'Machine Vision Accessories', tagline: 'C-mount lenses, ring/bar LED illuminators, optical filters, and industrial mounting brackets.', previewImage: '/assets/images/hardware/hf810/hf810-1.webp' }
