@@ -9,12 +9,12 @@ export const HARDWARE_CATEGORIES = [
     seoBody: 'From entry-level 1D laser scanners to ultra-rugged 2D imagers built for drop-heavy warehouse use, our barcode scanner range covers retail checkout, light industrial and heavy-duty manufacturing environments — including Bluetooth cordless and traditional corded models.',
     description: 'General-purpose, rugged, ultra-rugged, multi-plane, healthcare, and fixed-mount 1D/2D barcode scanners.',
     subTypes: [
-      { id: 'general-purpose-scanners', label: 'General Purpose Scanners', tagline: 'Fast, reliable 1D/2D handheld scanners for retail counters, packing benches, and everyday dispatch.', seoBody: 'Ideal for retail checkout counters, packing stations and light-duty dispatch operations, our general-purpose 1D/2D scanners deliver fast, accurate reads at an affordable price point for everyday barcode scanning needs.', previewImage: '/assets/images/hardware/scanners-combined/general-purpose-scanners.jpg' },
-      { id: 'rugged-scanners', label: 'Rugged Scanners', tagline: 'Cordless and impact-resistant 2D barcode scanners built for active warehouse and logistics floors.', seoBody: 'Built to survive daily drops and bumps on busy warehouse and logistics floors, our rugged cordless 2D scanners combine extended wireless range with impact-resistant housings for reliable all-shift performance.', previewImage: '/assets/images/hardware/scanners-combined/rugged-scanners.jpg?v=3' },
-      { id: 'ultra-rugged-scanners', label: 'Ultra-Rugged Scanners', tagline: 'IP67/IP68 heavy-duty scanners engineered for 3m drops, sub-zero docks, and damaged industrial labels.', seoBody: 'Engineered for the harshest environments, our IP67/IP68 ultra-rugged scanners withstand 3-metre drops, sub-zero cold-storage docks and heavily damaged or poorly printed industrial labels without missing a read.', previewImage: '/assets/images/hardware/scanners-combined/ultra-rugged-scanners.jpg?v=2' },
+      { id: 'general-purpose-scanners', label: 'General Purpose Scanners', tagline: 'Fast, reliable 1D/2D corded and Bluetooth cordless handheld scanners for retail counters, packing benches, and everyday dispatch.', seoBody: 'Ideal for retail checkout counters, packing stations and light-duty dispatch operations, our general-purpose 1D/2D corded and Bluetooth cordless scanners deliver fast, accurate reads at an affordable price point for everyday barcode scanning needs.', previewImage: '/assets/images/hardware/scanners-combined/general-purpose-scanners.jpg?v=2' },
+      { id: 'rugged-scanners', label: 'Rugged Scanners', tagline: 'Cordless and impact-resistant 2D barcode scanners from TVS, Newland, and Honeywell built for active warehouse and logistics floors.', seoBody: 'Built to survive daily drops and bumps on busy warehouse and logistics floors, our rugged 2D scanners from TVS Electronics, Newland, and Honeywell combine extended wireless range with impact-resistant housings for reliable all-shift performance.', previewImage: '/assets/images/hardware/scanners-combined/rugged-scanners.jpg?v=4' },
+      { id: 'ultra-rugged-scanners', label: 'Ultra-Rugged Scanners', tagline: 'IP67/IP68 heavy-duty scanners engineered for 3m drops, sub-zero docks, and damaged industrial labels.', seoBody: 'Engineered for the harshest environments, our IP67/IP68 ultra-rugged scanners withstand 3-metre drops, sub-zero cold-storage docks and heavily damaged or poorly printed industrial labels without missing a read.', previewImage: '/assets/images/hardware/scanners-combined/ultra-rugged-scanners.jpg?v=3' },
       { id: 'multi-plane-scanners', label: 'Multi-Plane Scanners', tagline: 'High-speed hands-free presentation and vertical scanners for rapid two-handed item sweep capture.', seoBody: 'Speed up checkout and sortation with hands-free multi-plane presentation scanners that read barcodes from multiple angles instantly, enabling rapid two-handed item sweeps without re-orienting products.', previewImage: '/assets/images/hardware/scanners-combined/multi-plane-scanners.jpg' },
       { id: 'healthcare-scanners', label: 'Healthcare Scanners', tagline: 'Disinfectant-ready clinical 2D scanners with silent vibration alerts for hospitals, labs, and pharma.', seoBody: 'Purpose-built for clinical environments, our disinfectant-ready healthcare scanners support patient ID, specimen tracking and medication verification with silent vibration alerts suited to hospitals, labs and pharma settings.', previewImage: '/assets/images/hardware/scanners-combined/healthcare-scanners.jpg?v=3' },
-      { id: 'fixed-mount-scanners', label: 'Fixed-Mount Scanners', tagline: 'Compact OEM and hands-free fixed-mount 2D imagers for kiosks, jigs, and automated workcells.', seoBody: 'Integrate compact OEM fixed-mount 2D imagers into kiosks, assembly jigs and automated workcells for continuous, hands-free barcode capture in self-service and production-line applications.', previewImage: '/assets/images/hardware/scanners-combined/fixed-mount-scanners.jpg' }
+      { id: 'fixed-mount-scanners', label: 'Fixed-Mount Scanners', tagline: 'Compact OEM and hands-free fixed-mount 2D imagers from Zebra and Honeywell for kiosks, jigs, and automated workcells.', seoBody: 'Integrate compact OEM fixed-mount 2D imagers from Zebra and Honeywell into kiosks, assembly jigs and automated workcells for continuous, hands-free barcode capture in self-service and production-line applications.', previewImage: '/assets/images/hardware/scanners-combined/fixed-mount-scanners.jpg?v=2' }
     ]
   },
   {
@@ -26,24 +26,23 @@ export const HARDWARE_CATEGORIES = [
     seoBody: 'Equip field and warehouse teams with Android rugged handhelds, vehicle-mounted forklift terminals and wearable computers engineered for continuous scanning, real-time data capture and all-shift battery life in demanding industrial conditions.',
     description: 'Handheld, rugged keypad, healthcare, vehicle-mounted, wearable, and RFID-enabled enterprise mobile computers.',
     subTypes: [
-      { id: 'handheld-computers', label: 'Handheld Computers', tagline: 'Sleek enterprise Android touch computers with integrated 2D scanning for retail, T&L, and warehousing.', seoBody: 'Combine smartphone-style usability with integrated 2D barcode scanning in our enterprise Android handheld computers — built for retail associates, transport & logistics teams and general warehouse data capture.', previewImage: '/assets/images/hardware/first5-combined/mc-handheld.jpg' },
-      { id: 'rugged-handheld-computers', label: 'Rugged Handheld Computers', tagline: 'Physical keypad and pistol-grip warehouse terminals built for all-shift picking and inventory control.', seoBody: 'Keep pickers productive all shift long with rugged physical-keypad and pistol-grip handheld computers engineered for continuous scanning, drop resistance and reliable inventory control on the warehouse floor.', previewImage: '/assets/images/hardware/first5-combined/mc-rugged.jpg' },
-      { id: 'healthcare-mobile-computers', label: 'Healthcare Mobile Computers', tagline: 'Disinfectant-ready enterprise Android handhelds for patient ID, specimen tracking, and clinical care.', seoBody: 'Support safe, compliant clinical workflows with disinfectant-ready Android mobile computers purpose-built for patient identification, specimen tracking and point-of-care data capture in hospitals and labs.', previewImage: '/assets/images/hardware/first5-combined/mc-healthcare.jpg' },
+      { id: 'handheld-computers', label: 'Handheld Computers', tagline: 'Sleek enterprise Android touch computers from Newland and TVS Electronics with integrated 2D scanning for retail, T&L, and warehousing.', seoBody: 'Combine smartphone-style usability with integrated 2D barcode scanning in our enterprise Android handheld computers from Newland and TVS Electronics — built for retail associates, transport & logistics teams and general warehouse data capture.', previewImage: '/assets/images/hardware/first5-combined/mc-handheld.jpg?v=2' },
+      { id: 'rugged-handheld-computers', label: 'Rugged Handheld Computers', tagline: 'Honeywell CT70 and Zebra physical-keypad warehouse terminals built for all-shift picking and inventory control.', seoBody: 'Keep pickers productive all shift long with rugged handheld computers including Honeywell CT70 and Zebra pistol-grip terminals engineered for continuous scanning, drop resistance and reliable inventory control on the warehouse floor.', previewImage: '/assets/images/hardware/first5-combined/mc-rugged.jpg?v=2' },
+      { id: 'healthcare-mobile-computers', label: 'Healthcare Mobile Computers', tagline: 'White disinfectant-ready enterprise Android handhelds for patient ID, specimen tracking, and clinical care.', seoBody: 'Support safe, compliant clinical workflows with white disinfectant-ready Android mobile computers purpose-built for patient identification, specimen tracking and point-of-care data capture in hospitals and labs.', previewImage: '/assets/images/hardware/first5-combined/mc-healthcare.jpg?v=2' },
       { id: 'vehicle-mounted-computers', label: 'Vehicle-Mounted Computers', tagline: 'Heavy-duty forklift and yard terminals with long-range scanning for distribution and cold-chain fleets.', seoBody: 'Equip forklifts and yard vehicles with heavy-duty vehicle-mounted computers offering long-range scanning and rugged sealing for distribution centers and cold-chain fleet operations.', previewImage: '/assets/images/hardware/first5-combined/mc-vehicle.jpg' },
-      { id: 'wearable-computers', label: 'Wearable Computers', tagline: 'Wrist-mounted and voice-directed hands-free computing systems that boost warehouse picking speed.', seoBody: 'Boost picking speed and accuracy with wrist-mounted scanners and voice-directed hands-free computing systems that let warehouse staff work with both hands free during pick, pack and put-away tasks.', previewImage: '/assets/images/hardware/first5-combined/mc-wearable.jpg' },
-      { id: 'handheld-rfid-computers', label: 'Handheld RFID Computers', tagline: 'Rugged mobile computers paired with UHF RFID capture for high-speed item and pallet traceability.', seoBody: 'Capture item- and pallet-level data in seconds with rugged handheld computers paired to UHF RFID readers — enabling high-speed cycle counts, receiving and traceability across your supply chain.', previewImage: '/assets/images/hardware/first5-combined/mc-rfid.jpg' }
+      { id: 'wearable-computers', label: 'Wearable Computers', tagline: 'Wrist-mounted and voice-directed hands-free computing systems from Zebra and Honeywell that boost warehouse picking speed.', seoBody: 'Boost picking speed and accuracy with wrist-mounted wearable computers from Zebra and Honeywell that let warehouse staff work with both hands free during pick, pack and put-away tasks.', previewImage: '/assets/images/hardware/first5-combined/mc-wearable.jpg?v=2' },
+      { id: 'handheld-rfid-computers', label: 'Handheld RFID Computers', tagline: 'Zebra MC3300xR and UHF RFID mobile computers for high-speed item and pallet traceability.', seoBody: 'Capture item- and pallet-level data in seconds with integrated UHF RFID handheld computers like the Zebra MC3300xR — enabling high-speed cycle counts, receiving and traceability across your supply chain.', previewImage: '/assets/images/hardware/first5-combined/mc-rfid.jpg?v=2' }
     ]
   },
   {
     id: 'tablets',
     label: 'Tablets',
-    categoryImage: '/assets/images/hardware/collages/tablets.jpg?v=3',
-    seoBody: 'Deploy IP65-rated Android and Windows tablets for shop-floor data entry, field service documentation and clinical workflows — built to survive drops, dust and disinfectant cleaning cycles.',
-    description: 'Rugged, industrial, enterprise, and healthcare tablets built for demanding shop-floor and field workflows.',
+    categoryImage: '/assets/images/hardware/collages/tablets.jpg?v=4',
+    seoBody: 'Deploy IP65-rated Unitech, Newland, and Honeywell Android and Windows tablets for shop-floor data entry, field service documentation and clinical workflows — built to survive drops, dust and disinfectant cleaning cycles.',
+    description: 'Rugged Unitech tablets, lightweight EDA10A-class enterprise tablets, and healthcare tablets for shop-floor and field workflows.',
     subTypes: [
-      { id: 'rugged-tablets', label: 'Rugged Tablets', tagline: 'Drop-tested 8-inch and 10-inch enterprise Android tablets with integrated barcode scanning and Wi-Fi 6.', previewImage: '/assets/images/hardware/first5-combined/tab-rugged.jpg' },
-      { id: 'industrial-tablets', label: 'Industrial Tablets', tagline: 'Sunlight-readable 1000-nit shopfloor tablets for MES, digital SOPs, inspections, and forklift docks.', previewImage: '/assets/images/hardware/first5-combined/tab-industrial.jpg' },
-      { id: 'enterprise-tablets', label: 'Enterprise Tablets', tagline: 'Thin-and-light business tablets with multi-year security lifecycles for retail, POS, and field service.', previewImage: '/assets/images/hardware/first5-combined/tab-enterprise.jpg' },
+      { id: 'rugged-tablets', label: 'Rugged Tablets', tagline: 'Drop-tested 8-inch and 10-inch Unitech rugged tablets (RT112 / TB85) with integrated barcode scanning and Wi-Fi 6.', previewImage: '/assets/images/hardware/first5-combined/tab-rugged.jpg?v=2' },
+      { id: 'lightweight-tablets', label: 'Lightweight Tablets', tagline: 'Slim, lightweight 10-inch enterprise tablets like Honeywell ScanPal EDA10A and Newland equivalents for retail, field service, and mobile workflows.', previewImage: '/assets/images/hardware/first5-combined/tab-lightweight.jpg?v=1' },
       { id: 'healthcare-tablets', label: 'Healthcare Tablets', tagline: 'Sanitizable clinical tablets designed for bedside documentation, pharmacy rounds, and lab workflows.', previewImage: '/assets/images/hardware/first5-combined/tab-healthcare.jpg?v=2' }
     ]
   },
@@ -179,9 +178,9 @@ export const HARDWARE_BRANDS = [
 
 // Top-brand priority order per hardware category (CipherLab removed per ATPL partner analysis)
 export const CATEGORY_BRAND_PRIORITY = {
-  'barcode-scanners': ['zebra', 'honeywell', 'datalogic', 'brady', 'newland', 'other'],
-  'mobile-computers': ['zebra', 'honeywell', 'other'],
-  'tablets': ['zebra', 'honeywell', 'other'],
+  'barcode-scanners': ['zebra', 'honeywell', 'newland', 'datalogic', 'brady', 'other'],
+  'mobile-computers': ['honeywell', 'zebra', 'newland', 'other'],
+  'tablets': ['other', 'newland', 'honeywell'],
   'printers': ['printronix', 'zebra', 'brady', 'other', 'honeywell'],
   'printing-supplies': ['brady', 'zebra', 'honeywell', 'printronix', 'other'],
   'rfid-solutions': ['other', 'zebra', 'printronix', 'honeywell'],
@@ -256,7 +255,7 @@ export function resolveProductSubTypes(item) {
     if (id.includes('ct37')) return ['healthcare-mobile-computers', 'handheld-computers'];
     return ['handheld-computers'];
   }
-  if (cat === 'tablets') return ['industrial-tablets', 'rugged-tablets'];
+  if (cat === 'tablets') return ['rugged-tablets', 'lightweight-tablets'];
   if (cat === 'printers') {
     if (id.includes('desktop')) return ['desktop-printers'];
     if (id.includes('mobile')) return ['mobile-printers'];
@@ -285,23 +284,25 @@ export const TOP_OEM_ENQUIRY_MODELS = [
   { id: 'oem-brady-granit-xp', title: 'Brady IPS Granit XP 1991iSR / 1991iXR (-20°C to 50°C)', category: 'barcode-scanners', brand: 'honeywell', oem: 'Brady IPS (Honeywell)' },
   { id: 'oem-brady-orbit', title: 'Brady IPS Orbit 7120 / 7180 Presentation Scanner', category: 'barcode-scanners', brand: 'honeywell', oem: 'Brady IPS (Honeywell)' },
   { id: 'oem-datalogic-ps9600', title: 'Datalogic PowerScan PS9600 Rugged Handheld', category: 'barcode-scanners', brand: 'datalogic', oem: 'Datalogic' },
+  { id: 'oem-newland-hr32', title: 'Newland HR32 Marlin Rugged 2D Barcode Scanner', category: 'barcode-scanners', brand: 'newland', oem: 'Newland' },
+  { id: 'oem-tvs-bs-c101', title: 'TVS Electronics BS-C101 / BS-i201G Rugged Barcode Scanner', category: 'barcode-scanners', brand: 'other', oem: 'TVS Electronics' },
 
-  // Mobile Computers — Zebra, Brady IPS (Honeywell)
+  // Mobile Computers — Honeywell, Zebra, Newland, TVS Electronics
   { id: 'oem-zebra-mc9400', title: 'Zebra MC9400 / MC9450 Ultra-Rugged Mobile Computer', category: 'mobile-computers', brand: 'zebra', oem: 'Zebra Technologies' },
+  { id: 'oem-zebra-mc3300xr', title: 'Zebra MC3300xR / MC3330xR Integrated UHF RFID Mobile Computer', category: 'mobile-computers', brand: 'zebra', oem: 'Zebra Technologies' },
   { id: 'oem-zebra-mc3400', title: 'Zebra MC3400 / MC3450 / MC3300x Keyed Handheld', category: 'mobile-computers', brand: 'zebra', oem: 'Zebra Technologies' },
-  { id: 'oem-zebra-tc58e', title: 'Zebra TC53e / TC58e / TC53e-RFID Touch Computer', category: 'mobile-computers', brand: 'zebra', oem: 'Zebra Technologies' },
-  { id: 'oem-zebra-tc73', title: 'Zebra TC73 / TC78 Ultra-Rugged Touch Computer', category: 'mobile-computers', brand: 'zebra', oem: 'Zebra Technologies' },
-  { id: 'oem-zebra-tc22', title: 'Zebra TC22 / TC27 / TC15 Enterprise Handheld', category: 'mobile-computers', brand: 'zebra', oem: 'Zebra Technologies' },
-  { id: 'oem-zebra-ec50', title: 'Zebra EC50 / EC55 Enterprise Computer', category: 'mobile-computers', brand: 'zebra', oem: 'Zebra Technologies' },
+  { id: 'oem-zebra-tc52xhc', title: 'Zebra TC52x-HC White Healthcare Mobile Computer', category: 'mobile-computers', brand: 'zebra', oem: 'Zebra Technologies' },
   { id: 'oem-zebra-wt6400', title: 'Zebra WT6400 Wearable Computer', category: 'mobile-computers', brand: 'zebra', oem: 'Zebra Technologies' },
-  { id: 'oem-brady-ct70', title: 'Brady IPS CT70 Enterprise Mobile Computer', category: 'mobile-computers', brand: 'honeywell', oem: 'Brady IPS (Honeywell)' },
-  { id: 'oem-brady-thor', title: 'Brady IPS Thor VM1A / VM3A Vehicle-Mounted Computer', category: 'mobile-computers', brand: 'honeywell', oem: 'Brady IPS (Honeywell)' },
-  { id: 'oem-brady-eda', title: 'Brady IPS ScanPal EDA Series', category: 'mobile-computers', brand: 'honeywell', oem: 'Brady IPS (Honeywell)' },
+  { id: 'oem-newland-mt90', title: 'Newland MT90 Orca Android Handheld Mobile Computer', category: 'mobile-computers', brand: 'newland', oem: 'Newland' },
+  { id: 'oem-tvs-hs65', title: 'TVS Electronics HS65 Rugged Android Handheld Mobile Computer', category: 'mobile-computers', brand: 'other', oem: 'TVS Electronics' },
+  { id: 'oem-brady-ct70', title: 'Honeywell CT70 Rugged Enterprise Mobile Computer', category: 'mobile-computers', brand: 'honeywell', oem: 'Honeywell' },
+  { id: 'oem-honeywell-cw45', title: 'Honeywell CW45 Wearable Computer', category: 'mobile-computers', brand: 'honeywell', oem: 'Honeywell' },
+  { id: 'oem-brady-thor', title: 'Honeywell Thor VM1A / VM3A Vehicle-Mounted Computer', category: 'mobile-computers', brand: 'honeywell', oem: 'Honeywell' },
 
-  // Tablets — Zebra, Brady IPS (Honeywell)
-  { id: 'oem-zebra-et45', title: 'Zebra ET40 / ET45 Enterprise Rugged Tablet', category: 'tablets', brand: 'zebra', oem: 'Zebra Technologies' },
-  { id: 'oem-zebra-et60', title: 'Zebra ET60 / ET65 Industrial Rugged Tablet', category: 'tablets', brand: 'zebra', oem: 'Zebra Technologies' },
-  { id: 'oem-brady-rt710', title: 'Brady IPS RT710 / RT10A Rugged Tablet', category: 'tablets', brand: 'honeywell', oem: 'Brady IPS (Honeywell)' },
+  // Tablets — Unitech, Newland, Honeywell ScanPal EDA10A
+  { id: 'oem-unitech-rt112', title: 'Unitech RT112 / TB85 / TB170 Rugged Enterprise Tablet', category: 'tablets', brand: 'other', oem: 'Unitech' },
+  { id: 'oem-newland-sd100', title: 'Newland SD100 Orion Plus Enterprise Rugged Tablet', category: 'tablets', brand: 'newland', oem: 'Newland' },
+  { id: 'oem-honeywell-eda10a', title: 'Honeywell ScanPal EDA10A Lightweight Enterprise Tablet', category: 'tablets', brand: 'honeywell', oem: 'Honeywell' },
 
   // Printers — TSC Printronix, Brady IPS (Honeywell), Zebra, HID Fargo
   { id: 'oem-tsc-t8000', title: 'TSC Printronix T8000 / T8000 ODV-2D 6-Inch Enterprise Printer', category: 'printers', brand: 'printronix', oem: 'TSC Printronix Auto ID' },
