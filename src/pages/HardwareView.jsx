@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useApp } from '../context/AppContext';
 import { ArrowRight, Cpu } from 'lucide-react';
 import { HardwareExplorer } from '../components/hardware/HardwareExplorer';
@@ -7,6 +7,13 @@ import { HowBuyingWorksSection } from '../components/sections/EnterpriseTrustSec
 
 export const HardwareView = () => {
   const { openDemoModal } = useApp();
+
+  useEffect(() => {
+    if (typeof window !== 'undefined' && !window.location.hash) {
+      window.scrollTo(0, 0);
+      window.lenis?.scrollTo(0, { immediate: true });
+    }
+  }, []);
 
   return (
     <div

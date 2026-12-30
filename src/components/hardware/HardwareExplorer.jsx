@@ -180,8 +180,12 @@ export const HardwareExplorer = () => {
     requestAnimationFrame(() => {
       const el = document.getElementById('hardware-explorer');
       if (el) {
-        const y = el.getBoundingClientRect().top + window.scrollY - 96;
-        window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+        const y = Math.max(0, el.getBoundingClientRect().top + window.scrollY - 96);
+        if (window.lenis) {
+          window.lenis.scrollTo(y, { duration: 0.55 });
+        } else {
+          window.scrollTo({ top: y, behavior: 'smooth' });
+        }
       }
     });
   };

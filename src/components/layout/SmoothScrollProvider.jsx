@@ -28,6 +28,16 @@ export function SmoothScrollProvider({ children, currentView }) {
   const lenisRef = useRef(null);
 
   useEffect(() => {
+    // Prevent browser from restoring old scroll position (e.g. jumping to footer) on refresh
+    if (typeof window !== 'undefined') {
+      if ('scrollRestoration' in window.history) {
+        window.history.scrollRestoration = 'manual';
+      }
+      if (!window.location.hash) {
+        window.scrollTo(0, 0);
+      }
+    }
+
     // Respect accessibility prefers-reduced-motion
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -64,6 +74,12 @@ export function SmoothScrollProvider({ children, currentView }) {
       const lenis = lsInstance.lenisInstance;
       lenisRef.current = lenis;
       window.lenis = lenis;
+
+      // Ensure fresh page loads / refreshes start cleanly at top
+      if (!window.location.hash) {
+        lenis?.scrollTo(0, { immediate: true });
+        window.scrollTo(0, 0);
+      }
 
       // Lock GSAP lagSmoothing to prevent frame jumps
       gsap.ticker.lagSmoothing(0);
