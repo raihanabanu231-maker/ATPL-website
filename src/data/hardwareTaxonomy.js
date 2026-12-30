@@ -44,7 +44,7 @@ export const HARDWARE_CATEGORIES = [
       { id: 'rugged-tablets', label: 'Rugged Tablets', tagline: 'Drop-tested 8-inch and 10-inch enterprise Android tablets with integrated barcode scanning and Wi-Fi 6.', previewImage: '/assets/images/hardware/categories/tablets.jpg' },
       { id: 'industrial-tablets', label: 'Industrial Tablets', tagline: 'Sunlight-readable 1000-nit shopfloor tablets for MES, digital SOPs, inspections, and forklift docks.', previewImage: '/assets/images/hardware/subtypes/et60.jpg' },
       { id: 'enterprise-tablets', label: 'Enterprise Tablets', tagline: 'Thin-and-light business tablets with multi-year security lifecycles for retail, POS, and field service.', previewImage: '/assets/images/hardware/zebra/et40.webp' },
-      { id: 'healthcare-tablets', label: 'Healthcare Tablets', tagline: 'Sanitizable clinical tablets designed for bedside documentation, pharmacy rounds, and lab workflows.', previewImage: '/assets/images/hardware/categories/tablets.jpg' }
+      { id: 'healthcare-tablets', label: 'Healthcare Tablets', tagline: 'Sanitizable clinical tablets designed for bedside documentation, pharmacy rounds, and lab workflows.', previewImage: '/assets/images/hardware/oem-extra/zebra-et45-hc.jpg' }
     ]
   },
   {
@@ -54,9 +54,9 @@ export const HARDWARE_CATEGORIES = [
     seoBody: 'Our printer range spans compact desktop label printers to enterprise-grade 24/7 industrial printers with inline barcode verification and RFID encoding — supporting compliance labeling, asset tagging and high-volume print runs.',
     description: 'Desktop, industrial, mobile, RFID, card printers, and high-speed OEM print engines.',
     subTypes: [
-      { id: 'desktop-printers', label: 'Desktop Printers', tagline: 'Compact thermal transfer and direct thermal label printers for dispatch desks, retail, and labs.', previewImage: '/assets/images/hardware/categories/printing-supplies.jpg' },
+      { id: 'desktop-printers', label: 'Desktop Printers', tagline: 'Compact thermal transfer and direct thermal label printers for dispatch desks, retail, and labs.', previewImage: '/assets/images/hardware/oem-extra/pos-zebra-zd411.jpg' },
       { id: 'industrial-printers', label: 'Industrial Printers', tagline: '24/7 all-metal industrial printers with up to 600 DPI precision and inline barcode verification.', previewImage: '/assets/images/hardware/categories/printers.jpg' },
-      { id: 'mobile-printers', label: 'Mobile Printers', tagline: 'Rugged belt-worn portable printers for on-the-spot shelf, receiving, and field delivery labeling.', previewImage: '/assets/images/hardware/zebra/zt411.webp' },
+      { id: 'mobile-printers', label: 'Mobile Printers', tagline: 'Rugged belt-worn portable printers for on-the-spot shelf, receiving, and field delivery labeling.', previewImage: '/assets/images/hardware/oem-extra/zebra-zq521.jpg' },
       { id: 'rfid-printers', label: 'RFID Printers', tagline: 'High-speed UHF RFID printers that encode and print standard and on-metal smart labels in one pass.', previewImage: '/assets/images/hardware/zebra/zt610.webp' },
       { id: 'card-printers', label: 'Card Printers', tagline: 'High-definition single- and dual-sided ID badge and smart access card printers for enterprises.', previewImage: '/assets/images/hardware/zebra/zc300.webp' },
       { id: 'print-engines', label: 'Print Engines', tagline: 'OEM high-duty thermal print engines built for automated print-and-apply packaging lines.', previewImage: '/assets/images/hardware/subtypes/ze511.jpg' }
@@ -69,12 +69,12 @@ export const HARDWARE_CATEGORIES = [
     seoBody: 'Keep your print operations running with genuine thermal transfer ribbons, direct thermal and synthetic label stock, wristbands and OEM printheads sized to match your printer model and application environment.',
     description: 'Industrial barcode labels, thermal transfer ribbons, wristbands, tags, OEM printheads, and printer accessories.',
     subTypes: [
-      { id: 'labels', label: 'Labels', tagline: 'Paper, polyester, cryogenic, and tamper-evident barcode labels engineered for harsh environments.', previewImage: '/assets/images/hardware/categories/printing-supplies.jpg' },
-      { id: 'thermal-ribbons', label: 'Thermal Ribbons', tagline: 'Wax, wax-resin, and full-resin thermal transfer ribbons for smudge- and chemical-resistant prints.', previewImage: '/assets/images/hardware/categories/printers.jpg' },
+      { id: 'labels', label: 'Labels', tagline: 'Paper, polyester, cryogenic, and tamper-evident barcode labels engineered for harsh environments.', previewImage: '/assets/images/hardware/oem-extra/brady-labels.jpg' },
+      { id: 'thermal-ribbons', label: 'Thermal Ribbons', tagline: 'Wax, wax-resin, and full-resin thermal transfer ribbons for smudge- and chemical-resistant prints.', previewImage: '/assets/images/hardware/oem-extra/brady-ribbon.jpg' },
       { id: 'wristbands', label: 'Wristbands', tagline: 'Durable direct-thermal patient, visitor, and event wristbands for accurate on-person identification.', previewImage: '/assets/images/hardware/subtypes/wristbands.jpg' },
       { id: 'tags', label: 'Tags', tagline: 'Heavy-duty hang tags, pallet tags, and industrial asset tags for manufacturing and logistics.', previewImage: '/assets/images/hardware/categories/printing-supplies.jpg' },
       { id: 'printer-printheads', label: 'Printer Printheads', tagline: 'Genuine OEM replacement thermal printheads (203/300/600 DPI) for crisp, zero-void barcodes.', previewImage: '/assets/images/hardware/accessories/printer-acc.jpg' },
-      { id: 'supplies-printer-accessories', label: 'Printer Accessories', tagline: 'External rewinders, peelers, cutters, platen rollers, and cleaning kits for peak printer uptime.', previewImage: '/assets/images/hardware/accessories/printer-acc.jpg' }
+      { id: 'supplies-printer-accessories', label: 'Printer Accessories', tagline: 'External rewinders, peelers, cutters, platen rollers, and cleaning kits for peak printer uptime.', previewImage: '/assets/images/hardware/oem-extra/acc-tsc-rewinder.png' }
     ]
   },
   {
@@ -86,11 +86,11 @@ export const HARDWARE_CATEGORIES = [
     subTypes: [
       { id: 'handheld-rfid-readers', label: 'Handheld RFID Readers', tagline: 'Ergonomic UHF RFID sleds capturing 1,300+ tags/sec for rapid store and warehouse cycle counts.', previewImage: '/assets/images/hardware/zebra/rfd40.webp' },
       { id: 'fixed-rfid-readers', label: 'Fixed RFID Readers', tagline: '4-port and 8-port industrial UHF RFID readers for automated dock doors and conveyor portals.', previewImage: '/assets/images/hardware/zebra/fx9600.webp' },
-      { id: 'rfid-antennas', label: 'RFID Antennas', tagline: 'High-gain circular and linear polarized UHF RFID antennas for wide-area dock and zone coverage.', previewImage: '/assets/images/hardware/zebra/fxr90.webp' },
-      { id: 'rfid-tags', label: 'RFID Tags', tagline: 'Rugged on-metal, high-temperature, and returnable transport item (RTI) UHF RFID hard tags.', previewImage: '/assets/images/hardware/zebra/rfd90.webp' },
+      { id: 'rfid-antennas', label: 'RFID Antennas', tagline: 'High-gain circular and linear polarized UHF RFID antennas for wide-area dock and zone coverage.', previewImage: '/assets/images/hardware/oem-extra/zebra-an480.jpg' },
+      { id: 'rfid-tags', label: 'RFID Tags', tagline: 'Rugged on-metal, high-temperature, and returnable transport item (RTI) UHF RFID hard tags.', previewImage: '/assets/images/hardware/oem-extra/zebra-zt411-rfid-onmetal.jpg' },
       { id: 'rfid-labels', label: 'RFID Labels', tagline: 'Printable smart UHF RFID inlays and adhesive labels for carton, pallet, and item-level tracking.', previewImage: '/assets/images/hardware/zebra/zt411.webp' },
-      { id: 'rfid-encoders', label: 'RFID Encoders', tagline: 'Desktop and inline UHF RFID encoding stations for serialized EPC Gen2 commissioning.', previewImage: '/assets/images/hardware/zebra/zt610.webp' },
-      { id: 'rfid-infrastructure', label: 'RFID Infrastructure', tagline: 'Turnkey dock-door RFID portals, light stacks, GPIO sensors, and overhead transition readers.', previewImage: '/assets/images/hardware/zebra/fx9600.webp' }
+      { id: 'rfid-encoders', label: 'RFID Encoders', tagline: 'Desktop and inline UHF RFID encoding stations for serialized EPC Gen2 commissioning.', previewImage: '/assets/images/hardware/oem-extra/zebra-zd621r.jpg' },
+      { id: 'rfid-infrastructure', label: 'RFID Infrastructure', tagline: 'Turnkey dock-door RFID portals, light stacks, GPIO sensors, and overhead transition readers.', previewImage: '/assets/images/hardware/oem-extra/zebra-atr7000.jpg' }
     ]
   },
   {
