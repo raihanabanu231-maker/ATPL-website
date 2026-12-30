@@ -206,7 +206,7 @@ export const HARDWARE_BRANDS = [
 export const CATEGORY_BRAND_PRIORITY = {
   'barcode-scanners': ['datalogic', 'zebra', 'honeywell', 'newland', 'tvs', 'brady'],
   'mobile-computers': ['honeywell', 'zebra', 'newland', 'tvs', 'datalogic'],
-  'tablets': ['unitech', 'newland', 'honeywell'],
+  'tablets': ['unitech', 'newland', 'honeywell', 'zebra'],
   'printers': ['printronix', 'zebra', 'honeywell', 'brady', 'hid'],
   'printing-supplies': ['brady', 'raiser', 'printronix', 'zebra', 'honeywell'],
   'rfid-solutions': ['csl', 'zebra', 'printronix', 'honeywell'],

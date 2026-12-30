@@ -300,14 +300,22 @@ export const LeadModal = () => {
   const [isSuccess, setIsSuccess] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
 
-  // Show ALL ATPL OEM brands in priority order for the selected Hardware Category
+  // Show ALL ATPL OEM brands, with top-selling brands for the selected category prioritized first
   const orderedHwBrands = useMemo(() => {
     const ordered = getOrderedBrandsForCategory(hwCategoryId);
     const catModels = ALL_ENQUIRY_HARDWARE_MODELS.filter((m) => m._category === hwCategoryId);
-    return ordered.map((b) => ({
+    const withCounts = ordered.map((b, idx) => ({
       ...b,
+      _priorityIdx: idx,
       count: catModels.filter((m) => m._brand === b.id).length
     }));
+    // Keep category top-selling brands (with models) at the top in exact priority order, then remaining OEMs
+    return [...withCounts].sort((a, b) => {
+      const aHas = a.count > 0 ? 0 : 1;
+      const bHas = b.count > 0 ? 0 : 1;
+      if (aHas !== bHas) return aHas - bHas;
+      return a._priorityIdx - b._priorityIdx;
+    });
   }, [hwCategoryId]);
 
   // All deduplicated models for the selected OEM Brand + Category in the Enquiry modal
@@ -945,7 +953,7 @@ export const LeadModal = () => {
                       >
                         {orderedHwBrands.map((b) => (
                           <option key={b.id} value={b.id}>
-                            {`${b.name}${b.count > 0 ? ` (${b.count} ${b.count === 1 ? 'Model' : 'Models'})` : ''}`}
+                            {b.name}
                           </option>
                         ))}
                       </select>
