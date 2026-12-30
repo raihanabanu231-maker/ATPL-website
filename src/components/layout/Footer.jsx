@@ -237,7 +237,7 @@ export const Footer = () => {
                 { name: 'LinkedIn', icon: SocialIcons.LinkedIn, href: 'https://www.linkedin.com/company/archery-technocrats/' },
                 { name: 'Instagram', icon: SocialIcons.Instagram, href: 'https://www.instagram.com/archery_technocrats/' },
                 { name: 'Facebook', icon: SocialIcons.Facebook, href: 'https://www.facebook.com/archery.technocrats.9/' },
-                { name: 'YouTube', icon: SocialIcons.YouTube, href: 'https://www.youtube.com/@archerytechnocrats3794' },
+                { name: 'YouTube', icon: SocialIcons.YouTube, href: 'https://www.youtube.com/@archerytechnocrats' },
                 { name: 'WhatsApp', icon: SocialIcons.WhatsApp, href: 'https://wa.me/916383650594?text=Hello%20ATPL%20Team%2C%20I%20would%20like%20to%20connect%20with%20your%20engineering%20team.' }
               ].map((soc) => {
                 const Icon = soc.icon;

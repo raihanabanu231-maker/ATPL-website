@@ -239,7 +239,7 @@ export const ATPL_COMPANY_INFO = {
   serviceEmail: 'support@atplgroup.com',
   softwareEmail: 'softwaresupport@atplgroup.com',
   website: 'http://www.atplgroup.com',
-  youtube: 'https://youtube.com/@archerytechnocrats3794',
+  youtube: 'https://www.youtube.com/@archerytechnocrats',
   linkedin: 'https://www.linkedin.com/company/archery-technocrats/',
   instagram: 'https://www.instagram.com/archery_technocrats/',
   facebook: 'https://www.facebook.com/archery.technocrats.9/',
