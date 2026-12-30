@@ -240,8 +240,9 @@ export const ATPL_COMPANY_INFO = {
   softwareEmail: 'softwaresupport@atplgroup.com',
   website: 'http://www.atplgroup.com',
   youtube: 'https://youtube.com/@archerytechnocrats3794',
-  linkedin: 'https://www.linkedin.com/company/66312167/',
-  facebook: 'https://www.facebook.com/ATPL-GROUP-103740024727332',
+  linkedin: 'https://www.linkedin.com/company/archery-technocrats/',
+  instagram: 'https://www.instagram.com/archery_technocrats/',
+  facebook: 'https://www.facebook.com/archery.technocrats.9/',
   certifications: [
     'ISO 9001:2015 Certified (BMQR Quality Management)',
     '#startupindia (DPIIT Certified Under Section 80-IAC)',
