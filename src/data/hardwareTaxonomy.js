@@ -68,7 +68,7 @@ export const HARDWARE_CATEGORIES = [
     seoBody: 'Keep your print operations running with color and transparent barcode labels, genuine thermal transfer ribbons, custom ATPL industrial tags, OEM printheads, power adapters, and printer spare parts.',
     description: 'Color and transparent barcode labels, thermal transfer ribbons, ATPL custom tags, OEM printheads, and printer accessories.',
     subTypes: [
-      { id: 'labels', label: 'Labels', tagline: 'Color-coded thermal labels and clear transparent BOPP/polyester barcode labels engineered for retail, logistics, and industrial environments.', previewImage: '/assets/images/hardware/first5-combined/sup-labels.jpg?v=4' },
+      { id: 'labels', label: 'Labels', tagline: 'Pre-printed multi-color barcode stickers and clear transparent BOPP/polyester labels engineered for retail, automotive, logistics, and industrial environments.', previewImage: '/assets/images/hardware/first5-combined/sup-labels.jpg?v=5' },
       { id: 'thermal-ribbons', label: 'Thermal Ribbons', tagline: 'Wax, wax-resin, and full-resin thermal transfer ribbons for smudge- and chemical-resistant prints.', previewImage: '/assets/images/hardware/first5-combined/sup-ribbons.jpg?v=2' },
       { id: 'tags', label: 'Tags', tagline: 'ATPL custom industrial barcode hang tags, waterproof pallet tags, and heavy-duty asset tags for manufacturing and logistics.', previewImage: '/assets/images/hardware/first5-combined/sup-tags.jpg?v=4' },
       { id: 'printer-printheads', label: 'Printer Printheads', tagline: 'Genuine OEM replacement thermal printheads (203/300/600 DPI) for crisp, zero-void barcodes.', previewImage: '/assets/images/hardware/first5-combined/sup-printheads.jpg?v=2' },
