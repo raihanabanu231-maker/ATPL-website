@@ -142,11 +142,11 @@ export const HARDWARE_CATEGORIES = [
     seoBody: 'Run checkout operations smoothly with all-in-one touchscreen POS terminals, customer-facing displays and compatible retail peripherals built for high-transaction-volume environments.',
     description: 'Enterprise POS terminals, all-in-one touchscreen POS systems, customer displays, and retail peripherals.',
     subTypes: [
-      { id: 'pos-terminals', label: 'POS Terminals', tagline: 'Reliable retail and warehouse counter billing terminals built for continuous daily transactions.', previewImage: '/assets/images/hardware/categories/point-of-sale.jpg?v=2' },
-      { id: 'all-in-one-pos', label: 'All-in-One POS Systems', tagline: 'Fanless all-in-one POS workstations combining compute, touchscreen, and peripheral ports.', previewImage: '/assets/images/hardware/subtypes/usc-250.jpg' },
-      { id: 'touchscreen-pos', label: 'Touchscreen POS Systems', tagline: 'Responsive industrial-grade multi-touch POS monitors sealed against dust and counter spills.', previewImage: '/assets/images/hardware/subtypes/kc50.jpg' },
-      { id: 'customer-displays', label: 'Customer Displays', tagline: 'Crisp secondary customer-facing pole and rear displays for order verification and QR payments.', previewImage: '/assets/images/hardware/subtypes/cc6000.jpg' },
-      { id: 'pos-peripherals', label: 'POS Peripherals', tagline: 'Cash drawers, receipt printers, hands-free barcode scanners, and magnetic/RFID card readers.', previewImage: '/assets/images/hardware/genesis-xp-7680g/genesis-xp-7680g-1.webp' }
+      { id: 'pos-terminals', label: 'POS Terminals', tagline: 'Reliable retail and warehouse counter billing terminals built for continuous daily transactions.', previewImage: '/assets/images/hardware/last5-combined/pos-terminals.jpg?v=2' },
+      { id: 'all-in-one-pos', label: 'All-in-One POS Systems', tagline: 'Fanless all-in-one POS workstations combining compute, touchscreen, and peripheral ports.', previewImage: '/assets/images/hardware/last5-combined/all-in-one-pos.jpg?v=2' },
+      { id: 'touchscreen-pos', label: 'Touchscreen POS Systems', tagline: 'Responsive industrial-grade multi-touch POS monitors sealed against dust and counter spills.', previewImage: '/assets/images/hardware/last5-combined/touchscreen-pos.jpg?v=2' },
+      { id: 'customer-displays', label: 'Customer Displays', tagline: 'Crisp secondary customer-facing pole and rear displays for order verification and QR payments.', previewImage: '/assets/images/hardware/last5-combined/customer-displays.jpg?v=2' },
+      { id: 'pos-peripherals', label: 'POS Peripherals', tagline: 'Cash drawers, receipt printers, hands-free barcode scanners, and magnetic/RFID card readers.', previewImage: '/assets/images/hardware/last5-combined/pos-peripherals.jpg?v=2' }
     ]
   },
   {
