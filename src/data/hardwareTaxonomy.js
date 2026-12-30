@@ -113,7 +113,7 @@ export const HARDWARE_CATEGORIES = [
     seoBody: 'Improve quality control and traceability with smart cameras and vision inspection systems that combine high-resolution imaging with AI-assisted defect detection and OCR for automated production-line decisions.',
     description: 'Smart cameras, vision sensors, industrial cameras, automated vision inspection systems, and accessories.',
     subTypes: [
-      { id: 'smart-cameras', label: 'Smart Cameras', tagline: 'All-in-one industrial smart cameras for automated barcode decoding, OCR, and defect inspection.', previewImage: '/assets/images/hardware/last5-combined/smart-cameras.jpg?v=2' },
+      { id: 'smart-cameras', label: 'Smart Cameras', tagline: 'All-in-one industrial smart cameras for automated barcode decoding, OCR, and defect inspection.', previewImage: '/assets/images/hardware/last5-combined/smart-cameras.jpg?v=3' },
       { id: 'vision-sensors', label: 'Vision Sensors', tagline: 'Compact presence/absence, label alignment, and part orientation sensors for high-speed lines.', previewImage: '/assets/images/hardware/last5-combined/vision-sensors.jpg?v=2' },
       { id: 'industrial-cameras', label: 'Industrial Cameras', tagline: 'High-resolution GigE and USB3 industrial cameras engineered for precision quality control.', previewImage: '/assets/images/hardware/last5-combined/industrial-cameras.jpg?v=2' },
       { id: 'vision-inspection-systems', label: 'Vision Inspection Systems', tagline: 'Turnkey inline AI vision and laser verification rigs for zero-defect manufacturing compliance.', previewImage: '/assets/images/hardware/last5-combined/vision-inspection-systems.jpg?v=2' },
