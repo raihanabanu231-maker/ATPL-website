@@ -121,16 +121,16 @@ export const HARDWARE_CATEGORIES = [
   {
     id: 'interactive-kiosks',
     label: 'Interactive Kiosks',
-    categoryImage: '/assets/images/hardware/collages/interactive-kiosks.jpg?v=3',
-    seoBody: 'Modernize customer-facing touchpoints with self-checkout kiosks, digital signage and interactive information terminals designed for retail, hospitality and public-sector deployments.',
-    description: 'Self-service, self-checkout, customer service, information, digital signage, and touchscreen kiosk systems.',
+    categoryImage: '/assets/images/hardware/collages/interactive-kiosks.jpg?v=4',
+    seoBody: 'Modernize customer-facing touchpoints with self-checkout kiosks, digital signage and interactive information terminals from Datalogic, Zebra, TVS Electronics, Newland, Unitech, and Advantech.',
+    description: 'Self-service, self-checkout, customer service, information, digital signage, and touchscreen kiosks from Datalogic, Zebra, TVS, Newland, Unitech & Advantech.',
     subTypes: [
-      { id: 'self-service-kiosks', label: 'Self-Service Kiosks', tagline: 'Modular self-service kiosks with integrated 2D scanners and thermal printers for fast check-ins.', previewImage: '/assets/images/hardware/last5-combined/self-service-kiosks.jpg?v=2' },
-      { id: 'self-checkout-kiosks', label: 'Self-Checkout Kiosks', tagline: 'Streamlined retail and canteen self-checkout terminals engineered to eliminate queue times.', previewImage: '/assets/images/hardware/last5-combined/self-checkout-kiosks.jpg?v=2' },
-      { id: 'customer-service-kiosks', label: 'Customer Service Kiosks', tagline: 'Interactive reception, driver gate-entry, and visitor badge issuance kiosks for enterprise sites.', previewImage: '/assets/images/hardware/last5-combined/customer-service-kiosks.jpg?v=2' },
-      { id: 'information-kiosks', label: 'Information Kiosks', tagline: 'Interactive wayfinding, HR self-service, and plant floor SOP lookup touchscreen terminals.', previewImage: '/assets/images/hardware/last5-combined/information-kiosks.jpg?v=3' },
-      { id: 'digital-signage-kiosks', label: 'Digital Signage Kiosks', tagline: 'High-brightness commercial display kiosks for live factory KPIs, safety alerts, and promotions.', previewImage: '/assets/images/hardware/last5-combined/digital-signage-kiosks.jpg?v=3' },
-      { id: 'touchscreen-kiosks', label: 'Touchscreen Kiosks', tagline: 'Rugged 10-point capacitive touchscreen kiosks built for 24/7 commercial and industrial operation.', previewImage: '/assets/images/hardware/last5-combined/touchscreen-kiosks.jpg?v=2' }
+      { id: 'self-service-kiosks', label: 'Self-Service Kiosks', tagline: 'Modular self-service kiosks from Datalogic and Advantech with integrated 2D scanners and thermal printers for fast check-ins.', previewImage: '/assets/images/hardware/last5-combined/self-service-kiosks.jpg?v=3' },
+      { id: 'self-checkout-kiosks', label: 'Self-Checkout Kiosks', tagline: 'Datalogic Magellan 9600i and TVS Electronics self-checkout terminals engineered to eliminate retail and canteen queue times.', previewImage: '/assets/images/hardware/last5-combined/self-checkout-kiosks.jpg?v=3' },
+      { id: 'customer-service-kiosks', label: 'Customer Service Kiosks', tagline: 'Datalogic Joya Touch and Newland NQuire interactive reception, driver gate-entry, and visitor kiosks for enterprise sites.', previewImage: '/assets/images/hardware/last5-combined/customer-service-kiosks.jpg?v=3' },
+      { id: 'information-kiosks', label: 'Information Kiosks', tagline: 'Newland NQuire 1000 and Unitech interactive wayfinding, HR self-service, and plant floor SOP lookup touchscreen terminals.', previewImage: '/assets/images/hardware/last5-combined/information-kiosks.jpg?v=4' },
+      { id: 'digital-signage-kiosks', label: 'Digital Signage Kiosks', tagline: 'TVS Electronics and Advantech UTK high-brightness commercial display kiosks for live factory KPIs, safety alerts, and promotions.', previewImage: '/assets/images/hardware/last5-combined/digital-signage-kiosks.jpg?v=4' },
+      { id: 'touchscreen-kiosks', label: 'Touchscreen Kiosks', tagline: 'Rugged 10-point capacitive touchscreen kiosks from Unitech and Zebra built for 24/7 commercial and industrial operation.', previewImage: '/assets/images/hardware/last5-combined/touchscreen-kiosks.jpg?v=3' }
     ]
   },
   {
@@ -185,7 +185,7 @@ export const CATEGORY_BRAND_PRIORITY = {
   'rfid-solutions': ['other', 'zebra', 'printronix', 'honeywell'],
   'fixed-industrial-scanners': ['datalogic', 'zebra', 'honeywell', 'other'],
   'machine-vision-systems': ['datalogic', 'zebra', 'other'],
-  'interactive-kiosks': ['other', 'zebra', 'honeywell'],
+  'interactive-kiosks': ['datalogic', 'zebra', 'newland', 'other'],
   'point-of-sale': ['other', 'zebra', 'honeywell'],
   'accessories': ['zebra', 'honeywell', 'brady', 'printronix', 'datalogic', 'other']
 };
@@ -346,9 +346,12 @@ export const TOP_OEM_ENQUIRY_MODELS = [
   { id: 'oem-datalogic-vision', title: 'Datalogic Smart Vision Camera & Inspection System', category: 'machine-vision-systems', brand: 'datalogic', oem: 'Datalogic' },
   { id: 'oem-axis-cameras', title: 'Axis Communications P / Q Series & ATEX Explosion-Protected Cameras', category: 'machine-vision-systems', brand: 'other', oem: 'Axis Communications' },
 
-  // Interactive Kiosks & POS — Advantech, Zebra
-  { id: 'oem-advantech-utk', title: 'Advantech UTK-7000 / UTK-3000 Self-Service Interactive Kiosk', category: 'interactive-kiosks', brand: 'other', oem: 'Advantech' },
+  // Interactive Kiosks & POS — Datalogic (#1), Zebra (#2), Newland, TVS, Unitech, Advantech
+  { id: 'oem-datalogic-magellan', title: 'Datalogic Magellan 9600i / 3600VSi & Joya Touch Self-Checkout Kiosk', category: 'interactive-kiosks', brand: 'datalogic', oem: 'Datalogic' },
   { id: 'oem-zebra-kc50', title: 'Zebra KC50 / CC6000 Interactive Kiosk System', category: 'interactive-kiosks', brand: 'zebra', oem: 'Zebra Technologies' },
+  { id: 'oem-newland-nquire', title: 'Newland NQuire 1000 Manta / NQuire 750 Stingray Micro Kiosk', category: 'interactive-kiosks', brand: 'newland', oem: 'Newland' },
+  { id: 'oem-tvs-kiosk', title: 'TVS Electronics TK-Series Self-Service & Digital Signage Kiosk', category: 'interactive-kiosks', brand: 'other', oem: 'TVS Electronics' },
+  { id: 'oem-advantech-utk', title: 'Advantech UTK-7000 / UTK-615 Self-Service Interactive Kiosk', category: 'interactive-kiosks', brand: 'other', oem: 'Advantech' },
   { id: 'oem-advantech-usc', title: 'Advantech USC-200 / USC-250 / TPC Industrial POS System', category: 'point-of-sale', brand: 'other', oem: 'Advantech' },
   { id: 'oem-zebra-pos', title: 'Zebra CC6000 / KC50 Touchscreen POS & Customer Display', category: 'point-of-sale', brand: 'zebra', oem: 'Zebra Technologies' },
 
