@@ -3,7 +3,6 @@ import { useApp } from '../context/AppContext';
 import { ArrowRight, Cpu } from 'lucide-react';
 import { HardwareExplorer } from '../components/hardware/HardwareExplorer';
 import { BentoCard } from '../components/ui/bento-card';
-import { HowBuyingWorksSection } from '../components/sections/EnterpriseTrustSections';
 
 export const HardwareView = () => {
   const { openDemoModal } = useApp();
@@ -26,7 +25,7 @@ export const HardwareView = () => {
         position: 'relative'
       }}
     >
-      <div className="container" style={{ maxWidth: '1360px', margin: '0 auto', padding: '0 clamp(0.85rem, 2.5vw, 2.5rem)' }}>
+      <div className="container" style={{ maxWidth: '1440px', margin: '0 auto', padding: '0 clamp(0.85rem, 2.5vw, 2.5rem)' }}>
 
         {/* =========================================================================
             1. PAGE HERO & SEO H1
@@ -117,10 +116,6 @@ export const HardwareView = () => {
         </div>
 
 
-      </div>
-
-      <div style={{ marginTop: '3.5rem' }}>
-        <HowBuyingWorksSection />
       </div>
 
       {/* Closing Call-to-Action */}

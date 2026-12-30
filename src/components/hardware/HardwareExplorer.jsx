@@ -218,14 +218,14 @@ export const HardwareExplorer = () => {
       <style>{`
         .hw-exp-layout {
           display: grid;
-          grid-template-columns: minmax(0, 1fr) 280px;
-          gap: 1.75rem;
+          grid-template-columns: minmax(0, 1fr) 248px;
+          gap: 1.5rem;
           align-items: start;
         }
         .hw-subtypes-grid {
           display: grid;
-          grid-template-columns: repeat(3, minmax(0, 1fr));
-          gap: 1.35rem;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 1.5rem;
         }
         .hw-brands-grid {
           display: grid;
@@ -238,20 +238,44 @@ export const HardwareExplorer = () => {
           gap: 1.35rem;
         }
         .hw-subtype-card {
-          background: #063a58;
-          border-radius: 16px;
-          padding: 12px 12px 22px 12px;
+          background: linear-gradient(165deg, #063a58 0%, #042840 100%);
+          border-radius: 20px;
+          padding: 14px 14px 24px 14px;
           display: flex;
           flex-direction: column;
           cursor: pointer;
-          transition: background-color 0.25s ease, transform 0.22s ease, box-shadow 0.25s ease;
-          border: 1px solid rgba(255, 255, 255, 0.08);
-          box-shadow: 0 8px 24px rgba(6, 58, 88, 0.14);
+          transition: background 0.28s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+          border: 1px solid rgba(255, 255, 255, 0.1);
+          box-shadow: 0 12px 32px rgba(6, 58, 88, 0.16);
         }
         .hw-subtype-card:hover {
-          background: #0071ba;
-          transform: translateY(-4px);
-          box-shadow: 0 16px 34px rgba(0, 113, 186, 0.26);
+          background: linear-gradient(165deg, #0071ba 0%, #063a58 100%);
+          transform: translateY(-6px);
+          box-shadow: 0 22px 44px rgba(0, 113, 186, 0.28);
+        }
+        .hw-card-media {
+          width: 100%;
+          height: 330px;
+          border-radius: 14px;
+          background: #ffffff;
+          overflow: hidden;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          margin-bottom: 1.2rem;
+          position: relative;
+          box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.06);
+        }
+        .hw-card-img {
+          width: 100%;
+          height: 100%;
+          object-fit: contain;
+          padding: 6px;
+          box-sizing: border-box;
+          transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .hw-subtype-card:hover .hw-card-img {
+          transform: scale(1.05);
         }
         .hw-subtype-arrow {
           width: 42px;
@@ -392,11 +416,14 @@ export const HardwareExplorer = () => {
         @media (max-width: 640px) {
           .hw-subtypes-grid {
             grid-template-columns: 1fr;
-            gap: 1rem;
+            gap: 1.15rem;
           }
           .hw-subtype-card {
-            padding: 10px 10px 18px 10px;
-            border-radius: 14px;
+            padding: 12px 12px 20px 12px;
+            border-radius: 16px;
+          }
+          .hw-card-media {
+            height: 255px;
           }
           .hw-oem-chip {
             font-size: 0.74rem;
@@ -554,30 +581,13 @@ export const HardwareExplorer = () => {
                       tabIndex={0}
                       onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') handleSelectCategory(cat.id); }}
                     >
-                      <div style={{
-                        width: '100%',
-                        height: '265px',
-                        borderRadius: '12px',
-                        background: heroVideo ? '#0f172a' : '#ffffff',
-                        overflow: 'hidden',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        marginBottom: '1.15rem',
-                        position: 'relative'
-                      }}>
+                      <div className="hw-card-media" style={{ background: heroVideo ? '#0f172a' : '#ffffff' }}>
                         {heroImage ? (
                           <img
                             src={heroImage}
                             alt={cat.label}
                             loading="lazy"
-                            style={{
-                              width: '100%',
-                              height: '100%',
-                              objectFit: 'contain',
-                              padding: '6px',
-                              boxSizing: 'border-box'
-                            }}
+                            className="hw-card-img"
                           />
                         ) : (
                           <video
@@ -596,12 +606,12 @@ export const HardwareExplorer = () => {
                         )}
                       </div>
 
-                      <div style={{ padding: '0 8px', display: 'flex', flexDirection: 'column', flex: 1 }}>
+                      <div style={{ padding: '0 10px', display: 'flex', flexDirection: 'column', flex: 1 }}>
                         <h3 style={{
-                          fontSize: '1.18rem',
+                          fontSize: '1.28rem',
                           fontWeight: 800,
                           color: '#ffffff',
-                          margin: '0 0 0.4rem 0',
+                          margin: '0 0 0.45rem 0',
                           lineHeight: 1.25
                         }}>
                           {cat.label}
@@ -652,30 +662,13 @@ export const HardwareExplorer = () => {
                       onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') handleSelectSubType(subType); }}
                     >
                       {/* Top White Visual Box (Large Product Showcase) */}
-                      <div style={{
-                        width: '100%',
-                        height: '265px',
-                        borderRadius: '12px',
-                        background: subType.previewVideo ? '#0f172a' : '#ffffff',
-                        overflow: 'hidden',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        marginBottom: '1.15rem',
-                        position: 'relative'
-                      }}>
+                      <div className="hw-card-media" style={{ background: subType.previewVideo ? '#0f172a' : '#ffffff' }}>
                         {subType.previewImage ? (
                           <img
                             src={subType.previewImage}
-                            alt={subType.label}
+                            alt={subType.imageAlt || subType.label}
                             loading="lazy"
-                            style={{
-                              width: '100%',
-                              height: '100%',
-                              objectFit: 'contain',
-                              padding: '6px',
-                              boxSizing: 'border-box'
-                            }}
+                            className="hw-card-img"
                           />
                         ) : (
                           <video
@@ -694,22 +687,22 @@ export const HardwareExplorer = () => {
                         )}
                       </div>
 
-                      {/* Bottom Title & Arrow */}
-                      <div style={{ padding: '0 8px', display: 'flex', flexDirection: 'column', flex: 1 }}>
+                      {/* Bottom Title & Tagline */}
+                      <div style={{ padding: '0 10px', display: 'flex', flexDirection: 'column', flex: 1 }}>
                         <h3 style={{
-                          fontSize: '1.18rem',
+                          fontSize: '1.28rem',
                           fontWeight: 800,
                           color: '#ffffff',
-                          margin: '0 0 0.4rem 0',
+                          margin: '0 0 0.45rem 0',
                           lineHeight: 1.25
                         }}>
                           {subType.label}
                         </h3>
                         <p style={{
-                          fontSize: '0.80rem',
-                          color: 'rgba(255, 255, 255, 0.84)',
+                          fontSize: '0.86rem',
+                          color: 'rgba(255, 255, 255, 0.88)',
                           margin: 0,
-                          lineHeight: 1.5
+                          lineHeight: 1.55
                         }}>
                           {subType.tagline}
                         </p>
