@@ -1279,11 +1279,11 @@ export const HardwareExplorer = () => {
                   }}
                 >
                   {activeSubTypeModal.previewImage ? (
-                    <img
-                      src={activeSubTypeModal.previewImage}
-                      alt={activeSubTypeModal.label}
-                      style={{ width: '100%', height: '100%', objectFit: 'contain', padding: '14px', boxSizing: 'border-box' }}
-                    />
+                      <img
+                        src={activeSubTypeModal.previewImage}
+                        alt={activeSubTypeModal.imageAlt || activeSubTypeModal.label}
+                        style={{ width: '100%', height: '100%', objectFit: 'contain', padding: '14px', boxSizing: 'border-box' }}
+                      />
                   ) : (
                     <video
                       src={activeSubTypeModal.previewVideo}
