@@ -186,26 +186,32 @@ export const HARDWARE_CATEGORIES = [
 export const HARDWARE_BRANDS = [
   { id: 'datalogic', name: 'Datalogic', tagline: 'Industrial Barcode, DPM, Kiosks & Machine Vision Systems', accent: '#0284c7' },
   { id: 'zebra', name: 'Zebra', tagline: 'Enterprise AIDC, Barcode, RFID & Mobile Computing', accent: '#0f172a' },
-  { id: 'honeywell', name: 'Brady IPS (Honeywell)', tagline: 'Industrial Scanners, Mobility Edge & Smart Printing', accent: '#dc2626' },
-  { id: 'brady', name: 'Brady', tagline: 'Industrial Labeling, Printers & Identification', accent: '#0071ba' },
-  { id: 'printronix', name: 'TSC / Printronix', tagline: 'Mission-Critical 24/7 Industrial & RFID Printing', accent: '#0369a1' },
-  { id: 'newland', name: 'Newland', tagline: 'High-Value 2D Presentation, Micro-Kiosks & Handheld Scanning', accent: '#0d9488' },
-  { id: 'other', name: 'ATPL & Specialist OEMs', tagline: 'Unitech, TVS Electronics, CSL, HID Fargo, Advantech & Raiser', accent: '#475569' }
+  { id: 'honeywell', name: 'Honeywell (Brady IPS)', tagline: 'Industrial Scanners, Mobility Edge & Smart Printing', accent: '#dc2626' },
+  { id: 'printronix', name: 'TSC / Printronix', tagline: 'Desktop, Industrial & RFID Thermal Printing', accent: '#0369a1' },
+  { id: 'newland', name: 'Newland', tagline: '2D Scanners, Android Mobile Computers, Tablets & Micro-Kiosks', accent: '#0d9488' },
+  { id: 'unitech', name: 'Unitech', tagline: 'Rugged Enterprise Android & Windows Tablets and Terminals', accent: '#1d4ed8' },
+  { id: 'tvs', name: 'TVS Electronics', tagline: 'Barcode Scanners, Rugged Handhelds, Self-Service Kiosks & POS', accent: '#b91c1c' },
+  { id: 'brady', name: 'Brady', tagline: 'Industrial Labeling, Printers & Identification Supplies', accent: '#0071ba' },
+  { id: 'csl', name: 'CSL (Convergence Systems)', tagline: 'UHF RFID Handheld Sleds, Fixed Readers & Antennas', accent: '#0369a1' },
+  { id: 'advantech', name: 'Advantech', tagline: 'Interactive Self-Service Kiosks & Industrial POS Systems', accent: '#1e40af' },
+  { id: 'hid', name: 'HID Fargo', tagline: 'Enterprise ID Badge & Smart Access Card Printers', accent: '#0f766e' },
+  { id: 'axis', name: 'Axis Communications', tagline: 'Industrial IP Vision & Explosion-Protected Cameras', accent: '#ca8a04' },
+  { id: 'atpl', name: 'ATPL Supplies', tagline: 'ATPL Pre-Printed Color, Plain & Transparent Labels, RFID Labels & Industrial Tags', accent: '#0071ba' }
 ];
 
-// Top-brand priority order per hardware category (CipherLab removed per ATPL partner analysis)
+// Top-brand priority order per hardware category (each real OEM listed individually)
 export const CATEGORY_BRAND_PRIORITY = {
-  'barcode-scanners': ['datalogic', 'zebra', 'honeywell', 'newland', 'brady', 'other'],
-  'mobile-computers': ['honeywell', 'zebra', 'newland', 'other'],
-  'tablets': ['other', 'newland', 'honeywell'],
-  'printers': ['printronix', 'zebra', 'brady', 'other', 'honeywell'],
-  'printing-supplies': ['brady', 'zebra', 'honeywell', 'printronix', 'other'],
-  'rfid-solutions': ['other', 'zebra', 'printronix', 'honeywell'],
-  'fixed-industrial-scanners': ['datalogic', 'zebra', 'honeywell', 'other'],
-  'machine-vision-systems': ['datalogic', 'zebra', 'other'],
-  'interactive-kiosks': ['datalogic', 'zebra', 'newland', 'other'],
-  'point-of-sale': ['datalogic', 'zebra', 'other', 'honeywell'],
-  'accessories': ['datalogic', 'zebra', 'honeywell', 'brady', 'printronix', 'other']
+  'barcode-scanners': ['datalogic', 'zebra', 'honeywell', 'newland', 'tvs', 'brady'],
+  'mobile-computers': ['honeywell', 'zebra', 'newland', 'tvs', 'datalogic'],
+  'tablets': ['unitech', 'newland', 'honeywell'],
+  'printers': ['printronix', 'zebra', 'honeywell', 'brady', 'hid'],
+  'printing-supplies': ['atpl', 'brady', 'printronix', 'zebra', 'honeywell'],
+  'rfid-solutions': ['csl', 'zebra', 'printronix', 'atpl', 'honeywell'],
+  'fixed-industrial-scanners': ['datalogic', 'zebra', 'honeywell'],
+  'machine-vision-systems': ['datalogic', 'zebra', 'axis'],
+  'interactive-kiosks': ['datalogic', 'zebra', 'newland', 'tvs', 'unitech', 'advantech'],
+  'point-of-sale': ['datalogic', 'zebra', 'tvs', 'advantech', 'honeywell'],
+  'accessories': ['datalogic', 'zebra', 'honeywell', 'printronix', 'brady', 'unitech', 'newland']
 };
 
 export function getOrderedBrandsForCategory(categoryId) {
@@ -219,16 +225,23 @@ export function getOrderedBrandsForCategory(categoryId) {
 }
 
 export function resolveProductBrand(item) {
-  if (item.brand) return item.brand;
+  if (item.brand && item.brand !== 'other') return item.brand;
   const hay = `${item.oem || ''} ${item.title || ''}`.toLowerCase();
-  if (hay.includes('honeywell')) return 'honeywell';
-  if (hay.includes('zebra')) return 'zebra';
-  if (hay.includes('brady')) return 'brady';
   if (hay.includes('datalogic')) return 'datalogic';
+  if (hay.includes('zebra')) return 'zebra';
+  if (hay.includes('honeywell')) return 'honeywell';
   if (hay.includes('printronix') || hay.includes('tsc')) return 'printronix';
   if (hay.includes('newland')) return 'newland';
+  if (hay.includes('unitech')) return 'unitech';
+  if (hay.includes('tvs')) return 'tvs';
+  if (hay.includes('csl') || hay.includes('convergence')) return 'csl';
+  if (hay.includes('advantech')) return 'advantech';
+  if (hay.includes('fargo') || hay.includes('hid ')) return 'hid';
+  if (hay.includes('axis')) return 'axis';
+  if (hay.includes('brady')) return 'brady';
+  if (hay.includes('atpl') || hay.includes('raiser')) return 'atpl';
   if (hay.includes('cipherlab')) return 'cipherlab';
-  return 'other';
+  return 'atpl';
 }
 
 export function resolveProductCategory(item) {
@@ -291,86 +304,109 @@ export function resolveProductSubTypes(item) {
   return [];
 }
 
-// Top-selling OEM models per category (from ATPL_Brand_Category_Leadership_Analysis.xlsx)
+// Top-selling OEM models per category (each mapped to its exact real OEM brand)
 export const TOP_OEM_ENQUIRY_MODELS = [
-  // Barcode Scanners — Zebra, Brady IPS (Honeywell), Datalogic, Newland
-  { id: 'oem-zebra-ds2200', title: 'Zebra DS2200 Series (DS2208 / DS2278)', category: 'barcode-scanners', brand: 'zebra', oem: 'Zebra Technologies' },
-  { id: 'oem-zebra-ds3600', title: 'Zebra DS3600 Ultra-Rugged Series (DS3608 / DS3678)', category: 'barcode-scanners', brand: 'zebra', oem: 'Zebra Technologies' },
-  { id: 'oem-zebra-ds8100', title: 'Zebra DS8100 Series (DS8108 / DS8178)', category: 'barcode-scanners', brand: 'zebra', oem: 'Zebra Technologies' },
-  { id: 'oem-zebra-li', title: 'Zebra LI Series Linear Imagers (LI2208 / LI4278)', category: 'barcode-scanners', brand: 'zebra', oem: 'Zebra Technologies' },
-  { id: 'oem-brady-granit-xp', title: 'Brady IPS Granit XP 1991iSR / 1991iXR (-20°C to 50°C)', category: 'barcode-scanners', brand: 'honeywell', oem: 'Brady IPS (Honeywell)' },
-  { id: 'oem-brady-orbit', title: 'Brady IPS Orbit 7120 / 7180 Presentation Scanner', category: 'barcode-scanners', brand: 'honeywell', oem: 'Brady IPS (Honeywell)' },
-  { id: 'oem-datalogic-ps9600', title: 'Datalogic PowerScan PS9600 Rugged Handheld', category: 'barcode-scanners', brand: 'datalogic', oem: 'Datalogic' },
+  // Barcode Scanners — Datalogic, Zebra, Honeywell, Newland, TVS Electronics
+  { id: 'oem-datalogic-ps9600', title: 'Datalogic PowerScan PS9600 Ultra-Rugged Handheld Scanner', category: 'barcode-scanners', brand: 'datalogic', oem: 'Datalogic' },
+  { id: 'oem-datalogic-qd2500', title: 'Datalogic QuickScan QD2500 2D General Purpose Scanner', category: 'barcode-scanners', brand: 'datalogic', oem: 'Datalogic' },
+  { id: 'oem-zebra-ds2200', title: 'Zebra DS2208 / DS2278 Cordless Bluetooth 2D Scanner', category: 'barcode-scanners', brand: 'zebra', oem: 'Zebra Technologies' },
+  { id: 'oem-zebra-ds3600', title: 'Zebra DS3608 / DS3678 Ultra-Rugged Industrial Scanner', category: 'barcode-scanners', brand: 'zebra', oem: 'Zebra Technologies' },
+  { id: 'oem-zebra-ds8100', title: 'Zebra DS8108 / DS8178-HC Healthcare & Retail Scanner', category: 'barcode-scanners', brand: 'zebra', oem: 'Zebra Technologies' },
+  { id: 'oem-zebra-fs40-fixed', title: 'Zebra FS40 / FS20 Fixed-Mount 2D Scanner', category: 'barcode-scanners', brand: 'zebra', oem: 'Zebra Technologies' },
+  { id: 'oem-honeywell-xenon1962g', title: 'Honeywell Xenon Ultra 1962g Bluetooth Cordless Scanner', category: 'barcode-scanners', brand: 'honeywell', oem: 'Honeywell' },
+  { id: 'oem-honeywell-voyager1472g', title: 'Honeywell Voyager 1472g Cordless Rugged Scanner', category: 'barcode-scanners', brand: 'honeywell', oem: 'Honeywell' },
+  { id: 'oem-brady-granit-xp', title: 'Honeywell Granit Ultra 2105i / Granit XP 1991i Ultra-Rugged', category: 'barcode-scanners', brand: 'honeywell', oem: 'Honeywell' },
+  { id: 'oem-honeywell-vuquest3320g', title: 'Honeywell Vuquest 3320g Fixed-Mount Area-Imaging Scanner', category: 'barcode-scanners', brand: 'honeywell', oem: 'Honeywell' },
+  { id: 'oem-brady-orbit', title: 'Honeywell Orbit 7120 / 7180 Multi-Plane Presentation Scanner', category: 'barcode-scanners', brand: 'honeywell', oem: 'Honeywell' },
   { id: 'oem-newland-hr32', title: 'Newland HR32 Marlin Rugged 2D Barcode Scanner', category: 'barcode-scanners', brand: 'newland', oem: 'Newland' },
-  { id: 'oem-tvs-bs-c101', title: 'TVS Electronics BS-C101 / BS-i201G Rugged Barcode Scanner', category: 'barcode-scanners', brand: 'other', oem: 'TVS Electronics' },
+  { id: 'oem-tvs-bs-c101', title: 'TVS Electronics BS-C101 / BS-i201G Rugged Barcode Scanner', category: 'barcode-scanners', brand: 'tvs', oem: 'TVS Electronics' },
 
-  // Mobile Computers — Honeywell, Zebra, Newland, TVS Electronics
-  { id: 'oem-zebra-mc9400', title: 'Zebra MC9400 / MC9450 Ultra-Rugged Mobile Computer', category: 'mobile-computers', brand: 'zebra', oem: 'Zebra Technologies' },
+  // Mobile Computers — Honeywell, Zebra, Newland, TVS Electronics, Datalogic
+  { id: 'oem-brady-ct70', title: 'Honeywell CT70 Rugged Enterprise Mobile Computer', category: 'mobile-computers', brand: 'honeywell', oem: 'Honeywell' },
+  { id: 'oem-honeywell-ct30xphc', title: 'Honeywell CT30 XP White Healthcare Mobile Computer', category: 'mobile-computers', brand: 'honeywell', oem: 'Honeywell' },
+  { id: 'oem-honeywell-cw45', title: 'Honeywell CW45 Wrist-Mounted Wearable Computer', category: 'mobile-computers', brand: 'honeywell', oem: 'Honeywell' },
+  { id: 'oem-brady-thor', title: 'Honeywell Thor VM1A / VM3A Vehicle-Mounted Computer', category: 'mobile-computers', brand: 'honeywell', oem: 'Honeywell' },
+  { id: 'oem-zebra-mc9400', title: 'Zebra MC9400 / MC9450 Ultra-Rugged Keypad Mobile Computer', category: 'mobile-computers', brand: 'zebra', oem: 'Zebra Technologies' },
   { id: 'oem-zebra-mc3300xr', title: 'Zebra MC3300xR / MC3330xR Integrated UHF RFID Mobile Computer', category: 'mobile-computers', brand: 'zebra', oem: 'Zebra Technologies' },
-  { id: 'oem-zebra-mc3400', title: 'Zebra MC3400 / MC3450 / MC3300x Keyed Handheld', category: 'mobile-computers', brand: 'zebra', oem: 'Zebra Technologies' },
   { id: 'oem-zebra-tc52xhc', title: 'Zebra TC52x-HC White Healthcare Mobile Computer', category: 'mobile-computers', brand: 'zebra', oem: 'Zebra Technologies' },
+  { id: 'oem-zebra-rs6100', title: 'Zebra RS6100 Hand-Mounted & Ring Wearable Scanner', category: 'mobile-computers', brand: 'zebra', oem: 'Zebra Technologies' },
   { id: 'oem-zebra-wt6400', title: 'Zebra WT6400 Wearable Computer', category: 'mobile-computers', brand: 'zebra', oem: 'Zebra Technologies' },
   { id: 'oem-newland-mt90', title: 'Newland MT90 Orca Android Handheld Mobile Computer', category: 'mobile-computers', brand: 'newland', oem: 'Newland' },
-  { id: 'oem-tvs-hs65', title: 'TVS Electronics HS65 Rugged Android Handheld Mobile Computer', category: 'mobile-computers', brand: 'other', oem: 'TVS Electronics' },
-  { id: 'oem-brady-ct70', title: 'Honeywell CT70 Rugged Enterprise Mobile Computer', category: 'mobile-computers', brand: 'honeywell', oem: 'Honeywell' },
-  { id: 'oem-honeywell-cw45', title: 'Honeywell CW45 Wearable Computer', category: 'mobile-computers', brand: 'honeywell', oem: 'Honeywell' },
-  { id: 'oem-brady-thor', title: 'Honeywell Thor VM1A / VM3A Vehicle-Mounted Computer', category: 'mobile-computers', brand: 'honeywell', oem: 'Honeywell' },
+  { id: 'oem-tvs-hs65', title: 'TVS Electronics HS65 Rugged Android Handheld Mobile Computer', category: 'mobile-computers', brand: 'tvs', oem: 'TVS Electronics' },
 
-  // Tablets — Unitech, Newland, Honeywell RT10A & ScanPal EDA10A
-  { id: 'oem-unitech-rt112', title: 'Unitech RT112 / TB85 / TB170 Rugged Enterprise Tablet', category: 'tablets', brand: 'other', oem: 'Unitech' },
-  { id: 'oem-newland-sd100', title: 'Newland SD100 Orion Plus Enterprise Rugged Tablet', category: 'tablets', brand: 'newland', oem: 'Newland' },
+  // Tablets — Unitech, Newland, Honeywell
+  { id: 'oem-unitech-rt112', title: 'Unitech RT112 10.1" Rugged Android Tablet', category: 'tablets', brand: 'unitech', oem: 'Unitech' },
+  { id: 'oem-unitech-tb85', title: 'Unitech TB85 8" Rugged Enterprise Tablet', category: 'tablets', brand: 'unitech', oem: 'Unitech' },
+  { id: 'oem-unitech-tb170', title: 'Unitech TB170 10.1" Rugged Windows Tablet', category: 'tablets', brand: 'unitech', oem: 'Unitech' },
+  { id: 'oem-newland-sd100', title: 'Newland SD100 Orion Plus Enterprise Tablet', category: 'tablets', brand: 'newland', oem: 'Newland' },
   { id: 'oem-honeywell-rt10a', title: 'Honeywell RT10A 10.1" Rugged Tablet (FlexRange Imager)', category: 'tablets', brand: 'honeywell', oem: 'Honeywell' },
   { id: 'oem-honeywell-eda10a', title: 'Honeywell ScanPal EDA10A 10" Lightweight 5G / Wi-Fi 6 Tablet', category: 'tablets', brand: 'honeywell', oem: 'Honeywell' },
 
-  // Printers — TSC OEM, TSC Printronix, Zebra, Honeywell, HID Fargo
-  { id: 'oem-tsc-te210', title: 'TSC TE210 / TTP-244 Pro Desktop Barcode Printer', category: 'printers', brand: 'printronix', oem: 'TSC Auto ID' },
-  { id: 'oem-tsc-t8000', title: 'TSC Printronix T8000 / T8000 ODV-2D 6-Inch Enterprise Printer', category: 'printers', brand: 'printronix', oem: 'TSC Printronix Auto ID' },
-  { id: 'oem-tsc-t6000e', title: 'TSC Printronix T6000e Series (T6204e / T6304e / T6206e / T6306e)', category: 'printers', brand: 'printronix', oem: 'TSC Printronix Auto ID' },
-  { id: 'oem-tsc-t4000', title: 'TSC Printronix T4000 (T4204 / T4204 RFID) Compact Industrial', category: 'printers', brand: 'printronix', oem: 'TSC Printronix Auto ID' },
-  { id: 'oem-tsc-t800', title: 'TSC Printronix T800 / T800 RFID 4" Desktop Printer', category: 'printers', brand: 'printronix', oem: 'TSC Printronix Auto ID' },
+  // Printers — TSC / Printronix, Zebra, Honeywell, Brady, HID Fargo
+  { id: 'oem-tsc-te210', title: 'TSC TE210 Desktop Barcode Label Printer', category: 'printers', brand: 'printronix', oem: 'TSC Auto ID' },
+  { id: 'oem-tsc-ttp244pro', title: 'TSC TTP-244 Pro Desktop Thermal Transfer Printer', category: 'printers', brand: 'printronix', oem: 'TSC Auto ID' },
+  { id: 'oem-tsc-t8000', title: 'TSC Printronix T8000 / T8000 ODV-2D Industrial Printer', category: 'printers', brand: 'printronix', oem: 'TSC Printronix Auto ID' },
+  { id: 'oem-tsc-t6000e', title: 'TSC Printronix T6000e Series Industrial & RFID Printer', category: 'printers', brand: 'printronix', oem: 'TSC Printronix Auto ID' },
   { id: 'oem-tsc-pex', title: 'TSC Printronix PEX Series OEM Print Engine', category: 'printers', brand: 'printronix', oem: 'TSC Printronix Auto ID' },
   { id: 'oem-zebra-zd230', title: 'Zebra ZD230 Desktop Thermal Transfer Barcode Printer', category: 'printers', brand: 'zebra', oem: 'Zebra Technologies' },
   { id: 'oem-zebra-zt411', title: 'Zebra ZT411 / ZT610 Industrial Barcode & RFID Printer', category: 'printers', brand: 'zebra', oem: 'Zebra Technologies' },
   { id: 'oem-zebra-zc300', title: 'Zebra ZC300 Enterprise ID Card Printer', category: 'printers', brand: 'zebra', oem: 'Zebra Technologies' },
   { id: 'oem-zebra-ze511', title: 'Zebra ZE511 OEM Print Engine', category: 'printers', brand: 'zebra', oem: 'Zebra Technologies' },
   { id: 'oem-honeywell-pc42et', title: 'Honeywell PC42E-T Desktop Thermal Label Printer', category: 'printers', brand: 'honeywell', oem: 'Honeywell' },
-  { id: 'oem-brady-pm45', title: 'Brady IPS PM45 / PM65 Industrial Thermal Printer', category: 'printers', brand: 'honeywell', oem: 'Brady IPS (Honeywell)' },
-  { id: 'oem-brady-pc45', title: 'Brady IPS PC45 Compact Desktop Printer', category: 'printers', brand: 'honeywell', oem: 'Brady IPS (Honeywell)' },
-  { id: 'oem-brady-px', title: 'Brady IPS PX Series Enterprise Printer', category: 'printers', brand: 'honeywell', oem: 'Brady IPS (Honeywell)' },
-  { id: 'oem-brady-i4311', title: 'Brady IPS i4311 Portable 4" Thermal Transfer Printer', category: 'printers', brand: 'honeywell', oem: 'Brady IPS (Honeywell)' },
-  { id: 'oem-hid-fargo-dtc', title: 'HID Fargo DTC / INK1000 / HDP6600 ID Card Printer', category: 'printers', brand: 'other', oem: 'HID Global (Fargo)' },
+  { id: 'oem-brady-pm45', title: 'Honeywell PM45 / PM65 Industrial Thermal Printer', category: 'printers', brand: 'honeywell', oem: 'Honeywell' },
+  { id: 'oem-brady-i4311', title: 'Brady i4311 / BBP Industrial Label Printer', category: 'printers', brand: 'brady', oem: 'Brady Corporation' },
+  { id: 'oem-hid-fargo-dtc', title: 'HID Fargo HDP6600 / DTC / INK1000 ID Card Printer', category: 'printers', brand: 'hid', oem: 'HID Global (Fargo)' },
 
-  // Printing Supplies — Brady, Zebra, Raiser Industrial
-  { id: 'oem-brady-labels', title: 'Brady Industrial Labels, Wire/Cable ID & Safety Signage', category: 'printing-supplies', brand: 'brady', oem: 'Brady Corporation' },
+  // Printing Supplies — ATPL Supplies, Brady, TSC / Printronix, Zebra, Honeywell
+  { id: 'oem-atpl-color-labels', title: 'ATPL Pre-Printed Multi-Color & Transparent BOPP Barcode Labels', category: 'printing-supplies', brand: 'atpl', oem: 'ATPL Supplies' },
+  { id: 'oem-atpl-tags', title: 'ATPL Custom Industrial Hang Tags, Pallet Tags & Asset Tags', category: 'printing-supplies', brand: 'atpl', oem: 'ATPL Supplies' },
+  { id: 'oem-brady-labels', title: 'Brady Industrial Wire/Cable ID & High-Temp Labels', category: 'printing-supplies', brand: 'brady', oem: 'Brady Corporation' },
   { id: 'oem-brady-ribbons', title: 'Brady Thermal Transfer Ribbons (Wax / Wax-Resin / Resin)', category: 'printing-supplies', brand: 'brady', oem: 'Brady Corporation' },
-  { id: 'oem-zebra-supplies', title: 'Zebra Genuine Labels, Wristbands & OEM Printheads', category: 'printing-supplies', brand: 'zebra', oem: 'Zebra Technologies' },
-  { id: 'oem-raiser-supplies', title: 'Raiser Industrial Specialty Labels & Thermal Ribbons', category: 'printing-supplies', brand: 'other', oem: 'Raiser Industrial' },
+  { id: 'oem-tsc-parts', title: 'TSC Genuine Printheads, 24V Power Adapters, Ribbons & Stepper Motors', category: 'printing-supplies', brand: 'printronix', oem: 'TSC Auto ID' },
+  { id: 'oem-zebra-supplies', title: 'Zebra Genuine OEM Printheads, Ribbons & Spare Parts', category: 'printing-supplies', brand: 'zebra', oem: 'Zebra Technologies' },
 
-  // RFID Solutions — CSL, Zebra, TSC Printronix
-  { id: 'oem-csl-cs108', title: 'CSL CS108 Bluetooth UHF RFID Handheld Sled Reader', category: 'rfid-solutions', brand: 'other', oem: 'Convergence Systems Limited (CSL)' },
-  { id: 'oem-csl-fixed', title: 'CSL CS-Series Fixed UHF RFID Readers & Antennas', category: 'rfid-solutions', brand: 'other', oem: 'Convergence Systems Limited (CSL)' },
+  // RFID Solutions — CSL, Zebra, TSC / Printronix, ATPL Supplies
+  { id: 'oem-csl-cs108', title: 'CSL CS108 Bluetooth UHF RFID Handheld Sled Reader', category: 'rfid-solutions', brand: 'csl', oem: 'CSL (Convergence Systems)' },
+  { id: 'oem-csl-fixed', title: 'CSL CS468 / CS-Series Fixed UHF RFID Readers & Antennas', category: 'rfid-solutions', brand: 'csl', oem: 'CSL (Convergence Systems)' },
   { id: 'oem-zebra-rfd40', title: 'Zebra RFD40 / RFD90 Ultra-Rugged UHF RFID Sled', category: 'rfid-solutions', brand: 'zebra', oem: 'Zebra Technologies' },
   { id: 'oem-zebra-fx9600', title: 'Zebra FX9600 / FXR90 Fixed UHF RFID Reader', category: 'rfid-solutions', brand: 'zebra', oem: 'Zebra Technologies' },
   { id: 'oem-tsc-t6000e-rfid', title: 'TSC Printronix T6204e / T6304e RFID Smart Label Printer', category: 'rfid-solutions', brand: 'printronix', oem: 'TSC Printronix Auto ID' },
+  { id: 'oem-atpl-rfid-labels', title: 'ATPL Plain White & Color-Coded UHF RFID Smart Labels', category: 'rfid-solutions', brand: 'atpl', oem: 'ATPL Supplies' },
 
-  // Fixed Industrial Scanners — Datalogic, Brady IPS, Zebra
+  // Fixed Industrial Scanners — Datalogic, Zebra, Honeywell
   { id: 'oem-datalogic-matrix', title: 'Datalogic Matrix 120 / 210N / 220 / 300N Fixed 2D Scanner', category: 'fixed-industrial-scanners', brand: 'datalogic', oem: 'Datalogic' },
-  { id: 'oem-datalogic-ds5100', title: 'Datalogic DS5100 Industrial Laser Scanner (Subzero Cold-Storage Ready)', category: 'fixed-industrial-scanners', brand: 'datalogic', oem: 'Datalogic' },
+  { id: 'oem-datalogic-ds5100', title: 'Datalogic DS5100 Industrial Laser Scanner (Subzero Ready)', category: 'fixed-industrial-scanners', brand: 'datalogic', oem: 'Datalogic' },
   { id: 'oem-datalogic-dm5000', title: 'Datalogic DM5000-60P High-Speed Logistics Fixed Scanner', category: 'fixed-industrial-scanners', brand: 'datalogic', oem: 'Datalogic' },
   { id: 'oem-zebra-fs40', title: 'Zebra FS40 / FS20 Fixed Industrial Scanner (Aurora)', category: 'fixed-industrial-scanners', brand: 'zebra', oem: 'Zebra Technologies' },
+  { id: 'oem-honeywell-hf810', title: 'Honeywell HF810 Fixed Industrial Barcode Scanner', category: 'fixed-industrial-scanners', brand: 'honeywell', oem: 'Honeywell' },
 
-  // Machine Vision Systems — Zebra, Datalogic, Axis
-  { id: 'oem-zebra-aurora-cv60', title: 'Zebra Aurora / CV60 Industrial Machine Vision Camera', category: 'machine-vision-systems', brand: 'zebra', oem: 'Zebra Technologies' },
-  { id: 'oem-datalogic-vision', title: 'Datalogic Smart Vision Camera & Inspection System', category: 'machine-vision-systems', brand: 'datalogic', oem: 'Datalogic' },
-  { id: 'oem-axis-cameras', title: 'Axis Communications P / Q Series & ATEX Explosion-Protected Cameras', category: 'machine-vision-systems', brand: 'other', oem: 'Axis Communications' },
+  // Machine Vision Systems — Datalogic, Zebra, Axis Communications
+  { id: 'oem-datalogic-vision', title: 'Datalogic P2x / A-Series Smart Vision Camera & Inspection System', category: 'machine-vision-systems', brand: 'datalogic', oem: 'Datalogic' },
+  { id: 'oem-zebra-aurora-cv60', title: 'Zebra Aurora / CV60 / VS40 Industrial Machine Vision Camera', category: 'machine-vision-systems', brand: 'zebra', oem: 'Zebra Technologies' },
+  { id: 'oem-axis-cameras', title: 'Axis Communications P / Q Series & ATEX Industrial Cameras', category: 'machine-vision-systems', brand: 'axis', oem: 'Axis Communications' },
 
-  // Interactive Kiosks & POS — Advantech, Zebra
-  { id: 'oem-advantech-utk', title: 'Advantech UTK-7000 / UTK-3000 Self-Service Interactive Kiosk', category: 'interactive-kiosks', brand: 'other', oem: 'Advantech' },
-  { id: 'oem-zebra-kc50', title: 'Zebra KC50 / CC6000 Interactive Kiosk System', category: 'interactive-kiosks', brand: 'zebra', oem: 'Zebra Technologies' },
-  { id: 'oem-advantech-usc', title: 'Advantech USC-200 / USC-250 / TPC Industrial POS System', category: 'point-of-sale', brand: 'other', oem: 'Advantech' },
+  // Interactive Kiosks — Datalogic, Zebra, Newland, TVS Electronics, Unitech, Advantech
+  { id: 'oem-datalogic-magellan9600i', title: 'Datalogic Magellan 9600i Self-Checkout Kiosk Scanner', category: 'interactive-kiosks', brand: 'datalogic', oem: 'Datalogic' },
+  { id: 'oem-datalogic-magellan3600vsi', title: 'Datalogic Magellan 3600VSi Self-Service Kiosk Imager', category: 'interactive-kiosks', brand: 'datalogic', oem: 'Datalogic' },
+  { id: 'oem-datalogic-joyatouch', title: 'Datalogic Joya Touch 22 Customer Service Kiosk Terminal', category: 'interactive-kiosks', brand: 'datalogic', oem: 'Datalogic' },
+  { id: 'oem-zebra-kc50', title: 'Zebra KC50 / CC6000 Interactive Touchscreen Kiosk', category: 'interactive-kiosks', brand: 'zebra', oem: 'Zebra Technologies' },
+  { id: 'oem-newland-nquire1000', title: 'Newland NQuire 1000 Manta 10.1" Information Micro-Kiosk', category: 'interactive-kiosks', brand: 'newland', oem: 'Newland' },
+  { id: 'oem-newland-nquire750', title: 'Newland NQuire 750 Stingray II Customer Service Kiosk', category: 'interactive-kiosks', brand: 'newland', oem: 'Newland' },
+  { id: 'oem-tvs-kiosk', title: 'TVS Electronics TK-Series Self-Service & Digital Signage Kiosk', category: 'interactive-kiosks', brand: 'tvs', oem: 'TVS Electronics' },
+  { id: 'oem-unitech-kiosk', title: 'Unitech RT112 / TB170 Interactive Information Kiosk Terminal', category: 'interactive-kiosks', brand: 'unitech', oem: 'Unitech' },
+  { id: 'oem-advantech-utk', title: 'Advantech UTK-7000 / UTK-615 Self-Service Interactive Kiosk', category: 'interactive-kiosks', brand: 'advantech', oem: 'Advantech' },
+
+  // Point of Sale (POS) — Datalogic, Zebra, TVS Electronics, Advantech
+  { id: 'oem-datalogic-pos', title: 'Datalogic Magellan In-Counter & On-Counter POS Scanners', category: 'point-of-sale', brand: 'datalogic', oem: 'Datalogic' },
   { id: 'oem-zebra-pos', title: 'Zebra CC6000 / KC50 Touchscreen POS & Customer Display', category: 'point-of-sale', brand: 'zebra', oem: 'Zebra Technologies' },
+  { id: 'oem-tvs-tp482c', title: 'TVS Electronics TP482C All-in-One Touch POS Terminal', category: 'point-of-sale', brand: 'tvs', oem: 'TVS Electronics' },
+  { id: 'oem-advantech-usc', title: 'Advantech USC-200 / USC-250 / TPC Industrial POS System', category: 'point-of-sale', brand: 'advantech', oem: 'Advantech' },
 
-  // Accessories — Zebra, Brady IPS
+  // Accessories — Datalogic, Zebra, Honeywell, TSC / Printronix, Brady, Unitech, Newland
+  { id: 'oem-datalogic-acc', title: 'Datalogic Scanner Stands, Charging Cradles & Industrial Cables', category: 'accessories', brand: 'datalogic', oem: 'Datalogic' },
   { id: 'oem-zebra-cradles', title: 'Zebra ShareCradle, PowerPrecision+ Batteries, Trigger Handles & Mounts', category: 'accessories', brand: 'zebra', oem: 'Zebra Technologies' },
-  { id: 'oem-brady-acc', title: 'Brady IPS Charging Docks, Vehicle Mounts & Spare Batteries', category: 'accessories', brand: 'honeywell', oem: 'Brady IPS (Honeywell)' }
+  { id: 'oem-brady-acc', title: 'Honeywell Charging Docks, Vehicle Mounts & Spare Batteries', category: 'accessories', brand: 'honeywell', oem: 'Honeywell' },
+  { id: 'oem-tsc-acc', title: 'TSC Thermal Printheads, 24V Power Adapters, Ribbons & Stepper Motors', category: 'accessories', brand: 'printronix', oem: 'TSC Auto ID' },
+  { id: 'oem-unitech-acc', title: 'Unitech Tablet Cradles, Hand Straps & Vehicle Docks', category: 'accessories', brand: 'unitech', oem: 'Unitech' },
+  { id: 'oem-newland-acc', title: 'Newland Scanner Stands, Charging Docks & Replacement Batteries', category: 'accessories', brand: 'newland', oem: 'Newland' }
 ];

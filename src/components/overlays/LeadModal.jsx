@@ -307,11 +307,16 @@ export const LeadModal = () => {
     return active.length > 0 ? active : withCounts;
   }, [hwCategoryId]);
 
-  // All models for the selected Brand + Category in the Enquiry modal
+  // All deduplicated models for the selected OEM Brand + Category in the Enquiry modal
   const hwModelsForBrand = useMemo(() => {
-    return ALL_ENQUIRY_HARDWARE_MODELS.filter(
-      (m) => m._category === hwCategoryId && m._brand === hwBrandId
-    );
+    const seen = new Set();
+    return ALL_ENQUIRY_HARDWARE_MODELS.filter((m) => {
+      if (m._category !== hwCategoryId || m._brand !== hwBrandId) return false;
+      const key = (m.title || '').trim().toLowerCase();
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
   }, [hwCategoryId, hwBrandId]);
 
   useEffect(() => {
@@ -884,7 +889,7 @@ export const LeadModal = () => {
 
                     <div>
                       <label htmlFor="enquiry-hw-brand" style={labelStyle}>
-                        Brand (Top Brands in Order)
+                        OEM Brand
                       </label>
                       <select
                         id="enquiry-hw-brand"
@@ -905,54 +910,52 @@ export const LeadModal = () => {
                         onBlur={onBlur}
                         style={{ ...fieldStyle, cursor: 'pointer', color: '#0f172a' }}
                       >
-                        {orderedHwBrands.map((b, idx) => (
+                        {orderedHwBrands.map((b) => (
                           <option key={b.id} value={b.id}>
-                            {`#${idx + 1} ${b.name}${b.count > 0 ? ` (${b.count} ${b.count === 1 ? 'Model' : 'Models'})` : ''}`}
+                            {`${b.name}${b.count > 0 ? ` (${b.count} ${b.count === 1 ? 'Model' : 'Models'})` : ''}`}
                           </option>
                         ))}
                       </select>
                     </div>
                   </div>
 
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '0.7rem' }}>
-                    <div>
-                      <label htmlFor="enquiry-hw-model" style={labelStyle}>
-                        Model
-                      </label>
-                      <select
-                        id="enquiry-hw-model"
-                        value={formData.product}
-                        onChange={(e) => setFormData((prev) => ({ ...prev, product: e.target.value }))}
-                        onFocus={onFocus}
-                        onBlur={onBlur}
-                        style={{ ...fieldStyle, cursor: 'pointer', color: '#0f172a' }}
-                      >
-                        {hwModelsForBrand.length > 0 ? (
-                          hwModelsForBrand.map((m) => (
-                            <option key={m.id} value={m.title}>{m.title}</option>
-                          ))
-                        ) : (
-                          <option value={`${orderedHwBrands.find((b) => b.id === hwBrandId)?.name || 'OEM'} — ${HARDWARE_CATEGORIES.find((c) => c.id === hwCategoryId)?.label || ''}`}>
-                            All {orderedHwBrands.find((b) => b.id === hwBrandId)?.name || ''} Models ({HARDWARE_CATEGORIES.find((c) => c.id === hwCategoryId)?.label})
-                          </option>
-                        )}
-                        <option value={OTHER_PRODUCT_OPTION}>{OTHER_PRODUCT_OPTION}</option>
-                      </select>
-                    </div>
+                  <div>
+                    <label htmlFor="enquiry-hw-model" style={labelStyle}>
+                      Product Model ({orderedHwBrands.find((b) => b.id === hwBrandId)?.name || 'OEM'})
+                    </label>
+                    <select
+                      id="enquiry-hw-model"
+                      value={formData.product}
+                      onChange={(e) => setFormData((prev) => ({ ...prev, product: e.target.value }))}
+                      onFocus={onFocus}
+                      onBlur={onBlur}
+                      style={{ ...fieldStyle, cursor: 'pointer', color: '#0f172a' }}
+                    >
+                      {hwModelsForBrand.length > 0 ? (
+                        hwModelsForBrand.map((m) => (
+                          <option key={m.id} value={m.title}>{m.title}</option>
+                        ))
+                      ) : (
+                        <option value={`${orderedHwBrands.find((b) => b.id === hwBrandId)?.name || 'OEM'} — ${HARDWARE_CATEGORIES.find((c) => c.id === hwCategoryId)?.label || ''}`}>
+                          All {orderedHwBrands.find((b) => b.id === hwBrandId)?.name || ''} Models ({HARDWARE_CATEGORIES.find((c) => c.id === hwCategoryId)?.label})
+                        </option>
+                      )}
+                      <option value={OTHER_PRODUCT_OPTION}>{OTHER_PRODUCT_OPTION}</option>
+                    </select>
+                  </div>
 
-                    <div>
-                      <label htmlFor="enquiry-location" style={labelStyle}>City / Location</label>
-                      <input
-                        id="enquiry-location"
-                        type="text"
-                        placeholder="e.g. Chennai, Tamil Nadu"
-                        value={formData.location}
-                        onChange={(e) => setFormData({ ...formData, location: e.target.value })}
-                        onFocus={onFocus}
-                        onBlur={onBlur}
-                        style={fieldStyle}
-                      />
-                    </div>
+                  <div>
+                    <label htmlFor="enquiry-location" style={labelStyle}>City / Location</label>
+                    <input
+                      id="enquiry-location"
+                      type="text"
+                      placeholder="e.g. Chennai, Tamil Nadu"
+                      value={formData.location}
+                      onChange={(e) => setFormData({ ...formData, location: e.target.value })}
+                      onFocus={onFocus}
+                      onBlur={onBlur}
+                      style={fieldStyle}
+                    />
                   </div>
                 </>
               )}
