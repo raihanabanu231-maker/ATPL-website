@@ -67,7 +67,7 @@ export const HARDWARE_CATEGORIES = [
   },
   {
     id: 'printing-supplies',
-    label: 'Printing Supplies',
+    label: 'Printing Supplies (Consumables)',
     categoryImage: '/assets/images/hardware/collages/printing-supplies.jpg?v=4',
     seoTitle: 'Industrial Barcode Labels, Ribbons & Printing Supplies | ATPL',
     seoDescription: 'Explore industrial barcode labels, thermal transfer ribbons, custom tags, printer printheads and accessories from Archery Technocrats.',
