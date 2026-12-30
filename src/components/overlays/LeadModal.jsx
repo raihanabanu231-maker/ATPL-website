@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { createPortal } from 'react-dom';
 import { useApp } from '../../context/AppContext';
 import { saveLeadToDatabase, submitWebsiteEnquiry } from '../../services/dbService';
-import { X, CheckCircle2, Send, Cpu, Layers, ChevronRight, ChevronDown, Check } from 'lucide-react';
+import { X, CheckCircle2, Send, Cpu, Layers, ChevronRight, ChevronDown, Check, Phone, Award } from 'lucide-react';
 import { DOWNLOADED_HARDWARE_PRODUCTS } from '../../data/downloadedHardwareProducts';
 import { OTHER_BRAND_HARDWARE_PRODUCTS } from '../../data/otherHardwareProducts';
 import {
@@ -649,6 +649,36 @@ export const LeadModal = () => {
                 ? 'Software Enquiry'
                 : 'Send an Enquiry'}
             </h2>
+
+            <div
+              style={{
+                display: 'flex',
+                flexWrap: 'wrap',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: '0.5rem 0.9rem',
+                padding: '0.55rem 0.85rem',
+                borderRadius: '10px',
+                background: 'linear-gradient(135deg, #f0f9ff 0%, #f8fafc 100%)',
+                border: '1px solid #bae6fd',
+                marginBottom: '0.85rem',
+                fontSize: '0.78rem'
+              }}
+            >
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', fontWeight: 800, color: '#063a58' }}>
+                <Award size={15} color="#0071ba" style={{ flexShrink: 0 }} />
+                <span>20+ Years Company in AIDC &amp; Solutions</span>
+              </div>
+              <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.45rem', color: '#334155', fontWeight: 600 }}>
+                <Phone size={13} color="#0071ba" style={{ flexShrink: 0 }} />
+                <span style={{ color: '#475569' }}>Sales:</span>
+                <a href="tel:+916380859963" style={{ color: '#0071ba', fontWeight: 800, textDecoration: 'none' }}>+91 63808 59963</a>
+                <span style={{ color: '#94a3b8' }}>|</span>
+                <a href="tel:+917550259244" style={{ color: '#0071ba', fontWeight: 800, textDecoration: 'none' }}>+91 75502 59244</a>
+                <span style={{ color: '#94a3b8' }}>|</span>
+                <a href="tel:+918220430990" style={{ color: '#0071ba', fontWeight: 800, textDecoration: 'none' }}>+91 82204 30990</a>
+              </div>
+            </div>
 
             {errorMessage && (
               <div
