@@ -120,6 +120,7 @@ export const HardwareView = () => {
 
       {/* Closing Call-to-Action */}
       <section style={{
+        marginTop: 'clamp(3rem, 5vw, 4.5rem)',
         backgroundColor: '#071326',
         backgroundImage: 'radial-gradient(circle at 20% 25%, rgba(14, 165, 233, 0.2) 0%, transparent 45%), linear-gradient(135deg, #061021 0%, #0b1d3a 55%, #0e264a 100%)',
         padding: '3.25rem 1.25rem',
