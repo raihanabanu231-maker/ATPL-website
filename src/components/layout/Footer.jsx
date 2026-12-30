@@ -38,8 +38,7 @@ const SocialIcons = {
 
 export const Footer = () => {
   const { setCurrentView } = useApp();
-  const phoneDesk = useSetting('settings.phone', '+91 75502 59244');
-  const phoneToll = useSetting('settings.tollfree', '1800-120-774777');
+  const phoneDesk = useSetting('settings.phone', '+91 63836 50594');
   const emailMain = useSetting('settings.email', 'info@atplgroup.com');
   const [newsletterEmail, setNewsletterEmail] = useState('');
 
@@ -233,7 +232,7 @@ export const Footer = () => {
                 { name: 'LinkedIn', icon: SocialIcons.LinkedIn, href: 'https://www.linkedin.com/company/66312167/' },
                 { name: 'YouTube', icon: SocialIcons.YouTube, href: 'https://www.youtube.com/@archerytechnocrats3794' },
                 { name: 'Facebook', icon: SocialIcons.Facebook, href: 'https://www.facebook.com/ATPL-GROUP-103740024727332' },
-                { name: 'WhatsApp', icon: SocialIcons.WhatsApp, href: 'https://wa.me/916380859963?text=Hello%20ATPL%20Team%2C%20I%20would%20like%20to%20connect%20with%20your%20engineering%20team.' }
+                { name: 'WhatsApp', icon: SocialIcons.WhatsApp, href: 'https://wa.me/916383650594?text=Hello%20ATPL%20Team%2C%20I%20would%20like%20to%20connect%20with%20your%20engineering%20team.' }
               ].map((soc) => {
                 const Icon = soc.icon;
                 return (
@@ -325,9 +324,13 @@ export const Footer = () => {
           <div>
             <div className="atpl-corp-label">Support &amp; Portals</div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.72rem' }}>
-              <a href={`tel:${phoneDesk.replace(/[^\d+]/g, '')}`} className="atpl-corp-link">
+              <a href="tel:+916383650594" className="atpl-corp-link">
                 <Phone size={14} color="#38bdf8" style={{ flexShrink: 0 }} />
-                <span>{phoneDesk} (Chennai)</span>
+                <span>+91 63836 50594 (Chennai / Sales)</span>
+              </a>
+              <a href="tel:+917904748478" className="atpl-corp-link">
+                <Phone size={14} color="#38bdf8" style={{ flexShrink: 0 }} />
+                <span>+91 79047 48478 (Software)</span>
               </a>
               <a href="tel:+918220430990" className="atpl-corp-link">
                 <Phone size={14} color="#38bdf8" style={{ flexShrink: 0 }} />
@@ -336,10 +339,6 @@ export const Footer = () => {
               <a href="tel:+916380859963" className="atpl-corp-link">
                 <Phone size={14} color="#38bdf8" style={{ flexShrink: 0 }} />
                 <span>+91 63808 59963 (Madurai)</span>
-              </a>
-              <a href={`tel:${phoneToll.replace(/[^\d+]/g, '')}`} className="atpl-corp-link">
-                <Phone size={14} color="#38bdf8" style={{ flexShrink: 0 }} />
-                <span>{phoneToll} (Toll Free)</span>
               </a>
               <a href={`mailto:${emailMain}`} className="atpl-corp-link">
                 <Mail size={14} color="#38bdf8" style={{ flexShrink: 0 }} />

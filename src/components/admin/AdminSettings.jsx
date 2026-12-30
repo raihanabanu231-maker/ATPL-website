@@ -5,8 +5,8 @@ import { useContent } from '../editor/ContentContext';
 import { PageHeader, Card, Button, Field, inputStyle, T } from './ui/AdminUI';
 
 const FIELDS = [
-  { key: 'settings.phone', label: 'Chennai phone', fallback: '+91 75502 59244', test: (v) => /^[0-9+()\-\s/]{5,40}$/.test(v), err: 'Use digits, spaces, + or - only.' },
-  { key: 'settings.tollfree', label: 'Toll-free number', fallback: '1800-120-774777', test: (v) => /^[0-9+()\-\s/]{5,40}$/.test(v), err: 'Use digits, spaces, + or - only.' },
+  { key: 'settings.phone', label: 'Chennai / Sales phone', fallback: '+91 63836 50594', test: (v) => /^[0-9+()\-\s/]{5,40}$/.test(v), err: 'Use digits, spaces, + or - only.' },
+  { key: 'settings.softwarePhone', label: 'Software phone', fallback: '+91 79047 48478', test: (v) => /^[0-9+()\-\s/]{5,40}$/.test(v), err: 'Use digits, spaces, + or - only.' },
   { key: 'settings.email', label: 'Main contact email', fallback: 'info@atplgroup.com', test: (v) => /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(v), err: 'Enter a valid email address.' }
 ];
 

@@ -683,11 +683,10 @@ export const LeadModal = () => {
               <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.45rem', color: '#334155', fontWeight: 600 }}>
                 <Phone size={13} color="#0071ba" style={{ flexShrink: 0 }} />
                 <span style={{ color: '#475569' }}>Sales:</span>
-                <a href="tel:+916380859963" style={{ color: '#0071ba', fontWeight: 800, textDecoration: 'none' }}>+91 63808 59963</a>
+                <a href="tel:+916383650594" style={{ color: '#0071ba', fontWeight: 800, textDecoration: 'none' }}>+91 63836 50594</a>
                 <span style={{ color: '#94a3b8' }}>|</span>
-                <a href="tel:+917550259244" style={{ color: '#0071ba', fontWeight: 800, textDecoration: 'none' }}>+91 75502 59244</a>
-                <span style={{ color: '#94a3b8' }}>|</span>
-                <a href="tel:+918220430990" style={{ color: '#0071ba', fontWeight: 800, textDecoration: 'none' }}>+91 82204 30990</a>
+                <span style={{ color: '#475569' }}>Software:</span>
+                <a href="tel:+917904748478" style={{ color: '#0071ba', fontWeight: 800, textDecoration: 'none' }}>+91 79047 48478</a>
               </div>
             </div>
 

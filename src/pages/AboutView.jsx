@@ -74,7 +74,7 @@ const ATPL_OFFICES = [
     title: 'Registered Office – Kovilambakkam, Chennai',
     badge: 'Headquarters & Corporate Desk',
     address: 'Flat AF-3, A-Block, Sripathy Towers, Plot No 1-4, Syndicate Bank Colony, Pallavaram-Thoraipakkam Radial Rd, Kovilambakkam, Chennai, Tamil Nadu 600117, India',
-    phone: '+91 75502 59244',
+    phone: '+91 63836 50594',
     mapUrl: 'https://maps.google.com/?q=Sripathy+Towers+Kovilambakkam+Chennai+600117',
     icon: MapPin
   },

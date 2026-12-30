@@ -46,8 +46,7 @@ const ATPL_PALETTE = {
 
 export const ContactView = () => {
   const { addLead, addToast, siteSettings } = useApp();
-  const phoneDesk = useSetting('settings.phone', '+91 75502 59244');
-  const phoneToll = useSetting('settings.tollfree', '1800 120 774777');
+  const phoneDesk = useSetting('settings.phone', '+91 63836 50594');
   const emailMain = useSetting('settings.email', 'info@atplgroup.com');
   const rootRef = useRef(null);
   const cursorRingRef = useRef(null);
@@ -403,18 +402,18 @@ export const ContactView = () => {
     {
       title: 'Sales & Enquiry Desk',
       subtitle: 'Hardware, RFID & Plant Quotes',
-      phone: '+91 63808 59963',
+      phone: '+91 63836 50594',
       accent: ATPL_PALETTE.teal,
       icon: Briefcase,
-      href: 'https://wa.me/916380859963?text=Hello%20ATPL%20Sales%20Team%2C%20I%20would%20like%20to%20inquire%20about%20Industry%204.0%20hardware%2Fsoftware%20solutions.'
+      href: 'https://wa.me/916383650594?text=Hello%20ATPL%20Sales%20Team%2C%20I%20would%20like%20to%20inquire%20about%20Industry%204.0%20hardware%2Fsoftware%20solutions.'
     },
     {
       title: 'Software Support',
       subtitle: 'WMS, Trace & Vision AI Desk',
-      phone: '+91 755 025 9244',
+      phone: '+91 79047 48478',
       accent: ATPL_PALETTE.blue,
       icon: Laptop,
-      href: 'https://wa.me/917550259244?text=Hello%20ATPL%20Software%20Support%20Desk%2C%20I%20need%20technical%20assistance%20with%20Perfect%20Warehouse%20%2F%20Perfect%20Trace%20%2F%20Computer%20Vision%20System.'
+      href: 'https://wa.me/917904748478?text=Hello%20ATPL%20Software%20Support%20Desk%2C%20I%20need%20technical%20assistance%20with%20Perfect%20Warehouse%20%2F%20Perfect%20Trace%20%2F%20Computer%20Vision%20System.'
     },
     {
       title: 'Service & AMC Desk',
@@ -1002,11 +1001,11 @@ export const ContactView = () => {
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
                   <div style={{ padding: '1.1rem 1.2rem', borderRadius: '14px', background: '#f8fafc', border: '1px solid #e2e8f0' }}>
                     <strong style={{ color: ATPL_PALETTE.navy, display: 'flex', alignItems: 'center', gap: '0.45rem', fontSize: '0.92rem', marginBottom: '0.6rem' }}>
-                      <Phone size={15} color={ATPL_PALETTE.blue} /> Phone &amp; Toll-Free
+                      <Phone size={15} color={ATPL_PALETTE.blue} /> Phone Contacts
                     </strong>
                     <div style={{ fontSize: '0.86rem', color: '#475569', lineHeight: 1.85 }}>
-                      <div><strong>Toll Free:</strong> <a href={`tel:${phoneToll.replace(/[^\d+]/g, '')}`} style={{ color: ATPL_PALETTE.blue, fontWeight: 700 }}>{phoneToll}</a></div>
-                      <div><strong>Chennai:</strong> <a href={`tel:${phoneDesk.replace(/[^\d+]/g, '')}`} style={{ color: ATPL_PALETTE.blue, fontWeight: 700 }}>{phoneDesk}</a></div>
+                      <div><strong>Chennai / Sales:</strong> <a href="tel:+916383650594" style={{ color: ATPL_PALETTE.blue, fontWeight: 700 }}>+91 63836 50594</a></div>
+                      <div><strong>Software:</strong> <a href="tel:+917904748478" style={{ color: ATPL_PALETTE.blue, fontWeight: 700 }}>+91 79047 48478</a></div>
                       <div><strong>Hosur:</strong> <a href="tel:+918220430990" style={{ color: ATPL_PALETTE.teal, fontWeight: 700 }}>+91 82204 30990</a></div>
                       <div><strong>Madurai:</strong> <a href="tel:+916380859963" style={{ color: ATPL_PALETTE.teal, fontWeight: 700 }}>+91 63808 59963</a></div>
                     </div>
