@@ -300,16 +300,14 @@ export const LeadModal = () => {
   const [isSuccess, setIsSuccess] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
 
-  // Ordered top brands for the currently selected Hardware Category in the Enquiry modal
+  // Show ALL ATPL OEM brands in priority order for the selected Hardware Category
   const orderedHwBrands = useMemo(() => {
     const ordered = getOrderedBrandsForCategory(hwCategoryId);
     const catModels = ALL_ENQUIRY_HARDWARE_MODELS.filter((m) => m._category === hwCategoryId);
-    const withCounts = ordered.map((b) => ({
+    return ordered.map((b) => ({
       ...b,
       count: catModels.filter((m) => m._brand === b.id).length
     }));
-    const active = withCounts.filter((b) => b.count > 0);
-    return active.length > 0 ? active : withCounts;
   }, [hwCategoryId]);
 
   // All deduplicated models for the selected OEM Brand + Category in the Enquiry modal

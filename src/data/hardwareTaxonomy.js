@@ -196,7 +196,10 @@ export const HARDWARE_BRANDS = [
   { id: 'advantech', name: 'Advantech', tagline: 'Interactive Self-Service Kiosks & Industrial POS Systems', accent: '#1e40af' },
   { id: 'hid', name: 'HID Fargo', tagline: 'Enterprise ID Badge & Smart Access Card Printers', accent: '#0f766e' },
   { id: 'axis', name: 'Axis Communications', tagline: 'Industrial IP Vision & Explosion-Protected Cameras', accent: '#ca8a04' },
-  { id: 'raiser', name: 'Raiser Industrial', tagline: 'Industrial Barcode Labels, Color & Transparent Stickers, Tags & Ribbons', accent: '#0071ba' }
+  { id: 'raiser', name: 'Raiser Industrial', tagline: 'Industrial Barcode Labels, Color & Transparent Stickers, Tags & Ribbons', accent: '#0071ba' },
+  { id: 'forbes-macsa', name: 'Forbes Macsa', tagline: 'Industrial Fiber & CO2 Laser Marking Systems', accent: '#475569' },
+  { id: 'telesis', name: 'Telesis', tagline: 'Industrial Dot-Peen & UV Laser Direct Part Marking (DPM)', accent: '#334155' },
+  { id: 'bradma', name: 'Bradma', tagline: 'Industrial Pin & Traceability Marking Systems', accent: '#475569' }
 ];
 
 // Top-brand priority order per hardware category (each real OEM listed individually — no ATPL placeholder)
@@ -334,13 +337,15 @@ export const TOP_OEM_ENQUIRY_MODELS = [
   { id: 'oem-newland-mt90', title: 'Newland MT90 Orca Android Handheld Mobile Computer', category: 'mobile-computers', brand: 'newland', oem: 'Newland' },
   { id: 'oem-tvs-hs65', title: 'TVS Electronics HS65 Rugged Android Handheld Mobile Computer', category: 'mobile-computers', brand: 'tvs', oem: 'TVS Electronics' },
 
-  // Tablets — Unitech, Newland, Honeywell
+  // Tablets — Unitech, Newland, Honeywell, Zebra
   { id: 'oem-unitech-rt112', title: 'Unitech RT112 10.1" Rugged Android Tablet', category: 'tablets', brand: 'unitech', oem: 'Unitech' },
   { id: 'oem-unitech-tb85', title: 'Unitech TB85 8" Rugged Enterprise Tablet', category: 'tablets', brand: 'unitech', oem: 'Unitech' },
   { id: 'oem-unitech-tb170', title: 'Unitech TB170 10.1" Rugged Windows Tablet', category: 'tablets', brand: 'unitech', oem: 'Unitech' },
   { id: 'oem-newland-sd100', title: 'Newland SD100 Orion Plus Enterprise Tablet', category: 'tablets', brand: 'newland', oem: 'Newland' },
   { id: 'oem-honeywell-rt10a', title: 'Honeywell RT10A 10.1" Rugged Tablet (FlexRange Imager)', category: 'tablets', brand: 'honeywell', oem: 'Honeywell' },
   { id: 'oem-honeywell-eda10a', title: 'Honeywell ScanPal EDA10A 10" Lightweight 5G / Wi-Fi 6 Tablet', category: 'tablets', brand: 'honeywell', oem: 'Honeywell' },
+  { id: 'oem-zebra-et45', title: 'Zebra ET40 / ET45 Enterprise Rugged Tablet', category: 'tablets', brand: 'zebra', oem: 'Zebra Technologies' },
+  { id: 'oem-zebra-et60', title: 'Zebra ET60 / ET65 Industrial Rugged Tablet', category: 'tablets', brand: 'zebra', oem: 'Zebra Technologies' },
 
   // Printers — TSC / Printronix, Zebra, Honeywell, Brady, HID Fargo
   { id: 'oem-tsc-te210', title: 'TSC TE210 Desktop Barcode Label Printer', category: 'printers', brand: 'printronix', oem: 'TSC Auto ID' },
