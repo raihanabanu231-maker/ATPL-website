@@ -218,14 +218,14 @@ export const HardwareExplorer = () => {
       <style>{`
         .hw-exp-layout {
           display: grid;
-          grid-template-columns: minmax(0, 1fr) 248px;
-          gap: 1.5rem;
+          grid-template-columns: minmax(0, 1fr) 265px;
+          gap: 1.6rem;
           align-items: start;
         }
         .hw-subtypes-grid {
           display: grid;
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-          gap: 1.5rem;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 1.3rem;
         }
         .hw-brands-grid {
           display: grid;
@@ -239,32 +239,31 @@ export const HardwareExplorer = () => {
         }
         .hw-subtype-card {
           background: linear-gradient(165deg, #063a58 0%, #042840 100%);
-          border-radius: 20px;
-          padding: 14px 14px 24px 14px;
+          border-radius: 16px;
+          padding: 12px 12px 20px 12px;
           display: flex;
           flex-direction: column;
           cursor: pointer;
-          transition: background 0.28s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
-          border: 1px solid rgba(255, 255, 255, 0.1);
-          box-shadow: 0 12px 32px rgba(6, 58, 88, 0.16);
+          transition: background 0.25s ease, transform 0.22s ease, box-shadow 0.25s ease;
+          border: 1px solid rgba(255, 255, 255, 0.08);
+          box-shadow: 0 8px 24px rgba(6, 58, 88, 0.14);
         }
         .hw-subtype-card:hover {
           background: linear-gradient(165deg, #0071ba 0%, #063a58 100%);
-          transform: translateY(-6px);
-          box-shadow: 0 22px 44px rgba(0, 113, 186, 0.28);
+          transform: translateY(-4px);
+          box-shadow: 0 16px 34px rgba(0, 113, 186, 0.26);
         }
         .hw-card-media {
           width: 100%;
-          height: 330px;
-          border-radius: 14px;
+          height: 250px;
+          border-radius: 12px;
           background: #ffffff;
           overflow: hidden;
           display: flex;
           align-items: center;
           justify-content: center;
-          margin-bottom: 1.2rem;
+          margin-bottom: 1.05rem;
           position: relative;
-          box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.06);
         }
         .hw-card-img {
           width: 100%;
@@ -272,10 +271,10 @@ export const HardwareExplorer = () => {
           object-fit: contain;
           padding: 6px;
           box-sizing: border-box;
-          transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+          transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
         }
         .hw-subtype-card:hover .hw-card-img {
-          transform: scale(1.05);
+          transform: scale(1.04);
         }
         .hw-subtype-arrow {
           width: 42px;
@@ -606,12 +605,12 @@ export const HardwareExplorer = () => {
                         )}
                       </div>
 
-                      <div style={{ padding: '0 10px', display: 'flex', flexDirection: 'column', flex: 1 }}>
+                      <div style={{ padding: '0 8px', display: 'flex', flexDirection: 'column', flex: 1 }}>
                         <h3 style={{
-                          fontSize: '1.28rem',
+                          fontSize: '1.16rem',
                           fontWeight: 800,
                           color: '#ffffff',
-                          margin: '0 0 0.45rem 0',
+                          margin: '0 0 0.4rem 0',
                           lineHeight: 1.25
                         }}>
                           {cat.label}
@@ -688,21 +687,21 @@ export const HardwareExplorer = () => {
                       </div>
 
                       {/* Bottom Title & Tagline */}
-                      <div style={{ padding: '0 10px', display: 'flex', flexDirection: 'column', flex: 1 }}>
+                      <div style={{ padding: '0 8px', display: 'flex', flexDirection: 'column', flex: 1 }}>
                         <h3 style={{
-                          fontSize: '1.28rem',
+                          fontSize: '1.16rem',
                           fontWeight: 800,
                           color: '#ffffff',
-                          margin: '0 0 0.45rem 0',
+                          margin: '0 0 0.4rem 0',
                           lineHeight: 1.25
                         }}>
                           {subType.label}
                         </h3>
                         <p style={{
-                          fontSize: '0.86rem',
-                          color: 'rgba(255, 255, 255, 0.88)',
+                          fontSize: '0.80rem',
+                          color: 'rgba(255, 255, 255, 0.85)',
                           margin: 0,
-                          lineHeight: 1.55
+                          lineHeight: 1.5
                         }}>
                           {subType.tagline}
                         </p>
