@@ -1004,8 +1004,7 @@ export const ContactView = () => {
                       <Phone size={15} color={ATPL_PALETTE.blue} /> Phone Contacts
                     </strong>
                     <div style={{ fontSize: '0.86rem', color: '#475569', lineHeight: 1.85 }}>
-                      <div><strong>Chennai / Sales:</strong> <a href="tel:+916383650594" style={{ color: ATPL_PALETTE.blue, fontWeight: 700 }}>+91 63836 50594</a></div>
-                      <div><strong>Software:</strong> <a href="tel:+917904748478" style={{ color: ATPL_PALETTE.blue, fontWeight: 700 }}>+91 79047 48478</a></div>
+                      <div><strong>Chennai:</strong> <a href="tel:+916383650594" style={{ color: ATPL_PALETTE.blue, fontWeight: 700 }}>+91 63836 50594</a></div>
                       <div><strong>Hosur:</strong> <a href="tel:+918220430990" style={{ color: ATPL_PALETTE.teal, fontWeight: 700 }}>+91 82204 30990</a></div>
                       <div><strong>Madurai:</strong> <a href="tel:+916380859963" style={{ color: ATPL_PALETTE.teal, fontWeight: 700 }}>+91 63808 59963</a></div>
                     </div>
