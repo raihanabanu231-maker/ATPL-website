@@ -326,11 +326,7 @@ export const Footer = () => {
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.72rem' }}>
               <a href="tel:+916383650594" className="atpl-corp-link">
                 <Phone size={14} color="#38bdf8" style={{ flexShrink: 0 }} />
-                <span>+91 63836 50594 (Chennai / Sales)</span>
-              </a>
-              <a href="tel:+917904748478" className="atpl-corp-link">
-                <Phone size={14} color="#38bdf8" style={{ flexShrink: 0 }} />
-                <span>+91 79047 48478 (Software)</span>
+                <span>+91 63836 50594 (Chennai)</span>
               </a>
               <a href="tel:+918220430990" className="atpl-corp-link">
                 <Phone size={14} color="#38bdf8" style={{ flexShrink: 0 }} />
