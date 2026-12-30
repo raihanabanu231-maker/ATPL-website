@@ -86,7 +86,7 @@ export const HARDWARE_CATEGORIES = [
       { id: 'fixed-rfid-readers', label: 'Fixed RFID Readers', tagline: '4-port and 8-port industrial UHF RFID readers for automated dock doors and conveyor portals.', previewImage: '/assets/images/hardware/first5-combined/rfid-fixed.jpg?v=2' },
       { id: 'rfid-antennas', label: 'RFID Antennas', tagline: 'High-gain circular and linear polarized UHF RFID antennas for wide-area dock and zone coverage.', previewImage: '/assets/images/hardware/first5-combined/rfid-antennas.jpg' },
       { id: 'rfid-tags', label: 'RFID Tags', tagline: 'Rugged on-metal, high-temperature, and returnable transport item (RTI) UHF RFID hard tags.', previewImage: '/assets/images/hardware/first5-combined/rfid-tags.jpg?v=6' },
-      { id: 'rfid-labels', label: 'RFID Labels', tagline: 'Printable smart UHF RFID inlays and adhesive labels for carton, pallet, and item-level tracking.', previewImage: '/assets/images/hardware/first5-combined/rfid-labels.jpg?v=4' },
+      { id: 'rfid-labels', label: 'RFID Labels', tagline: 'ATPL-supplied plain white and color-coded printable UHF RFID smart labels for carton, pallet, and item-level tracking.', previewImage: '/assets/images/hardware/first5-combined/rfid-labels.jpg?v=5' },
       { id: 'rfid-encoders', label: 'RFID Encoders', tagline: 'Desktop and inline UHF RFID encoding stations for serialized EPC Gen2 commissioning.', previewImage: '/assets/images/hardware/first5-combined/rfid-encoders.jpg' },
       { id: 'rfid-infrastructure', label: 'RFID Infrastructure', tagline: 'Turnkey dock-door RFID portals, light stacks, GPIO sensors, and overhead transition readers.', previewImage: '/assets/images/hardware/first5-combined/rfid-infrastructure.jpg' }
     ]
