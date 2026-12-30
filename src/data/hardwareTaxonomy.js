@@ -65,16 +65,16 @@ export const HARDWARE_CATEGORIES = [
   {
     id: 'printing-supplies',
     label: 'Printing Supplies',
-    categoryImage: '/assets/images/hardware/collages/printing-supplies.jpg?v=3',
+    categoryImage: '/assets/images/hardware/collages/printing-supplies.jpg?v=4',
     seoBody: 'Keep your print operations running with genuine thermal transfer ribbons, direct thermal and synthetic label stock, wristbands and OEM printheads sized to match your printer model and application environment.',
     description: 'Industrial barcode labels, thermal transfer ribbons, wristbands, tags, OEM printheads, and printer accessories.',
     subTypes: [
-      { id: 'labels', label: 'Labels', tagline: 'Paper, polyester, cryogenic, and tamper-evident barcode labels engineered for harsh environments.', previewImage: '/assets/images/hardware/first5-combined/sup-labels.jpg' },
-      { id: 'thermal-ribbons', label: 'Thermal Ribbons', tagline: 'Wax, wax-resin, and full-resin thermal transfer ribbons for smudge- and chemical-resistant prints.', previewImage: '/assets/images/hardware/first5-combined/sup-ribbons.jpg' },
-      { id: 'wristbands', label: 'Wristbands', tagline: 'Durable direct-thermal patient, visitor, and event wristbands for accurate on-person identification.', previewImage: '/assets/images/hardware/first5-combined/sup-wristbands.jpg' },
-      { id: 'tags', label: 'Tags', tagline: 'Heavy-duty hang tags, pallet tags, and industrial asset tags for manufacturing and logistics.', previewImage: '/assets/images/hardware/first5-combined/sup-tags.jpg' },
-      { id: 'printer-printheads', label: 'Printer Printheads', tagline: 'Genuine OEM replacement thermal printheads (203/300/600 DPI) for crisp, zero-void barcodes.', previewImage: '/assets/images/hardware/first5-combined/sup-printheads.jpg' },
-      { id: 'supplies-printer-accessories', label: 'Printer Accessories', tagline: 'External rewinders, peelers, cutters, platen rollers, and cleaning kits for peak printer uptime.', previewImage: '/assets/images/hardware/first5-combined/sup-accessories.jpg' }
+      { id: 'labels', label: 'Labels', tagline: 'Paper, polyester, cryogenic, and tamper-evident barcode labels engineered for harsh environments.', previewImage: '/assets/images/hardware/first5-combined/sup-labels.jpg?v=2' },
+      { id: 'thermal-ribbons', label: 'Thermal Ribbons', tagline: 'Wax, wax-resin, and full-resin thermal transfer ribbons for smudge- and chemical-resistant prints.', previewImage: '/assets/images/hardware/first5-combined/sup-ribbons.jpg?v=2' },
+      { id: 'wristbands', label: 'Wristbands', tagline: 'Durable direct-thermal patient, visitor, and event wristbands for accurate on-person identification.', previewImage: '/assets/images/hardware/first5-combined/sup-wristbands.jpg?v=2' },
+      { id: 'tags', label: 'Tags', tagline: 'Heavy-duty hang tags, pallet tags, and industrial asset tags for manufacturing and logistics.', previewImage: '/assets/images/hardware/first5-combined/sup-tags.jpg?v=2' },
+      { id: 'printer-printheads', label: 'Printer Printheads', tagline: 'Genuine OEM replacement thermal printheads (203/300/600 DPI) for crisp, zero-void barcodes.', previewImage: '/assets/images/hardware/first5-combined/sup-printheads.jpg?v=2' },
+      { id: 'supplies-printer-accessories', label: 'Printer Accessories', tagline: 'External rewinders, peelers, cutters, platen rollers, and cleaning kits for peak printer uptime.', previewImage: '/assets/images/hardware/first5-combined/sup-accessories.jpg?v=2' }
     ]
   },
   {
