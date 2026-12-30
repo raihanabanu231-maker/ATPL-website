@@ -49,11 +49,11 @@ export const HARDWARE_CATEGORIES = [
   {
     id: 'printers',
     label: 'Printers',
-    categoryImage: '/assets/images/hardware/collages/printers.jpg?v=4',
-    seoBody: 'Our printer range spans compact desktop label printers to enterprise-grade 24/7 industrial printers with inline barcode verification and RFID encoding — supporting compliance labeling, asset tagging and high-volume print runs.',
-    description: 'Desktop, industrial, mobile, RFID, card printers, and high-speed OEM print engines.',
+    categoryImage: '/assets/images/hardware/collages/printers.jpg?v=5',
+    seoBody: 'Our printer range spans compact desktop label printers (TSC TE210, TSC TTP-244 Pro, Zebra ZD230, Honeywell PC42E-T) to enterprise-grade 24/7 industrial printers with inline barcode verification and RFID encoding.',
+    description: 'Desktop (TSC, Zebra, Honeywell), industrial, mobile, RFID, card printers, and high-speed OEM print engines.',
     subTypes: [
-      { id: 'desktop-printers', label: 'Desktop Printers', tagline: 'Compact thermal transfer and direct thermal label printers for dispatch desks, retail, and labs.', previewImage: '/assets/images/hardware/first5-combined/pr-desktop.jpg' },
+      { id: 'desktop-printers', label: 'Desktop Printers', tagline: 'Compact thermal transfer and direct thermal desktop printers including TSC TE210, TSC TTP-244 Pro, Zebra ZD230, and Honeywell PC42E-T.', previewImage: '/assets/images/hardware/first5-combined/pr-desktop.jpg?v=2' },
       { id: 'industrial-printers', label: 'Industrial Printers', tagline: '24/7 all-metal industrial printers with up to 600 DPI precision and inline barcode verification.', previewImage: '/assets/images/hardware/first5-combined/pr-industrial.jpg' },
       { id: 'mobile-printers', label: 'Mobile Printers', tagline: 'Rugged belt-worn portable printers for on-the-spot shelf, receiving, and field delivery labeling.', previewImage: '/assets/images/hardware/first5-combined/pr-mobile.jpg' },
       { id: 'rfid-printers', label: 'RFID Printers', tagline: 'High-speed UHF RFID printers that encode and print standard and on-metal smart labels in one pass.', previewImage: '/assets/images/hardware/first5-combined/pr-rfid.jpg' },
@@ -65,15 +65,14 @@ export const HARDWARE_CATEGORIES = [
     id: 'printing-supplies',
     label: 'Printing Supplies',
     categoryImage: '/assets/images/hardware/collages/printing-supplies.jpg?v=4',
-    seoBody: 'Keep your print operations running with genuine thermal transfer ribbons, direct thermal and synthetic label stock, wristbands and OEM printheads sized to match your printer model and application environment.',
-    description: 'Industrial barcode labels, thermal transfer ribbons, wristbands, tags, OEM printheads, and printer accessories.',
+    seoBody: 'Keep your print operations running with color and transparent barcode labels, genuine thermal transfer ribbons, custom ATPL industrial tags, OEM printheads, power adapters, and printer spare parts.',
+    description: 'Color and transparent barcode labels, thermal transfer ribbons, ATPL custom tags, OEM printheads, and printer accessories.',
     subTypes: [
-      { id: 'labels', label: 'Labels', tagline: 'Paper, polyester, cryogenic, and tamper-evident barcode labels engineered for harsh environments.', previewImage: '/assets/images/hardware/first5-combined/sup-labels.jpg?v=3' },
+      { id: 'labels', label: 'Labels', tagline: 'Color-coded thermal labels and clear transparent BOPP/polyester barcode labels engineered for retail, logistics, and industrial environments.', previewImage: '/assets/images/hardware/first5-combined/sup-labels.jpg?v=4' },
       { id: 'thermal-ribbons', label: 'Thermal Ribbons', tagline: 'Wax, wax-resin, and full-resin thermal transfer ribbons for smudge- and chemical-resistant prints.', previewImage: '/assets/images/hardware/first5-combined/sup-ribbons.jpg?v=2' },
-      { id: 'wristbands', label: 'Wristbands', tagline: 'Durable direct-thermal patient, visitor, and event wristbands for accurate on-person identification.', previewImage: '/assets/images/hardware/first5-combined/sup-wristbands.jpg?v=2' },
-      { id: 'tags', label: 'Tags', tagline: 'Heavy-duty hang tags, pallet tags, and industrial asset tags for manufacturing and logistics.', previewImage: '/assets/images/hardware/first5-combined/sup-tags.jpg?v=3' },
+      { id: 'tags', label: 'Tags', tagline: 'ATPL custom industrial barcode hang tags, waterproof pallet tags, and heavy-duty asset tags for manufacturing and logistics.', previewImage: '/assets/images/hardware/first5-combined/sup-tags.jpg?v=4' },
       { id: 'printer-printheads', label: 'Printer Printheads', tagline: 'Genuine OEM replacement thermal printheads (203/300/600 DPI) for crisp, zero-void barcodes.', previewImage: '/assets/images/hardware/first5-combined/sup-printheads.jpg?v=2' },
-      { id: 'supplies-printer-accessories', label: 'Printer Accessories', tagline: 'External rewinders, peelers, cutters, platen rollers, and cleaning kits for peak printer uptime.', previewImage: '/assets/images/hardware/first5-combined/sup-accessories.jpg?v=2' }
+      { id: 'supplies-printer-accessories', label: 'Printer Accessories', tagline: 'Genuine thermal printheads (headers), 24V power adapters & power supplies, thermal ribbons, and precision stepper motors.', previewImage: '/assets/images/hardware/first5-combined/sup-accessories.jpg?v=3' }
     ]
   },
   {
@@ -156,7 +155,7 @@ export const HARDWARE_CATEGORIES = [
     description: 'OEM cradles, docks, batteries, power supplies, mounting solutions, and cables for scanners, printers, and mobile computers.',
     subTypes: [
       { id: 'scanner-accessories', label: 'Scanner Accessories', tagline: 'Presentation stands, holsters, protective rubber boots, and replacement scanner bases.', previewImage: '/assets/images/hardware/last5-combined/acc-scanner-accessories.jpg?v=3' },
-      { id: 'printer-accessories', label: 'Printer Accessories', tagline: 'Media spindles, peel-and-present modules, rotary cutters, and Ethernet/Wi-Fi upgrade cards.', previewImage: '/assets/images/hardware/last5-combined/acc-printer-accessories.jpg' },
+      { id: 'printer-accessories', label: 'Printer Accessories', tagline: 'Thermal printheads (headers), 24V power adapters & power supplies, thermal ribbons, and precision stepper motors.', previewImage: '/assets/images/hardware/last5-combined/acc-printer-accessories.jpg?v=2' },
       { id: 'mobile-computer-accessories', label: 'Mobile Computer Accessories', tagline: 'Snap-on trigger handles, hand straps, rugged cases, and screen protectors for handhelds.', previewImage: '/assets/images/hardware/last5-combined/acc-mobile-computer-accessories.jpg' },
       { id: 'charging-cradles-docks', label: 'Charging Cradles & Docks', tagline: 'Single-slot and 4/5-bay multi-device charging cradles and Ethernet communication docks.', previewImage: '/assets/images/hardware/last5-combined/acc-charging-cradles-docks.jpg' },
       { id: 'batteries-power-supplies', label: 'Batteries & Power Supplies', tagline: 'Genuine OEM extended-life hot-swap batteries, quad battery chargers, and power adapters.', previewImage: '/assets/images/hardware/last5-combined/acc-batteries-power-supplies.jpg?v=3' },
@@ -304,19 +303,22 @@ export const TOP_OEM_ENQUIRY_MODELS = [
   { id: 'oem-newland-sd100', title: 'Newland SD100 Orion Plus Enterprise Rugged Tablet', category: 'tablets', brand: 'newland', oem: 'Newland' },
   { id: 'oem-honeywell-eda10a', title: 'Honeywell ScanPal EDA10A Lightweight Enterprise Tablet', category: 'tablets', brand: 'honeywell', oem: 'Honeywell' },
 
-  // Printers — TSC Printronix, Brady IPS (Honeywell), Zebra, HID Fargo
+  // Printers — TSC OEM, TSC Printronix, Zebra, Honeywell, HID Fargo
+  { id: 'oem-tsc-te210', title: 'TSC TE210 / TTP-244 Pro Desktop Barcode Printer', category: 'printers', brand: 'printronix', oem: 'TSC Auto ID' },
   { id: 'oem-tsc-t8000', title: 'TSC Printronix T8000 / T8000 ODV-2D 6-Inch Enterprise Printer', category: 'printers', brand: 'printronix', oem: 'TSC Printronix Auto ID' },
   { id: 'oem-tsc-t6000e', title: 'TSC Printronix T6000e Series (T6204e / T6304e / T6206e / T6306e)', category: 'printers', brand: 'printronix', oem: 'TSC Printronix Auto ID' },
   { id: 'oem-tsc-t4000', title: 'TSC Printronix T4000 (T4204 / T4204 RFID) Compact Industrial', category: 'printers', brand: 'printronix', oem: 'TSC Printronix Auto ID' },
   { id: 'oem-tsc-t800', title: 'TSC Printronix T800 / T800 RFID 4" Desktop Printer', category: 'printers', brand: 'printronix', oem: 'TSC Printronix Auto ID' },
   { id: 'oem-tsc-pex', title: 'TSC Printronix PEX Series OEM Print Engine', category: 'printers', brand: 'printronix', oem: 'TSC Printronix Auto ID' },
+  { id: 'oem-zebra-zd230', title: 'Zebra ZD230 Desktop Thermal Transfer Barcode Printer', category: 'printers', brand: 'zebra', oem: 'Zebra Technologies' },
+  { id: 'oem-zebra-zt411', title: 'Zebra ZT411 / ZT610 Industrial Barcode & RFID Printer', category: 'printers', brand: 'zebra', oem: 'Zebra Technologies' },
+  { id: 'oem-zebra-zc300', title: 'Zebra ZC300 Enterprise ID Card Printer', category: 'printers', brand: 'zebra', oem: 'Zebra Technologies' },
+  { id: 'oem-zebra-ze511', title: 'Zebra ZE511 OEM Print Engine', category: 'printers', brand: 'zebra', oem: 'Zebra Technologies' },
+  { id: 'oem-honeywell-pc42et', title: 'Honeywell PC42E-T Desktop Thermal Label Printer', category: 'printers', brand: 'honeywell', oem: 'Honeywell' },
   { id: 'oem-brady-pm45', title: 'Brady IPS PM45 / PM65 Industrial Thermal Printer', category: 'printers', brand: 'honeywell', oem: 'Brady IPS (Honeywell)' },
   { id: 'oem-brady-pc45', title: 'Brady IPS PC45 Compact Desktop Printer', category: 'printers', brand: 'honeywell', oem: 'Brady IPS (Honeywell)' },
   { id: 'oem-brady-px', title: 'Brady IPS PX Series Enterprise Printer', category: 'printers', brand: 'honeywell', oem: 'Brady IPS (Honeywell)' },
   { id: 'oem-brady-i4311', title: 'Brady IPS i4311 Portable 4" Thermal Transfer Printer', category: 'printers', brand: 'honeywell', oem: 'Brady IPS (Honeywell)' },
-  { id: 'oem-zebra-zt411', title: 'Zebra ZT411 / ZT610 Industrial Barcode & RFID Printer', category: 'printers', brand: 'zebra', oem: 'Zebra Technologies' },
-  { id: 'oem-zebra-zc300', title: 'Zebra ZC300 Enterprise ID Card Printer', category: 'printers', brand: 'zebra', oem: 'Zebra Technologies' },
-  { id: 'oem-zebra-ze511', title: 'Zebra ZE511 OEM Print Engine', category: 'printers', brand: 'zebra', oem: 'Zebra Technologies' },
   { id: 'oem-hid-fargo-dtc', title: 'HID Fargo DTC / INK1000 / HDP6600 ID Card Printer', category: 'printers', brand: 'other', oem: 'HID Global (Fargo)' },
 
   // Printing Supplies — Brady, Zebra, Raiser Industrial
