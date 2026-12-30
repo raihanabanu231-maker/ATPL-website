@@ -100,10 +100,10 @@ export const HARDWARE_CATEGORIES = [
     seoBody: 'Automate identification on high-speed conveyor lines and packaging stations with fixed-mount 2D scanners engineered for continuous operation, DPM (direct part mark) reading and seamless line integration.',
     description: 'Fixed-mount barcode scanners, industrial readers, high-speed conveyor scanners, and track-and-trace systems.',
     subTypes: [
-      { id: 'fixed-mount-barcode-scanners', label: 'Fixed-Mount Barcode Scanners', tagline: 'Compact IP65 fixed-mount 2D and DPM readers built for PCB lines and automated assembly cells.', previewImage: '/assets/images/hardware/categories/fixed-industrial-scanners.jpg' },
-      { id: 'industrial-barcode-readers', label: 'Industrial Barcode Readers', tagline: 'Autofocus industrial readers with PROFINET, EtherNet/IP, and Modbus TCP PLC connectivity.', previewImage: '/assets/images/hardware/oem-extra/zebra-fs40.jpg' },
-      { id: 'high-speed-scanners', label: 'High-Speed Scanners', tagline: 'Ultra-fast conveyor scanners reading multi-code cartons and moving parcels at up to 3.5 m/s.', previewImage: '/assets/images/hardware/hf800/hf800-1.webp' },
-      { id: 'track-and-trace-scanners', label: 'Track-and-Trace Scanners', tagline: 'Automated serialization and aggregation readers ensuring 100% end-to-end line traceability.', previewImage: '/assets/images/hardware/vuquest-3320g/vuquest-3320g-1.webp' }
+      { id: 'fixed-mount-barcode-scanners', label: 'Fixed-Mount Barcode Scanners', tagline: 'Compact IP65 fixed-mount 2D and DPM readers built for PCB lines and automated assembly cells.', previewImage: '/assets/images/hardware/last5-combined/fixed-mount-barcode-scanners.jpg?v=2' },
+      { id: 'industrial-barcode-readers', label: 'Industrial Barcode Readers', tagline: 'Autofocus industrial readers with PROFINET, EtherNet/IP, and Modbus TCP PLC connectivity.', previewImage: '/assets/images/hardware/last5-combined/industrial-barcode-readers.jpg?v=2' },
+      { id: 'high-speed-scanners', label: 'High-Speed Scanners', tagline: 'Ultra-fast conveyor scanners reading multi-code cartons and moving parcels at up to 3.5 m/s.', previewImage: '/assets/images/hardware/last5-combined/high-speed-scanners.jpg?v=2' },
+      { id: 'track-and-trace-scanners', label: 'Track-and-Trace Scanners', tagline: 'Automated serialization and aggregation readers ensuring 100% end-to-end line traceability.', previewImage: '/assets/images/hardware/last5-combined/track-and-trace-scanners.jpg?v=2' }
     ]
   },
   {
