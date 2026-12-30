@@ -196,17 +196,17 @@ export const HARDWARE_BRANDS = [
   { id: 'advantech', name: 'Advantech', tagline: 'Interactive Self-Service Kiosks & Industrial POS Systems', accent: '#1e40af' },
   { id: 'hid', name: 'HID Fargo', tagline: 'Enterprise ID Badge & Smart Access Card Printers', accent: '#0f766e' },
   { id: 'axis', name: 'Axis Communications', tagline: 'Industrial IP Vision & Explosion-Protected Cameras', accent: '#ca8a04' },
-  { id: 'atpl', name: 'ATPL Supplies', tagline: 'ATPL Pre-Printed Color, Plain & Transparent Labels, RFID Labels & Industrial Tags', accent: '#0071ba' }
+  { id: 'raiser', name: 'Raiser Industrial', tagline: 'Industrial Barcode Labels, Color & Transparent Stickers, Tags & Ribbons', accent: '#0071ba' }
 ];
 
-// Top-brand priority order per hardware category (each real OEM listed individually)
+// Top-brand priority order per hardware category (each real OEM listed individually — no ATPL placeholder)
 export const CATEGORY_BRAND_PRIORITY = {
   'barcode-scanners': ['datalogic', 'zebra', 'honeywell', 'newland', 'tvs', 'brady'],
   'mobile-computers': ['honeywell', 'zebra', 'newland', 'tvs', 'datalogic'],
   'tablets': ['unitech', 'newland', 'honeywell'],
   'printers': ['printronix', 'zebra', 'honeywell', 'brady', 'hid'],
-  'printing-supplies': ['atpl', 'brady', 'printronix', 'zebra', 'honeywell'],
-  'rfid-solutions': ['csl', 'zebra', 'printronix', 'atpl', 'honeywell'],
+  'printing-supplies': ['brady', 'raiser', 'printronix', 'zebra', 'honeywell'],
+  'rfid-solutions': ['csl', 'zebra', 'printronix', 'honeywell'],
   'fixed-industrial-scanners': ['datalogic', 'zebra', 'honeywell'],
   'machine-vision-systems': ['datalogic', 'zebra', 'axis'],
   'interactive-kiosks': ['datalogic', 'zebra', 'newland', 'tvs', 'unitech', 'advantech'],
@@ -239,9 +239,9 @@ export function resolveProductBrand(item) {
   if (hay.includes('fargo') || hay.includes('hid ')) return 'hid';
   if (hay.includes('axis')) return 'axis';
   if (hay.includes('brady')) return 'brady';
-  if (hay.includes('atpl') || hay.includes('raiser')) return 'atpl';
+  if (hay.includes('raiser')) return 'raiser';
   if (hay.includes('cipherlab')) return 'cipherlab';
-  return 'atpl';
+  return 'other';
 }
 
 export function resolveProductCategory(item) {
@@ -357,21 +357,20 @@ export const TOP_OEM_ENQUIRY_MODELS = [
   { id: 'oem-brady-i4311', title: 'Brady i4311 / BBP Industrial Label Printer', category: 'printers', brand: 'brady', oem: 'Brady Corporation' },
   { id: 'oem-hid-fargo-dtc', title: 'HID Fargo HDP6600 / DTC / INK1000 ID Card Printer', category: 'printers', brand: 'hid', oem: 'HID Global (Fargo)' },
 
-  // Printing Supplies — ATPL Supplies, Brady, TSC / Printronix, Zebra, Honeywell
-  { id: 'oem-atpl-color-labels', title: 'ATPL Pre-Printed Multi-Color & Transparent BOPP Barcode Labels', category: 'printing-supplies', brand: 'atpl', oem: 'ATPL Supplies' },
-  { id: 'oem-atpl-tags', title: 'ATPL Custom Industrial Hang Tags, Pallet Tags & Asset Tags', category: 'printing-supplies', brand: 'atpl', oem: 'ATPL Supplies' },
+  // Printing Supplies — Brady, Raiser Industrial, TSC / Printronix, Zebra
+  { id: 'oem-raiser-color-labels', title: 'Raiser Industrial Pre-Printed Multi-Color & Transparent BOPP Labels', category: 'printing-supplies', brand: 'raiser', oem: 'Raiser Industrial' },
+  { id: 'oem-raiser-tags', title: 'Raiser Industrial Hang Tags, Pallet Tags & Thermal Ribbons', category: 'printing-supplies', brand: 'raiser', oem: 'Raiser Industrial' },
   { id: 'oem-brady-labels', title: 'Brady Industrial Wire/Cable ID & High-Temp Labels', category: 'printing-supplies', brand: 'brady', oem: 'Brady Corporation' },
   { id: 'oem-brady-ribbons', title: 'Brady Thermal Transfer Ribbons (Wax / Wax-Resin / Resin)', category: 'printing-supplies', brand: 'brady', oem: 'Brady Corporation' },
   { id: 'oem-tsc-parts', title: 'TSC Genuine Printheads, 24V Power Adapters, Ribbons & Stepper Motors', category: 'printing-supplies', brand: 'printronix', oem: 'TSC Auto ID' },
   { id: 'oem-zebra-supplies', title: 'Zebra Genuine OEM Printheads, Ribbons & Spare Parts', category: 'printing-supplies', brand: 'zebra', oem: 'Zebra Technologies' },
 
-  // RFID Solutions — CSL, Zebra, TSC / Printronix, ATPL Supplies
+  // RFID Solutions — CSL, Zebra, TSC / Printronix
   { id: 'oem-csl-cs108', title: 'CSL CS108 Bluetooth UHF RFID Handheld Sled Reader', category: 'rfid-solutions', brand: 'csl', oem: 'CSL (Convergence Systems)' },
   { id: 'oem-csl-fixed', title: 'CSL CS468 / CS-Series Fixed UHF RFID Readers & Antennas', category: 'rfid-solutions', brand: 'csl', oem: 'CSL (Convergence Systems)' },
   { id: 'oem-zebra-rfd40', title: 'Zebra RFD40 / RFD90 Ultra-Rugged UHF RFID Sled', category: 'rfid-solutions', brand: 'zebra', oem: 'Zebra Technologies' },
   { id: 'oem-zebra-fx9600', title: 'Zebra FX9600 / FXR90 Fixed UHF RFID Reader', category: 'rfid-solutions', brand: 'zebra', oem: 'Zebra Technologies' },
   { id: 'oem-tsc-t6000e-rfid', title: 'TSC Printronix T6204e / T6304e RFID Smart Label Printer', category: 'rfid-solutions', brand: 'printronix', oem: 'TSC Printronix Auto ID' },
-  { id: 'oem-atpl-rfid-labels', title: 'ATPL Plain White & Color-Coded UHF RFID Smart Labels', category: 'rfid-solutions', brand: 'atpl', oem: 'ATPL Supplies' },
 
   // Fixed Industrial Scanners — Datalogic, Zebra, Honeywell
   { id: 'oem-datalogic-matrix', title: 'Datalogic Matrix 120 / 210N / 220 / 300N Fixed 2D Scanner', category: 'fixed-industrial-scanners', brand: 'datalogic', oem: 'Datalogic' },

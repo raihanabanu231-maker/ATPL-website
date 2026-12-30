@@ -17,11 +17,16 @@ const ALL_ENQUIRY_HARDWARE_MODELS = [
   ...TOP_OEM_ENQUIRY_MODELS,
   ...DOWNLOADED_HARDWARE_PRODUCTS,
   ...OTHER_BRAND_HARDWARE_PRODUCTS
-].map((item) => ({
-  ...item,
-  _category: resolveProductCategory(item),
-  _brand: resolveProductBrand(item)
-}));
+]
+  .map((item) => ({
+    ...item,
+    _category: resolveProductCategory(item),
+    _brand: resolveProductBrand(item)
+  }))
+  .filter((item) => {
+    const t = (item.title || '').trim().toLowerCase();
+    return item._brand !== 'other' && item._brand !== 'atpl' && item._brand !== 'cipherlab' && !t.startsWith('atpl ');
+  });
 
 export const HARDWARE_PRODUCTS = [
   'Brady Wired Scanner 1D / 2D',
