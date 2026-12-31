@@ -626,7 +626,7 @@ export const FactoryBlueprintMap = ({ embedded = false }) => {
                   colors: ['#0071ba', '#E85874', '#00f0ff', '#ffffff']
                 });
               }}
-              title="ATPL Industrial Core Hub, Target Perfection"
+              title="Perfect Sphere — Target Perfection"
             >
               {/* Concentric Rotating Outer Holographic Reticle Ring */}
               <div style={{
@@ -715,7 +715,7 @@ export const FactoryBlueprintMap = ({ embedded = false }) => {
                   color: '#ffffff',
                   letterSpacing: '0.06em'
                 }}>
-                  ATPL <span style={{ color: '#00f0ff' }}>CORE</span>
+                  PERFECT <span style={{ color: '#00f0ff' }}>SPHERE</span>
                 </span>
               </div>
             </div>

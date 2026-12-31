@@ -187,9 +187,10 @@ export const ClientLogo = ({ clientName, slug, height = 54, className = '', styl
     );
   }
 
+  const directLogoUrl = clientRecord?.logoUrl || '';
   const svgSrc = `/assets/images/clients/${finalSlug}.svg`;
   const avifSrc = `/assets/images/clients/${finalSlug}.avif`;
-  const webpSrc = `/assets/images/clients/${finalSlug}.webp`;
+  const webpSrc = directLogoUrl || `/assets/images/clients/${finalSlug}.webp`;
   const pngSrc = `/assets/images/clients/${finalSlug}.png`;
 
   // Known vector SVG client logos (only those without real raster logos)
@@ -197,11 +198,15 @@ export const ClientLogo = ({ clientName, slug, height = 54, className = '', styl
     'arcelormittal', 'caplin-steriles', 'bosch'
   ];
 
-  const primarySrc = KNOWN_SVG_SLUGS.includes(finalSlug) ? svgSrc : webpSrc;
+  const useDirectLogo = Boolean(directLogoUrl && directLogoUrl.includes('/clients-2027/'));
+  const directLogoVersioned = useDirectLogo ? `${directLogoUrl}?v=2` : directLogoUrl;
+  const primarySrc = useDirectLogo ? directLogoVersioned : (KNOWN_SVG_SLUGS.includes(finalSlug) ? svgSrc : webpSrc);
 
   return (
     <picture style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>
-      {KNOWN_SVG_SLUGS.includes(finalSlug) ? (
+      {useDirectLogo ? (
+        <source srcSet={directLogoVersioned} type="image/webp" />
+      ) : KNOWN_SVG_SLUGS.includes(finalSlug) ? (
         <source srcSet={svgSrc} type="image/svg+xml" />
       ) : (
         <>
@@ -211,7 +216,7 @@ export const ClientLogo = ({ clientName, slug, height = 54, className = '', styl
       )}
       <img
         src={primarySrc}
-        srcSet={KNOWN_SVG_SLUGS.includes(finalSlug) ? undefined : `${webpSrc} 1x, ${webpSrc} 2x`}
+        srcSet={useDirectLogo || KNOWN_SVG_SLUGS.includes(finalSlug) ? undefined : `${webpSrc} 1x, ${webpSrc} 2x`}
         sizes="(max-width: 640px) 120px, 180px"
         alt={decorative ? '' : `${displayName} logo`}
         aria-hidden={decorative ? 'true' : undefined}
@@ -219,7 +224,9 @@ export const ClientLogo = ({ clientName, slug, height = 54, className = '', styl
         className={className}
         onClick={onClick}
         onError={(e) => {
-          if (e.currentTarget.src.includes('.svg') && webpSrc) {
+          if (useDirectLogo) {
+            setImageError(true);
+          } else if (e.currentTarget.src.includes('.svg') && webpSrc) {
             e.currentTarget.src = webpSrc;
           } else if (e.currentTarget.src !== pngSrc) {
             e.currentTarget.src = pngSrc;
@@ -233,14 +240,14 @@ export const ClientLogo = ({ clientName, slug, height = 54, className = '', styl
         decoding="async"
         style={{
           maxHeight: `${height}px`,
-          maxWidth: '180px',
+          maxWidth: '175px',
           width: 'auto',
-          height: `${height}px`,
-          aspectRatio: `160 / ${height}`,
+          height: 'auto',
           objectFit: 'contain',
           display: 'inline-block',
           verticalAlign: 'middle',
-          filter: 'contrast(1.08) drop-shadow(0 1px 3px rgba(0,0,0,0.08))',
+          mixBlendMode: 'multiply',
+          filter: 'contrast(1.06)',
           cursor: onClick ? 'pointer' : 'default',
           ...style
         }}
@@ -306,33 +313,29 @@ export const AuthenticClientsMarquee = ({ direction = 'left', speed = 35 }) => {
               onClick={() => handleClientClick(client)}
               aria-label={`View deployment details for ${client.name}`}
               style={{
-                backgroundColor: '#ffffff',
-                borderRadius: '12px',
-                padding: '0.6rem 1.4rem',
+                backgroundColor: 'transparent',
+                borderRadius: '10px',
+                padding: '0.5rem 1.25rem',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                minWidth: '180px',
-                height: '82px',
-                border: '1.5px solid #e2e8f0',
-                boxShadow: '0 4px 12px rgba(0, 0, 0, 0.06)',
-                transition: 'all 0.25s ease',
+                minWidth: '150px',
+                height: '80px',
+                border: 'none',
+                boxShadow: 'none',
+                transition: 'transform 0.22s ease',
                 flexShrink: 0,
                 cursor: 'pointer',
                 outline: 'none'
               }}
               onMouseEnter={(e) => {
-                e.currentTarget.style.transform = 'translateY(-3px)';
-                e.currentTarget.style.borderColor = '#0071ba';
-                e.currentTarget.style.boxShadow = '0 8px 20px rgba(0, 113, 186, 0.18)';
+                e.currentTarget.style.transform = 'translateY(-3px) scale(1.05)';
               }}
               onMouseLeave={(e) => {
-                e.currentTarget.style.transform = 'translateY(0)';
-                e.currentTarget.style.borderColor = '#e2e8f0';
-                e.currentTarget.style.boxShadow = '0 4px 12px rgba(0, 0, 0, 0.06)';
+                e.currentTarget.style.transform = 'translateY(0) scale(1)';
               }}
             >
-              <ClientLogo slug={client.slug} clientName={client.name} height={54} decorative={idx >= displayItems.length} />
+              <ClientLogo slug={client.slug} clientName={client.name} height={60} decorative={idx >= displayItems.length} />
             </button>
           ))}
         </div>

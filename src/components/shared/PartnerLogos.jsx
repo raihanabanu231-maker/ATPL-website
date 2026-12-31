@@ -71,7 +71,18 @@ export const BradyLogo = ({ height = 36, className = '', style = {} }) => (
     fallbackText="Brady"
   />
 );
-export const HoneywellLogo = BradyLogo;
+// 1b. Honeywell Productivity Solutions & Services
+export const HoneywellLogo = ({ height = 36, className = '', style = {} }) => (
+  <PartnerLogoImg
+    src="/logos/honeywell.svg"
+    alt="Honeywell Productivity Solutions & Services"
+    title="Honeywell"
+    height={height}
+    className={className}
+    style={style}
+    fallbackText="Honeywell"
+  />
+);
 
 // 2. Zebra Technologies
 export const ZebraLogo = ({ height = 36, className = '', style = {} }) => (
@@ -324,8 +335,8 @@ export const StartupIndiaLogo = ({ height = 34, className = '', style = {} }) =>
  * Map of partner identifiers to components
  */
 export const PARTNER_LOGOS_MAP = {
+  honeywell: HoneywellLogo,
   brady: BradyLogo,
-  honeywell: BradyLogo,
   zebra: ZebraLogo,
   nilfisk: NilfiskLogo,
   soti: SotiLogo,
@@ -341,22 +352,18 @@ export const PARTNER_LOGOS_MAP = {
   kendo: KendoLogo,
   datalogic: DatalogicLogo,
   newland: NewlandLogo,
-  gs1: Gs1Logo,
-  csl: CslLogo,
-  fargo: FargoLogo,
   iso: IsoLogo,
   startupindia: StartupIndiaLogo
 };
 
 export const ALL_PARTNER_LOGOS = [
   // AIDC & RFID OEMs
+  { id: 'honeywell', name: 'Honeywell', full: 'Honeywell Productivity Solutions & Services', component: HoneywellLogo, img: '/logos/honeywell.svg', height: 30, category: 'aidc', categoryName: 'AIDC & RFID OEMs' },
   { id: 'brady', name: 'Brady Corporation', full: 'Brady Corporation', component: BradyLogo, img: '/logos/brady.svg', height: 32, category: 'aidc', categoryName: 'AIDC & RFID OEMs' },
   { id: 'zebra', name: 'Zebra Technologies', full: 'Zebra Technologies Corporation', component: ZebraLogo, img: '/logos/zebra.svg', height: 30, category: 'aidc', categoryName: 'AIDC & RFID OEMs' },
   { id: 'tscprintronix', name: 'TSC Printronix Auto ID', full: 'TSC Printronix Auto ID', component: TscPrintronixLogo, img: '/logos/tscprintronix.png', height: 30, category: 'aidc', categoryName: 'AIDC & RFID OEMs' },
   { id: 'datalogic', name: 'Datalogic Scanning', full: 'Datalogic S.p.A.', component: DatalogicLogo, img: '/logos/datalogic.svg', height: 30, category: 'aidc', categoryName: 'AIDC & RFID OEMs' },
   { id: 'newland', name: 'Newland AIDC', full: 'Newland AIDC', component: NewlandLogo, img: '/logos/newland.svg', height: 32, category: 'aidc', categoryName: 'AIDC & RFID OEMs' },
-  { id: 'csl', name: 'CSL RFID', full: 'Convergence Systems Limited', component: CslLogo, img: '/logos/csl.svg', height: 28, category: 'aidc', categoryName: 'AIDC & RFID OEMs' },
-  { id: 'fargo', name: 'Fargo ID Printers', full: 'HID Global (Fargo)', component: FargoLogo, img: '/logos/fargo.svg', height: 28, category: 'aidc', categoryName: 'AIDC & RFID OEMs' },
 
   // Automation & Laser Traceability
   { id: 'telesis', name: 'Telesis Technologies', full: 'Telesis Technologies, Inc.', component: TelesisLogo, img: '/logos/telesis.png', height: 28, category: 'automation', categoryName: 'Automation & Laser Traceability' },
@@ -372,9 +379,8 @@ export const ALL_PARTNER_LOGOS = [
   { id: 'kendo', name: 'Kendo UI Systems', full: 'Kendo UI Systems', component: KendoLogo, img: '/logos/kendo.svg', height: 34, category: 'mdm', categoryName: 'Enterprise MDM & Software' },
 
   // Standards & Regulatory Certifications
-  { id: 'gs1', name: 'GS1 India (GS1 Global)', full: 'GS1 India (Global Standards 1)', component: Gs1Logo, img: '/logos/gs1.svg', height: 32, category: 'cert', categoryName: 'Government & GS1 Standards' },
-  { id: 'iso', name: 'ISO 9001:2015 QMS', full: 'ISO 9001:2015 Certified Quality Management System', component: IsoLogo, img: '/logos/iso.svg', height: 32, category: 'cert', categoryName: 'Government & GS1 Standards' },
-  { id: 'startupindia', name: 'Startup India DPIIT', full: 'Startup India DPIIT Govt. Recognized Enterprise', component: StartupIndiaLogo, img: '/logos/startupindia.svg', height: 30, category: 'cert', categoryName: 'Government & GS1 Standards' }
+  { id: 'iso', name: 'ISO 9001:2015 QMS', full: 'ISO 9001:2015 Certified Quality Management System', component: IsoLogo, img: '/logos/iso.svg', height: 32, category: 'cert', categoryName: 'Government & Quality Certifications' },
+  { id: 'startupindia', name: 'Startup India DPIIT', full: 'Startup India DPIIT Govt. Recognized Enterprise', component: StartupIndiaLogo, img: '/logos/startupindia.svg', height: 30, category: 'cert', categoryName: 'Government & Quality Certifications' }
 ];
 
 export const PartnerLogo = ({ name, height = 32, className = '' }) => {

@@ -22,6 +22,19 @@ import {
 // ============================================================================
 export const PARTNERS_DATA = [
   {
+    id: "honeywell",
+    n: "Honeywell",
+    full: "Honeywell Productivity Solutions & Services",
+    col: "#EE3124",
+    ac: "#ef4444",
+    img: "/logos/honeywell.svg",
+    s: "Gold Performance Partner",
+    r: "Premier Hardware & Mobility Partner",
+    d: "Ultra-rugged Granit barcode scanners, Mobility Edge handhelds (CT70 / EDA52), ScanPal EDA10A & RT10A tablets, and industrial thermal printers.",
+    p: ["Granit Rugged & Ultra-Rugged Scanners", "Mobility Edge Handhelds & Wearable Computers (CW45)", "RT10A & ScanPal EDA10A Enterprise Tablets", "PC42E-T & Industrial Thermal Printers"],
+    c: ["Scanning", "Mobility", "Printing", "RFID"]
+  },
+  {
     id: "brady",
     n: "Brady",
     full: "Brady Corporation",
@@ -178,32 +191,6 @@ export const PARTNERS_DATA = [
     c: ["Marking", "Traceability"]
   },
   {
-    id: "csl",
-    n: "CSL",
-    full: "Convergence Systems Limited",
-    col: "#0284C7",
-    ac: "#22d3ee",
-    img: "/logos/csl.svg",
-    s: "RFID Hardware Alliance",
-    r: "Technological Partner",
-    d: "High-performance passive RFID readers, antennas, and handheld RFID inventory devices.",
-    p: ["Fixed UHF RFID Readers", "Directional RFID Antennas", "Handheld RFID Terminals", "Asset Tracking Portals"],
-    c: ["RFID"]
-  },
-  {
-    id: "fargo",
-    n: "Fargo",
-    full: "HID Global (Fargo)",
-    col: "#003B71",
-    ac: "#0ea5e9",
-    img: "/logos/fargo.svg",
-    s: "Secure Credential Alliance",
-    r: "Hardware Partner",
-    d: "High-definition retransfer ID card printers and secure employee credential issuance systems.",
-    p: ["HDP6600xe High-Definition ID Card Printers", "Dual-Sided Card Printing Modules", "Secure Holographic Laminators"],
-    c: ["Printing", "Security"]
-  },
-  {
     id: "raiser",
     n: "Raiser",
     full: "Raiser Industrial",
@@ -215,19 +202,6 @@ export const PARTNERS_DATA = [
     d: "Automated conveyor transfers, plant logistics, pallet handling, and shopfloor storage systems.",
     p: ["Automated Conveyor Transfers", "Pallet Handling Equipment", "Shopfloor Storage Racks", "Line Logistics Transfers"],
     c: ["Automation", "Logistics"]
-  },
-  {
-    id: "gs1",
-    n: "GS1 India",
-    full: "GS1 India (Global Standards 1)",
-    col: "#F26322",
-    ac: "#ea580c",
-    img: "/logos/gs1.svg",
-    s: "Authorized Solution Partner",
-    r: "Standards & Compliance Partner",
-    d: "Global barcode standards, serialization compliance, and item-to-pallet supply chain traceability.",
-    p: ["1D/2D Barcode Verification & Grading", "GS1 EPCIS Serialization", "Item-to-Pallet Traceability Standards"],
-    c: ["Traceability", "Standards"]
   }
 ];
 
@@ -549,7 +523,7 @@ export const PartnersView = () => {
         backgroundColor: '#f8fafc',
         borderTop: '1px solid #e2e8f0',
         borderBottom: '1px solid #e2e8f0',
-        padding: '14px 0',
+        padding: '24px 0',
         marginBottom: '3rem'
       }}>
         <div className="partner-marquee-track">
@@ -566,13 +540,13 @@ export const PartnersView = () => {
                 justifyContent: 'center',
                 backgroundColor: '#ffffff',
                 border: '1.5px solid #e2e8f0',
-                borderRadius: '999px',
-                height: '48px',
-                minWidth: '96px',
-                padding: '6px 20px',
-                margin: '0 8px',
+                borderRadius: '18px',
+                height: '84px',
+                minWidth: '175px',
+                padding: '12px 30px',
+                margin: '0 12px',
                 cursor: 'pointer',
-                boxShadow: '0 4px 14px rgba(15, 23, 42, 0.08)',
+                boxShadow: '0 6px 18px rgba(15, 23, 42, 0.08)',
                 flexShrink: 0
               }}
               title={p.full}
@@ -581,16 +555,15 @@ export const PartnersView = () => {
                 src={p.img}
                 alt={idx < PARTNERS_DATA.length ? p.full : ''}
                 aria-hidden={idx >= PARTNERS_DATA.length ? 'true' : undefined}
-                style={{ height: '28px', width: 'auto', maxWidth: '120px', objectFit: 'contain', display: 'block', pointerEvents: 'none' }}
+                style={{ height: '52px', width: 'auto', maxWidth: '185px', objectFit: 'contain', display: 'block', mixBlendMode: 'multiply', pointerEvents: 'none' }}
               />
             </button>
           ))}
         </div>
       </div>
 
-
       {/* =====================================================================
-          4. INTERACTIVE 3D AUTO-SPINNING RING OF LOGOS
+          3. INTERACTIVE 3D AUTO-SPINNING RING OF LOGOS
          ===================================================================== */}
       <section
         style={{ position: 'relative', marginBottom: '3.5rem', overflow: 'hidden' }}
