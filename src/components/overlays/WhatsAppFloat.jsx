@@ -3,7 +3,7 @@ import React from 'react';
 export const WhatsAppFloat = () => {
   return (
     <a
-      href="https://wa.me/9173056 35993?text=Hello%20ATPL%20Sales%20Team%2C%20I%20would%20like%20assistance."
+      href="https://wa.me/917305635993?text=Hello%20ATPL%20Sales%20Team%2C%20I%20would%20like%20assistance."
       target="_blank"
       rel="noopener noreferrer"
       aria-label="WhatsApp Support (+91 755 025 9244)"

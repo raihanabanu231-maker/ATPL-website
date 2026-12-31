@@ -238,7 +238,7 @@ export const Footer = () => {
                 { name: 'Instagram', icon: SocialIcons.Instagram, href: 'https://www.instagram.com/archery_technocrats/' },
                 { name: 'Facebook', icon: SocialIcons.Facebook, href: 'https://www.facebook.com/archery.technocrats.9/' },
                 { name: 'YouTube', icon: SocialIcons.YouTube, href: 'https://www.youtube.com/@archerytechnocrats' },
-                { name: 'WhatsApp', icon: SocialIcons.WhatsApp, href: 'https://wa.me/9173056 35993?text=Hello%20ATPL%20Team%2C%20I%20would%20like%20to%20connect%20with%20your%20engineering%20team.' }
+                { name: 'WhatsApp', icon: SocialIcons.WhatsApp, href: 'https://wa.me/917305635993?text=Hello%20ATPL%20Team%2C%20I%20would%20like%20to%20connect%20with%20your%20engineering%20team.' }
               ].map((soc) => {
                 const Icon = soc.icon;
                 return (
@@ -330,7 +330,7 @@ export const Footer = () => {
           <div>
             <div className="atpl-corp-label">Support &amp; Portals</div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.72rem' }}>
-              <a href="tel:+9173056 35993" className="atpl-corp-link">
+              <a href="tel:+917305635993" className="atpl-corp-link">
                 <Phone size={14} color="#38bdf8" style={{ flexShrink: 0 }} />
                 <span>+91 73056 35993 (Chennai)</span>
               </a>

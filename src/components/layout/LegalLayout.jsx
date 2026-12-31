@@ -47,7 +47,7 @@ export function LegalContact({ subject = 'Legal enquiry' }) {
         </a>
       </span>
       <span>
-        Sales: <a href="tel:+9173056 35993">+91 73056 35993</a> · Software:{' '}
+        Sales: <a href="tel:+917305635993">+91 73056 35993</a> · Software:{' '}
         <a href="tel:+917904748478">+91 79047 48478</a>
       </span>
     </address>

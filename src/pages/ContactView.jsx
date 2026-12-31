@@ -405,7 +405,7 @@ export const ContactView = () => {
       phone: '+91 73056 35993',
       accent: ATPL_PALETTE.teal,
       icon: Briefcase,
-      href: 'https://wa.me/9173056 35993?text=Hello%20ATPL%20Sales%20Team%2C%20I%20would%20like%20to%20inquire%20about%20Industry%204.0%20hardware%2Fsoftware%20solutions.'
+      href: 'https://wa.me/917305635993?text=Hello%20ATPL%20Sales%20Team%2C%20I%20would%20like%20to%20inquire%20about%20Industry%204.0%20hardware%2Fsoftware%20solutions.'
     },
     {
       title: 'Software Support',
@@ -418,10 +418,10 @@ export const ContactView = () => {
     {
       title: 'Service & AMC Desk',
       subtitle: 'Emergency Field Dispatch & SLA',
-      phone: '+91 72001 57626',
+      phone: '+91 82204 30990',
       accent: ATPL_PALETTE.coral,
       icon: Wrench,
-      href: 'https://wa.me/917200157626?text=Hello%20ATPL%20Field%20Service%20Desk%2C%20I%20need%20urgent%20AMC%20maintenance%20%2F%20engineer%20dispatch.'
+      href: 'https://wa.me/918220430990?text=Hello%20ATPL%20Field%20Service%20Desk%2C%20I%20need%20urgent%20AMC%20maintenance%20%2F%20engineer%20dispatch.'
     }
   ];
 
@@ -1004,7 +1004,7 @@ export const ContactView = () => {
                       <Phone size={15} color={ATPL_PALETTE.blue} /> Phone Contacts
                     </strong>
                     <div style={{ fontSize: '0.86rem', color: '#475569', lineHeight: 1.85 }}>
-                      <div><strong>Chennai:</strong> <a href="tel:+9173056 35993" style={{ color: ATPL_PALETTE.blue, fontWeight: 700 }}>+91 73056 35993</a></div>
+                      <div><strong>Chennai:</strong> <a href="tel:+917305635993" style={{ color: ATPL_PALETTE.blue, fontWeight: 700 }}>+91 73056 35993</a></div>
                       <div><strong>Hosur:</strong> <a href="tel:+918220430990" style={{ color: ATPL_PALETTE.teal, fontWeight: 700 }}>+91 82204 30990</a></div>
                       <div><strong>Madurai:</strong> <a href="tel:+916380859963" style={{ color: ATPL_PALETTE.teal, fontWeight: 700 }}>+91 63808 59963</a></div>
                     </div>
