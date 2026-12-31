@@ -12,7 +12,7 @@ export const PARALLAX_PRODUCTS = [
     category: "AIDC HARDWARE",
     badge: "1,200 TAGS / SEC",
     view: "hardware",
-    thumbnail: "/assets/images/atpl_factory_3d_interior.jpg",
+    thumbnail: "/assets/images/hardware/first5-combined/rfid-infrastructure.jpg",
     description: "Industrial multi-antenna dock gates capturing pallet-level RFID scans as forklifts drive through."
   },
   {
@@ -28,7 +28,7 @@ export const PARALLAX_PRODUCTS = [
     category: "MACHINE VISION",
     badge: "DEEP LEARNING QC",
     view: "software",
-    thumbnail: "/assets/images/hw_electronics_qc.jpg",
+    thumbnail: "/assets/images/stations/vision_ai.webp",
     description: "Cognitive cameras verifying 2D DataMatrix grading, connector seating, and torque marks inline."
   },
   {
@@ -52,7 +52,7 @@ export const PARALLAX_PRODUCTS = [
     category: "AIDC HARDWARE",
     badge: "LIQUID LENS FOCUS",
     view: "hardware",
-    thumbnail: "/assets/images/software_verifier.jpg",
+    thumbnail: "/assets/images/hardware/last5-combined/fixed-mount-barcode-scanners.jpg",
     description: "Ultra-high density laser DataMatrix reading on curved cast aluminum and automotive engine blocks."
   },
   {
@@ -92,7 +92,7 @@ export const PARALLAX_PRODUCTS = [
     category: "CONSUMABLES & LABELS",
     badge: "300°C HEAT RATED",
     view: "hardware",
-    thumbnail: "/assets/images/atpl_factory_3d_interior.jpg",
+    thumbnail: "/assets/images/hardware/first5-combined/rfid-tags.jpg",
     description: "High-temperature ceramic UHF tags for smelting coils, automotive foundries, and chemical autoclaves."
   },
   {
