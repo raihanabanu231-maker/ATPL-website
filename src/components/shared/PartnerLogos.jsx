@@ -279,19 +279,6 @@ export const Gs1Logo = ({ height = 34, className = '', style = {} }) => (
   />
 );
 
-// 17. CSL (Convergence Systems Limited)
-export const CslLogo = ({ height = 34, className = '', style = {} }) => (
-  <PartnerLogoImg
-    src="/logos/csl.svg"
-    alt="Convergence Systems Limited RFID"
-    title="CSL"
-    height={height}
-    className={className}
-    style={style}
-    fallbackText="CSL"
-  />
-);
-
 // 18. Fargo (HID Global)
 export const FargoLogo = ({ height = 34, className = '', style = {} }) => (
   <PartnerLogoImg

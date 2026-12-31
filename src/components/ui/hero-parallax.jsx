@@ -245,7 +245,7 @@ export const ProductCard = ({ product, translate, onSelect }) => {
     <motion.div
       style={{
         x: translate,
-        width: '420px',
+        width: 'clamp(280px, 78vw, 420px)',
         height: '270px',
         position: 'relative',
         flexShrink: 0,
