@@ -232,7 +232,7 @@ export const ATPL_COMPANY_INFO = {
   softwarePhone: '+91 79047 48478',
   hosurPhone: '+91 82204 30990',
   maduraiPhone: '+91 63808 59963',
-  servicePhone: '+91 82204 30990',
+  servicePhone: '+91 72001 57626',
   softwarePhone: '+91 755 025 9244',
   email: 'info@atplgroup.com',
   salesEmail: 'sales@atplgroup.com',
