@@ -50,11 +50,11 @@ export const TermsView = () => {
       title: 'Partners and trademarks',
       body: (
         <p>
-          Brady, Zebra, TSC Printronix, HID, Posiflex, Nilfisk and other
-          product and company names shown on the site belong to their owners. We
-          use them only to identify the products we supply and the partnerships we
-          hold. Their appearance here does not mean that the owner endorses this
-          website.
+          Honeywell, Brady, Zebra, TSC Printronix, Datalogic, Newland, Unitech,
+          Nilfisk and other product and company names shown on the site belong to
+          their owners. We use them only to identify the products we supply and
+          the partnerships we hold. Their appearance here does not mean that the
+          owner endorses this website.
         </p>
       )
     },
@@ -184,7 +184,7 @@ export const TermsView = () => {
       description="Terms for using atplgroup.com, the website of Archery Technocrats Private Limited."
       path="/terms"
       intro="The rules for using our website, in plain language."
-      updated="18 December 2026"
+      updated="31 December 2026"
       sections={sections}
       related={{ to: '/privacy', label: 'Privacy Policy' }}
     />
