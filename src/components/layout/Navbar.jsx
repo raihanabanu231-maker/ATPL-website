@@ -91,7 +91,7 @@ const MobileAccordionHeader = ({ icon, label, isOpen, onGo, onToggle }) => (
   </div>
 );
 
-const NAV_DROPDOWN_KEYS = ['hardware', 'software', 'partners'];
+const NAV_DROPDOWN_KEYS = ['hardware', 'software'];
 
 const NAV_DROPDOWN_ITEMS = {
   hardware: [
@@ -117,13 +117,6 @@ const NAV_DROPDOWN_ITEMS = {
     { label: 'Perfect Audit', target: 'audit' },
     { label: 'Perfect Verifier', target: 'verifier' },
     { label: 'Computer Vision System', target: 'vision' }
-  ],
-  partners: [
-    { label: 'AIDC & Barcode OEMs', target: 'Scanning' },
-    { label: 'Vision & Laser Marking', target: 'Vision' },
-    { label: 'RFID & Mobility Alliances', target: 'RFID' },
-    { label: 'ERP & GS1 Standards', target: 'Traceability' },
-    { label: 'View All Partners', target: 'All' }
   ]
 };
 
@@ -524,8 +517,7 @@ export const Navbar = ({ onOpenSearch }) => {
 
             {[
               { id: 'software', label: 'Software' },
-              { id: 'hardware', label: 'Hardware' },
-              { id: 'partners', label: 'Partners' }
+              { id: 'hardware', label: 'Hardware' }
             ].map((item) => {
               const isHighlighted = activeDropdown === item.id || hoveredNav === item.id || currentView === item.id;
               return (
@@ -653,6 +645,50 @@ export const Navbar = ({ onOpenSearch }) => {
                 </div>
               );
             })}
+
+            {/* Direct Top-Level Header Link: Partners */}
+            <div
+              ref={(el) => { navItemRefs.current.partners = el; }}
+              onMouseEnter={() => {
+                if (closeTimeoutRef.current) {
+                  clearTimeout(closeTimeoutRef.current);
+                  closeTimeoutRef.current = null;
+                }
+                setActiveDropdown(null);
+                setHoveredNav('partners');
+                preloadRoute('partners');
+              }}
+              onMouseLeave={() => setHoveredNav(null)}
+              style={{ position: 'relative', zIndex: 2 }}
+            >
+              <a
+                href="/partners"
+                onFocus={() => preloadRoute('partners')}
+                onClick={(e) => {
+                  e.preventDefault();
+                  setActiveDropdown(null);
+                  handleNavClick('partners');
+                }}
+                role="menuitem"
+                style={{
+                  background: 'transparent',
+                  border: 'none',
+                  textDecoration: 'none',
+                  color: (currentView === 'partners' || hoveredNav === 'partners') ? '#0071ba' : '#0e1a2b',
+                  padding: '0.45rem 0.75rem',
+                  fontSize: '0.92rem',
+                  fontWeight: 600,
+                  cursor: 'pointer',
+                  display: 'flex',
+                  alignItems: 'center',
+                  borderRadius: '9999px',
+                  whiteSpace: 'nowrap',
+                  transition: 'color 0.15s ease'
+                }}
+              >
+                <span>Partners</span>
+              </a>
+            </div>
 
             {/* Direct Top-Level Header Link: Blog */}
             <div
@@ -1005,25 +1041,32 @@ export const Navbar = ({ onOpenSearch }) => {
                 )}
               </div>
 
-              {/* 4. Partners Accordion */}
-              <div>
-                <MobileAccordionHeader
-                  icon={<Handshake size={17} color="#0071ba" />}
-                  label="Partners"
-                  isOpen={mobileExpandedSection === 'partners'}
-                  onGo={() => handleNavClick('partners')}
-                  onToggle={() => setMobileExpandedSection(mobileExpandedSection === 'partners' ? null : 'partners')}
-                />
-                {mobileExpandedSection === 'partners' && (
-                  <div style={{ padding: '0.5rem 0.5rem 0.5rem 0.85rem', display: 'flex', flexDirection: 'column', gap: '0.4rem', borderLeft: '2px solid #0071ba', marginLeft: '0.5rem', marginTop: '0.35rem' }}>
-                    <button onClick={() => handleNavClick('partners')} style={{ minHeight: '44px', background: 'none', border: 'none', textAlign: 'left', padding: '0.5rem', color: '#0e1a2b', fontWeight: 600, fontSize: '0.9rem', cursor: 'pointer', display: 'flex', alignItems: 'center' }}>Hardware OEMs (Brady, Zebra, TSC, Impinj)</button>
-                    <button onClick={() => handleNavClick('partners')} style={{ minHeight: '44px', background: 'none', border: 'none', textAlign: 'left', padding: '0.5rem', color: '#0071ba', fontWeight: 600, fontSize: '0.9rem', cursor: 'pointer', display: 'flex', alignItems: 'center' }}>ERP Cloud Alliances (SAP S/4HANA, Oracle Cloud)</button>
-                    <button onClick={() => handleNavClick('partners')} style={{ minHeight: '44px', background: '#f1f5f9', borderRadius: '6px', border: '1px solid #e2e8f0', textAlign: 'left', padding: '0.5rem 0.75rem', color: '#0071ba', fontWeight: 700, fontSize: '0.9rem', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                      <span>Explore All Partner Programs</span>
-                    </button>
-                  </div>
-                )}
-              </div>
+              {/* 4. Partners Direct Link */}
+              <button
+                onClick={() => handleNavClick('partners')}
+                style={{
+                  width: '100%',
+                  minHeight: '44px',
+                  background: currentView === 'partners' ? '#eff6ff' : '#f8fafc',
+                  border: currentView === 'partners' ? '1px solid #bfdbfe' : '1px solid #e2e8f0',
+                  borderRadius: '8px',
+                  padding: '0.65rem 0.85rem',
+                  color: currentView === 'partners' ? '#0071ba' : '#0e1a2b',
+                  fontWeight: 700,
+                  fontSize: '0.95rem',
+                  cursor: 'pointer',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  gap: '0.5rem'
+                }}
+              >
+                <span style={{ display: 'flex', alignItems: 'center', gap: '0.55rem' }}>
+                  <Handshake size={17} color="#0071ba" />
+                  <span>Partners</span>
+                </span>
+                <ArrowRight size={15} color="#0071ba" />
+              </button>
 
               {/* 4B. Blog Direct Link */}
               <button
