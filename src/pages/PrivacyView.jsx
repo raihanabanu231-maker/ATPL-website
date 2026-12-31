@@ -234,7 +234,7 @@ export const PrivacyView = () => {
             <a href="mailto:support@atplgroup.com">support@atplgroup.com</a>
           </span>
           <span>
-            Sales (Chennai): <a href="tel:+916383650594">+91 63836 50594</a>
+            Sales (Chennai): <a href="tel:+9173056 35993">+91 73056 35993</a>
             {' | '}
             Software: <a href="tel:+917904748478">+91 79047 48478</a>
           </span>

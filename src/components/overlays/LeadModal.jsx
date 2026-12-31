@@ -690,7 +690,7 @@ export const LeadModal = () => {
                 ) : (
                   <>
                     <span style={{ color: '#475569' }}>Sales:</span>
-                    <a href="tel:+916383650594" style={{ color: '#0071ba', fontWeight: 800, textDecoration: 'none' }}>+91 63836 50594</a>
+                    <a href="tel:+9173056 35993" style={{ color: '#0071ba', fontWeight: 800, textDecoration: 'none' }}>+91 73056 35993</a>
                   </>
                 )}
               </div>

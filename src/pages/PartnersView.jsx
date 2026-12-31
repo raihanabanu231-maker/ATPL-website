@@ -277,20 +277,22 @@ export const PartnersView = () => {
     }
   }, [filteredPartners, selectedPartner]);
 
-  // 3D Ring State & Animation
-  const [ringAngle, setRingAngle] = useState(0);
+  // 3D Ring Animation (direct DOM transform via ref — zero 60fps React re-renders!)
+  const rotatorRef = useRef(null);
   const isHoveredRef = useRef(false);
   const isDraggingRef = useRef(false);
   const startXRef = useRef(0);
   const currentAngleRef = useRef(0);
   const animFrameRef = useRef(null);
 
-  // Auto-spin 3D ring
+  // Auto-spin 3D ring smoothly on GPU without re-rendering React tree
   useEffect(() => {
     const spin = () => {
       if (!isDraggingRef.current && !isHoveredRef.current) {
         currentAngleRef.current += 0.22;
-        setRingAngle(currentAngleRef.current);
+        if (rotatorRef.current) {
+          rotatorRef.current.style.transform = `rotateY(${currentAngleRef.current}deg)`;
+        }
       }
       animFrameRef.current = requestAnimationFrame(spin);
     };
@@ -312,7 +314,9 @@ export const PartnersView = () => {
     const delta = clientX - startXRef.current;
     startXRef.current = clientX;
     currentAngleRef.current += delta * 0.45;
-    setRingAngle(currentAngleRef.current);
+    if (rotatorRef.current) {
+      rotatorRef.current.style.transform = `rotateY(${currentAngleRef.current}deg)`;
+    }
   };
 
   const handlePointerUp = () => {
@@ -348,7 +352,7 @@ export const PartnersView = () => {
         }
         .ring-3d-rotator {
           transform-style: preserve-3d;
-          transition: transform 0.1s linear;
+          will-change: transform;
         }
         .ring-3d-tile {
           backface-visibility: hidden;
@@ -595,12 +599,13 @@ export const PartnersView = () => {
             }}
           >
             <div
+              ref={rotatorRef}
               className="ring-3d-rotator"
               style={{
                 position: 'relative',
                 width: '160px',
                 height: '80px',
-                transform: `rotateY(${ringAngle}deg)`
+                transform: 'rotateY(0deg)'
               }}
             >
               {filteredPartners.map((partner, idx) => {

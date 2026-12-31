@@ -386,7 +386,7 @@ export const AppProvider = ({ children, initialPath = null }) => {
     return {
       companyName: 'Archery Technocrats Private Limited (ATPL Group)',
       tagline: 'Target Perfection • Industry 4.0 Digital Transformation',
-      phone: '+91 63836 50594',
+      phone: '+91 73056 35993',
       email: 'info@atplgroup.com',
       salesEmail: 'sales@atplgroup.com',
       supportEmail: 'support@atplgroup.com',
