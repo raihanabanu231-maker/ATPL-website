@@ -454,28 +454,6 @@ export const PartnersView = () => {
               <span>Explore Our Partners</span>
               <ArrowRight size={16} />
             </a>
-            <a
-              href="/contact"
-              onClick={(e) => {
-                e.preventDefault();
-                openDemoModal({ mode: 'partner', solution: 'OEM Partnership Enquiry', notes: 'Initiated from Partners Hero' });
-              }}
-              style={{
-                backgroundColor: '#ffffff',
-                color: '#0f172a',
-                border: '1.5px solid #cbd5e1',
-                borderRadius: '10px',
-                padding: '0.75rem 1.35rem',
-                fontSize: '0.92rem',
-                fontWeight: 700,
-                textDecoration: 'none',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '0.45rem'
-              }}
-            >
-              <span>Become a Partner</span>
-            </a>
           </div>
 
           {/* 3 Count-Up Stat Metric Cards */}
@@ -779,31 +757,12 @@ export const PartnersView = () => {
               href="/contact"
               onClick={(e) => {
                 e.preventDefault();
-                openDemoModal({ mode: 'partner', solution: 'OEM Partnership Enquiry', notes: 'Initiated from Partners CTA' });
+                openDemoModal({ mode: 'enquiry', solution: 'Partner Contact', notes: 'Initiated from Partners CTA' });
               }}
               style={{
                 backgroundColor: '#0071ba',
                 color: '#ffffff',
                 border: '1px solid #38bdf8',
-                borderRadius: '10px',
-                padding: '0.85rem 1.6rem',
-                fontSize: '0.95rem',
-                fontWeight: 700,
-                textDecoration: 'none'
-              }}
-            >
-              Become a Technology Partner
-            </a>
-            <a
-              href="/contact"
-              onClick={(e) => {
-                e.preventDefault();
-                openDemoModal({ mode: 'enquiry', solution: 'Partner Contact', notes: 'Initiated from Partners CTA' });
-              }}
-              style={{
-                backgroundColor: 'rgba(255, 255, 255, 0.08)',
-                color: '#ffffff',
-                border: '1px solid rgba(148, 163, 184, 0.35)',
                 borderRadius: '10px',
                 padding: '0.85rem 1.6rem',
                 fontSize: '0.95rem',

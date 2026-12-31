@@ -1007,6 +1007,7 @@ export const ContactView = () => {
                       <div><strong>Chennai:</strong> <a href="tel:+917305635993" style={{ color: ATPL_PALETTE.blue, fontWeight: 700 }}>+91 73056 35993</a></div>
                       <div><strong>Hosur:</strong> <a href="tel:+918220430990" style={{ color: ATPL_PALETTE.teal, fontWeight: 700 }}>+91 82204 30990</a></div>
                       <div><strong>Madurai:</strong> <a href="tel:+916380859963" style={{ color: ATPL_PALETTE.teal, fontWeight: 700 }}>+91 63808 59963</a></div>
+                      <div><strong>Toll Free:</strong> <a href="tel:1800120774777" style={{ color: ATPL_PALETTE.blue, fontWeight: 700 }}>1800-120-774777</a></div>
                     </div>
                   </div>
 

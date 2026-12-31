@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Editable } from '../components/editor/Editable';
+import { useApp } from '../context/AppContext';
 import {
   Check,
   Award,
@@ -155,6 +156,7 @@ const WELCOME_PARAGRAPHS = [
 ];
 
 export const AboutView = () => {
+  const { openDemoModal } = useApp();
   const rootRef = useRef(null);
   const hubStageRef = useRef(null);
   const cursorRingRef = useRef(null);
@@ -1603,6 +1605,47 @@ export const AboutView = () => {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Become a Partner CTA Section */}
+      <section style={{
+        backgroundColor: '#071326',
+        backgroundImage: 'radial-gradient(circle at 20% 25%, rgba(14, 165, 233, 0.2) 0%, transparent 45%), linear-gradient(135deg, #061021 0%, #0b1d3a 55%, #0e264a 100%)',
+        padding: '3.5rem 1.25rem',
+        color: '#f8fafc',
+        textAlign: 'center',
+        borderTop: '1px solid rgba(56, 189, 248, 0.22)'
+      }}>
+        <div style={{ maxWidth: '780px', margin: '0 auto' }}>
+          <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(1.75rem, 3.4vw, 2.4rem)', fontWeight: 800, color: '#ffffff', margin: '0 0 0.85rem 0', lineHeight: 1.2 }}>
+            Become a Partner with Archery Technocrats
+          </h2>
+          <p style={{ color: '#cbd5e1', fontSize: '1.02rem', lineHeight: 1.65, margin: '0 0 1.75rem 0' }}>
+            Are you an OEM, technology manufacturer, or industrial solutions provider looking to expand across India&apos;s manufacturing, logistics, and retail sectors? Connect with ATPL to explore long-term technology collaboration and channel growth.
+          </p>
+          <a
+            href="/contact"
+            onClick={(e) => {
+              e.preventDefault();
+              openDemoModal({ mode: 'partner', solution: 'OEM Partnership Enquiry', notes: 'Initiated from About Us Become a Partner CTA' });
+            }}
+            style={{
+              backgroundColor: '#0071ba',
+              color: '#ffffff',
+              border: '1px solid #38bdf8',
+              borderRadius: '10px',
+              padding: '0.88rem 1.75rem',
+              fontSize: '0.96rem',
+              fontWeight: 700,
+              textDecoration: 'none',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '0.5rem'
+            }}
+          >
+            <span>Become a Partner</span>
+          </a>
         </div>
       </section>
 

@@ -342,6 +342,14 @@ export const Footer = () => {
                 <Phone size={14} color="#38bdf8" style={{ flexShrink: 0 }} />
                 <span>+91 63808 59963 (Madurai)</span>
               </a>
+              <a href="tel:1800120774777" className="atpl-corp-link">
+                <Phone size={14} color="#38bdf8" style={{ flexShrink: 0 }} />
+                <span>1800-120-774777 (Toll Free)</span>
+              </a>
+              <a href="mailto:sales@atplgroup.com" className="atpl-corp-link">
+                <Mail size={14} color="#38bdf8" style={{ flexShrink: 0 }} />
+                <span>sales@atplgroup.com</span>
+              </a>
               <a href={`mailto:${emailMain}`} className="atpl-corp-link">
                 <Mail size={14} color="#38bdf8" style={{ flexShrink: 0 }} />
                 <span>{emailMain}</span>
