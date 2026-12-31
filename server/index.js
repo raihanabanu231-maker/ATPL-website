@@ -1,6 +1,9 @@
 import express from 'express';
 import cors from 'cors';
 import crypto from 'crypto';
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
 import dotenv from 'dotenv';
 import { registerHardwareRoutes } from './hardwareRoutes.js';
 import { registerContentRoutes } from './contentRoutes.js';
@@ -584,6 +587,22 @@ registerSoftwareRoutes(app, { sql, verifyAdminAuth });
 registerMediaRoutes(app, { verifyAdminAuth });
 registerSeoRoutes(app, { sql, verifyAdminAuth });
 registerEnquiriesRoutes(app, { sql, verifyAdminAuth });
+
+// Serve built React / SSR static bundle (dist/) when running as a unified Node.js app (e.g., Hostinger)
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const distDir = path.resolve(__dirname, '..', 'dist');
+if (fs.existsSync(distDir)) {
+  app.use(express.static(distDir, { maxAge: '30d', index: 'index.html' }));
+  app.get(/^(?!\/api(?:\/|$)).*/, (req, res) => {
+    const cleanPath = req.path.replace(/^\/+|\/+$/g, '');
+    const prerendered = cleanPath ? path.join(distDir, cleanPath, 'index.html') : path.join(distDir, 'index.html');
+    if (fs.existsSync(prerendered)) {
+      return res.sendFile(prerendered);
+    }
+    return res.sendFile(path.join(distDir, 'index.html'));
+  });
+}
 
 auth.load().finally(() => {
   app.listen(PORT, () => {
