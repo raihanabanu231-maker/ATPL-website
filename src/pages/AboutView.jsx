@@ -100,52 +100,59 @@ const ATPL_OFFICES = [
 const ATPL_CERTIFICATES = [
   {
     year: '2026',
-    partner: 'Honeywell',
-    title: 'Honeywell Gold Partner (India)',
-    note: 'Certified Partner ID 1348169 — Productivity Solutions & Services',
-    image: '/assets/images/certificates/honeywell-gold-2026.png'
+    partner: 'LogMat 2026',
+    title: 'LogMat 2026 Exhibition Recognition',
+    note: 'South India’s Largest Material Handling, Automation & Intralogistics Expo — Chennai Trade Centre',
+    image: '/assets/images/awards/logmat-2026.webp'
+  },
+  {
+    year: '2026',
+    partner: 'RawMat India',
+    title: 'RawMat India 2026 Exhibitor Honour',
+    note: 'Nation’s Prime Raw Materials & Resources Expo — CODISSIA Trade Fair Complex, Coimbatore',
+    image: '/assets/images/awards/raw-mat-india-2026.webp'
   },
   {
     year: '2025',
-    partner: 'Zebra PartnerConnect',
-    title: 'Zebra Certificate of Authorization',
-    note: 'Registered Reseller & Registered Alliance Partner',
-    image: '/assets/images/certificates/zebra-partner-2025.png'
+    partner: 'Automation Expo',
+    title: 'Valued Partner & Participation Excellence Award',
+    note: 'Recognized for Showcasing Tomorrow’s Industrial Automation Technology — Automation Expo 2025',
+    image: '/assets/images/awards/automation-expo-2025.webp'
   },
   {
     year: '2024',
-    partner: 'Posiflex',
-    title: 'Posiflex Certified Channel Partner',
-    note: 'Authorized AVAR Partner — POS Terminals & Peripherals (Chennai)',
-    image: '/assets/images/certificates/posiflex-partner-2024.png'
+    partner: 'OneYes Startup Fest',
+    title: 'Best Industrial Solution Provider Award',
+    note: 'Awarded to Archery Technocrats Private Limited at OneYes Startup Fest, Chennai',
+    image: '/assets/images/awards/oneyes-startup-award-2024.webp'
   },
   {
-    year: '2021–2023',
-    partner: 'Forbes & Company Ltd',
-    title: 'Certificate of Association (Bradma & Telesis)',
-    note: 'Authorised Dealer — Bradma, Macsa ID Laser & Telesis Dot Pin Systems',
-    image: '/assets/images/certificates/forbes-bradma-certificate.jpg'
+    year: '2024',
+    partner: 'WareMat 2024',
+    title: 'WareMat 2024 Excellence Plaque',
+    note: 'Warehousing, Material Handling, Storage & Supply Chain Exhibition — CODISSIA, Coimbatore',
+    image: '/assets/images/awards/waremat-2024.webp'
   },
   {
-    year: '2023',
-    partner: 'Honeywell',
-    title: 'Honeywell Platinum Performance Partner',
-    note: 'Certified Platinum Partner ID 1348169 in India',
-    image: '/assets/images/certificates/honeywell-platinum-2023.png'
-  },
-  {
-    year: '2021',
-    partner: 'Honeywell',
-    title: 'Honeywell Platinum Performance Partner',
-    note: 'Recognized Enterprise AIDC Performance Partner in India',
-    image: '/assets/images/certificates/honeywell-platinum-2021.png'
+    year: 'ISO 9001:2015',
+    partner: 'BMQR Certified',
+    title: 'ISO 9001:2015 Quality Management System',
+    note: 'Certified Quality Management System for AIDC Hardware, Software, RFID & Automation Solutions',
+    image: '/assets/images/awards/iso-9001-2015-certificate.webp'
   },
   {
     year: '2021',
-    partner: 'Nilfisk',
-    title: 'Nilfisk Dealership Certificate',
-    note: 'Authorized Dealer — Nilfisk & Viper Manufacturing Segment',
-    image: '/assets/images/certificates/nilfisk-dealer-2021.png'
+    partner: 'Honeywell',
+    title: 'Honeywell Go-Getter Award 2021',
+    note: 'Recognized by Honeywell for Outstanding AIDC Performance & Enterprise Delivery',
+    image: '/assets/images/awards/honeywell-go-getter-2021.webp'
+  },
+  {
+    year: '2019',
+    partner: 'E-Weigh Expo',
+    title: 'E-Weigh Expo 2019 Recognition',
+    note: 'India’s Largest Weighing Scale & Industrial Automation Fair — Chennai',
+    image: '/assets/images/awards/e-weigh-expo-2019.webp'
   }
 ];
 
@@ -1512,10 +1519,10 @@ export const AboutView = () => {
         <div className="atpl-about-wrap">
           <div className="atpl-fade-top" style={{ textAlign: 'center', maxWidth: '720px', margin: '0 auto 2.5rem auto' }}>
             <h2 className="atpl-clip-reveal atpl-cursor-scale" style={{ fontSize: 'clamp(1.85rem, 3.2vw, 2.35rem)', fontWeight: 800, color: ATPL_THEME.charcoal, margin: '0 0 0.65rem 0', display: 'inline-block' }}>
-              <Editable id="about.our-certificates-awards-16967c">Our Certifications &amp; Technology Partnerships</Editable>
+              <Editable id="about.our-certificates-awards-16967c">Our Awards &amp; Industry Recognitions</Editable>
             </h2>
             <p style={{ color: '#475569', fontSize: '0.96rem', lineHeight: 1.6, margin: 0 }}>
-              <Editable id="about.authorized-dealership-certificates-and-4cd8c5">Our industry relationships and certifications reflect our focus on quality, product expertise and reliable technology solutions.</Editable>
+              <Editable id="about.authorized-dealership-certificates-and-4cd8c5">Our awards, trophies, and ISO 9001:2015 recognition reflect our commitment to industrial innovation, engineering quality, and trusted enterprise delivery.</Editable>
             </p>
           </div>
 
