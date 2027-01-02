@@ -540,6 +540,29 @@ export const ContactView = () => {
           background: #ffffff;
           color: #0f172a;
         }
+        .atpl-contact-page .form-group,
+        .atpl-contact-page .form-control {
+          min-width: 0;
+          max-width: 100%;
+          box-sizing: border-box;
+        }
+        @media (max-width: 640px) {
+          .atpl-contact-page .grid-2 {
+            grid-template-columns: 1fr !important;
+            gap: 0.75rem !important;
+          }
+          .atpl-contact-page .form-control,
+          .atpl-contact-page input,
+          .atpl-contact-page select,
+          .atpl-contact-page textarea {
+            font-size: 16px !important;
+            min-height: 44px !important;
+          }
+          .atpl-contact-page .atpl-product-dropdown-panel {
+            position: static !important;
+            margin-top: 6px !important;
+          }
+        }
         .atpl-map-grid {
           display: grid;
           grid-template-columns: 0.9fr 1.15fr;
@@ -904,7 +927,8 @@ export const ContactView = () => {
                         type="text"
                         className="form-control"
                         required
-                        placeholder="e.g. Custom RFID tunnel, label printer setup, or ERP integration"
+                        autoFocus
+                        placeholder="Type your required model, product, or custom requirement..."
                         value={formData.customProduct}
                         onChange={(e) => setFormData({ ...formData, customProduct: e.target.value })}
                       />

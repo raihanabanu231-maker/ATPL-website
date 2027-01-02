@@ -100,7 +100,7 @@ const ATPL_OFFICES = [
 const ATPL_CERTIFICATES = [
   {
     year: '2026',
-    partner: 'LogMat 2026',
+    partner: 'LogMat',
     title: 'LogMat 2026 Exhibition Recognition',
     note: 'South India’s Largest Material Handling, Automation & Intralogistics Expo — Chennai Trade Centre',
     image: '/assets/images/awards/logmat-2026.webp'
@@ -128,7 +128,7 @@ const ATPL_CERTIFICATES = [
   },
   {
     year: '2024',
-    partner: 'WareMat 2024',
+    partner: 'WareMat',
     title: 'WareMat 2024 Excellence Plaque',
     note: 'Warehousing, Material Handling, Storage & Supply Chain Exhibition — CODISSIA, Coimbatore',
     image: '/assets/images/awards/waremat-2024.webp'
@@ -1087,15 +1087,19 @@ export const AboutView = () => {
 
         .atpl-cert-frame {
           position: relative;
-          background: linear-gradient(145deg, rgba(41, 166, 232, 0.09) 0%, rgba(14, 135, 169, 0.04) 65%, rgba(232, 65, 95, 0.04) 100%);
-          border: 1px solid rgba(41, 166, 232, 0.28);
-          border-radius: 10px;
-          aspect-ratio: 4 / 3;
+          background: #ffffff;
+          border: 1px solid rgba(226, 232, 240, 0.95);
+          border-radius: 14px;
+          height: 300px;
+          width: 100%;
+          padding: 0.75rem;
           overflow: hidden;
-          margin-bottom: 1rem;
-          display: grid;
-          place-items: center;
-          padding: 0.9rem 0.75rem;
+          margin-bottom: 1.1rem;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          box-sizing: border-box;
+          box-shadow: inset 0 0 0 1px rgba(41, 166, 232, 0.08);
         }
 
         .atpl-cert-frame::after {
@@ -1105,23 +1109,46 @@ export const AboutView = () => {
           left: 0;
           width: 48%;
           height: 100%;
-          background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.52) 50%, transparent 100%);
+          background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.45) 50%, transparent 100%);
           pointer-events: none;
           animation: atplCertSheen 5.5s ease-in-out infinite;
           animation-delay: var(--sheen-delay, 0s);
         }
 
         .atpl-cert-img {
-          width: 100%;
-          height: 100%;
+          max-width: 100%;
+          max-height: 100%;
+          width: auto;
+          height: auto;
           object-fit: contain;
           display: block;
           transition: transform 0.35s cubic-bezier(0.23, 1, 0.32, 1), filter 0.35s ease;
         }
 
         .atpl-card-clean:hover .atpl-cert-img {
-          transform: scale(1.045);
-          filter: drop-shadow(0 8px 16px rgba(10, 37, 64, 0.14));
+          transform: scale(1.05);
+          filter: drop-shadow(0 12px 22px rgba(10, 37, 64, 0.16));
+        }
+
+        .atpl-awards-grid {
+          display: grid;
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          gap: 1.5rem;
+        }
+
+        @media (max-width: 1120px) {
+          .atpl-awards-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+          }
+        }
+
+        @media (max-width: 600px) {
+          .atpl-awards-grid {
+            grid-template-columns: 1fr;
+          }
+          .atpl-cert-frame {
+            height: 280px;
+          }
         }
 
         .atpl-cert-view-pill {
@@ -1526,17 +1553,14 @@ export const AboutView = () => {
             </p>
           </div>
 
-          <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '1.5rem' }}>
+          <div className="atpl-awards-grid">
             {ATPL_CERTIFICATES.map((cert, idx) => (
               <div
                 key={cert.title + cert.year}
                 className="atpl-scroll-scale atpl-cursor-scale-sm"
                 style={{
                   display: 'flex',
-                  flex: '0 1 245px',
-                  width: '100%',
-                  maxWidth: '260px',
-                  minWidth: 'min(230px, 100%)'
+                  width: '100%'
                 }}
               >
                 <a
@@ -1552,13 +1576,14 @@ export const AboutView = () => {
                   style={{
                     width: '100%',
                     textAlign: 'left',
-                    padding: '1.25rem',
+                    padding: '1.1rem',
                     cursor: 'pointer',
                     display: 'flex',
                     flexDirection: 'column',
                     justifyContent: 'space-between',
                     textDecoration: 'none',
-                    color: 'inherit'
+                    color: 'inherit',
+                    borderRadius: '18px'
                   }}
                 >
                   <div>

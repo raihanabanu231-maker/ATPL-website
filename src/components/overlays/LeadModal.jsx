@@ -144,6 +144,7 @@ export const ProductMultiDropdown = ({
 
       {open && (
         <div
+          className="atpl-product-dropdown-panel"
           style={{
             position: 'absolute',
             left: 0,
@@ -505,14 +506,18 @@ export const LeadModal = () => {
 
   const fieldStyle = {
     width: '100%',
-    padding: '0.54rem 0.8rem',
+    maxWidth: '100%',
+    minWidth: 0,
+    minHeight: '42px',
+    padding: '0.56rem 0.8rem',
     borderRadius: '10px',
     border: '1px solid #cbd5e1',
     backgroundColor: '#ffffff',
     color: '#0f172a',
-    fontSize: '0.88rem',
+    fontSize: '0.92rem',
     outline: 'none',
     boxSizing: 'border-box',
+    textOverflow: 'ellipsis',
     transition: 'border-color 0.16s ease, box-shadow 0.16s ease'
   };
 
@@ -536,23 +541,86 @@ export const LeadModal = () => {
 
   return createPortal(
     <div
-      className="modal-overlay"
+      className="modal-overlay atpl-lead-modal-overlay"
       data-lenis-prevent="true"
       onClick={closeDemoModal}
       style={{
         position: 'fixed',
         inset: 0,
-        zIndex: 99999,
+        zIndex: 2147483640,
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
+        overflowY: 'auto',
+        overflowX: 'hidden',
+        WebkitOverflowScrolling: 'touch',
+        overscrollBehavior: 'contain',
         backgroundColor: 'rgba(15, 23, 42, 0.58)',
         backdropFilter: 'blur(6px)',
         padding: 'clamp(0.5rem, 1.5vw, 1rem)'
       }}
     >
+      <style>{`
+        .atpl-lead-modal-card form > div,
+        .atpl-lead-modal-card form > div > div {
+          min-width: 0;
+        }
+        .atpl-lead-modal-card select {
+          appearance: none;
+          -webkit-appearance: none;
+          background-color: #ffffff;
+          background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+          background-repeat: no-repeat;
+          background-position: right 0.75rem center;
+          background-size: 16px 16px;
+          padding-right: 2.3rem !important;
+        }
+        .atpl-lead-modal-submit-wrap {
+          position: static;
+          background: transparent;
+          padding: 0.4rem 0 0.2rem 0;
+          margin-top: 0.2rem;
+        }
+        @media (max-width: 640px) {
+          .atpl-lead-modal-overlay {
+            align-items: stretch !important;
+            padding: 0 !important;
+          }
+          .atpl-lead-modal-card {
+            width: 100% !important;
+            max-width: 100% !important;
+            min-height: 100dvh !important;
+            max-height: 100dvh !important;
+            margin: 0 !important;
+            overflow-y: auto !important;
+            overflow-x: hidden !important;
+            padding: 0.9rem 1rem calc(1.25rem + env(safe-area-inset-bottom, 0px)) 1rem !important;
+            border-radius: 0 !important;
+            border-left: none !important;
+            border-right: none !important;
+            border-bottom: none !important;
+          }
+          .atpl-lead-modal-card input,
+          .atpl-lead-modal-card select,
+          .atpl-lead-modal-card textarea {
+            font-size: 16px !important;
+            min-height: 44px !important;
+            border: 1px solid #cbd5e1 !important;
+            border-radius: 10px !important;
+          }
+          .atpl-lead-modal-card .atpl-product-dropdown-panel {
+            position: static !important;
+            margin-top: 6px !important;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08) !important;
+          }
+          .atpl-lead-modal-card .atpl-product-dropdown-panel button {
+            min-height: 42px !important;
+            font-size: 0.94rem !important;
+          }
+        }
+      `}</style>
       <div
-        className="modal-container"
+        className="atpl-lead-modal-card"
         role="dialog"
         aria-modal="true"
         aria-labelledby="atpl-enquiry-heading"
@@ -560,7 +628,10 @@ export const LeadModal = () => {
         style={{
           maxWidth: '680px',
           width: '100%',
-          overflow: 'visible',
+          maxHeight: '92dvh',
+          overflowY: 'auto',
+          overflowX: 'hidden',
+          WebkitOverflowScrolling: 'touch',
           padding: 'clamp(1rem, 2.2vw, 1.4rem)',
           borderRadius: '18px',
           backgroundColor: '#ffffff',
@@ -578,8 +649,8 @@ export const LeadModal = () => {
           aria-label="Close modal"
           style={{
             position: 'absolute',
-            top: '1.1rem',
-            right: '1.1rem',
+            top: '0.85rem',
+            right: '0.85rem',
             backgroundColor: '#f1f5f9',
             border: '1px solid #e2e8f0',
             borderRadius: '8px',
@@ -647,8 +718,8 @@ export const LeadModal = () => {
                 fontSize: '1.3rem',
                 fontWeight: 900,
                 color: '#0f172a',
-                margin: '0 0 0.7rem 0',
-                paddingRight: '2.25rem',
+                margin: '0 0 0.9rem 0',
+                paddingRight: '2.5rem',
                 letterSpacing: '-0.02em'
               }}
             >
@@ -880,7 +951,7 @@ export const LeadModal = () => {
                 </div>
               ) : null}
 
-              {formData.product === OTHER_PRODUCT_OPTION && (
+              {!isHardwareOnly && !isSoftwareOnly && formData.product === OTHER_PRODUCT_OPTION && (
                 <div>
                   <label htmlFor="enquiry-custom-product" style={labelStyle}>
                     Specify Custom Requirement <span style={{ color: '#0071ba' }}>*</span>
@@ -889,7 +960,8 @@ export const LeadModal = () => {
                     id="enquiry-custom-product"
                     type="text"
                     required
-                    placeholder="e.g. Custom RFID tunnel, label printer setup, or ERP integration"
+                    autoFocus
+                    placeholder="Type your required model, product, or custom requirement..."
                     value={formData.customProduct}
                     onChange={(e) => setFormData({ ...formData, customProduct: e.target.value })}
                     onFocus={onFocus}
@@ -990,6 +1062,26 @@ export const LeadModal = () => {
                     </select>
                   </div>
 
+                  {formData.product === OTHER_PRODUCT_OPTION && (
+                    <div>
+                      <label htmlFor="enquiry-custom-product" style={labelStyle}>
+                        Specify Custom Requirement <span style={{ color: '#0071ba' }}>*</span>
+                      </label>
+                      <input
+                        id="enquiry-custom-product"
+                        type="text"
+                        required
+                        autoFocus
+                        placeholder="Type your required model, OEM brand, or custom requirement..."
+                        value={formData.customProduct}
+                        onChange={(e) => setFormData({ ...formData, customProduct: e.target.value })}
+                        onFocus={onFocus}
+                        onBlur={onBlur}
+                        style={fieldStyle}
+                      />
+                    </div>
+                  )}
+
                   <div>
                     <label htmlFor="enquiry-location" style={labelStyle}>City / Location</label>
                     <input
@@ -1007,39 +1099,64 @@ export const LeadModal = () => {
               )}
 
               {!isHardwareOnly && (
-              <div style={{ display: 'grid', gridTemplateColumns: isSoftwareOnly ? 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))' : '1fr', gap: '0.9rem' }}>
-                {isSoftwareOnly && (
-                  <div>
-                    <label htmlFor="enquiry-product" style={labelStyle}>
-                      Software Product
-                    </label>
-                    <ProductMultiDropdown
-                      isHardwareOnly={false}
-                      isSoftwareOnly={true}
-                      productGroup={productGroup}
-                      selectedProduct={formData.product}
-                      fieldStyle={fieldStyle}
-                      onSelect={(grp, item) => {
-                        setProductGroup(grp);
-                        setFormData((prev) => ({ ...prev, product: item }));
-                      }}
-                    />
+                <>
+                  <div style={{ display: 'grid', gridTemplateColumns: isSoftwareOnly ? 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))' : '1fr', gap: '0.7rem' }}>
+                    {isSoftwareOnly && (
+                      <div>
+                        <label htmlFor="enquiry-product" style={labelStyle}>
+                          Software Product
+                        </label>
+                        <ProductMultiDropdown
+                          isHardwareOnly={false}
+                          isSoftwareOnly={true}
+                          productGroup={productGroup}
+                          selectedProduct={formData.product}
+                          fieldStyle={fieldStyle}
+                          onSelect={(grp, item) => {
+                            setProductGroup(grp);
+                            setFormData((prev) => ({
+                              ...prev,
+                              product: item,
+                              customProduct: item === OTHER_PRODUCT_OPTION ? prev.customProduct : ''
+                            }));
+                          }}
+                        />
+                      </div>
+                    )}
+                    <div>
+                      <label htmlFor="enquiry-location" style={labelStyle}>City / Location</label>
+                      <input
+                        id="enquiry-location"
+                        type="text"
+                        placeholder="e.g. Chennai, Tamil Nadu"
+                        value={formData.location}
+                        onChange={(e) => setFormData({ ...formData, location: e.target.value })}
+                        onFocus={onFocus}
+                        onBlur={onBlur}
+                        style={fieldStyle}
+                      />
+                    </div>
                   </div>
-                )}
-                <div>
-                  <label htmlFor="enquiry-location" style={labelStyle}>City / Location</label>
-                  <input
-                    id="enquiry-location"
-                    type="text"
-                    placeholder="e.g. Chennai, Tamil Nadu"
-                    value={formData.location}
-                    onChange={(e) => setFormData({ ...formData, location: e.target.value })}
-                    onFocus={onFocus}
-                    onBlur={onBlur}
-                    style={fieldStyle}
-                  />
-                </div>
-              </div>
+                  {isSoftwareOnly && formData.product === OTHER_PRODUCT_OPTION && (
+                    <div>
+                      <label htmlFor="enquiry-custom-product" style={labelStyle}>
+                        Specify Custom Requirement <span style={{ color: '#0071ba' }}>*</span>
+                      </label>
+                      <input
+                        id="enquiry-custom-product"
+                        type="text"
+                        required
+                        autoFocus
+                        placeholder="Type your custom software or integration requirement..."
+                        value={formData.customProduct}
+                        onChange={(e) => setFormData({ ...formData, customProduct: e.target.value })}
+                        onFocus={onFocus}
+                        onBlur={onBlur}
+                        style={fieldStyle}
+                      />
+                    </div>
+                  )}
+                </>
               )}
 
               <div>
@@ -1056,29 +1173,32 @@ export const LeadModal = () => {
                 />
               </div>
 
-              <button
-                type="submit"
-                disabled={isSubmitting}
-                style={{
-                  width: '100%',
-                  padding: '0.72rem 1.2rem',
-                  borderRadius: '10px',
-                  border: 'none',
-                  background: isSubmitting ? '#94a3b8' : 'linear-gradient(135deg, #001f3f 0%, #0071ba 100%)',
-                  color: '#ffffff',
-                  fontWeight: 800,
-                  fontSize: '0.95rem',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  gap: '0.55rem',
-                  cursor: isSubmitting ? 'not-allowed' : 'pointer',
-                  boxShadow: '0 8px 22px rgba(0, 113, 186, 0.28)'
-                }}
-              >
-                <Send size={16} />
-                <span>{isSubmitting ? 'Submitting...' : isPartnerMode ? 'Submit Partner Request' : 'Submit Enquiry'}</span>
-              </button>
+              <div className="atpl-lead-modal-submit-wrap">
+                <button
+                  type="submit"
+                  disabled={isSubmitting}
+                  style={{
+                    width: '100%',
+                    minHeight: '46px',
+                    padding: '0.78rem 1.2rem',
+                    borderRadius: '10px',
+                    border: 'none',
+                    background: isSubmitting ? '#94a3b8' : 'linear-gradient(135deg, #001f3f 0%, #0071ba 100%)',
+                    color: '#ffffff',
+                    fontWeight: 800,
+                    fontSize: '0.96rem',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: '0.55rem',
+                    cursor: isSubmitting ? 'not-allowed' : 'pointer',
+                    boxShadow: '0 8px 22px rgba(0, 113, 186, 0.28)'
+                  }}
+                >
+                  <Send size={16} />
+                  <span>{isSubmitting ? 'Submitting...' : isPartnerMode ? 'Submit Partner Request' : 'Submit Enquiry'}</span>
+                </button>
+              </div>
             </form>
           </div>
         )}

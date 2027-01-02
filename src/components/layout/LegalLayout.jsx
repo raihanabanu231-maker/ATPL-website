@@ -97,7 +97,6 @@ export default function LegalLayout({
         <div className="legal-wrap">
           <h1>{title}</h1>
           {intro && <p className="legal-lead">{intro}</p>}
-          {updated && <p className="legal-meta">Last updated: {updated}</p>}
         </div>
       </header>
 
@@ -112,7 +111,7 @@ export default function LegalLayout({
                   aria-current={active === s.id ? 'true' : undefined}
                   onClick={() => setActive(s.id)}
                 >
-                  {i + 1}. {s.title}
+                  {/^\d+\.\s/.test(s.title) ? s.title : `${i + 1}. ${s.title}`}
                 </a>
               </li>
             ))}
@@ -123,7 +122,7 @@ export default function LegalLayout({
           {sections.map((s, i) => (
             <section key={s.id} id={s.id} aria-labelledby={`${s.id}-title`}>
               <h2 id={`${s.id}-title`}>
-                {i + 1}. {s.title}
+                {/^\d+\.\s/.test(s.title) ? s.title : `${i + 1}. ${s.title}`}
               </h2>
               {s.body}
             </section>

@@ -364,7 +364,7 @@ const AssemblyLineConveyor = memo(() => {
       <div style={{
         position: 'relative',
         display: 'grid',
-        gridTemplateColumns: 'repeat(6, 1fr)',
+        gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 110px), 1fr))',
         gap: '12px',
         background: '#040914',
         padding: '1rem',
